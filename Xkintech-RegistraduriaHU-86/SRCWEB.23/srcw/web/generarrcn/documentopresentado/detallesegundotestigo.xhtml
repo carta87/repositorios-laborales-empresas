@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    
+    <p:panelGrid style="width: 100%" id="detalleSegundoTestigo">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="5">
+                    #{i18nNacimiento['exprcn.subtit.detalle.testigo2']} 
+                </p:column>
+            </p:row>
+        </f:facet>
+        
+        <p:row>
+            <p:column style="width: 275px">
+                <p:outputLabel id="labelTipoDocTestigo2" value="#{i18nNacimiento['exprcn.label.clasedocIdentidad']}:" for="segundoTest_claseDocIdent"/>
+            </p:column>
+            <p:column style="width: 450px">
+                <p:selectOneMenu id="segundoTest_claseDocIdent"
+                                 value="#{ManageBeanRCN.registroRCN.claseDocIdentidadTestigo2}"
+                                 valueChangeListener="#{ManageBeanRCN.cargarTipoDocumentoTestigo2}"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18nNacimiento['exprcn.error.testigo2.clasedoc']}"
+                                 disabled="#{ManageBeanRCN.bloquearTestigos}"
+                                 onchange ="borrarRequirido('formularioRCN:labelTipoDocTestigo2')">
+                    <p:ajax 
+                        event="valueChange" 
+                        update="@this segundoTest_docIdentidad
+                            segundoTest_primerApellido segundoTest_segundoApellido segundoTest_particula
+                            segundoTest_primerNombre segundoTest_segundoNombre formularioRCN:detalleSegundoTestigo formularioRCN:docAnt_tipoDocumento"
+                            oncomplete="borrarGrupoRequerido({grupoLabel: 'testigo2'});
+                                formularioController.documentoPresentado.testigo2.claseDoc.deshabilitarCamposOnSeleccione()"/>
+                    <f:converter converterId="claseDocJSFConverter"/>  
+                    <f:selectItem itemLabel="#{i18n['cmb.contenidobase']}" itemValue="" /> 
+                    <f:selectItems value="#{ManageBeanRCN.tiposDocumentosTestigo2}" var="tipoDocumentoT2" 
+                                   itemValue="#{tipoDocumentoT2.tipoDoc}" itemLabel="#{tipoDocumentoT2.tipoDoc.descripcion}"
+                                   itemDisabled="#{ManageBeanRCN.isDisabled(tipoDocumentoT2.tipoDoc.claseDoc)}"/>
+                </p:selectOneMenu>
+            </p:column>
+
+            <p:column style="width: 240px">
+                <p:outputLabel id="labelNumDocTestigo2" value="#{i18nNacimiento['exprcn.label.numerodoc']}:" for="segundoTest_docIdentidad"/>
+            </p:column>
+            <p:column  style="width: 350px">
+                <p:inputText id="segundoTest_docIdentidad" value="#{ManageBeanRCN.registroRCN.numDocIdentidadTestigo2}"
+                             disabled="#{ManageBeanRCN.bloquearDatosT2}"
+                             required="true"
+                             requiredMessage="#{i18nNacimiento['exprcn.val.error.testigo2.numDoc']}"
+                             type="#{ManageBeanRCN.tipoInputNumeroDocTestigo2}"
+                             onkeyup="this.value = this.value.replace(/[^A-Za-z0-9]/g, '')"
+                             maxlength="20"
+                             autocomplete="off"
+                             onfocus="componentController.sanitizar(this)"
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};
+                                        borrarRequirido('formularioRCN:labelNumDocTestigo2');">
+                    <p:ajax event="blur"
+                            onstart="controlSiguiente.registrarEvento('segundoTest_docIdentidad')"
+                            oncomplete="controlSiguiente.concluirEvento('segundoTest_docIdentidad');
+                                        componentController.onComplete();
+                                        formularioController.documentoPresentado.testigo2.documento.validarVacio();"
+                            update="detalleSegundoTestigo formularioRCN:docAnt_tipoDocumento"
+                            listener="#{ManageBeanRCN.cargarDatosAni('testigo2')}" />
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelApellido1Testigo2" value="#{i18nNacimiento['exprcn.label.apellido1']}:" for="segundoTest_primerApellido"/>
+            </p:column>
+            <p:column style="display: flex;">
+                <p:inputText id="segundoTest_primerApellido" value="#{ManageBeanRCN.registroRCN.primerApellidoTestigo2}"
+                             disabled="#{ManageBeanRCN.bloquearDatosT2}"
+                             required="true"
+                             autocomplete="off"
+                             requiredMessage="#{i18nNacimiento['exprcn.val.error.testigo2.apellido1']}"
+                             maxlength="60"
+                             style="width: 100% !important;"
+                             onfocus="componentController.sanitizarString(this);"
+                             onkeypress="borrarRequirido('formularioRCN:labelApellido1Testigo2');if(event.keyCode === 13) {event.preventDefault();};"
+                             >
+                    <p:ajax event="change" update="@this, labelApellido1Testigo2"/>
+                </p:inputText>
+                <p:selectOneMenu id="segundoTest_particula"
+                                 value="#{ManageBeanRCN.registroRCN.particulaTestigo2}"
+                                 disabled="#{ManageBeanRCN.bloquearDatosT2}"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 valueChangeListener="#{ManageBeanRCN.validarParticulaTestigoDos}"
+                                 style="width: 60% !important; min-width: 0%; top: 1px; left: 2%; margin-right: 6px;">
+                     <p:ajax event="valueChange" update="@this segundoTest_segundoApellido labelApellido2Testigo2"/>
+                    <f:selectItems value="#{ManageBeanRCN.listadoParticulas}" var="particula2" itemValue="#{particula2.PARId}" itemLabel="#{particula2.PARDescr}"/>
+                </p:selectOneMenu> 
+            </p:column>
+
+            <p:column>
+                <p:outputLabel id="labelApellido2Testigo2" value="#{i18nNacimiento['exprcn.label.apellido2']}:" for="segundoTest_segundoApellido"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="segundoTest_segundoApellido"
+                             value="#{ManageBeanRCN.registroRCN.segundoApellidoTestigo2}"
+                             disabled="#{ManageBeanRCN.bloquearDatosT2}"
+                             maxlength="60"
+                             autocomplete="off"
+                             required="#{ManageBeanRCN.segundoApellTestigoDosRequerido}"
+                             requiredMessage="#{i18n['exprcn.val.error.testigo2.apellido2']}"
+                             onfocus="componentController.sanitizarString(this);"
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};"
+                             >
+                    <p:ajax event="valueChange" update="@this"/> 
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelNombre1Testigo2" value="#{i18nNacimiento['exprcn.label.nombre1']}:" for="segundoTest_primerNombre"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="segundoTest_primerNombre" value="#{ManageBeanRCN.registroRCN.primerNombreTestigo2}"
+                             disabled="#{ManageBeanRCN.bloquearDatosT2}"
+                             required="true"
+                             autocomplete="off"
+                             requiredMessage="#{i18nNacimiento['exprcn.val.error.testigo2.nombre1']}"
+                             maxlength="60"
+                             onfocus="componentController.sanitizarString(this);"
+                             onkeypress="borrarRequirido('formularioRCN:labelNombre1Testigo2');if(event.keyCode === 13) {event.preventDefault();};"
+                             >
+                    <p:ajax event="change" update="@this, labelNombre1Testigo2"/>
+                </p:inputText>
+            </p:column>
+            
+            <p:column>
+                <p:outputLabel value="#{i18nNacimiento['exprcn.label.nombre2']}:" for="segundoTest_segundoNombre"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="segundoTest_segundoNombre" value="#{ManageBeanRCN.registroRCN.segundoNombreTestigo2}" 
+                             disabled="#{ManageBeanRCN.bloquearDatosT2}"
+                             maxlength="60"
+                             autocomplete="off"
+                             onfocus="componentController.sanitizarString(this);"
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};"
+                             >
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>
+

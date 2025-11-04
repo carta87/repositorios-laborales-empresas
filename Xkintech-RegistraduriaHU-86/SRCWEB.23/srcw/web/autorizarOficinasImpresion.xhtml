@@ -1,0 +1,543 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h1>
+                    <h:outputText value="#{i18n['autorizar.oficina.imprimir.firma.digital.titulo']}"/>
+                </h1>
+                <p:messages id="messages" globalOnly="true"/>
+                <h:form id="autOficinaImprimir">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:separator styleClass="separador"/>
+
+                    <!-- Fase inicial. -->
+                    <p:outputPanel id="faseInicial" style="width: 700px;"
+                                   rendered="#{autOficinaImpresionFD.faseInicial}">
+                        <p:dataTable id="oficinaUnica" paginator="true" 
+                                     value="#{autOficinaImpresionFD.oficinasAutorizar}" 
+                                     var="o" rowKey="#{o.codOficina}"
+                                     selection="#{autOficinaImpresionFD.oficinaSeleccionada}"
+                                     filteredValue="#{autOficinaImpresionFD.oficinasFiltradasAutorizar}"
+                                     rows="#{autOficinaImpresionFD.cantidadDeFilasMostrar}"
+                                     emptyMessage="#{i18n['busqueda.oficina.sin.resultado']}"
+                                     >
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['oficina.seleccion.autorizar']}"/>
+                            </f:facet>
+
+                            <p:column headerText="#{i18n['label.oficina.codigo']}"
+                                      filterBy="#{o.codOficina}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{o.codOficina}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.oficina.descripcion']}"
+                                      filterBy="#{o.descripcion}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{o.descripcion}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.oficina.tipo']}"
+                                      filterBy="#{o.tipoOficina.descripcion}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{o.tipoOficina.descripcion}"/>
+                            </p:column>
+
+                            <p:column headerText="#{i18n['label.seleccion']}"
+                                      selectionMode="single" style="width:16px;text-align:center"/>
+
+                            <f:facet name="footer">
+                                <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O"
+                                                 process="oficinaUnica"
+                                                 action="#{autOficinaImpresionFD.continuarAccion}"
+                                                 update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:botones"/>
+                                <p:commandButton value="#{i18n['boton.cancelar2']}" accesskey="A"
+                                                 immediate="true"
+                                                 action="#{autOficinaImpresionFD.cancelar}"
+                                                 update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:botones"/>
+                                <p:commandButton value="#{i18n['boton.marcar.bloque']}" accesskey="M"
+                                                 immediate="true"
+                                                 action="#{autOficinaImpresionFD.marcarAutorizacionMasivaInicial}"
+                                                 update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:botones"/>
+                            </f:facet>
+                        </p:dataTable>
+                    </p:outputPanel>
+                    
+                    <!-- Fase de autorización masiva. -->
+                    <p:outputPanel id="faseAutorizacionMasiva"
+                                   rendered="#{autOficinaImpresionFD.faseAutorizacionMasiva}">
+                        <h:panelGrid columns="1">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.autorizacion.masiva']}"
+                                           for="opcionMasiva"/>
+                            
+                            <p:selectOneRadio id="opcionMasiva" value="#{autOficinaImpresionFD.tipoAutorizacionMasivaInicial}"
+                                              styleClass="tdBackGround">
+                                <p:ajax listener="#{autOficinaImpresionFD.seleccionTipoAutorizacionMasivaInicial}"
+                                        update=":messages :autOficinaImprimir :autOficinaImprimir:faseAutorizacionMasiva "/>
+                                <f:selectItem itemValue="A" itemLabel="#{i18n['label.marcar.total.oficina']}" />
+                                <f:selectItem itemValue="T" itemLabel="#{i18n['label.marcar.tipo.oficina']}"/>
+                            </p:selectOneRadio>
+                        </h:panelGrid>
+
+                        <p:separator styleClass="separador"/>
+
+                        <p:dataTable id="tiposOficinaProduccionOficinaMasivaInicial" 
+                                     style="width: 500px;"
+                                     value="#{autOficinaImpresionFD.tiposOficinaAutorizar}" 
+                                     var="t" rowKey="#{t.tipoOficina}"
+                                     selection="#{autOficinaImpresionFD.tipoOficinaSeleccionada}"
+                                     rows="#{autOficinaImpresionFD.cantidadDeFilasMostrar}"
+                                     emptyMessage="#{i18n['busqueda.tipo.oficina.sin.resultado']}"
+                                     rendered="#{autOficinaImpresionFD.solicitarTiposOficina}"
+                                     >
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['tipo.oficina.seleccion.autorizar']}"/>
+                            </f:facet>
+
+                            <p:column headerText="#{i18n['label.oficina.tipo']}">
+                                <h:outputText styleClass="label" value="#{t.tipoOficina}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.oficina.tipo.descripcion']}">
+                                <h:outputText styleClass="label" value="#{t.descripcion}"/>
+                            </p:column>
+
+                            <p:column headerText="#{i18n['label.seleccion']}"
+                                      selectionMode="single" style="width:16px;text-align:center"/>
+                            
+                            <f:facet name="footer">
+                                <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O"
+                                                 action="#{autOficinaImpresionFD.continuarAccion}"
+                                                 process="tiposOficinaProduccionOficinaMasivaInicial"
+                                                 update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                                <p:commandButton value="#{i18n['boton.cancelar']}" accesskey="C"
+                                                 immediate="true"
+                                                 action="#{autOficinaImpresionFD.cancelar}"
+                                                 update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                            </f:facet>
+                        </p:dataTable>
+
+                        <p:separator styleClass="separador"
+                                     rendered="#{autOficinaImpresionFD.solicitarTiposOficina}"/>
+                    </p:outputPanel>
+                    
+                    <!-- Lista de autorizaciones actuales para dar autorización a una oficina. -->
+                    <p:outputPanel id="faseListarAutorizacion"
+                                   rendered="#{autOficinaImpresionFD.faseListarAutorizacion}">
+                        <h:panelGrid columns="3">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.oficina.para']}"/>
+                            
+                            <p:inputText styleClass="ani-normalgrisdiez" size="5"
+                                         value="#{autOficinaImpresionFD.oficinaSeleccionada.codOficina}"
+                                         label="#{i18n['label.oficina.codigo']}"
+                                         readonly="true">
+                            </p:inputText>
+                            
+                            <p:inputText styleClass="ani-normalgrisdiez" size="60"
+                                         value="#{autOficinaImpresionFD.oficinaSeleccionada.descripcion}"
+                                         label="#{i18n['label.oficina.descripcion']}"
+                                         readonly="true">
+                            </p:inputText>
+                        </h:panelGrid>
+                        <p:separator styleClass="separador"/>
+                        
+                        <h:panelGrid columns="1">
+                            <p:outputLabel styleClass="label" value="* #{i18n['autorizar.oficina.imprimir.firma.digital.autorizaciones.encontradas']}"/>
+                        </h:panelGrid>
+                        
+                        <h:panelGrid columns="3">
+                            <p:commandButton value="#{i18n['boton.adicionar.autorizacion.a']}" accesskey="A"
+                                             action="#{autOficinaImpresionFD.validarAgregarAutorizacionOficina}"
+                                             update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                            <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O"
+                                             process="faseListarAutorizacion"
+                                             action="#{autOficinaImpresionFD.continuarAccion}"
+                                             update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                            <p:commandButton value="#{i18n['boton.cancelar']}" accesskey="C"
+                                             immediate="true"
+                                             action="#{autOficinaImpresionFD.cancelar}"
+                                             update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                        </h:panelGrid>
+                        
+                        <p:separator styleClass="separador"/>
+                        
+                        <p:dataTable id="autorizacionesActuales" paginator="true" 
+                                     value="#{autOficinaImpresionFD.autorizacionesActuales}" 
+                                     var="aut" rowKey="#{aut.idAutoriza}" 
+                                     selection="#{autOficinaImpresionFD.autorizacionesActualesSeleccionadas}"
+                                     rows="#{autOficinaImpresionFD.cantidadDeFilasMostrar}"
+                                     emptyMessage="#{i18n['busqueda.sin.resultados']}"
+                                     >
+                            <p:column headerText="#{i18n['autorizar.oficina.imprimir.firma.digital.autorizados']}">
+                                <h:outputText styleClass="label" value="#{aut.tipoAutorizado}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.oficina-tipo.autorizado']}" 
+                                      filterBy="#{aut.tipoProduccion}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{aut.tipoProduccion}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.oficina']}" 
+                                      filterBy="#{aut.tipoProduccionDescr}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{aut.tipoProduccionDescr}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.oficina.tipo']}" 
+                                      filterBy="#{aut.tipoOficinaProduccionDesc}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{aut.tipoOficinaProduccionDesc}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.funcionario.autorizo']}">
+                                <h:outputText styleClass="label" value="#{aut.nombresUsuario}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.fecha.autorizacion']}">
+                                <h:outputText styleClass="label" value="#{aut.fechaHora}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.motivo']}">
+                                <h:outputText styleClass="label" value="#{aut.motivo}"/>
+                            </p:column>
+                            
+                            <p:column headerText="#{i18n['label.seleccion.autorizacion.retirar']}" 
+                                      selectionMode="multiple" style="width:16px;text-align:center"/>
+                        </p:dataTable>
+
+                    </p:outputPanel>
+                    
+                    <!-- Lista de autorizaciones masivas actuales para dar autorización masiva. -->
+                    <p:outputPanel id="faseListarAutorizacionMasiva"
+                                   rendered="#{autOficinaImpresionFD.faseListarAutorizacionMasiva}">
+                        <h:panelGrid columns="3"
+                                     rendered="#{not empty autOficinaImpresionFD.tipoOficinaSeleccionada}">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.oficina.tipo.para']}"/>
+                            
+                            <p:inputText styleClass="ani-normalgrisdiez" size="5"
+                                         value="#{autOficinaImpresionFD.tipoOficinaSeleccionada.tipoOficina}"
+                                         label="#{i18n['label.oficina.tipo']}"
+                                         readonly="true">
+                            </p:inputText>
+                            
+                            <p:inputText styleClass="ani-normalgrisdiez" size="60"
+                                         value="#{autOficinaImpresionFD.tipoOficinaSeleccionada.descripcion}"
+                                         label="#{i18n['label.oficina.tipo.descripcion']}"
+                                         readonly="true">
+                            </p:inputText>
+                        </h:panelGrid>
+                        <p:separator styleClass="separador"/>
+                        
+                        <h:panelGrid columns="1">
+                            <p:outputLabel styleClass="label" value="* #{i18n['autorizar.oficina.imprimir.firma.digital.autorizaciones.encontradas.masiva']}"/>
+                        </h:panelGrid>
+
+                        <h:panelGrid columns="3">
+                            <p:commandButton value="#{i18n['boton.adicionar.autorizacion.a']}" accesskey="A"
+                                             action="#{autOficinaImpresionFD.validarAgregarAutorizacionMasiva}"
+                                             update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                            <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O"
+                                             action="#{autOficinaImpresionFD.continuarAccion}"
+                                             update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                            <p:commandButton value="#{i18n['boton.cancelar']}" accesskey="C"
+                                             immediate="true"
+                                             action="#{autOficinaImpresionFD.cancelar}"
+                                             update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                        </h:panelGrid>
+
+                        <p:separator styleClass="separador"/>
+
+                        <p:dataTable id="autorizacionesActualesMasivas" paginator="true" 
+                                     value="#{autOficinaImpresionFD.autorizacionesActuales}" 
+                                     var="aut" rowKey="#{aut.idAutoriza}"
+                                     selection="#{autOficinaImpresionFD.autorizacionesActualesSeleccionadas}"
+                                     rows="#{autOficinaImpresionFD.cantidadDeFilasMostrar}"
+                                     emptyMessage="#{i18n['busqueda.sin.resultados']}"
+                                     >
+                            <p:columnGroup type="header">
+                                <p:row>
+                                    <p:column rowspan="2" headerText="#{i18n['autorizar.oficina.imprimir.firma.digital.tipos.autorizados']}"/>
+                                    <p:column colspan="5" headerText="#{i18n['autorizar.oficina.imprimir.firma.digital.autorizar.sobre.tipos']}"/>
+                                </p:row>
+                                <p:row>
+                                    <p:column headerText="#{i18n['label.tipo.autorizado']}"/>
+                                    <p:column headerText="#{i18n['label.funcionario.autorizo']}"/>
+                                    <p:column headerText="#{i18n['label.fecha.autorizacion']}"/>
+                                    <p:column headerText="#{i18n['label.motivo']}"/>
+                                    <p:column headerText="#{i18n['label.seleccion.retirar']}" 
+                                              selectionMode="multiple"/>
+                                </p:row>
+                            </p:columnGroup>
+                            
+                            <p:column filterBy="#{aut.tipoAutorizado}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{aut.tipoAutorizado}"/>
+                            </p:column>
+                            
+                            <p:column filterBy="#{aut.tipoProduccion}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{aut.tipoProduccion} - #{aut.tipoProduccionDescr}"/>
+                            </p:column>
+                            <p:column filterBy="#{aut.nombresUsuario}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{aut.nombresUsuario}"/>
+                            </p:column>
+                            <p:column filterBy="#{aut.fechaHora}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{aut.fechaHora}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{aut.motivo}"/>
+                            </p:column>
+                            
+                            <p:column selectionMode="multiple" style="width:16px;text-align:center"/>
+                        </p:dataTable>
+                    </p:outputPanel>
+                    
+                    <!-- Motivo retiro autorización. -->
+                    <p:panel id="motivoRetiro" style="margin-bottom:20px"
+                             rendered="#{autOficinaImpresionFD.solicitarMotivoRetiro}"
+                             header="#{i18n['autorizar.oficina.imprimir.firma.digital.motivo.autorizacion.retiro']}">
+                        <h:panelGrid>
+                            <p:inputText id="motivoRetiroIT" maxlength="200" size="100"
+                                         styleClass="ani-normalgrisdiez"
+                                         value="#{autOficinaImpresionFD.motivoRetiroAutorizacion}">
+                            </p:inputText>
+                        </h:panelGrid>
+                    </p:panel>
+                    
+                    <!-- Fase de autorización masiva-masiva. -->
+                    <p:outputPanel id="faseAutorizacionMasivaMasiva"
+                                   rendered="#{autOficinaImpresionFD.faseAgregarAutorizacionMasiva and not autOficinaImpresionFD.solicitarMotivoAutorizacion}">
+                        <h:panelGrid columns="3"
+                                     rendered="#{not empty autOficinaImpresionFD.tipoOficinaSeleccionada}">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.oficina.tipo.para']}"/>
+
+                            <p:inputText styleClass="ani-normalgrisdiez" size="5"
+                                         value="#{autOficinaImpresionFD.tipoOficinaSeleccionada.tipoOficina}"
+                                         label="#{i18n['label.oficina.tipo']}"
+                                         readonly="true">
+                            </p:inputText>
+
+                            <p:inputText styleClass="ani-normalgrisdiez" size="60"
+                                         value="#{autOficinaImpresionFD.tipoOficinaSeleccionada.descripcion}"
+                                         label="#{i18n['label.oficina.tipo.descripcion']}"
+                                         readonly="true">
+                            </p:inputText>
+                        </h:panelGrid>
+                        
+                        <p:separator styleClass="separador"
+                                     rendered="#{not empty autOficinaImpresionFD.tipoOficinaSeleccionada}"/>
+                        
+                        <p:dataTable id="tiposOficinaProduccionMasivaMasiva" 
+                                     style="width: 600px;"
+                                     value="#{autOficinaImpresionFD.tiposOficinaAutorizar}" 
+                                     var="t" rowKey="#{t.tipoOficina}"
+                                     selection="#{autOficinaImpresionFD.tiposOficinaSeleccionadas}"
+                                     emptyMessage="#{i18n['busqueda.tipo.oficina.sin.resultado']}"
+                                     >
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['tipo.oficina.seleccion.autorizar.produccion']}"/>
+                            </f:facet>
+                            
+                            <p:column headerText="#{i18n['label.oficina.tipo']}">
+                                <h:outputText styleClass="label" value="#{t.tipoOficina}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.oficina.tipo.descripcion']}">
+                                <h:outputText styleClass="label" value="#{t.descripcion}"/>
+                            </p:column>
+
+                            <p:column headerText="#{i18n['label.seleccion']}"
+                                      selectionMode="multiple" style="width:16px;text-align:center"/>
+                            
+                            <f:facet name="footer">
+                                <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O"
+                                                 process="tiposOficinaProduccionMasivaMasiva"
+                                                 action="#{autOficinaImpresionFD.continuarAccion}"
+                                                 update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                                <p:commandButton value="#{i18n['boton.cancelar2']}" accesskey="A"
+                                                 immediate="true"
+                                                 action="#{autOficinaImpresionFD.cancelar}"
+                                                 update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                                <p:commandButton value="#{i18n['boton.marcar.bloque']}" accesskey="M"
+                                                 immediate="true"
+                                                 action="#{autOficinaImpresionFD.agregarAutorizacionMasivaMasiva}"
+                                                 update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                            </f:facet>
+                        </p:dataTable>
+
+                        <p:separator styleClass="separador"
+                                     rendered="#{autOficinaImpresionFD.solicitarTiposOficina}"/>
+                    </p:outputPanel>
+
+                    <!-- Fase de autorización de oficina. -->
+                    <p:outputPanel id="faseAgregarAutorizacion"
+                                   rendered="#{autOficinaImpresionFD.faseAgregarAutorizacion and not autOficinaImpresionFD.solicitarMotivoAutorizacion}">
+                        <h:panelGrid columns="3">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.oficina.para']}"/>
+                            
+                            <p:inputText styleClass="ani-normalgrisdiez" size="5"
+                                         value="#{autOficinaImpresionFD.oficinaSeleccionada.codOficina}"
+                                         label="#{i18n['label.oficina.codigo']}"
+                                         readonly="true">
+                            </p:inputText>
+                            
+                            <p:inputText styleClass="ani-normalgrisdiez" size="60"
+                                         value="#{autOficinaImpresionFD.oficinaSeleccionada.descripcion}"
+                                         label="#{i18n['label.oficina.descripcion']}"
+                                         readonly="true">
+                            </p:inputText>
+                        </h:panelGrid>
+                        
+                        <h:panelGrid columns="1">
+                            <p:outputLabel styleClass="label" value="* #{i18n['autorizar.oficina.imprimir.firma.digital.oficinas.produccion']}"/>
+                        </h:panelGrid>
+                        
+                        <p:separator styleClass="separador"/>
+
+                        <h:panelGrid columns="3">
+                            <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O"
+                                             action="#{autOficinaImpresionFD.continuarAccion}"
+                                             update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                            <p:commandButton value="#{i18n['boton.cancelar']}" accesskey="C"
+                                             immediate="true"
+                                             action="#{autOficinaImpresionFD.cancelar}"
+                                             update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                            <p:commandButton value="#{i18n['boton.autorizacion.masiva.m']}" accesskey="M"
+                                             action="#{autOficinaImpresionFD.marcarAutorizacionMasivaOficina}"
+                                             update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                        </h:panelGrid>
+
+                        <p:separator styleClass="separador"/>
+
+                        <p:dataTable id="oficinasProduccion" paginator="true" style="width: 700px;"
+                                     value="#{autOficinaImpresionFD.oficinasProduccion}" 
+                                     var="o" rowKey="#{o.codOficina}"
+                                     selection="#{autOficinaImpresionFD.oficinasSeleccionadas}"
+                                     filteredValue="#{autOficinaImpresionFD.oficinasFiltradas}"
+                                     rows="#{autOficinaImpresionFD.cantidadDeFilasMostrar}"
+                                     emptyMessage="#{i18n['busqueda.oficina.sin.resultado']}"
+                                     >
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['autorizar.oficina.imprimir.firma.digital.requerido.oficina.produccion']}"/>
+                            </f:facet>
+
+                            <p:column headerText="#{i18n['label.oficina.codigo']}"
+                                      filterBy="#{o.codOficina}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{o.codOficina}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.oficina.descripcion']}"
+                                      filterBy="#{o.descripcion}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{o.descripcion}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.oficina.tipo']}"
+                                      filterBy="#{o.tipoOficina.descripcion}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{o.tipoOficina.descripcion}"/>
+                            </p:column>
+
+                            <p:column headerText="#{i18n['label.seleccion']}"
+                                      selectionMode="multiple" style="width:16px;text-align:center"/>
+                        </p:dataTable>
+                    </p:outputPanel>
+
+                    <!-- Fase de autorización masiva a una oficina. -->
+                    <p:outputPanel id="faseAutorizacionMasivaOficina"
+                                   rendered="#{autOficinaImpresionFD.faseAutorizacionMasivaOficina and not autOficinaImpresionFD.solicitarMotivoAutorizacion}">
+                        <h:panelGrid columns="3">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.oficina.para']}"/>
+
+                            <p:inputText styleClass="ani-normalgrisdiez" size="5"
+                                         value="#{autOficinaImpresionFD.oficinaSeleccionada.codOficina}"
+                                         label="#{i18n['label.oficina.codigo']}"
+                                         readonly="true">
+                            </p:inputText>
+
+                            <p:inputText styleClass="ani-normalgrisdiez" size="60"
+                                         value="#{autOficinaImpresionFD.oficinaSeleccionada.descripcion}"
+                                         label="#{i18n['label.oficina.descripcion']}"
+                                         readonly="true">
+                            </p:inputText>
+                        </h:panelGrid>
+                        <p:separator styleClass="separador"/>
+                        
+                        <h:panelGrid columns="1">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.autorizacion.masiva']}"
+                                           for="opcionMasivaOficina"/>
+                        </h:panelGrid>
+                        <h:panelGrid columns="2">
+                            <p:selectOneRadio id="opcionMasivaOficina" value="#{autOficinaImpresionFD.tipoAutorizacionMasiva}"
+                                              styleClass="tdBackGround">
+                                <p:ajax listener="#{autOficinaImpresionFD.seleccionTipoAutorizacionMasivaOficina}"
+                                        update=":messages :autOficinaImprimir :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion"/>
+                                <f:selectItem itemValue="A" itemLabel="#{i18n['label.marcar.total.oficina']}" />
+                                <f:selectItem itemValue="T" itemLabel="#{i18n['label.marcar.tipo.oficina']}"/>
+                            </p:selectOneRadio>
+                            <p:message for="opcionMasivaOficina"/>
+                        </h:panelGrid>
+                        
+                        <p:dataTable id="tiposOficinaProduccionOficinaMasiva"
+                                     style="width: 500px;"
+                                     value="#{autOficinaImpresionFD.tiposOficinaAutorizar}" 
+                                     var="t" rowKey="#{t.tipoOficina}"
+                                     selection="#{autOficinaImpresionFD.tiposOficinaSeleccionadas}"
+                                     emptyMessage="#{i18n['busqueda.tipo.oficina.sin.resultado']}"
+                                     rendered="#{autOficinaImpresionFD.solicitarTiposOficina}"
+                                     >
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="Oficina-Masiva: #{i18n['tipo.oficina.seleccion.autorizar']}"/>
+                            </f:facet>
+                            
+                            <p:column headerText="#{i18n['label.oficina.tipo']}">
+                                <h:outputText styleClass="label" value="#{t.tipoOficina}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.oficina.tipo.descripcion']}">
+                                <h:outputText styleClass="label" value="#{t.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column headerText="#{i18n['label.seleccion']}"
+                                      selectionMode="multiple" style="width:16px;text-align:center"/>
+                            
+                            <f:facet name="footer">
+                                <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O"
+                                                 action="#{autOficinaImpresionFD.continuarAccion}"
+                                                 process="tiposOficinaProduccionOficinaMasiva"
+                                                 update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                                <p:commandButton value="#{i18n['boton.cancelar']}" accesskey="C"
+                                                 immediate="true"
+                                                 action="#{autOficinaImpresionFD.cancelar}"
+                                                 update=":messages :autOficinaImprimir :autOficinaImprimir:faseInicial :autOficinaImprimir:faseAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacionMasiva :autOficinaImprimir:faseListarAutorizacion :autOficinaImprimir:motivoRetiro :autOficinaImprimir:faseAgregarAutorizacion :autOficinaImprimir:faseAutorizacionMasivaMasiva :autOficinaImprimir:faseAutorizacionMasivaOficina :autOficinaImprimir:motivoAutorizacion :autOficinaImprimir:botones"/>
+                            </f:facet>
+                        </p:dataTable>
+                        
+                        <p:separator styleClass="separador"/>
+                    </p:outputPanel>
+                    
+                    <!-- Motivo autorización. -->
+                    <p:panel id="motivoAutorizacion"
+                             rendered="#{autOficinaImpresionFD.solicitarMotivoAutorizacion}"
+                             header="#{i18n['autorizar.oficina.imprimir.firma.digital.motivo.autorizacion.adicion']}">
+                        <h:panelGrid columns="1">
+                            <p:inputText id="motivoAutorizacionIT" maxlength="200" size="100"
+                                         styleClass="ani-normalgrisdiez"
+                                         value="#{autOficinaImpresionFD.motivoAutorizacion}">
+                            </p:inputText>
+                        </h:panelGrid>
+                    </p:panel>
+
+                    <!-- Botones -->
+                    <p:outputPanel id="botones"
+                                   rendered="#{autOficinaImpresionFD.puedeContinuar or autOficinaImpresionFD.puedeCancelar 
+                                               or autOficinaImpresionFD.puedeAutorizar}">
+                        <h:panelGrid columns="4">
+                            <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O"
+                                             rendered="#{autOficinaImpresionFD.puedeContinuar}"
+                                             action="#{autOficinaImpresionFD.continuarAccion}"
+                                             update=":messages autOficinaImprimir faseInicial faseAutorizacionMasiva faseListarAutorizacionMasiva faseListarAutorizacion motivoRetiro faseAgregarAutorizacion faseAutorizacionMasivaMasiva faseAutorizacionMasivaOficina motivoAutorizacion botones"/>
+                            <p:commandButton value="#{i18n['boton.cancelar']}" accesskey="C"
+                                             rendered="#{autOficinaImpresionFD.puedeCancelar}"
+                                             immediate="true"
+                                             action="#{autOficinaImpresionFD.cancelar}"
+                                             update=":messages autOficinaImprimir faseInicial faseAutorizacionMasiva faseListarAutorizacionMasiva faseListarAutorizacion motivoRetiro faseAgregarAutorizacion faseAutorizacionMasivaMasiva faseAutorizacionMasivaOficina motivoAutorizacion botones"/>
+                        </h:panelGrid>
+                        <p:separator styleClass="separador"/>
+                    </p:outputPanel>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>
+

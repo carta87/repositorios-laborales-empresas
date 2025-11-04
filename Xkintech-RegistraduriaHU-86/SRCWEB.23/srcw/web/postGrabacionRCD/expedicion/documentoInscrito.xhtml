@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel  value="Identificacion del Inscrito"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid id="pg_claseDocumento" columns="4" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+        <h:outputText value="Clase de Documento*"/>
+        <p:selectOneMenu id="somClaseDocInscrito" 
+                         value="#{postGrabacionRCDBean.claseDocumentoInscrito}"
+                         converter="tipoDocRCxConverter"
+                         required="true" 
+                         requiredMessage="Campo Requerido"
+                         style="width: 145px">
+            <p:ajax event="change"
+                    process="@this"
+                    update="@parent:pg_numeroDocumento, @parent:pg_numeroDocumentoCompuesto"
+                    listener="#{postGrabacionRCDBean.listenerSomClaseDocInscrito()}"/>
+            <f:selectItem itemLabel="-Seleccione-"/>
+            <f:selectItems value="#{postGrabacionRCDBean.claseDocumentoEIList}"
+                           var="claseDoc"
+                           itemLabel="#{claseDoc.tipoDoc.claseDoc} --- #{claseDoc.tipoDoc.descripcion}"/>
+        </p:selectOneMenu>          
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_CLASE_DOCUMENTO_FALLECIDO)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_CLASE_DOCUMENTO_FALLECIDO)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_CLASE_DOCUMENTO_FALLECIDO)}"/>
+        <p:message id="somClaseDocInscritoMsg" for="somClaseDocInscrito"/>
+    </p:panelGrid>
+
+    <p:tooltip for="somClaseDocInscrito">
+        Si la "Clase de Documento" del registro fisico no esta en la lista,
+        <br></br>
+        seleccione <strong>OTRO</strong> o si esta vacio, seleccione <strong>SIN INFORMACIÓN</strong>
+    </p:tooltip> 
+
+    <p:fragment id="pg_numeroDocumento" >
+        <p:panelGrid  columns="4" 
+                      styleClass="panelGridSinBordes"
+                      columnClasses="columnaCentrada"
+                      rendered="#{postGrabacionRCDBean.numDocumentoInscritoRendered}" >
+            <p:fragment id="frg_otNumeroDocInscrito">
+                <h:outputText id="otNumeroDocInscrito"
+                              value="Nùmero de Documento*"/>
+            </p:fragment>
+            <p:fragment id="frg_itNumeroDocInscrito">
+                <p:inputText id="itNumeroDocInscrito"
+                             value="#{postGrabacionRCDBean.rcd.numDocIdentidadFallecido}"
+                             disabled="#{!postGrabacionRCDBean.numDocumentoInscritoRequerido}"
+                             required="true"
+                             requiredMessage="Campo Requerido">
+                </p:inputText>
+            </p:fragment>            
+            <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NUMERO_DOCUMENTO_FALLECIDO)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_NUMERO_DOCUMENTO_FALLECIDO)}"
+                             update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NUMERO_DOCUMENTO_FALLECIDO)}"/>
+            <p:message id="itNumeroDocInscritoMsg" for="itNumeroDocInscrito"/>
+        </p:panelGrid>
+    </p:fragment>
+
+    <p:fragment id="pg_numeroDocumentoCompuesto">        
+        <p:panelGrid  columns="4" 
+                      styleClass="panelGridSinBordes"
+                      columnClasses="columnaCentrada"
+                      rendered="#{!postGrabacionRCDBean.numDocumentoInscritoRendered}">
+
+            <h:outputText id="otNumeroTomo" value="Nùmero de Tomo*"/>
+            <p:inputText id="itNumeroTomo"
+                         value="#{postGrabacionRCDBean.numDocInscritoNumTomo}"
+                         maxlength="10"
+                         required="true"
+                         requiredMessage="Campo Requerido"> 
+            </p:inputText>
+            <p:message id="itNumeroTomoMsg" for="itNumeroTomo"/>
+            <h:outputText value=""/>
+
+
+            <h:outputText id="otNumeroFolio" value="Nùmero de Folio*"/>
+            <p:inputText id="itNumeroFolio"
+                         value="#{postGrabacionRCDBean.numDocInscritoNumFolio}"
+                         maxlength="10"
+                         required="true"
+                         requiredMessage="Campo Requerido">                        
+            </p:inputText>
+            <p:message id="itNumeroFolioMsg" for="itNumeroFolio"/>
+            <h:outputText value=""/>
+
+            <h:outputText id="otCodigoOficina" value="Codigo Oficina*"/>
+            <p:inputText id="itCodigoOficina"
+                         value="#{postGrabacionRCDBean.numDocInscritoCodOficina}"
+                         maxlength="3"
+                         required="true"
+                         requiredMessage="Campo Requerido">                        
+            </p:inputText>
+            <p:message id="itCodigoOficinaMsg" for="itCodigoOficina"/>
+            <h:outputText value=""/>
+
+            <h:outputText id="otTipoRegistro" value="Tipo Registro*"/>
+            <p:inputText id="itTipoRegistro"
+                         value="#{postGrabacionRCDBean.numDocInscritoTipoRegistro}"
+                         maxlength="3"
+                         required="true"
+                         requiredMessage="Campo Requerido">                        
+            </p:inputText>
+            <p:message id="itTipoRegistroMsg" for="itTipoRegistro"/>
+            <h:outputText value=""/>
+
+        </p:panelGrid>        
+    </p:fragment>
+
+</html>
+

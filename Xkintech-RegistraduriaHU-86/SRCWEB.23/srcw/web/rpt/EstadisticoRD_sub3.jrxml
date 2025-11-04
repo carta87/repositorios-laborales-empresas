@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="EstadisticoRD_sub3" pageWidth="802" pageHeight="555" orientation="Landscape" columnWidth="802" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="ed9d8c09-720c-4256-8a76-d35a2adafff5">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="estadistico" uuid="d5a8f163-1016-48ca-bc97-a508583fedb6">
+		<parameter name="anualInicio" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[$P{anualInicio}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="anualFinal" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[$P{anualFinal}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="mesInicio" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[$P{mesInicio}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="mesFinal" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[$P{mesFinal}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="codigoOficina" class="java.lang.String">
+			<defaultValueExpression><![CDATA[$P{codigoOficina}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="mes0" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[$P{mes0}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="mes1" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[$P{mes1}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="anual0" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[$P{anual0}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="anual1" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[$P{anual1}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="nmes0" class="java.lang.String">
+			<defaultValueExpression><![CDATA[$P{nmes0}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="nmes1" class="java.lang.String">
+			<defaultValueExpression><![CDATA[$P{nmes1}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="mes2" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[$P{mes2}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="anual2" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[$P{anual2}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="nmes2" class="java.lang.String">
+			<defaultValueExpression><![CDATA[$P{nmes2}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="queryParameter" class="java.lang.String">
+			<defaultValueExpression><![CDATA["SELECT c.descripcion AS documento,   \n" +
+"    IFNULL((     SELECT SUM( IF (e.numRegistrosReportados IS NULL, 0, e.numRegistrosReportados) )      \n" +
+"        FROM estadisticoRD e      WHERE e.codOficina='"+$P{codigoOficina}+"'     \n" +
+"        AND e.mes="+$P{mes0}+" AND e.anual="+$P{anual0}+"     \n" +
+"        AND e.claseDocIdentidadFallecido = c.claseDoc     \n" +
+"        GROUP BY e.claseDocIdentidadFallecido),0  ) AS mes0, \n" +
+"    IFNULL((     SELECT SUM( IF (e.numRegistrosReportados IS NULL, 0, e.numRegistrosReportados) )      \n" +
+"        FROM estadisticoRD e      WHERE e.codOficina='"+$P{codigoOficina}+"'     \n" +
+"        AND e.mes="+$P{mes1}+" AND e.anual="+$P{anual1}+"    \n" +
+"        AND e.claseDocIdentidadFallecido = c.claseDoc     \n" +
+"        GROUP BY e.claseDocIdentidadFallecido),0  ) AS mes1, \n" +
+"    IFNULL((     SELECT SUM( IF (e.numRegistrosReportados IS NULL, 0, e.numRegistrosReportados) )      \n" +
+"        FROM estadisticoRD e      WHERE e.codOficina='"+$P{codigoOficina}+"'     \n" +
+"        AND e.mes="+$P{mes2}+" AND e.anual="+$P{anual2}+"     \n" +
+"        AND e.claseDocIdentidadFallecido = c.claseDoc     \n" +
+"        GROUP BY e.claseDocIdentidadFallecido),0  ) AS mes2, \n" +
+"    ( IFNULL((    SELECT SUM( IF (e.numRegistrosReportados IS NULL, 0, e.numRegistrosReportados) )      \n" +
+"        FROM estadisticoRD e      WHERE e.codOficina='"+$P{codigoOficina}+"'     \n" +
+"        AND e.mes="+$P{mes0}+" AND e.anual="+$P{anual0}+"    \n" +
+"        AND e.claseDocIdentidadFallecido = c.claseDoc     \n" +
+"        GROUP BY e.claseDocIdentidadFallecido),0  ) \n" +
+"    + IFNULL((    SELECT SUM( IF (e.numRegistrosReportados IS NULL, 0, e.numRegistrosReportados) )      \n" +
+"        FROM estadisticoRD e      WHERE e.codOficina='"+$P{codigoOficina}+"'     \n" +
+"        AND e.mes="+$P{mes1}+" AND e.anual="+$P{anual1}+"     \n" +
+"        AND e.claseDocIdentidadFallecido = c.claseDoc     \n" +
+"        GROUP BY e.claseDocIdentidadFallecido),0  ) \n" +
+"    + IFNULL((    SELECT SUM( IF (e.numRegistrosReportados IS NULL, 0, e.numRegistrosReportados) )      \n" +
+"        FROM estadisticoRD e      WHERE e.codOficina='"+$P{codigoOficina}+"'     \n" +
+"        AND e.mes="+$P{mes2}+" AND e.anual="+$P{anual2}+"     \n" +
+"        AND e.claseDocIdentidadFallecido = c.claseDoc     \n" +
+"        GROUP BY e.claseDocIdentidadFallecido),0  ) ) AS TOTAL  \n" +
+"FROM estadisticoRD e,claseDoc c    \n" +
+"WHERE e.codOficina='"+$P{codigoOficina}+"'    \n" +
+"AND e.claseDocIdentidadFallecido = c.claseDoc   \n" +
+"AND e.anual>="+$P{anualInicio}+" \n" +
+"AND e.anual<="+$P{anualFinal}+" \n" +
+"AND (e.mes>="+$P{mesInicio}+"  "+($P{anualInicio}==$P{anualFinal} ? " AND " : " OR "  )+"  e.mes<="+$P{mesFinal}+" )   \n" +
+"GROUP BY e.claseDocIdentidadFallecido "]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[$P!{queryParameter}]]>
+		</queryString>
+		<field name="documento" class="java.lang.String"/>
+		<field name="mes0" class="java.math.BigDecimal"/>
+		<field name="mes1" class="java.math.BigDecimal"/>
+		<field name="mes2" class="java.math.BigDecimal"/>
+		<field name="TOTAL" class="java.math.BigDecimal"/>
+		<variable name="sum0" class="java.math.BigDecimal" calculation="Sum">
+			<variableExpression><![CDATA[$F{mes0}]]></variableExpression>
+		</variable>
+		<variable name="sum1" class="java.math.BigDecimal" calculation="Sum">
+			<variableExpression><![CDATA[$F{mes1}]]></variableExpression>
+		</variable>
+		<variable name="sum2" class="java.math.BigDecimal" calculation="Sum">
+			<variableExpression><![CDATA[$F{mes2}]]></variableExpression>
+		</variable>
+		<variable name="sumTotal" class="java.math.BigDecimal" calculation="Sum">
+			<variableExpression><![CDATA[$F{TOTAL}]]></variableExpression>
+		</variable>
+	</subDataset>
+	<parameter name="anualInicio" class="java.lang.Integer"/>
+	<parameter name="anualFinal" class="java.lang.Integer"/>
+	<parameter name="mesInicio" class="java.lang.Integer"/>
+	<parameter name="mesFinal" class="java.lang.Integer"/>
+	<parameter name="codigoOficina" class="java.lang.String"/>
+	<parameter name="mes0" class="java.lang.Integer"/>
+	<parameter name="mes1" class="java.lang.Integer"/>
+	<parameter name="anual0" class="java.lang.Integer"/>
+	<parameter name="anual1" class="java.lang.Integer"/>
+	<parameter name="nmes0" class="java.lang.String"/>
+	<parameter name="nmes1" class="java.lang.String"/>
+	<parameter name="mes2" class="java.lang.Integer"/>
+	<parameter name="anual2" class="java.lang.Integer"/>
+	<parameter name="nmes2" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[select * from estadisticoRD]]>
+	</queryString>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="69" splitType="Stretch">
+			<componentElement>
+				<reportElement uuid="afc9cd6e-6ac6-4036-926d-6f835ccc367f" key="table" style="table" x="125" y="0" width="677" height="69"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="estadistico" uuid="b6333eca-018b-4e48-99c1-b9c11595fdb5">
+						<datasetParameter name="anualInicio">
+							<datasetParameterExpression><![CDATA[$P{anualInicio}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="anualFinal">
+							<datasetParameterExpression><![CDATA[$P{anualFinal}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="mesInicio">
+							<datasetParameterExpression><![CDATA[$P{mesInicio}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="mesFinal">
+							<datasetParameterExpression><![CDATA[$P{mesFinal}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="codigoOficina">
+							<datasetParameterExpression><![CDATA[$P{codigoOficina}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="mes0">
+							<datasetParameterExpression><![CDATA[$P{mes0}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="mes1">
+							<datasetParameterExpression><![CDATA[$P{mes1}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="anual0">
+							<datasetParameterExpression><![CDATA[$P{anual0}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="anual1">
+							<datasetParameterExpression><![CDATA[$P{anual1}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nmes0">
+							<datasetParameterExpression><![CDATA[$P{nmes0}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nmes1">
+							<datasetParameterExpression><![CDATA[$P{nmes1}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="mes2">
+							<datasetParameterExpression><![CDATA[$P{mes2}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="anual2">
+							<datasetParameterExpression><![CDATA[$P{anual2}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nmes2">
+							<datasetParameterExpression><![CDATA[$P{nmes2}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column width="143" uuid="eae4f1ad-ff30-49ac-9710-2341487dfa9c">
+						<jr:tableFooter style="table_TH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement uuid="a991ac39-98a4-43b2-8a81-5d48b6aba35a" x="0" y="0" width="143" height="30"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Totales]]></text>
+							</staticText>
+						</jr:tableFooter>
+						<jr:columnHeader style="table_CH" height="50" rowSpan="1">
+							<staticText>
+								<reportElement uuid="4316cf47-e62f-4930-bc43-6dcf6379723b" x="0" y="0" width="143" height="50"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Clase Documento]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField>
+								<reportElement uuid="3a1dfd0c-26a1-4b44-95ba-e848d89a3890" x="0" y="0" width="143" height="20"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$F{documento}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="108" uuid="ff2db1a7-4aea-40fa-8816-afcbd3119106">
+						<jr:tableFooter style="table_TH" height="30" rowSpan="1">
+							<textField>
+								<reportElement uuid="59ab0d2e-ace4-465a-9a0d-f63d9e302d11" x="0" y="0" width="108" height="30"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$V{sum0}]]></textFieldExpression>
+							</textField>
+						</jr:tableFooter>
+						<jr:columnHeader style="table_CH" height="50" rowSpan="1">
+							<staticText>
+								<reportElement uuid="44351f79-0652-42a7-9d29-cbc193ef551f" x="5" y="0" width="28" height="24"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Mes:]]></text>
+							</staticText>
+							<staticText>
+								<reportElement uuid="fe943803-2226-4c11-b3b4-98921fd04517" x="5" y="24" width="28" height="24"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Año:]]></text>
+							</staticText>
+							<textField>
+								<reportElement uuid="b6089b51-5c6f-4c4e-8b6c-cc105c3e2331" x="33" y="24" width="75" height="24"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$P{anual0}]]></textFieldExpression>
+							</textField>
+							<textField>
+								<reportElement uuid="a3d1680b-ac18-4eb7-a95c-db17b044024b" x="33" y="0" width="75" height="24"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$P{nmes0}]]></textFieldExpression>
+							</textField>
+						</jr:columnHeader>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField>
+								<reportElement uuid="17a3bec6-c170-457c-b618-62a4874cf1fb" x="0" y="0" width="108" height="20"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$F{mes0}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="109" uuid="65cf223b-37bf-4955-be3e-65af3453486f">
+						<jr:tableFooter style="table_TH" height="30" rowSpan="1">
+							<textField>
+								<reportElement uuid="d47adccb-ccad-4171-9a33-8114e4a87bbe" x="0" y="0" width="109" height="30"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$V{sum1}]]></textFieldExpression>
+							</textField>
+						</jr:tableFooter>
+						<jr:columnHeader style="table_CH" height="50" rowSpan="1">
+							<staticText>
+								<reportElement uuid="6b69c572-8dcc-4a68-8ffa-8ab3f6f4a331" x="11" y="0" width="29" height="24"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Mes:]]></text>
+							</staticText>
+							<staticText>
+								<reportElement uuid="86c181c1-9abe-4de0-a0cd-8c5b93c9b2c7" x="11" y="24" width="29" height="24"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Año:]]></text>
+							</staticText>
+							<textField>
+								<reportElement uuid="e2b12a61-603f-4c55-bcba-2a7349ac7f12" x="40" y="24" width="69" height="24"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$P{anual1}]]></textFieldExpression>
+							</textField>
+							<textField>
+								<reportElement uuid="2596aca5-d577-458a-8808-5f2d73164c2f" x="40" y="0" width="69" height="24"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$P{nmes1}]]></textFieldExpression>
+							</textField>
+						</jr:columnHeader>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField>
+								<reportElement uuid="3677017f-aa64-400e-82fc-5c87c0c72671" x="0" y="0" width="109" height="20"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$F{mes1}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="107" uuid="a9466d68-0031-4fb1-9f48-dec79dc9f1e6">
+						<jr:tableFooter style="table_TH" height="30" rowSpan="1">
+							<textField>
+								<reportElement uuid="93e611cc-65a8-487d-8850-99aa1d71908e" x="0" y="0" width="107" height="30"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$V{sum2}]]></textFieldExpression>
+							</textField>
+						</jr:tableFooter>
+						<jr:columnHeader style="table_CH" height="50" rowSpan="1">
+							<staticText>
+								<reportElement uuid="f1b96dfd-6dbf-4089-8630-5db5241a8eb8" x="17" y="0" width="29" height="24"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Mes:]]></text>
+							</staticText>
+							<staticText>
+								<reportElement uuid="3e6f4111-2d86-432c-8a9a-4a004e0de9da" x="17" y="24" width="29" height="24"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Año:]]></text>
+							</staticText>
+							<textField>
+								<reportElement uuid="348ab7e6-c278-41da-bfb9-32c24940b420" x="46" y="24" width="61" height="24"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$P{anual2}]]></textFieldExpression>
+							</textField>
+							<textField>
+								<reportElement uuid="11757b07-49fc-4c3b-8932-4c16e3d1e0eb" x="46" y="0" width="61" height="24"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$P{nmes2}]]></textFieldExpression>
+							</textField>
+						</jr:columnHeader>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField>
+								<reportElement uuid="9baae6a4-32f3-4ebd-954d-1ee0a725ae81" x="0" y="0" width="107" height="20"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$F{mes2}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="90" uuid="7c82a04e-2ef0-428d-aa39-80795fcedf14">
+						<jr:tableFooter style="table_TH" height="30" rowSpan="1">
+							<textField>
+								<reportElement uuid="cfb949e8-ce3f-452a-a589-319682c3cc77" x="0" y="0" width="90" height="30"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$V{sumTotal}]]></textFieldExpression>
+							</textField>
+						</jr:tableFooter>
+						<jr:columnHeader style="table_CH" height="50" rowSpan="1">
+							<staticText>
+								<reportElement uuid="7e64603d-0b1d-4028-b35a-64bcd4871ec2" x="0" y="0" width="90" height="50"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[TOTAL]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField>
+								<reportElement uuid="e0f7406e-5ea9-49c0-93bd-18c93471b389" x="0" y="0" width="90" height="20"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$F{TOTAL}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+		</band>
+	</pageHeader>
+</jasperReport>

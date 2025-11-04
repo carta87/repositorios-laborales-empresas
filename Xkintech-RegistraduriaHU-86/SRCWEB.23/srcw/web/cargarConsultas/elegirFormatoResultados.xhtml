@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                template="/WEB-INF/templates/template.xhtml">
+
+    <ui:define name="content">
+
+        <h1>
+            <h:outputText value="#{i18n['cargarconsulta.titulo']}"/>
+        </h1>
+        <p:separator/>
+        <h:form id="form">  
+            <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+            <input type="hidden" name="item" id="item" value="${param.item}"/>
+            <h:outputText value="#{i18n['cargarconsulta.label.formato.generados']}" style="font-size: small"/>  
+            <h:panelGrid columns="2" style="margin-bottom:10px" cellpadding="5">  
+                <p:outputLabel value="#{i18n['cargarconsulta.opciones']}" style="font-size: small"/>  
+                <p:selectOneRadio id="options" value="#{cargarConsultasController.model.tipoArchivoSeleccionado}" styleClass="tdBackGround">  
+                    <f:selectItems value="#{cargarConsultasController.model.tiposDeArchivos}" />  
+                </p:selectOneRadio>  
+            </h:panelGrid>
+            <p:separator/>
+            <h:panelGroup style="text-align: center; width: 100%">                
+                <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O"
+                                 action="#{cargarConsultasController.validarFormatoArchivo()}" />
+                <p:commandButton value="#{i18n['boton.cancelar']}" accesskey="c"
+                                 action="#{cargarConsultasController.cancelar()}" ajax="false"/>
+            </h:panelGroup>
+        </h:form>  
+
+    </ui:define>
+</ui:composition>

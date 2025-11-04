@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:outputPanel autoUpdate="true">                        
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel value="Si el registro físico tiene una Nota que no aplique,
+                       registre la información en una Nota Otro"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+    <p:dataTable id="dtNotas"
+                 value="#{notasBean.notasConInfoAdicionalRCDList}"
+                 var="nota"                 
+                 selection="#{notasBean.notasConInfoAdicionalRCDSeleccionadasList}"
+                 rowKey="#{nota.codigo}">
+        <p:ajax event="rowSelectCheckbox" process="@this" 
+                listener="#{postGrabacionRCDBean.rowSelectListenerSomNotas}"/>
+        <p:ajax event="rowUnselectCheckbox" process="@this"
+                listener="#{postGrabacionRCDBean.rowUnselectListenerSomNotas}"/>
+        <f:facet name="header">
+            <h:outputText value="Notas"/>
+        </f:facet>
+        <p:column selectionMode="multiple" style="width:16px;text-align:center"/>
+        <p:column headerText="Codigo" style="font-size: 11px">
+            <h:outputText value="#{nota.codigo}"/>
+        </p:column>
+        <p:column headerText="Nombre" style="font-size: 11px">
+            <h:outputText value="#{nota.nombre}"/>
+        </p:column>
+        <p:column headerText="Descripcion Adicional" style="font-size: 11px">
+            <p:inputText  maxlength="100" value="#{nota.descripcionAdicional}"/>
+        </p:column>
+        <p:column headerText="Tiene Firma" style="font-size: 11px">
+            <p:selectBooleanCheckbox value="#{nota.tieneFirma}"/>             
+        </p:column>
+    </p:dataTable>
+    
+    <p:outputPanel style="height: 100px"/>
+</html>

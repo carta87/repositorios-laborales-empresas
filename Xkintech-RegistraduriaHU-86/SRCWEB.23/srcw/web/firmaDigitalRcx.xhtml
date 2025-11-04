@@ -1,0 +1,688 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!--
+    Modificado: En la consulta del libro de varios durante la firma digital de 
+                un registro presente la información de la oficina del documento 
+                registrado en el libro de varios
+    
+    Leonardo Herrera Rojas   10-10-2016
+    
+    Modificado: Incluir los datos del acta complementaria para los registros de 
+                nacimiento aplicables
+    
+    Leonardo Herrera Rojas    30-01-2017
+    
+    Modificado: Reemplazo del componente <code>graphicImage</code> por <code>media</code>
+                  
+    Jaime Aguilar    28-02-2017
+    
+    Modificado: Se reemplaza el formulario de Libro de Varios por una vista previa
+                del pdf.
+                  
+    José Polo   02-03-2018
+    
+    Modificado: Eliminar el botón continuar
+                Insertar los botones para firma con token fisico o virtual
+                Actuaizar el formulario de aprobación  para incluir opción de anular 
+                  
+    Leonardo Herrera Rojas    02-10-2018
+    
+    Modificado: Unificar los botones de consulta de documento antecedente 
+                desde la web y la app así como las ventanas de visualización 
+                de los documentos
+    
+    Leonardo Herrera Rojas    10-09-2019
+    -->
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+
+
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['firdig.label.titulo']}"/>
+                    </h1>
+                </p:outputPanel>
+                <h:form id="form">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:messages id="messages"  autoUpdate="true"  />
+
+                    <p:dialog id="modalDialog"  
+                              visible="#{ctrlFirmaDigitalRcx.proceso=='VL-0'}" 
+                              header="#{i18n['certaut.label.validacion']}"  
+                              modal="true"  
+                              widgetVar="modalDialog" 
+                              closable="false" 
+                              resizable="false"  >  
+                        <h:outputText value="#{ctrlFirmaDigitalRcx.mensaje}" />  
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+                            <p:button  id="aceptar"  value="#{i18n['firdig.label.aceptar']}" accesskey="c"   href="index.jsp"/>
+                        </p>
+                    </p:dialog> 
+
+
+                    <p:outputPanel id="panelSelecccion" rendered="#{ctrlFirmaDigitalRcx.proceso=='VL-1'}">
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['firdig.label.selreg']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:dataTable id="tablaRcx" value="#{ctrlFirmaDigitalRcx.listaRcx}"
+                                     var="rcxItem" selection="#{ctrlFirmaDigitalRcx.rcxSeleccionados}"
+                                     rowKey="#{rcxItem.tipoRegistro}#{rcxItem.id}">
+
+                            <p:column headerText="Seleccione" selectionMode="multiple"  disabledSelection="#{rcxItem.estadoProceso.codEstados != 'PF' || ctrlFirmaDigitalRcx.habilitarFirma == false || !rcxItem.estadoProceso.codEstados == 'PF'}"
+                                      style="width:16px;text-align:center" />
+
+                            <p:column headerText="Oficina" style="width:5%">
+                                #{rcxItem.oficina.codOficina}
+                            </p:column>
+
+                            <p:column headerText="Tipo Registro" style="width:5%">
+                                #{rcxItem.tipoRegistro}
+                            </p:column>
+
+                            <p:column headerText="Fecha Inscripción (dd/mm/aaaa)" style="width:10%">
+                                <h:outputText value="#{rcxItem.fechaInscripcion}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="Inscrito o Contrayentes" style="width:20%" >
+                                #{rcxItem.inscritoOContrayentes}
+                            </p:column>
+
+                            <p:column headerText="Evento" style="width:10%">
+                                #{rcxItem.tipoEventoRCx.descripcion}
+                            </p:column>
+
+                            <p:column headerText="Observación">
+                                <h:outputText value="#{rcxItem.observacionFirmaDigital}" escape="false" />  
+                            </p:column>
+
+                            <p:column headerText="Fecha Observación (dd/mm/aaaa)" style="width:10%">
+                                <h:outputText value="#{rcxItem.fechaHoraObservacion}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy HH:mm" />
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="Ver Registro" style="text-align: center; width:5%">
+                                <p:commandButton icon="ui-icon-search" process="@this" update="@form"
+
+                                                 action="#{ctrlFirmaDigitalRcx.presentarRegistro(rcxItem)}"/>
+                            </p:column>
+
+
+                        </p:dataTable>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['firdig.label.firvirt']}"  
+                                             disabled="#{!ctrlFirmaDigitalRcx.habilitarFirma}" 
+                                             action="#{ctrlFirmaDigitalRcx.presentarConsolidadoTecnico('V')}" 
+                                             accesskey="v"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+                            
+                            <p:commandButton value="#{i18n['firdig.label.firfis']}"  
+                                             disabled="#{!ctrlFirmaDigitalRcx.habilitarFirma}" 
+                                             action="#{ctrlFirmaDigitalRcx.presentarConsolidadoTecnico('F')}" 
+                                             accesskey="f"
+                                             ajax="false"
+                                             onclick="PF('procesandoDialog').show()" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:button  value="#{i18n['firdig.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+
+                    <p:outputPanel id="panelVistaRcx" rendered="#{ctrlFirmaDigitalRcx.proceso=='VL-2'}">
+                        <p:separator></p:separator>
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['firdig.label.visprev']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:outputPanel style="text-align: center" autoUpdate="true">
+                            <p:media value="/pdf/dynamic/#{ctrlFirmaDigitalRcx.pdfDinamico}" width="1000" height="400"/>       
+                        </p:outputPanel>
+
+                        <p:outputPanel  rendered="#{ctrlFirmaDigitalRcx.verAntecedente}" style="text-align: center"  >
+                            <br></br>
+                            <br></br>
+                            <p:separator></p:separator>
+                            <br></br>
+                            <h:outputText value="Clase Documento Antecedente: " style="width: 5%; font-size: 12px"/>
+                            <h:outputText value="#{ctrlFirmaDigitalRcx.descDocAntecedente}" style="width: 5%; font-size: 12px"/>
+                            <p:separator/>
+                            <p:spacer />
+
+                            <p:outputPanel style="text-align: center" autoUpdate="true">
+                                <p:media value="/CargarImagenDocumentoAntecedente?tipoRcx=#{ctrlFirmaDigitalRcx.rcxActual.tipoRegistro}&amp;codOficina=#{ctrlFirmaDigitalRcx.rcxActual.oficina.codOficina}&amp;idRcx=#{ctrlFirmaDigitalRcx.rcxActual.id}&amp;operacion=CI"
+                                         width="1000" height="500px" player="pdf" />
+                                </p:outputPanel>
+                            <p:spacer />
+
+                            <p:commandButton value="#{i18n['aimg.btn.aceptar']}"
+                                             action="#{ctrlFirmaDigitalRcx.cerrarAntecedente()}"
+                                             accesskey="a"
+                                             ajax="false"
+                                             />
+
+                        </p:outputPanel>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+                            
+                            <p:commandButton value="#{i18n['firdig.label.continuar']}"  
+                                             action="#{ctrlFirmaDigitalRcx.validarConfrmar()}" 
+                                             disabled="#{!ctrlFirmaDigitalRcx.habilitarFirma || ctrlFirmaDigitalRcx.rcxActual.estadoProceso.codEstados == 'PF'}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:commandButton value="A - Documento Antecedente"  
+                                             action="#{ctrlFirmaDigitalRcx.presentarAntecedente()}" 
+                                             accesskey="a"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+
+
+                            <p:commandButton value="#{i18n['firdig.label.libvar']}"  
+                                             action="#{ctrlFirmaDigitalRcx.presentarLibroVarios()}" 
+                                             accesskey="l"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:commandButton value="T-Acta Complementaria"  
+                                             rendered="#{ctrlFirmaDigitalRcx.presentarActa}" 
+                                             action="#{ctrlFirmaDigitalRcx.presentarActaComplementaria()}" 
+                                             accesskey="t"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:commandButton value="#{i18n['firdig.label.infoimg']}"  
+                                             action="#{ctrlFirmaDigitalRcx.informacionTecnica(ctrlFirmaDigitalRcx.rcxActual, true)}" 
+                                             accesskey="i"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+
+                            <p:commandButton value="#{i18n['firdig.label.regresar']}"  
+                                             action="#{ctrlFirmaDigitalRcx.init()}" 
+                                             accesskey="R"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                        </p:outputPanel>    
+
+                    </p:outputPanel>
+
+                    <p:outputPanel id="panelConfRegn" rendered="#{ctrlFirmaDigitalRcx.proceso=='VL-3'}">
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['firdig.label.confreg']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="2" cellpadding="5" >
+                            <p:outputLabel  value="#{i18n['firdig.label.confirmar']}"/>
+                            <p:selectOneMenu 
+                                id="tipoActo" 
+                                disabled="#{!ctrlFirmaDigitalRcx.rcxActual.firmasCompletas}"
+                                value="#{ctrlFirmaDigitalRcx.aceptarContenido}"  
+                                style="width:50px"
+                                >
+                                <p:ajax event="valueChange"
+                                        update="confobser anuReg contFirma"/>
+                                <f:selectItem   itemValue="1" itemLabel="#{i18n['firdig.label.si']}"/>
+                                <f:selectItem itemValue="0" itemLabel="#{i18n['firdig.label.no']}"/>
+                            </p:selectOneMenu>
+
+                            <p:outputLabel  value="#{i18n['firdig.label.comen']}"/>
+                            <p:inputText 
+                                id="confobser" 
+                                value="#{ctrlFirmaDigitalRcx.observacionFirmaDigital}" 
+                                styleClass="ani-normalgrisdiez" 
+                                size="150"  
+                                disabled="#{ctrlFirmaDigitalRcx.aceptarContenido == '1'}"
+                                maxlength="500"  />
+
+                        </h:panelGrid>
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['firdig.label.continuar']}"  
+                                             id="contFirma" 
+                                             action="#{ctrlFirmaDigitalRcx.validarContenido()}" 
+                                             disabled="#{ctrlFirmaDigitalRcx.aceptarContenido == '0'}"
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:commandButton value="#{i18n['firdig.label.regresar']}"  
+                                             action="#{ctrlFirmaDigitalRcx.init()}" 
+                                             accesskey="R"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:commandButton value="#{i18n['firdig.label.anular']}"  
+                                             id="anuReg"  
+                                             action="#{ctrlFirmaDigitalRcx.validarContenido()}" 
+                                             accesskey="A"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             disabled="#{ctrlFirmaDigitalRcx.aceptarContenido == '1'}"
+                                             /> 
+
+
+                        </p:outputPanel>  
+
+                    </p:outputPanel>
+
+                    <p:outputPanel id="panelAntecedente" rendered="#{ctrlFirmaDigitalRcx.proceso=='VL-4'}">
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['firdig.label.docant']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:outputPanel style="text-align: center" autoUpdate="true">
+                            <p:media value="/pdf/dynamic/#{ctrlFirmaDigitalRcx.imagenAntecedentes}" width="1000" height="400"/>       
+                        </p:outputPanel>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['firdig.label.regresar']}"  
+                                             action="#{ctrlFirmaDigitalRcx.presentarRegistro(ctrlFirmaDigitalRcx.rcxActual)}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:button  value="#{i18n['firdig.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+
+                        </p:outputPanel> 
+
+                    </p:outputPanel> 
+
+                    <p:outputPanel id="panelLibroVarios" rendered="#{ctrlFirmaDigitalRcx.proceso == 'VL-5'}">
+                        <p:outputPanel style="text-align: center" autoUpdate="true">
+                            <p:media value="/pdf/dynamic/#{ctrlFirmaDigitalRcx.pdfDinamicoLibroVarios}" width="1000" height="400"/>       
+                        </p:outputPanel>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['firdig.label.regresar']}"  
+                                             action="#{ctrlFirmaDigitalRcx.presentarRegistro(ctrlFirmaDigitalRcx.rcxActual)}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:button  value="#{i18n['firdig.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel> 
+                    </p:outputPanel>
+
+                    <p:outputPanel id="panelActaComp" rendered="#{ctrlFirmaDigitalRcx.proceso=='VL-10'}">
+                        <p:outputPanel style="text-align: center" autoUpdate="true">
+                            <p:media value="/pdf/dynamic/#{ctrlFirmaDigitalRcx.pdfDinamicoActa}" width="1000" height="400"/>       
+                        </p:outputPanel>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['firdig.label.regresar']}"  
+                                             action="#{ctrlFirmaDigitalRcx.presentarRegistro(ctrlFirmaDigitalRcx.rcxActual)}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:button  value="#{i18n['firdig.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel> 
+                    </p:outputPanel>
+
+
+                    <p:outputPanel id="panelInfoReg" rendered="#{ctrlFirmaDigitalRcx.proceso=='VL-6'}">
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['firdig.label.inforeg']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:dataTable id="tablaInfoReg" 
+                                     var="dato" 
+                                     value="#{ctrlFirmaDigitalRcx.listaDatosTecnicos}"
+                                     >
+
+                            <p:column headerText="Tipo Registro" style="text-align:center" >  
+                                #{dato.tipoRcx}
+                            </p:column>  
+
+                            <p:column headerText="Id Registro" style="text-align:center" >  
+                                #{dato.idRcx}
+                            </p:column>
+
+                            <p:column headerText="Tipo Implicado" style="text-align:center">  
+                                #{dato.implicado}
+                            </p:column>
+
+                            <p:column headerText="Clase Imagen " style="text-align:center" >  
+                                #{dato.imagen}
+                            </p:column>
+
+                            <p:column headerText="Descripción Dificultad" >  
+                                #{dato.dificultad}
+                            </p:column>
+
+
+                        </p:dataTable>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['firdig.label.regresar']}"  
+                                             action="#{ctrlFirmaDigitalRcx.presentarRegistro(ctrlFirmaDigitalRcx.rcxActual)}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:button  value="#{i18n['firdig.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+
+                        </p:outputPanel> 
+
+                    </p:outputPanel> 
+
+                    <!-- Panel de firma digital con token virtual -->
+                    
+                    <p:outputPanel id="panelInfoRegConsol" rendered="#{ctrlFirmaDigitalRcx.proceso=='VL-7'}">
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['firdig.label.inforeg']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:dataTable id="tablaInfoRegCon" 
+                                     var="dato" 
+                                     value="#{ctrlFirmaDigitalRcx.listaDatosTecnicos}"
+                                     >
+
+                            <p:column headerText="Tipo Registro" style="text-align:center">  
+                                #{dato.tipoRcx}
+                            </p:column>  
+
+                            <p:column headerText="Id Registro" style="text-align:center">  
+                                #{dato.idRcx}
+                            </p:column>
+
+                            <p:column headerText="Tipo Implicado" style="text-align:center">  
+                                #{dato.implicado}
+                            </p:column>
+
+                            <p:column headerText="Clase Imagen " style="text-align:center" >  
+                                #{dato.imagen}
+                            </p:column>
+
+                            <p:column headerText="Descripción Dificultad" >  
+                                #{dato.dificultad}
+                            </p:column>
+
+
+                        </p:dataTable>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['firdig.label.continuar']}"  
+                                             action="#{ctrlFirmaDigitalRcx.validarFirmaFuncionario()}" 
+                                             accesskey="c"
+                                             ajax="false" 
+                                             onclick="PF('procesandoDialog').show()"
+                                             style="margin-right:20px"
+                                             /> 
+                            
+
+                            <p:button  value="#{i18n['firdig.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+
+                        </p:outputPanel> 
+
+                    </p:outputPanel> 
+                    
+                    <!-- Panel de elección de tipo de Firma Digital -->
+                
+                    <p:outputPanel id="panelFuncionario" rendered="#{ctrlFirmaDigitalRcx.proceso=='VL-8'}">
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['firdig.label.infofun']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="2" cellpadding="5" >
+                            <p:outputLabel  value="Nombres"/>
+                            <p:inputText  value="#{ctrlFirmaDigitalRcx.firmaFuncionario.primerNombre}  #{ctrlFirmaDigitalRcx.firmaFuncionario.segundoNombre.replaceAll('null', '')} #{ctrlFirmaDigitalRcx.firmaFuncionario.primerApellido} #{ctrlFirmaDigitalRcx.firmaFuncionario.segundoApellido.replaceAll('null','')}" styleClass="ani-normalgrisdiez" size="60" readonly="true"  />
+
+                            <p:outputLabel  value="Identificación"/>
+                            <p:inputText value="#{ctrlFirmaDigitalRcx.firmaFuncionario.claseDocumento} #{ctrlFirmaDigitalRcx.firmaFuncionario.numeroIdentificacion}" styleClass="ani-normalgrisdiez"  readonly="true"  />
+                        </h:panelGrid>
+                        
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['firdig.label.solicitud.operador']}"/><br/><br/>
+                        </p:outputPanel>
+                        
+                        <h:panelGrid columns="2" cellpadding="5" >    
+                            <p:outputLabel value="#{i18n['firdig.label.seleccion.operador']}"/>
+                            
+                            <p:selectOneMenu id="tipoFirma" value="#{ctrlFirmaDigitalRcx.operadorFirma}" >
+                                <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                <f:selectItems value="#{ctrlFirmaDigitalRcx.operadoresFirmaDigital}" var="operador" itemLabel="#{operador.descripcion}" itemValue="#{operador.codigo}"/>
+                                
+                                <p:ajax process="@this" update="@form" listener="#{ctrlFirmaDigitalRcx.seleccionOperadorFirmaDigital()}"/>
+                            </p:selectOneMenu>
+                        </h:panelGrid>
+
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator styleClass="separador"/><br/>
+                            <p:outputLabel value="#{i18n['firdig.label.solicitud.credenciales']}"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="2" cellpadding="5" >
+                            <p:outputLabel  value="Usuario"/>
+                            <p:inputText  value="#{ctrlFirmaDigitalRcx.usuarioCert}" styleClass="ani-normalgrisdiez" size="60"  />
+
+                            <p:outputLabel  value="Contraseña"/>
+                            <p:password value="#{ctrlFirmaDigitalRcx.claveCert}" styleClass="ani-normalgrisdiez"  />
+
+                            <p:commandButton value="Validar"  
+                                             rendered="#{ctrlFirmaDigitalRcx.validarCertificadoFirmaDigital}"
+                                             actionListener="#{ctrlFirmaDigitalRcx.validarCertificado()}" 
+                                             update="@form"
+                                             onstart="PF('procesandoDialog').show()" 
+                                             onsuccess="PF('procesandoDialog').hide()" 
+                                             style="margin-right:20px" 
+                                             /> 
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </h:panelGrid>
+                        
+                        <h:panelGrid columns="2" cellpadding="5" id="validarCertificado" rendered="#{ctrlFirmaDigitalRcx.validarCertificadoFirmaDigital}">
+                            <p:outputLabel  value="Certificados" />
+                            <p:selectOneMenu 
+                                id="tipoDeclaranteJuridico" 
+                                value="#{ctrlFirmaDigitalRcx.idCert}" >
+                                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                <f:selectItems value="#{ctrlFirmaDigitalRcx.listaCertificados}" var="dato" itemLabel="#{dato.alias}" itemValue="#{dato.id}"  />
+                            </p:selectOneMenu>
+                        </h:panelGrid>
+                        
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['firdig.label.continuar']}"  
+                                             actionListener="#{ctrlFirmaDigitalRcx.generarDocumentos()}" 
+                                             accesskey="c"
+                                             update="@form"
+                                             onstart="PF('procesandoDialog').show()" 
+                                             onsuccess="PF('procesandoDialog').hide()" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:button  value="#{i18n['firdig.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+
+                        </p:outputPanel> 
+
+                    </p:outputPanel> 
+
+                
+                    <p:dialog widgetVar="procesandoDialog" modal="true" draggable="false" 
+                              closable="false" resizable="false" showHeader="false"  >
+
+                        <h:outputText value="#{i18n['firdig.label.procesando']}" style="font-size: 200%"/>
+                    </p:dialog>
+
+                    <!--Configuración de altura del mensaje-->
+                    
+                    <script type="text/javascript">
+                       function setDialogHeight(){
+                            setTimeout(()=>{
+                                PF("dlgFinalizar").content[0].style.height = null;
+                                PF("dlgFinalizar").content[0].style.maxHeight = '400px';
+                                 },0);
+                        }
+
+                    </script>
+                    <p:dialog header="#{i18n['firdig.label.finalizar']}" 
+                              widgetVar="dlgFinalizar" 
+                              id="dlgFinalizar" 
+                              modal="true" 
+                              rendered="#{ctrlFirmaDigitalRcx.proceso=='VL-9'}" 
+                              visible="true"
+                              width="65%"
+                              height="200px"
+                              onShow="setDialogHeight()">
+                        
+               <p:separator></p:separator>
+                       <div style="text-align: justify;">
+                           <h:outputText escape="false" rendered="#{ctrlFirmaDigitalRcx.tipoFirma=='F'}" value="#{ctrlFirmaDigitalRcx.getMensajesFinalizarEnVista(ctrlFirmaDigitalRcx.tipoFirma)}" />
+                           <h:outputText escape="false" rendered="#{ctrlFirmaDigitalRcx.tipoFirma=='V'}" value="#{ctrlFirmaDigitalRcx.getMensajesFinalizarEnVista(ctrlFirmaDigitalRcx.tipoFirma)}" />
+                       </div>
+                        <br/><br/>
+                        <p:outputLabel value="#{ctrlFirmaDigitalRcx.mensaje}" escape="false" /><br/><br/>
+
+                        <p:separator></p:separator>
+                        <p:commandButton value="#{i18n['firdig.label.finalizar']}"  
+                                         actionListener="#{ctrlFirmaDigitalRcx.init()}" 
+                                         ajax="false" 
+                                         style="margin-right:20px"
+                                         />  
+                    </p:dialog>
+                    
+                    
+                    
+                    <p:dialog header="#{i18n['aimg.dlg.tituloArchivAsoc']}" widgetVar="dlgImgTransf" modal="false" 
+                              height="570px" width="600px" resizable="true"  >
+                        <p:outputPanel id="opImgTransf" >
+                            <h:outputText value="Clase Documento Atecedente: " style="width: 5%; font-size: 12px"/>
+                            <h:outputText value="#{ctrlFirmaDigitalRcx.descDocAntecedente}" style="width: 5%; font-size: 12px"/>
+                            <p:separator/>
+                            <p:spacer />
+
+                            <p:media value="/CargarImagenDocumentoAntecedente?tipoRcx=#{ctrlFirmaDigitalRcx.rcxActual.tipoRegistro}&amp;codOficina=#{ctrlFirmaDigitalRcx.rcxActual.oficina.codOficina}&amp;idRcx=#{ctrlFirmaDigitalRcx.rcxActual.id}&amp;operacion=CI"
+                                     width="100%" height="500px" player="pdf" />
+                            <p:spacer />
+
+                            <p:commandButton value="#{i18n['aimg.btn.aceptar']}"
+                                             onclick="PF('dlgImgTransf').hide();" 
+                                             accesskey="a"
+                                             icon="ui-icon-close" style="left: 41%" />
+
+                        </p:outputPanel>
+                    </p:dialog> 
+                    
+                    <p:dialog header="#{i18n['anureg.label.confirmar']}" 
+                              widgetVar="dlgConfirmarAnu" 
+                              id="dlgConfirmarAnu" 
+                              modal="true" 
+                              visible="#{ctrlFirmaDigitalRcx.presentarConfirmacion =='ANU'}" >
+
+                        <p:separator></p:separator>
+                        <p:outputLabel value="#{i18n['firdig.label.msganu']}" escape="false" /><br/><br/>
+
+                        <p:separator></p:separator>
+                        <p:commandButton value="#{i18n['anureg.label.aceptar']}"  
+                                         action="#{ctrlFirmaDigitalRcx.anular()}" 
+                                         ajax="false" 
+                                         style="margin-right:20px"
+                                         />  
+                       
+                        <p:commandButton value="#{i18n['anureg.label.cancelar2']}"  
+                                         actionListener="#{ctrlFirmaDigitalRcx.setPresentarConfirmacion('')}" 
+                                         ajax="false" 
+                                         style="margin-right:20px"
+                                         />  
+
+                    </p:dialog>
+                   
+                    <p:dialog header="#{i18n['anureg.label.confirmar']}" 
+                              widgetVar="dlgConfirmarApro" 
+                              id="dlgConfirmarApro" 
+                              modal="true" 
+                              visible="#{ctrlFirmaDigitalRcx.presentarConfirmacion == 'APRO'}" >
+
+                        <p:separator></p:separator>
+                        <p:outputLabel value="#{i18n['firdig.label.msgapro']}" escape="false" /><br/><br/>
+
+                        <p:separator></p:separator>
+
+                        <p:commandButton value="#{i18n['anureg.label.aceptar']}"  
+                                         action="#{ctrlFirmaDigitalRcx.aprobar}" 
+                                         ajax="false" 
+                                         style="margin-right:20px"
+                                         />  
+                        
+                        <p:commandButton value="#{i18n['anureg.label.cancelar2']}"  
+                                         action="#{ctrlFirmaDigitalRcx.setPresentarConfirmacion('')}" 
+                                         ajax="false" 
+                                         style="margin-right:20px"
+                                         />  
+
+                    </p:dialog>
+</h:form>
+
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

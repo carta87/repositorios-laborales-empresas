@@ -1,0 +1,278 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- 
+ Modificado: Eliminar la opción por defecto "SelectItem" de "SelectOneMenu" para la selección de Partícula.
+ Autor:      Luis Ocampo
+ Fecha:      04-11-2022
+--> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:outputLabel  value="#{i18n['prercn.label.msgtipdocpadres']}" /><br/><br/>
+
+    <h:panelGrid columns="8"  cellpadding="3">
+        <f:facet name="header">
+            <h:outputText value="#{i18n['prercn.label.madre']}" style="text-align: left" />
+        </f:facet>
+
+        <p:outputLabel for="claseDocIdentidadMadre" value="#{i18n['prercn.label.clasedoc']} *" />
+        <p:selectOneMenu 
+            id="claseDocIdentidadMadre" 
+            value="#{ctrlPostReemplazoRCN.registro.claseDocIdentidadMadre}" 
+            >
+            <p:ajax event="valueChange" 
+                    update="primerApellidoMadre particulaMadre segundoApellidoMadre primerNombreMadre segundoNombreMadre primeraNacionalidadMadre" 
+                    listener="#{ctrlPostReemplazoRCN.actualizarDatosMadre()}" />
+            <f:converter converterId="claseDocJSFConverter"/>    
+            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+            <f:selectItems value="#{ctrlPostReemplazoRCN.listaClaseDocMadre}" var="clasedoc" itemLabel="#{clasedoc.descripcion}" itemValue="#{clasedoc}"  />
+        </p:selectOneMenu>
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('claseDocIdentidadMadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="claseDocIdentidadMadre" />
+
+
+        <p:outputLabel for="numDocIdentidadMadre" value="#{i18n['prercn.label.numdoc']} *" />
+        <p:inputText value="#{ctrlPostReemplazoRCN.registro.numDocIdentidadMadre}" 
+                     id="numDocIdentidadMadre">
+            <p:ajax event="blur" 
+                    update="primerApellidoMadre particulaMadre segundoApellidoMadre primerNombreMadre segundoNombreMadre primeraNacionalidadMadre" 
+                    listener="#{ctrlPostReemplazoRCN.actualizarDatosMadre()}" />
+        </p:inputText>
+        <p:commandButton  
+            process="@this" 
+            icon="ui-icon-comment" 
+            actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('numDocIdentidadMadre')}"
+            update="@form:dlgObserv"/>
+        <p:message for="numDocIdentidadMadre" />
+
+
+        <p:outputLabel for="primerApellidoMadre" value="#{i18n['prercn.label.priape']} *" />
+        <p:inputText value="#{ctrlPostReemplazoRCN.registro.primerApellidoMadre}" 
+                     id="primerApellidoMadre" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('primerApellidoMadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="primerApellidoMadre" />
+
+        <p:outputLabel value="" />
+        <p:outputLabel value="" />
+        <p:outputLabel value="" />
+        <p:outputLabel value="" />
+
+        <p:outputLabel for="particulaMadre" value="#{i18n['prercn.label.particula']}" />
+        <p:selectOneMenu 
+            id="particulaMadre" 
+            value="#{ctrlPostReemplazoRCN.registro.particulaMadre}" 
+
+            >
+            <f:selectItems value="#{ctrlPostReemplazoRCN.listaParticula}" var="dato" itemLabel="#{dato.PARDescr}" itemValue="#{dato.PARId}"  />
+</p:selectOneMenu>
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('particulaMadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="particulaMadre" />
+
+        <p:outputLabel for="segundoApellidoMadre" value="#{i18n['prercn.label.segape']}" />
+        <p:inputText value="#{ctrlPostReemplazoRCN.registro.segundoApellidoMadre}" 
+                     id="segundoApellidoMadre" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('segundoApellidoMadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="segundoApellidoMadre" />
+
+        <p:outputLabel for="primerNombreMadre" value="#{i18n['prercn.label.prinom']} *" />
+        <p:inputText value="#{ctrlPostReemplazoRCN.registro.primerNombreMadre}" 
+                     id="primerNombreMadre" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('primerNombreMadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="primerNombreMadre" />
+
+        <p:outputLabel for="segundoNombreMadre" value="#{i18n['prercn.label.segnom']}" />
+        <p:inputText value="#{ctrlPostReemplazoRCN.registro.segundoNombreMadre}" 
+                     id="segundoNombreMadre" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('segundoNombreMadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="segundoNombreMadre" />
+
+    </h:panelGrid>
+
+    <h:panelGrid columns="4"  cellpadding="3">
+
+        <p:outputLabel for="primeraNacionalidadMadre" value="#{i18n['prercn.label.prinac']} *" />
+        <p:selectOneMenu 
+            id="primeraNacionalidadMadre" 
+            value="#{ctrlPostReemplazoRCN.registro.primeraNacionalidadMadre}" 
+            filter="true" filterMatchMode="startsWith"
+            >
+            <f:converter converterId="paisJSFConverter"/>    
+            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+            <f:selectItems value="#{ctrlPostReemplazoRCN.listaPais}" var="dato" itemLabel="#{dato.descripcion}" itemValue="#{dato}"  />
+        </p:selectOneMenu>
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('primeraNacionalidadMadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="primeraNacionalidadMadre" />
+
+        <p:outputLabel for="segundaNacionalidadMadre" value="#{i18n['prercn.label.segnac']} " />
+        <p:selectOneMenu 
+            id="segundaNacionalidadMadre" 
+            value="#{ctrlPostReemplazoRCN.registro.segundaNacionalidadMadre}" 
+            filter="true" filterMatchMode="startsWith"
+            >
+            <f:converter converterId="paisJSFConverter"/>    
+            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+            <f:selectItems value="#{ctrlPostReemplazoRCN.listaPais}" var="dato" itemLabel="#{dato.descripcion}" itemValue="#{dato}"  />
+        </p:selectOneMenu>
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('segundaNacionalidadMadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="segundaNacionalidadMadre" />
+    </h:panelGrid>
+
+    <p:separator></p:separator>
+
+    <h:panelGrid columns="8"  cellpadding="3">
+        <f:facet name="header">
+            <h:outputText value="#{i18n['prercn.label.padre']}" style="text-align: left" />
+        </f:facet>
+
+        <p:outputLabel for="claseDocIdentidadPadre" value="#{i18n['prercn.label.clasedoc']} *" />
+        <p:selectOneMenu 
+            id="claseDocIdentidadPadre" 
+            value="#{ctrlPostReemplazoRCN.registro.claseDocIdentidadPadre}" 
+            disabled="#{ctrlPostReemplazoRCN.registro.tipoFiliacion.codTipoFiliacion.toString() == 'E'}"
+            >
+            <p:ajax event="valueChange" 
+                    update="primerApellidoPadre segundoApellidoPadre primerNombrePadre segundoNombrePadre primeraNacionalidadPadre" 
+                    listener="#{ctrlPostReemplazoRCN.actualizarDatosPadre()}" />
+            <f:converter converterId="claseDocJSFConverter"/>    
+            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+            <f:selectItems value="#{ctrlPostReemplazoRCN.listaClaseDocPadre}" var="clasedoc" itemLabel="#{clasedoc.descripcion}" itemValue="#{clasedoc}"  />
+        </p:selectOneMenu>
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('claseDocIdentidadPadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="claseDocIdentidadPadre" />
+
+
+        <p:outputLabel for="numeroDocIdentidadPadre" value="#{i18n['prercn.label.numdoc']} *" />
+        <p:inputText value="#{ctrlPostReemplazoRCN.registro.numeroDocIdentidadPadre}" 
+                     readonly="#{ctrlPostReemplazoRCN.registro.claseDocIdentidadPadre.claseDoc == 'TF' || ctrlPostReemplazoRCN.registro.tipoFiliacion.codTipoFiliacion.toString() == 'E'}"
+                     id="numeroDocIdentidadPadre">
+            <p:ajax event="blur" 
+                    update="primerApellidoPadre segundoApellidoPadre primerNombrePadre segundoNombrePadre primeraNacionalidadPadre" 
+                    listener="#{ctrlPostReemplazoRCN.actualizarDatosPadre()}" />
+        </p:inputText>  
+        <p:commandButton  
+            process="@this" 
+            icon="ui-icon-comment" 
+            actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('numeroDocIdentidadPadre')}"
+            update="@form:dlgObserv"/>
+        <p:message for="numeroDocIdentidadPadre" />
+
+
+        <p:outputLabel for="primerApellidoPadre" value="#{i18n['prercn.label.priape']} *" />
+        <p:inputText value="#{ctrlPostReemplazoRCN.registro.primerApellidoPadre}" 
+                     readonly="#{ctrlPostReemplazoRCN.registro.tipoFiliacion.codTipoFiliacion.toString() == 'E'}"
+                     id="primerApellidoPadre" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('primerApellidoPadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="primerApellidoPadre" />
+
+
+        <p:outputLabel for="segundoApellidoPadre" value="#{i18n['prercn.label.segape']} " />
+        <p:inputText value="#{ctrlPostReemplazoRCN.registro.segundoApellidoPadre}" 
+                     readonly="#{ctrlPostReemplazoRCN.registro.tipoFiliacion.codTipoFiliacion.toString() == 'E'}"
+                     id="segundoApellidoPadre" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('segundoApellidoPadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="segundoApellidoPadre" />
+
+        <p:outputLabel for="primerNombrePadre" value="#{i18n['prercn.label.prinom']} *" />
+        <p:inputText value="#{ctrlPostReemplazoRCN.registro.primerNombrePadre}" 
+                     readonly="#{ctrlPostReemplazoRCN.registro.tipoFiliacion.codTipoFiliacion.toString() == 'E'}"
+                     id="primerNombrePadre" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('primerNombrePadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="primerNombrePadre" />
+
+        <p:outputLabel for="segundoNombrePadre" value="#{i18n['prercn.label.segnom']} " />
+        <p:inputText value="#{ctrlPostReemplazoRCN.registro.segundoNombrePadre}" 
+                     readonly="#{ctrlPostReemplazoRCN.registro.tipoFiliacion.codTipoFiliacion.toString() == 'E'}"
+                     id="segundoNombrePadre" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('segundoNombrePadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="segundoNombrePadre" />
+
+    </h:panelGrid>
+
+    <h:panelGrid columns="4"  cellpadding="3">
+
+        <p:outputLabel for="primeraNacionalidadPadre" value="#{i18n['prercn.label.prinac']} *" />
+        <p:selectOneMenu 
+            id="primeraNacionalidadPadre" 
+            value="#{ctrlPostReemplazoRCN.registro.primeraNacionalidadPadre}" 
+            disabled="#{ctrlPostReemplazoRCN.registro.tipoFiliacion.codTipoFiliacion.toString() == 'E'}"
+            filter="true" filterMatchMode="startsWith"
+            >
+            <f:converter converterId="paisJSFConverter"/>    
+            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+            <f:selectItems value="#{ctrlPostReemplazoRCN.listaPais}" var="dato" itemLabel="#{dato.descripcion}" itemValue="#{dato}"  />
+        </p:selectOneMenu>
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('primeraNacionalidadPadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="primeraNacionalidadPadre" />
+
+        <p:outputLabel for="segundaNacionalidadPadre" value="#{i18n['prercn.label.segnac']} " />
+        <p:selectOneMenu 
+            id="segundaNacionalidadPadre" 
+            value="#{ctrlPostReemplazoRCN.registro.segundaNacionalidadPadre}" 
+            disabled="#{ctrlPostReemplazoRCN.registro.tipoFiliacion.codTipoFiliacion.toString() == 'E'}"
+            filter="true" filterMatchMode="startsWith"
+            >
+            <f:converter converterId="paisJSFConverter"/>    
+            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+            <f:selectItems value="#{ctrlPostReemplazoRCN.listaPais}" var="dato" itemLabel="#{dato.descripcion}" itemValue="#{dato}"  />
+        </p:selectOneMenu>
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('segundaNacionalidadPadre')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="segundaNacionalidadPadre" />
+    </h:panelGrid>
+
+
+</html>

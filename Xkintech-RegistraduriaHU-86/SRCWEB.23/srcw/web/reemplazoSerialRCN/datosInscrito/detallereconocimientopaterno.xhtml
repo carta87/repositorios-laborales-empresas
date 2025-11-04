@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Pestaña inscrito con estilos como expedir RCN.
+    Autor: David Santana - Nitolo - 2023/10/30
+    -->
+    <p:panelGrid id="panelreconocimiento" style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="2">
+                    Detalle de reconocimiento paterno
+                </p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+            <p:column style="width: 220px;">
+                <p:outputLabel id="labelReconocimientoPaterno" value="#{i18n['label.reconocimiento']}: " for="datosNac_reconocimientoPaterno"/>
+            </p:column>
+
+            <p:column style="width: 1210px;">
+                <p:selectOneMenu id="datosNac_reconocimientoPaterno"
+                                 widgetVar="datosNac_reconocimientoPaterno"
+                                 value="#{ManageBeanReemplazoRCN.rcn.reconocimientoPaterno}"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['exprcn.val.error.reconocimientoPaterno']}"
+                                 valueChangeListener="#{ManageBeanReemplazoRCN.validarReconocimientoParterno}"
+                                 disabled="#{empty ManageBeanReemplazoRCN.reemplazoRCNServicio.editMap['hReconocimientoRRCN'] and ManageBeanReemplazoRCN.bloqueoReconocimientoPaterno}">
+                    <p:ajax event="valueChange" update="@this funcionarioAntqQuien" oncomplete="componentController.onComplete();" />
+                    <f:selectItem itemValue="${null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItem itemValue="${'1'}" itemLabel="#{i18n['label.si']}"/>
+                    <f:selectItem itemValue="${'0'}" itemLabel="#{i18n['label.no']}"/>
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+        <p:row id="grupoDetallePaterno" 
+               rendered="#{ManageBeanReemplazoRCN.bloquearFuncionarioReconocimiento}">
+            <p:column style="width: 200px;">
+                <p:outputLabel id="detallePaterno" value="#{i18n['exprcn.label.reconocimiento.funcionario']}: " 
+                               for="funcionarioAntqQuien" />
+            </p:column>
+            <p:column>
+                <p:inputText required="true" 
+                             id="funcionarioAntqQuien"
+                             widgetVar="funcionarioAntqQuien"
+                             requiredMessage="#{i18n['exprcn.val.error.reconocimiento.funcionario']} "
+                             onkeyup="#{ManageBeanReemplazoRCN.expresionRegularSinNumeros}"
+                             maxlength="61"
+                             disabled="#{empty ManageBeanReemplazoRCN.reemplazoRCNServicio.editMap['hReconocimientoRRCN']}"
+                             autocomplete="off"
+                             value="#{ManageBeanReemplazoRCN.rcn.funcionarioReconocimiento}"
+                             onkeypress="borrarRequirido(this);
+                                     if (event.keyCode === 13) {event.preventDefault();};"/>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>
+

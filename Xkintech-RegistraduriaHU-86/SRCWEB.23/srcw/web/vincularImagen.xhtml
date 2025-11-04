@@ -1,0 +1,460 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['vinimg.label.titulo']}"/>
+                    </h1>
+                </p:outputPanel>
+
+                <h:form id="form" enctype="multipart/form-data">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:messages id="messages"  autoUpdate="true"  />  
+
+                    <p:outputPanel autoUpdate="true">
+                        <!-- Separador del título--> 
+                        <p:separator  styleClass="separador"/><br/>
+                        <p:outputLabel  value="#{i18n['vinimg.label.enunciado']}"/><br/>
+                        <p:separator  styleClass="separador"/><br/>
+                    </p:outputPanel>
+
+                    <p:outputPanel id="panelinfolote" rendered="#{ctrlVincularImagen.proceso=='VL-1'}">
+
+                        <p:panelGrid id="plantillaCargada" columns="2" >  
+                            <f:facet name="header">  
+                                #{i18n['vinimg.label.unfoimg']}
+                            </f:facet>  
+
+                            <h:outputText value="* #{i18n['vinimg.label.lote']}" />  
+                            <p:inputText value="#{ctrlVincularImagen.lote}" 
+                                         id="lote"
+                                         converterMessage="#{i18n['valorNumerico']}"
+
+                                         maxlength="60">
+                            </p:inputText>  
+
+                            <h:outputText value="* #{i18n['vinimg.label.fechadig']}" />  
+                            <p:calendar value="#{ctrlVincularImagen.fechaDig}" 
+                                        id="fechaDig" 
+                                        pattern="dd/MM/yyyy"
+                                        locale="es"
+                                        onkeyup="this.value = formateafecha(this.value);"
+                                        maxdate="#{registrarSolicitud.today}"
+                                        >  
+                                <f:converter converterId="dateJSFConverter"/>
+                                <f:validator validatorId="maxTodayJSFValidator" /> 
+                            </p:calendar>
+                        </p:panelGrid>  
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['vinimg.label.continuar']}"  
+                                             action="#{ctrlVincularImagen.validarLote()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button   value="#{i18n['vinimg.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+                    <p:outputPanel id="panelcargar" rendered="#{ctrlVincularImagen.proceso=='VL-2'}">
+
+                        #{i18n['vinimg.label.selarc']}
+                        <br></br>
+                        <br></br>
+                        <p:panelGrid columns="2" >
+
+
+                            <h:outputText  value="* #{i18n['vinimg.label.arcimg']}"/>
+
+                            <p:fileUpload  id="cargarImg" fileUploadListener="#{ctrlVincularImagen.cargarImagenTemporal}" 
+                                           mode="advanced" 
+                                           dragDropSupport="false"  
+                                           sizeLimit="2097152" 
+                                           fileLimit="20" 
+                                           cancelLabel="#{i18n['vinimg.label.cancelar']}"
+                                           invalidFileMessage="#{i18n['vinimg.label.novalidotif']}"
+                                           fileLimitMessage="#{i18n['vinimg.label.limite']}"
+                                           uploadLabel="#{i18n['vinimg.label.cargar']}"
+                                           invalidSizeMessage="#{i18n['vinimg.label.tamano']}"
+                                           label="#{i18n['vinimg.label.seleccione']}"
+                                           allowTypes="/(\.|\/)(tif)$/" />  
+
+                            <h:outputText  value="* #{i18n['vinimg.label.arctxt']}"/>
+
+                            <p:fileUpload  id="cargarTxt" fileUploadListener="#{ctrlVincularImagen.cargarTextoTemporal}" 
+                                           mode="advanced" 
+                                           dragDropSupport="false"  
+                                           sizeLimit="2097152" 
+                                           fileLimit="1" 
+                                           cancelLabel="#{i18n['vinimg.label.cancelar']}"
+                                           invalidFileMessage="#{i18n['vinimg.label.novalidotxt']}"
+                                           fileLimitMessage="#{i18n['vinimg.label.limite']}"
+                                           uploadLabel="#{i18n['vinimg.label.cargar']}"
+                                           invalidSizeMessage="#{i18n['vinimg.label.tamano']}"
+                                           label="#{i18n['vinimg.label.seleccione']}"
+                                           allowTypes="/(\.|\/)(txt)$/" /> 
+                        </p:panelGrid>  
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['solcer.label.continuar']}"  
+                                             action="#{ctrlVincularImagen.validarArchivos()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button id="cancelar2"  value="#{i18n['solcer.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+                    <p:outputPanel  rendered="#{ctrlVincularImagen.proceso=='VL-3'}">
+                        #{i18n['vinimg.label.verdatos']}
+                        <br></br>
+                        <br></br>
+                        <p:panelGrid columns="2" >
+                            <h:outputText  value="#{i18n['vinimg.label.vertipo1']}"/>
+                            <p:selectBooleanCheckbox value="#{ctrlVincularImagen.verTipo1}" />  
+
+                            <h:outputText  value="#{i18n['vinimg.label.vertipo2']}"/>
+                            <p:selectBooleanCheckbox value="#{ctrlVincularImagen.verTipo2}" /> 
+
+                            <h:outputText  value="#{i18n['vinimg.label.vertipo3']}"/>
+                            <p:selectBooleanCheckbox value="#{ctrlVincularImagen.verTipo3}" /> 
+
+                        </p:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['vinimg.label.continuar']}"   
+                                             action="#{ctrlVincularImagen.presentarInconsistencias()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button value="#{i18n['vinimg.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <p:outputPanel  rendered="#{ctrlVincularImagen.proceso=='VL-4'}">
+                        #{i18n['vinimg.label.textotipo1']} 
+                        <br></br>
+                        <br></br>
+
+                        <p:dataTable var="tipo1" 
+                                     value="#{ctrlVincularImagen.incTipo1}"  
+                                     rowKey="#{tipo1.id}"  
+                                     sortBy="id"
+                                     sortOrder="ascending"
+                                     >
+                            <p:column headerText="#{i18n['vinimg.label.idimagen']}" style="text-align: center; width: 10%">  
+                                #{tipo1.imagen}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.tipoinc']}">  
+                                #{tipo1.texto}
+                            </p:column>  
+
+                        </p:dataTable>  
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['vinimg.label.continuar']}"  
+                                             action="#{ctrlVincularImagen.presentarInconsistencias()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button  value="#{i18n['vinimg.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+
+                    <p:outputPanel  rendered="#{ctrlVincularImagen.proceso=='VL-5'}">
+                        #{i18n['vinimg.label.textotipo2']}  
+                        <br></br>
+                        #{i18n['vinimg.label.textotipo2marcar']} 
+                        <br></br>
+                        <br></br>
+
+                        <p:dataTable var="tipo2" 
+                                     value="#{ctrlVincularImagen.incTipo2}"  
+                                     selection="#{ctrlVincularImagen.incTipo2Seleccionados}"
+                                     rowKey="#{tipo2.id}"  
+                                     sortBy="imagen"
+                                     sortOrder="ascending"
+                                     >
+
+                            <p:column selectionMode="multiple"   headerText="#{i18n['vinimg.label.seleccione']}" style="width:10%; text-align:  center"  />
+
+                            <p:column headerText="#{i18n['vinimg.label.idimagen']}" style="text-align: center; width: 10%">  
+                                #{tipo2.imagen}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.serial']}">  
+                                #{tipo2.serial} 
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.fechains']}">  
+                                <h:outputText value="#{tipo2.fechaInscripcion}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.tiporeg']}">  
+                                #{tipo2.tipoRC} 
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.nombreins']}">  
+                                #{tipo2.nombreInscrito}
+                            </p:column>  
+
+
+                        </p:dataTable>  
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['vinimg.label.continuar']}"   
+                                             action="#{ctrlVincularImagen.procesarDuplicados()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button   value="#{i18n['vinimg.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <p:outputPanel  rendered="#{ctrlVincularImagen.proceso=='VL-6'}">
+                        #{i18n['vinimg.label.textotipo3']}
+                        <br></br>
+                        #{i18n['vinimg.label.textotipo3marcar']} 
+                        <br></br>
+                        <br></br>
+
+                        <p:dataTable var="tipo3" 
+                                     value="#{ctrlVincularImagen.incTipo3}"  
+                                     selection="#{ctrlVincularImagen.incTipo3Seleccionados}"
+                                     rowKey="#{tipo3.id}"  
+                                     sortBy="imagen"
+                                     sortOrder="ascending"
+                                     > 
+
+                            <p:column selectionMode="multiple"   headerText="#{i18n['vinimg.label.seleccione']}" style="width:10%; text-align:  center"  />
+
+                            <p:column headerText="#{i18n['vinimg.label.idimagen']}" style="text-align: center; width: 10%">  
+                                #{tipo3.imagen}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.serial']}">  
+                                #{tipo3.serial} 
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.fechains']}">  
+                                <h:outputText value="#{tipo3.fechaInscripcion}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.tiporeg']}">  
+                                #{tipo3.tipoRC} 
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.nombreins']}">  
+                                #{tipo3.nombreInscrito}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.imagenex']}">  
+                                #{tipo3.imagenExistente}
+                            </p:column>  
+
+
+
+                        </p:dataTable>  
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['vinimg.label.continuar']}"   
+                                             action="#{ctrlVincularImagen.procesarExistentes()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button   value="#{i18n['vinimg.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <p:outputPanel  rendered="#{ctrlVincularImagen.proceso=='VL-7'}">
+
+                        #{i18n['vinimg.label.textotipo1']}
+                        <br></br>
+                        <br></br>
+
+                        <p:dataTable var="tipo1" 
+                                     value="#{ctrlVincularImagen.incTipo1}"  
+                                     rowKey="#{tipo1.id}"  
+                                     sortBy="id"
+                                     sortOrder="ascending"
+                                     >
+                            <p:column headerText="#{i18n['vinimg.label.idimagen']}" style="text-align: center; width: 10%">  
+                                #{tipo1.imagen}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.tipoinc']}">  
+                                #{tipo1.texto}
+                            </p:column>  
+
+                        </p:dataTable>  
+                        <br></br>
+                        <br></br>
+                        #{i18n['vinimg.label.textotipo2']}
+                        <br></br>
+                        <br></br>
+
+                        <p:dataTable var="tipo2" 
+                                     value="#{ctrlVincularImagen.incTipo2}"  
+                                     rowKey="#{tipo2.id}"  
+                                     sortBy="imagen"
+                                     sortOrder="ascending"
+                                     >
+
+                            <p:column headerText="#{i18n['vinimg.label.idimagen']}" style="text-align: center; width: 10%">  
+                                #{tipo2.imagen}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.serial']}">  
+                                #{tipo2.serial} 
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.fechains']}">  
+                                <h:outputText value="#{tipo2.fechaInscripcion}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.tiporeg']}">  
+                                #{tipo2.tipoRC} 
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.nombreins']}">  
+                                #{tipo2.nombreInscrito}
+                            </p:column>  
+
+
+                        </p:dataTable>  
+                        <br></br>
+                        <br></br>
+
+                        #{i18n['vinimg.label.textotipo3']}
+                        <br></br>
+                        <br></br>
+
+                        <p:dataTable var="tipo3" 
+                                     value="#{ctrlVincularImagen.incTipo3}"  
+                                     rowKey="#{tipo3.id}"  
+                                     sortBy="imagen"
+                                     sortOrder="ascending"
+                                     > 
+
+                            <p:column headerText="#{i18n['vinimg.label.idimagen']}" style="text-align: center; width: 10%">  
+                                #{tipo3.imagen}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.serial']}">  
+                                #{tipo3.serial} 
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.fechains']}">  
+                                <h:outputText value="#{tipo3.fechaInscripcion}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.tiporeg']}">  
+                                #{tipo3.tipoRC} 
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.nombreins']}">  
+                                #{tipo3.nombreInscrito}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['vinimg.label.imagenex']}">  
+                                #{tipo3.imagenExistente}
+                            </p:column>  
+
+                        </p:dataTable>  
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['vinimg.label.exportar']}"   
+                                             action="#{ctrlVincularImagen.exportarDatos()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button   value="#{i18n['vinimg.label.cancelar']}" accesskey="e"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <p:dialog 
+                        visible="#{ctrlVincularImagen.proceso=='VL-0'}" 
+                        header="#{i18n['vinimg.label.validacion']}"  
+                        modal="true"  
+                        widgetVar="modalDialog" 
+                        closable="false" 
+                        resizable="false"  >  
+                        <h:outputText value="#{i18n['vinimg.error.rutacarga']}" />  
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+
+                            <p:button  value="#{i18n['vinimg.label.aceptar']}" accesskey="c"   href="index.jsp"/>
+                        </p>
+                    </p:dialog> 
+
+                    <p:dialog 
+                        visible="#{ctrlVincularImagen.proceso=='VL-8'}" 
+                        header="#{i18n['vinimg.label.validacion']}"  
+                        modal="true"  
+                        widgetVar="modalDialog" 
+                        closable="false" 
+                        resizable="false"  >  
+                        <h:outputText value="#{i18n['vinimg.label.ok']}" />  
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+
+                            <p:button  value="#{i18n['vinimg.label.aceptar']}" accesskey="c"   href="index.jsp"/>
+                        </p>
+                    </p:dialog> 
+
+                </h:form>
+            </ui:define>
+        </ui:composition>                   
+    </body>
+</html>

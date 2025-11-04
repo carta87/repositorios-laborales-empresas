@@ -1,0 +1,539 @@
+
+h1 {
+    font-family: Arial;
+    font-weight: bold;
+    font-size: 14pt;
+}
+
+h2 {
+    font-family: Arial;
+    font-weight: bold;
+    font-size: 12pt;
+}
+
+h3 {
+    font-family: Arial;
+    font-weight: bold;
+    font-size: 10pt;
+}
+
+label {
+    font-family: Arial;
+    font-size: 10pt;
+}
+
+label-bold {
+    font-family: Arial;
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+texto-cen {
+    text-align: center;
+}
+
+texto-der {
+    text-align: right;
+}
+
+texto-izq {
+    text-align: left;
+}
+
+input[type="text"] {
+    margin-bottom: 1px;
+    margin-top: 1px;
+    background-color: #FFFFFF;
+}
+
+input[type="password"] {
+    margin-bottom: 1px;
+    margin-top: 1px;
+    background-color: #FFFFFF;
+}
+
+input[type="text"]:disabled, input[type="number"]:disabled{
+    background-color: #9FF;
+}
+
+textarea[type="text"]:disabled {
+    background-color: #9FF;
+    background: #9FF;
+}
+
+textarea:disabled {
+    background: #9FF;
+     background-color: #9FF;
+}
+
+textarea[readonly],textarea[readonly="readonly"] {
+    background: #9FF;
+    background-color: #9FF;
+}
+
+input[readonly],input[readonly="readonly"] {
+    background-color: #9FF;
+}
+
+input[readonly]:focus,input[readonly="readonly"]:focus {
+    background-color: #9FF;
+}
+
+input:focus {
+    background-color: #FFF9F3;
+}
+
+select:disabled {
+    background-color: #9FF;
+}
+
+hr {
+    color: #336667;
+    background-color: #336667;
+    height: 2px;
+}
+
+.separador {
+    color: #336667;
+    background-color: #336667;
+    height: 2px;
+}
+
+.tabTitle{
+    font-family: Arial;
+    font-size: 10pt;
+}
+
+.tableBasic {
+    width: 100%;
+    height: 395px;
+    border-width: 1px;
+    border-color: #FFFFFF;
+    background-color: #FFFFFF;
+}
+
+.tableBasic2 {
+    width: 800px;
+    height: 496px;
+    background-image: url('../images/logomarca.jpg');
+}
+
+.tableEncabezado {
+    width: 100%;
+    padding: 0;
+    border-spacing: 0;
+    border-color: #FFFFFF;
+    background-color: #FFFFFF;
+}
+
+.noPaddingNoSpacing {
+    padding: 0;
+    border-spacing: 0;
+}
+
+.table100 {
+    width: 100%;
+    padding: 0;
+    border-spacing: 0;
+}
+
+.tableDocId {
+    width: 450px;
+    padding: 0;
+    border-spacing: 0;
+}
+
+.tableNAFS {
+    width: 900px;
+    padding: 0;
+    border-spacing: 0;
+}
+
+.tableCDNAFS {
+    width: 1070px;
+    padding: 0;
+    border-spacing: 0;
+}
+
+.tableNotas {
+    width: 700px;
+    padding: 3px;
+    border-spacing: 3px;
+}
+
+.tableMotivos {
+    width: 600px;
+    padding: 3px;
+    border-spacing: 3px;
+}
+
+.tdMenu {
+    font-size: x-small;
+    font-family: Verdana;
+    color: #000000;
+}
+
+.tdBackGround {
+    background-color: #EEEEEE;
+}
+
+.thHeader {
+    background-color: #CCCC99;
+    vertical-align: central;
+    text-align: center;
+}
+
+.trData {
+    background-color:#F1F8F8; 
+}
+
+.trData:hover {
+    background-color: #E6EFFF;
+}
+
+.td2 {
+    width: 2%;
+}
+
+.td5 {
+    width: 5%;
+}
+
+.td14 {
+    width: 14%;
+}
+
+.td20 {
+    width: 20%;
+}
+
+.td25 {
+    width: 25%;
+}
+
+.td29 {
+    width: 29%;
+}
+
+.td30 {
+    width: 30%;
+}
+
+.td35 {
+    width: 35%;
+}
+
+.td40 {
+    width: 40%;
+}
+
+.td42 {
+    width: 42%;
+}
+
+.td45 {
+    width: 45%;
+}
+
+.td50 {
+    width: 50%;
+}
+
+.td55 {
+    width: 55%;
+}
+
+.td65 {
+    width: 65%;
+}
+
+.td75 {
+    width: 75%;
+}
+
+.td100 {
+    width: 100%;
+}
+
+.tdH50VABottonTACenter {
+    height: 50px;
+    vertical-align: bottom;
+    text-align: center;
+}
+
+.tdMedio {
+    vertical-align: middle;
+}
+
+.topText {
+    vertical-align: text-top;
+}
+
+.rightText {
+    text-align: right;
+}
+
+.numbersOnly {
+    text-align: right;
+}
+
+.soloNumeros{
+    text-align: right;
+}
+
+.datePicker {
+    text-align: right;
+    background-color: #FFFFFF;
+}
+
+.hora {
+    text-align: right;
+    background-color: #FFFFFF;
+}
+
+.standarSize {
+    width: 800px;
+}
+
+.textoError {
+    text-align: center;
+    font-size: 10pt;
+    font-style: italic;
+    color: red;
+}
+
+.divMotivosScroll {
+    width: 620px;
+    height: 300px;
+    overflow-y: scroll;
+}
+
+.divNotasScroll {
+    width: 720px;
+    height: 300px;
+    overflow-y: scroll;
+}
+
+.divErrorScroll {
+    width: 400px;
+    height: 150px;
+    overflow-y: scroll;
+}
+
+.panelSinBorde tr, .panelSinBorde td  {
+    border: none;
+}
+
+
+.tamano-min-100 {
+    min-width: 100px;
+}
+
+.tamano-min-200 {
+    min-width: 200px;
+}
+
+.tamano-min-300 {
+    min-width: 200px;
+}
+
+.tamano-min-450 {
+    min-width: 450px;
+}
+
+/*Estilos PostGrabacion RCD*/
+
+.panelGridIzquierda{
+    text-align: center;
+    width: 50%; 
+    float: left;
+}
+.panelGridIzquierda tr, .panelGridIzquierda td{
+    border: none;
+}
+.panelGridDerecha{
+    text-align: center;
+    width: 50%; 
+    float: right;
+}
+.panelGridDerecha tr, .panelGridDerecha td{
+    border: none;
+}
+.columnaCentrada {    
+    width: 200px;
+}
+.panelGridSinBordes tr, .panelGridSinBordes td{
+    border: none;
+}
+.panelGridPersonalizado{
+    text-align: center;
+    width: 100%;
+}
+.panelGridPersonalizado tr, .panelGridPersonalizado td{
+    border: none;                
+}
+.panelGridCentrado{
+    width: 60%; margin-left: 20%; margin-right: 20%; text-align: center
+}
+.panelGridCentrado tr, .panelGridCentrado td{
+    border: none;                
+}
+.anchoColumna50{
+    width: 50% !important;
+}
+.anchoColumna25{
+    width: 25% !important;
+}
+.anchoColumna33{
+    width: 33% !important;
+}
+.panelAlienadoDerecha{
+    text-align: right;
+    border: none;
+    padding-top: 1%;
+}
+.panelAlienadoCentro{
+    text-align: center;
+    border: none;
+    padding-top: 1%;
+    padding-bottom: 1%;
+}
+
+.ui-selectonemenu-label{
+     width: 100% !important;
+}
+
+.ui-inputfield.ui-state-disabled {
+    background-color: #FF0000;
+}
+
+.ui-inputtextarea.ui-state-disabled {
+    background-color: #9FF;
+}
+
+.label_ns:before {
+    content: '>';
+    font-weight: bolder;
+    font-family: monospace;
+    /*margin-right: 10px;
+    margin-left: -10px;*/
+}
+
+.label_ns {
+    text-align: left !important;
+    color: #000;
+    font-weight: 400;
+    font-size: 15px;
+    padding: 10px !important;
+    padding-left: 0px !important;
+}
+
+.label {
+    text-align: left !important;
+    color: #000;
+    font-weight: 400;
+    font-size: 15px;
+    padding: 10px !important;
+    padding-left: 0px !important;
+}
+
+.solid-border-top {
+    border-top: 1px solid #09b2aa;
+}
+
+.solid-border-bottom {
+    border-bottom: 1px solid #09b2aa;
+}
+
+.solid-border  {
+    border: 1px solid #09b2aa; 
+}
+
+.button {
+    background: #13b3ad !important;
+    text-shadow: none;
+    border: none;
+    color: #fff;
+    border-radius: 0px;
+    padding: 5px 10px !important; 
+    font-size: 15px !important;
+}
+
+.button-continue {
+    background: #13b3ad !important;
+    text-shadow: none;
+    border: none;
+    color: #fff;
+    border-radius: 0px;
+    padding: 5px 10px !important; 
+    font-size: 15px !important;
+}
+
+.button-continue:after {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 20px 0 20px 11px;
+    border-color: transparent transparent transparent #13b3ad;
+    content: '';
+    position: absolute;
+    right: -10px;
+    top: 0;
+}
+
+.dialogAlert {
+    text-align: justify;
+    font-size: small;
+}
+
+.dialogAlert:after {
+   right: 0px;   
+}
+
+.dialogAlertBottons{
+    background: #13b3ad !important;
+    text-shadow: none;
+    border: none;
+    color: #fff;
+    border-radius: 0px;
+    padding: 5px 10px !important; 
+    font-size: 15px !important;
+}
+
+.mensaje-advertencia-hu51{
+    display:none;
+    border:1px solid;
+    margin:10px 0px;
+    padding:10px 10px 10px 10px;
+}
+.mensajes-advertencia-icono-hu51, .mensaje-advertencia-icono-hu51{
+    background:url("/srcw/javax.faces.resource/messages/messages.png.xhtml?ln=primefaces&v=4.0") no-repeat;
+    display:block;
+    float:left;
+    margin:0;
+    padding:0;
+    position:relative;
+}
+
+.mensajes-advertencia-icono-hu51{
+    height:24px;
+    width:24px;
+    margin-top:-4px;
+}
+
+.mensaje-advertencia-contenido-hu51{
+    margin-left:10px;
+    font-weight:bold;
+    font-size: 12px;
+}
+
+.mensajes-advertencia-hu51, .mensaje-advertencia-hu51{
+    color:#c09853;
+    background-color:#fcf8e3;
+    border-color:#fbeed5;
+}
+.mensajes-advertencia-icono-hu51{
+    background-position:0px -448px;
+}
+
+

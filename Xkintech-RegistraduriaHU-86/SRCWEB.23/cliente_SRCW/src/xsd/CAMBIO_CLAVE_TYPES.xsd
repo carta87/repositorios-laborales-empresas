@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:ns="http://morpho.com/col/rnec/rcx/type/" 
+	targetNamespace="http://morpho.com/col/rnec/rcx/type/"
+	version="0.2">
+	<!-- Import basics (or common) -->
+	<xs:include schemaLocation="BaseElements.xsd"/>
+	
+	<!-- Elements -->
+	<xs:element name="cambioClaveRequest" type="ns:cambioClaveRequest"/>
+	<xs:element name="cambioClaveResponse" type="ns:cambioClaveResponse"/>
+	
+	<!-- Complex types -->
+	<xs:complexType name="cambioClaveRequest">
+		<xs:sequence>
+			<!-- validar para clientes _internos_ -->
+			<xs:element name="nuevaClaveCliente">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:pattern value="([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{4}|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{2}==)"/>
+						<xs:maxLength value="64"/>
+						<xs:minLength value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="cliente" type="ns:cliente"/>
+		</xs:sequence>
+	</xs:complexType>
+	
+	<xs:complexType name="cambioClaveResponse">
+		<xs:sequence >
+			<xs:element name="NUT" type="ns:NUT"/>
+			<xs:element name="codigoRespuesta" type="ns:codigoRespuesta"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

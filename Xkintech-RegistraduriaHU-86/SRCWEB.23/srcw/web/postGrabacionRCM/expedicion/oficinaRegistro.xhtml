@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+    <h:panelGrid columns="4" width="100%" id="idOficinaDeRegistroParaReemplazo">        
+        <p:outputLabel value="#{i18n['exprcd.label.oficina.clase']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="1">
+            <p:inputText value="#{postGrabarExpedirRCMBean.obtenerTipoOficina()}"
+                         readonly="#{postGrabarExpedirRCMBean.renderCamposOficina}"
+                         disabled="#{postGrabarExpedirRCMBean.renderCamposOficina}"
+                         styleClass="ani-normalgrisdiez"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18n['exprcd.label.oficina.codigo']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <p:inputText value="#{postGrabarExpedirRCMBean.obtenerCodigoOficina()}"
+                         readonly="#{postGrabarExpedirRCMBean.renderCamposOficina}" size="10"
+                         disabled="#{postGrabarExpedirRCMBean.renderCamposOficina}"
+                         styleClass="ani-normalgrisdiez"/>
+            <p:inputText value="#{postGrabarExpedirRCMBean.obtenerDescripcionOficina()}"
+                         readonly="#{postGrabarExpedirRCMBean.renderCamposOficina}" size="60"
+                         disabled="#{postGrabarExpedirRCMBean.renderCamposOficina}"
+                         styleClass="ani-normalgrisdiez"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18n['exprcn.label.oficina.pais']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="1">
+            <p:inputText value="#{postGrabarExpedirRCMBean.rcmNuevo.codOficinaRCM.pais.descripcion}"
+                         readonly="#{postGrabarExpedirRCMBean.renderCamposOficina}"
+                         disabled="#{postGrabarExpedirRCMBean.renderCamposOficina}"
+                         styleClass="ani-normalgrisdiez"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18n['exprcn.label.oficina.dpto']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="1">
+            <p:inputText value="#{postGrabarExpedirRCMBean.rcmNuevo.codOficinaRCM.depto.descripcion}"
+                         readonly="#{postGrabarExpedirRCMBean.renderCamposOficina}"
+                         disabled="#{postGrabarExpedirRCMBean.renderCamposOficina}"
+                         styleClass="ani-normalgrisdiez"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18n['exprcn.label.oficina.mpio']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="1">
+            <p:inputText value="#{especificarOficinaBean.getMunicipioOficinaSeleccionada(postGrabarExpedirRCMBean.rcmNuevo.codOficinaRCM).descripcion}"
+                         readonly="#{postGrabarExpedirRCMBean.renderCamposOficina}"
+                         disabled="#{postGrabarExpedirRCMBean.renderCamposOficina}"
+                         styleClass="ani-normalgrisdiez">
+            </p:inputText>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18n['reemplazo.serial.rcm.personaAutoria']}:*" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <p:inputText 
+                styleClass="ani-normalgrisdiez"
+                maxlength="60"
+                size="60"
+                required="true"
+                id="funcionarioQueAutoriza"
+                label="#{i18n['expedir.rcm.pestaña.oficinaDeRegistro']}: #{i18n['reemplazo.serial.rcm.personaAutoria']}"
+                value="#{postGrabarExpedirRCMBean.rcmNuevo.funcionarioQueAutoriza}">
+                <!--<p:ajax process="@this" event="change"
+                        listener="#{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener(postGrabarExpedirRCMBean.rcmAntiguo.funcionarioQueAutoriza,postGrabarExpedirRCMBean.rcmNuevo.funcionarioQueAutoriza,observacionesBean.CAMPO_RCM_FUNCIONARIO_QUE_AUTORIZA)}"/>-->
+            </p:inputText>
+            <p:commandButton process="@this" 
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FUNCIONARIO_QUE_AUTORIZA)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FUNCIONARIO_QUE_AUTORIZA)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_FUNCIONARIO_QUE_AUTORIZA)}"
+                                 update="@widgetVar(dlgObservaciones)"/>
+            <p:message for="funcionarioQueAutoriza" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+    </h:panelGrid>
+
+</html>
+

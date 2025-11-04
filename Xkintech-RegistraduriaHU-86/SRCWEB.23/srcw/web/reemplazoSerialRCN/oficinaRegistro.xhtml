@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Contiene la información de la oficina que autoriza con los estilos de expedir RCN.
+    Autor: David Santana - Nitolo - 2023/10/30
+    -->
+    <p:messages id="mensajesOficina"
+                autoUpdate="true"
+                showDetail="false"
+                closable="true"/>
+    <script type="text/javascript">componentUtils.setMensaje("mensajesOficina");componentUtils.inicioTab('inputFuncionarioAutoriza');</script>
+    <p:panelGrid style="width:100%;">
+        <f:facet name="header">
+            <p:row >
+                <p:column colspan="2">#{i18n['label.detalles.funcionario']}</p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <p:column style="width:21%;">
+                <p:outputLabel id="labelNombreFuncionarioAutoriza" 
+                               for="nombreFuncionarioAutoriza"
+                               value="#{i18n['label.autoriza.funcionario']}: "/> 
+            </p:column>
+            <p:column>
+                <p:inputText 
+                    autocomplete="off"
+                    required="true"
+                    requiredMessage="#{i18n['exprcn.val.error.autoriza.funcionario']}"
+                    label="#{i18n['label.autoriza.funcionario']}" id="nombreFuncionarioAutoriza"  
+                    value="#{ManageBeanReemplazoRCN.rcn.nombreFuncionarioAutoriza}"
+                    maxlength="60" onkeyup="#{ManageBeanReemplazoRCN.expresionRegularSinNumeros}"
+                    onmousemove="#{ManageBeanReemplazoRCN.expresionRegularSinNumeros}"
+                    onkeypress="borrarRequirido('mainForm:labelNombreFuncionarioAutoriza');
+                        if(event.keyCode === 13) {event.preventDefault();};"
+                    >
+                    <p:ajax event="change" update="@this labelNombreFuncionarioAutoriza nombreFuncionarioAutoriza"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+        <p:row>
+            <p:column>
+                <h:outputText value="#{i18n['label.fechainscripcion']} "></h:outputText>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{ManageBeanReemplazoRCN.fechaInscripcionRCN}" ></h:outputText>
+            </p:column>
+        </p:row>
+    </p:panelGrid>    
+    
+    <p:panelGrid style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">#{i18n['label.detalles.oficina.autorizada']}</p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <p:column style="width: 5%">
+                <h:outputText value="#{i18n['exprcn.label.oficina.codigo']}:  "></h:outputText>
+            </p:column>
+             <p:column style="width: 25%">
+                <h:outputText value='#{ManageBeanReemplazoRCN.datosOficina.oficinaAutoriza.codOficina}'></h:outputText>
+            </p:column >
+            <p:column style="width: 5%">
+                <h:outputText value="#{i18n['nombre']}: "></h:outputText>
+            </p:column>
+            <p:column style="width: 25%">
+                <h:outputText value='#{ManageBeanReemplazoRCN.datosOficina.oficinaAutoriza.descripcion}'></h:outputText>
+            </p:column>
+            <p:column style="width: 37%" colspan="2">
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+    
+    <p:panelGrid style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">#{i18n['label.detalles.oficina']}</p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+            <p:column style="width: 5%">
+                <h:outputText value="#{i18n['exprcn.label.oficina.clase']}: "/>
+            </p:column>
+            <p:column style="width: 25%;">
+                <h:outputText value='${sessionScope.oficina.getTipoOficina().getDescripcion().trim()}'/>
+            </p:column>
+            <p:column style="width: 5%;">
+                <h:outputText value="#{i18n['exprcn.label.oficina.codigo']}: "/>
+            </p:column>
+            <p:column style="width: 25%;">
+                <h:outputText value='${sessionScope.oficina.getCodOficina()}'/>
+            </p:column>
+            <p:column style="width: 5%;">
+                <h:outputText value="#{i18n['nombre']}: "/>
+            </p:column>
+            <p:column style="width: 25%;">
+                <h:outputText value='${sessionScope.oficina.getDescripcion().trim()}'/>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <h:outputText value="#{i18n['exprcn.label.oficina.pais']}: "/>
+            </p:column>
+            <p:column>
+                <h:outputText value='${sessionScope.oficina.getPais().getDescripcion().trim()}'/>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{i18n['exprcn.label.oficina.dpto']}: "/>
+            </p:column>
+            <p:column>
+                <h:outputText value='${sessionScope.oficina.getDepto().getDescripcion().trim()}'/>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{i18n['exprcn.label.oficina.mpio']}: "/>
+            </p:column>
+            <p:column>
+                <h:outputText value='${sessionScope.mpioOficina.getDescripcion().trim()}'/>
+            </p:column>
+        </p:row>
+
+    </p:panelGrid>
+</html>

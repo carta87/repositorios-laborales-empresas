@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <br></br>
+    <p:outputPanel rendered="#{postGrabacionRCDBean.renderedOpcionPostGrabacion}">
+        <p:separator style="color: green; background-color: green;" />
+        <br></br>        
+        <h:outputText value="Seleccione la opción de post grabación a realizar"/>        
+        <p:separator style="color: green; background-color: green;" />
+        <br></br>
+        <p:selectOneRadio id="sorOpcionPostGrabacion"
+                          value="#{postGrabacionRCDBean.opcionPostGrabacion}"                                  
+                          required="true"
+                          requiredMessage="Campo Requerido"
+                          disabled="#{postGrabacionRCDBean.disabledOpcionPostGrabacion}">                   
+            <f:selectItem itemLabel="Registro Con Serial" itemValue="#{1}"/>
+            <f:selectItem itemLabel="Registro de Tomo y Folio" itemValue="#{2}"/>
+        </p:selectOneRadio>
+        <p:message id="sorOpcionPostGrabacionMsg" for="sorOpcionPostGrabacion"/>
+        <p:separator  styleClass="separador"/>
+        <br></br>
+        <p:commandButton value="Cancelar" process="@this"
+                         update="@form"
+                         actionListener="#{postGrabacionRCDBean.listenerBtCancelar()}"/>
+        <p:commandButton value="Continuar"
+                         process="@this, sorOpcionPostGrabacion"
+                         resetValues="#{postGrabacionRCDBean.resetearValores}"
+                         update="@form"
+                         actionListener="#{postGrabacionRCDBean.listenerSorOpcionPostGrabacionSerial()}"/>
+    </p:outputPanel>
+    <br></br>
+</html>
+

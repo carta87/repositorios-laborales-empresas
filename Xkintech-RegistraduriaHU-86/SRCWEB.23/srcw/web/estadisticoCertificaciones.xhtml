@@ -1,0 +1,518 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+     <h:head>
+         
+         <style type="text/css">
+             .archivoEncontrado td{
+                border:none !important;
+             }
+            
+            .div-center {
+               width: 50%; margin: 0 auto;
+             }
+              .panelGridCSS tr, .panelGridCSS td{
+                  border: none;
+              }
+         </style>
+    </h:head>
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                    <p:outputPanel autoUpdate="true">
+                        <h1>
+                            <h:outputText  value="#{i18n['certificacionese.estadistico.titulo']}"/>
+                          </h1>
+                    </p:outputPanel>
+ 
+                    <h:form id="form">
+                        <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                        <input type="hidden" name="item" id="item" value="${param.item}"/>
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator rendered="#{estadisticoCertificacionesController.mostrarFechas}" styleClass="separador"/><br/>
+                            <!-- MENSAJES QUE SE PUEDEN PRESENTAR. -->
+                                <p:messages 
+                                            id="mensajesCalendario" severity="info,error"/> 
+                            <p:outputPanel autoUpdate="true" id="oficina-usuario" 
+                                            rendered="#{!estadisticoCertificacionesController.administradorCentral and 
+                                                        estadisticoCertificacionesController.mostrarFechas }">
+                                    <table border="0">
+                                        <tr>
+                                            <th><p:outputLabel value="#{i18n['certificacionese.estadistico.enunciado']}"></p:outputLabel></th>
+                                            <th>#{estadisticoCertificacionesController.oficina.descripcion}</th>
+                                        </tr>
+                                    </table>
+                                  
+                            </p:outputPanel>
+                            <p:outputLabel  rendered="#{estadisticoCertificacionesController.mostrarFechas and 
+                                                        !estadisticoCertificacionesController.faseReporte}"
+                                            style="margin-left: 12px;"
+                                            value="#{i18n['certificacionese.estadistico.criterios']}"/>
+                        </p:outputPanel>
+
+                        <!--PANEL CON LOS RESPECTIVOS CALENDARIOS PARA
+                            REALIZAR LA SELECCION DE ENTIDADES QUE SE ENCUENTREN
+                           DENTRO DEL PERIODO ESPECIFICADO. 
+                        -->
+                        <p:outputPanel  id="filtro-periodo"
+                                       style="margin:10px;"
+                                       > 
+                                <p:separator rendered="#{estadisticoCertificacionesController.mostrarFechas}" 
+                                             style="margin-top: 20px; margin-bottom: 20px;"
+                                     styleClass="separador" ></p:separator>
+                                     
+                               <p:outputLabel value="#{i18n['certificacionese.periodo']}"></p:outputLabel>
+                               
+                               <p:panelGrid 
+                                   style="margin: 20px;"
+                                   columns="8" styleClass="panelGridCSS">
+                                    <p:outputLabel styleClass="ani-normal"
+                                               rendered="#{estadisticoCertificacionesController.mostrarFechas}"
+                                               value="#{i18n['reporte.mes']}"
+                                    ></p:outputLabel>
+                                    <!--MES INICIO-->
+                                    <p:selectOneMenu
+                                        rendered="#{estadisticoCertificacionesController.mostrarFechas}"
+                                        id="mes-inicial"
+                                        value="#{estadisticoCertificacionesController.mesInicial}"
+                                        disabled="#{!estadisticoCertificacionesController.faseFechas}"
+                                        style="min-width:100px;"
+                                        >
+                                        <f:selectItems value="#{estadisticoCertificacionesController.mesesInicio}" />  
+
+                                    </p:selectOneMenu>
+
+                                    <p:outputLabel styleClass="ani-normal"
+                                                   rendered="#{estadisticoCertificacionesController.mostrarFechas}"
+                                                   value="#{i18n['reporte.ano']}"
+                                    ></p:outputLabel>
+                                     <!--ANO INICIO-->
+                                    <p:selectOneMenu
+                                        rendered="#{estadisticoCertificacionesController.mostrarFechas}"
+                                        id="ano-inicial"
+                                        value="#{estadisticoCertificacionesController.anualInicial}"
+                                        valueChangeListener="#{estadisticoCertificacionesController.cambiarAnoInicial}"
+                                        disabled="#{!estadisticoCertificacionesController.faseFechas}"
+                                         style="min-width:100px;text-align: center;"
+                                        >
+                                         <p:ajax event="valueChange" update="mes-inicial"/>
+                                         <f:selectItems value="#{estadisticoCertificacionesController.anosInicio}" />  
+
+                                    </p:selectOneMenu>
+                               
+                               
+                               
+                                      <p:outputLabel styleClass="ani-normal" 
+                                                     rendered="#{estadisticoCertificacionesController.mostrarFechas}"
+                                                     value="#{i18n['reporte.filtro.A']} #{i18n['reporte.mes']}"
+                                      ></p:outputLabel>
+
+                                     <!--MES FINAL -->
+                                    <p:selectOneMenu
+                                        rendered="#{estadisticoCertificacionesController.mostrarFechas}"
+                                        id="mes-final"
+                                        value="#{estadisticoCertificacionesController.mesFinal}"
+                                        disabled="#{!estadisticoCertificacionesController.faseFechas}"
+                                        style="min-width:100px; "
+                                        >
+                                      
+                                        <f:selectItems value="#{estadisticoCertificacionesController.mesesFin}" />  
+
+                                    </p:selectOneMenu>
+
+                                    <p:outputLabel styleClass="ani-normal"  
+                                                   rendered="#{estadisticoCertificacionesController.mostrarFechas}"
+                                                   value="#{i18n['reporte.ano']}"
+                                                   
+                                    ></p:outputLabel>
+
+                                     <!--AÑO FINAL-->
+                                 
+                                    <p:selectOneMenu
+                                        rendered="#{estadisticoCertificacionesController.mostrarFechas}"
+                                        value="#{estadisticoCertificacionesController.anualFinal}"
+                                        valueChangeListener="#{estadisticoCertificacionesController.cambiarAnoFinal}"
+                                        disabled="#{!estadisticoCertificacionesController.faseFechas}"
+                                         style="min-width:100px; text-align: center;"
+                                    >
+                                        <p:ajax event="valueChange" update="mes-final"/>
+                                        <f:selectItems value="#{estadisticoCertificacionesController.anosFin}" />  
+
+                                    </p:selectOneMenu>
+                                </p:panelGrid>
+                                
+                                
+                                <!--|
+                                    |FILTROS POR UBICACIÓN PAÍS, DEPARTAMENTO, MUNICIPIO
+                                -->
+                                <p:outputPanel styleClass="panelGridCSS" id="panel-ubicacion"
+                                               rendered="#{estadisticoCertificacionesController.faseFechas and
+                                                           estadisticoCertificacionesController.administradorCentral}"
+                                               >
+                                      
+                                  
+                                    <p:panelGrid style="margin-left: 20px;" styleClass="panelGridCSS" columns="6">
+                                          <p:outputLabel rendered="#{estadisticoCertificacionesController.mostrarFechas}" value="#{i18n['reporterd.listadoRD.pais']}"></p:outputLabel>
+                                             <!-- Lista de Paises -->
+                                            <p:selectOneMenu 
+                                                   id="lista-paises"
+                                                   value="#{estadisticoCertificacionesController.paisSeleccionado}"
+                                                   rendered="#{estadisticoCertificacionesController.mostrarFechas and 
+                                                               estadisticoCertificacionesController.mostrarPais}"
+                                                   disabled="#{!estadisticoCertificacionesController.faseFechas}"
+                                                   valueChangeListener="#{estadisticoCertificacionesController.actualizarDepartamento}"
+                                                   style="min-width: 400px; width: auto;"
+                                                        >
+                                                <f:selectItems value="#{estadisticoCertificacionesController.paises}"/>
+                                                <p:ajax event="valueChange" update="panel-ubicacion lista-departamentos" ></p:ajax>
+                                           </p:selectOneMenu> 
+                                             
+                                            
+                                            <p:outputLabel rendered="#{estadisticoCertificacionesController.mostrarDepartamentos}" 
+                                                  value="#{i18n['reporterd.listadoRD.departamento']}"></p:outputLabel>
+                                            
+                                             <!-- Lista de depratamentos -->
+                                            <p:selectOneMenu id="lista-departamentos"
+                                                   value="#{estadisticoCertificacionesController.departamentoSeleccionado}"
+                                                   rendered="#{estadisticoCertificacionesController.mostrarDepartamentos}"
+                                                   disabled="#{!estadisticoCertificacionesController.faseFechas}"
+                                                   valueChangeListener="#{estadisticoCertificacionesController.actualizarMunicipios}"
+                                                   style="min-width: 250px;"
+                                                        >
+                                                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                                <f:selectItems value="#{estadisticoCertificacionesController.departamentos}" 
+                                                                var="iteratorDepartamento" itemLabel="#{iteratorDepartamento.descripcion}" 
+                                                                itemValue="#{iteratorDepartamento}" />
+                                                 <f:converter converterId="deptoJSFConverter"/>
+                                                <!-- <f:selectItems value="#{estadisticoCertificacionesController.departamentos}"/> -->
+                                                <p:ajax event="valueChange" update="panel-ubicacion lista-municipios"></p:ajax>
+                                           </p:selectOneMenu> 
+
+                                            <p:outputLabel rendered="#{estadisticoCertificacionesController.mostrarMunicipios}" 
+                                                  value="#{i18n['reporterd.listadoRD.municipio']}"></p:outputLabel>
+                                            <!-- Lista de municipios -->
+                                            <p:selectOneMenu 
+                                                id="lista-municipios"
+                                                value="#{estadisticoCertificacionesController.municipioSeleccionado}"
+                                                        rendered="#{estadisticoCertificacionesController.mostrarMunicipios}"
+                                                        disabled="#{!estadisticoCertificacionesController.faseFechas}"
+                                                        style="width: auto; min-width: 340px;"
+                                                        >
+                                                <f:selectItems value="#{estadisticoCertificacionesController.municipios}"/>
+                                           </p:selectOneMenu> 
+                                      </p:panelGrid>
+                                </p:outputPanel>
+                                
+                        </p:outputPanel>
+                        <!--|
+                            |Panel de la lista de oficinas. 
+                            -->
+                        <p:outputPanel id="panel-oficinas" 
+                                       rendered="#{estadisticoCertificacionesController.mostrarFechas 
+                                                   and estadisticoCertificacionesController.administradorCentral}"
+                                       >
+                            <p:outputLabel   rendered="#{estadisticoCertificacionesController.faseSeleccionarOficinas}" 
+                                             value="#{i18n['reporterd.listadocotejo.sentidadEfectuo']}"></p:outputLabel>
+                            <p:dataTable id="tabla-oficinas"
+                                         rendered="#{estadisticoCertificacionesController.faseSeleccionarOficinas}"
+                                         value="#{estadisticoCertificacionesController.oficinas}"
+                                         var="oficina"
+                                         paginator="true"
+                                         paginatorAlwaysVisible="false"
+                                         style="width:40%;  margin: 40px;"
+                                         emptyMessage="#{i18n['reporterd.info.noFiltro']}"
+                                         rowKey="#{oficina.codOficina}"
+                                         selection="#{estadisticoCertificacionesController.officinasSeleccionadas}"
+                                         filteredValue="#{estadisticoCertificacionesController.oficinasFiltradas}"
+                            >
+                                <!-- <p:column headerText="Seleccione"  selectionMode="multiple"/> -->
+                                <p:column filterBy="descripcion" filterMatchMode="contains" style="text-align: center;" headerText="#{i18n['reporterd.gui.oficina']}">
+                                    <h:outputText value="#{oficina.descripcion}"/>
+                                </p:column>
+                                <p:column selectionMode="multiple" headerText="#{i18n['reporte.seleccione']}" style="width:2%; text-align: center;" />  
+                            </p:dataTable>
+                            
+                        </p:outputPanel>
+                            <!--|
+                                | Panel del estadístico para el administrador central.
+                                |-->
+                            <p:outputPanel id="panel-estadistico-ac"
+                                           
+                                           rendered="#{estadisticoCertificacionesController.faseEstadistico and 
+                                                       estadisticoCertificacionesController.administradorCentral}">
+                                <p:outputLabel style="margin-left:15px;" value="Seleccione un registro para observar el estadistico"></p:outputLabel>
+                                <p:dataTable value="#{estadisticoCertificacionesController.estadisticos}" 
+                                             var="registro" 
+                                             style="width:80%; margin: 40px;"
+                                             paginator="true"
+                                             paginatorAlwaysVisible="false"
+                                             selectionMode="single"
+                                             selection="#{estadisticoCertificacionesController.estadisticoSeleccionado}"
+                                             rowKey="#{registro[3]}"
+                                             rows="#{estadisticoCertificacionesController.NUMERO_REGISTROS_PAGINADOR}"
+                                             >
+                                   <!--|
+                                       |Llamado asincrono que generar un evento cuando se selecciona
+                                       |un registro, que cuando se finaliza la accion preestablecida 
+                                       | muestra un dialogo.
+                                    -->
+                                    <p:ajax event="rowSelect"                                            
+                                            listener="#{estadisticoCertificacionesController.generarReporteOnRowSelect}"   
+                                            oncomplete="PF('dialogoEstadistico').show()"
+                                            update=":form:panel-estadistico-ac"
+                                            />  
+                                    
+                                    <!--|
+                                        | Llamado asincrono que generar un evento cuando se dselecciona
+                                        |un registro.
+                                    -->
+                                    <p:ajax event="rowUnselect" listener="#{estadisticoCotejoController.deseleccionar}" />  
+                                    
+                                    <f:facet name="header">  
+                                        <p:outputLabel value="Reporte estadistico de certificaciones expedidas"></p:outputLabel>
+                                    </f:facet> 
+                                    
+                                    <p:column headerText="#{i18n['certificaciones.pais']}" style="text-align: center;"> #{registro[0]}</p:column>
+                                    <p:column headerText="#{i18n['certificaciones.departamento']}" style="text-align: center;"> #{registro[1]}</p:column>
+                                    <p:column headerText="#{i18n['certificaciones.municipio']}" style="text-align: center;"> #{registro[2]}</p:column>
+                                    <p:column headerText="#{i18n['certificaciones.oficina']}" style="text-align: center;"> #{registro[3]}</p:column>                                
+                                </p:dataTable>
+                                 <!--|
+                                    | Estadistico detallado que se genera al seleccionar
+                                    | un registro.
+                                    |-->
+                                <p:dialog id="dialog"
+                                          modal="true"
+                                          header="Estadistico detallado" 
+                                          widgetVar="dialogoEstadistico" 
+                                          resizable="false"> 
+                                    <p:scrollPanel style="width: 1000px; height: 400px;" mode="native" >
+                                     <!-- Estadistico detallado -->
+                                     <table>
+                                            <tr>
+                                               <td> <b>#{i18n['reporterd.listadoRD.pais']}</b> </td> 
+                                               <td> #{estadisticoCertificacionesController.estadisticoSeleccionado[0]}</td>
+                                            </tr>
+                                            <tr>
+                                               <td> <b> #{i18n['reporterd.listadoRD.departamento']}</b></td> 
+                                                <td> #{estadisticoCertificacionesController.estadisticoSeleccionado[1]}</td>
+                                            </tr>
+                                            <tr>
+                                                <td> <b>#{i18n['reporterd.listadoRD.municipio']}</b> </td> 
+                                            <td> #{estadisticoCertificacionesController.estadisticoSeleccionado[2]}</td>
+                                            </tr>
+                                            <tr>
+                                               <td><b>  #{i18n['reporterd.gui.oficina']}:</b> </td> 
+                                               <td> #{estadisticoCertificacionesController.estadisticoSeleccionado[3]}</td>
+                                            </tr>
+                                     </table>
+                                     <p:dataTable
+                                           id="tabla-detalle"
+                                           value="#{estadisticoCertificacionesController.reporte}"
+                                           var="detalle"
+                                           paginator="true"
+                                           paginatorAlwaysVisible="false"
+                                           rows="#{estadisticoCertificacionesController.NUMERO_REGISTROS_PAGINADOR}"
+                                           
+                                           style="margin: 10px;"
+                                           >
+                                          
+                                         <p:column style="text-align: center;" headerText="#{i18n['reporterd.esadisticoc.anual']}" >
+                                                             #{detalle[0]}</p:column>
+                                           <p:column style="text-align: center;" headerText="#{i18n['reporterd.esadisticoc.mes']}" > 
+                                                    #{ estadisticoCertificacionesController.getNombreMes(detalle[1] -1)}</p:column>
+                                           <p:column style="text-align: center;" headerText="#{i18n['certificacionese.tiporegistro']}" >
+                                                    #{detalle[2]}</p:column>
+                                           <p:column style="text-align: center; min-width: 150px;" headerText="#{i18n['certificacionese.tiposolictante']}" >
+                                                    #{estadisticoCertificacionesController.getTipoSolicitante(detalle[3])}</p:column>
+                                           <p:column style="text-align: center;" headerText="#{i18n['certificacionese.tipocertificacion']}" >
+                                                    #{detalle[4]}</p:column>
+                                           <p:column style="text-align: center;" headerText="#{i18n['certificacionese.ncertificacioncosto']}" > 
+                                                    #{detalle[10]}</p:column>
+                                           <p:column style="text-align: center;" headerText="#{i18n['certificacionese.ncertificacionsincosto']}" > 
+                                                    #{detalle[11]}</p:column>
+                                           <p:column style="text-align: center;" headerText="#{i18n['certificacionese.ncopiassolicitads']}" > 
+                                                    #{detalle[12]}</p:column>
+                                     </p:dataTable>
+                                
+                                     <p:outputLabel style="margin: 20px;" value="#{i18n['certificacionese.enunciado.resumen']}"></p:outputLabel>
+                                       <!--|
+                                           |RESUMÉN 
+                                           |-->
+                                        <p:dataTable
+                                           id="tabla-resumen"
+                                           value="#{estadisticoCertificacionesController.resumen}"
+                                           var="resumen"
+                                           paginator="true"
+                                           paginatorAlwaysVisible="false"
+                                           rows="#{estadisticoCertificacionesController.NUMERO_REGISTROS_PAGINADOR}"
+                                           style="margin: 10px;"
+                                           >
+                                             <f:facet name="header">  
+                                                Certificaciones Expedidas 
+                                            </f:facet> 
+                                            <p:column headerText="#{i18n['reporterd.esadisticoc.anual']}" style="text-align: center;"> #{resumen.anual}  </p:column>
+                                            <p:column headerText="#{i18n['reporterd.esadisticoc.mes']}" style="text-align: center;"> #{resumen.mes}  </p:column>
+                                            
+                                            
+                                             <p:column >
+                                               <p:dataTable id="resumen"
+                                                            value="#{resumen.detalle}"
+                                                            var="registro"
+                                                            paginator="true"
+                                                            paginatorAlwaysVisible="false"
+                                                            rows="#{estadisticoCertificacionesController.NUMERO_REGISTROS_PAGINADOR}"
+                                                            >
+                                                      <p:columns style="text-align: center;" var="var" 
+                                                            value="#{resumen.detalle[0]}" 
+                                                            columnIndexVar="i"
+                                                      >
+                                                          <f:facet name="header">  
+                                                                #{estadisticoCertificacionesController.headerResumen[i]}
+                                                          </f:facet> 
+                                                          <p:outputLabel value="#{ registro[i]}"></p:outputLabel> 
+                                                           <f:facet name="footer">  
+                                                               #{resumen.totales[i]} 
+                                                          </f:facet>
+                                                      </p:columns> 
+                                                   
+                                               </p:dataTable>
+                                               
+                                             </p:column>
+                                      </p:dataTable>
+                                    </p:scrollPanel>
+                                </p:dialog>
+                                 
+                                
+                            </p:outputPanel>
+                            
+                         <!-- PANEL del estadistico para administradores no centrales -->
+                         <p:outputPanel 
+                                        rendered="#{!estadisticoCertificacionesController.administradorCentral and 
+                                                    estadisticoCertificacionesController.faseReporte}"
+                                        id="panel-estadistico-admin-oficina"
+                                        >
+                             <c:forEach var="tabla"
+                                        items="#{estadisticoCertificacionesController.reportes}"
+                                        varStatus="status"
+                                        >
+                                <p:dataTable
+                                    id="tabla-estadistico-admin-oficina-#{status.index}"
+                                    rendered="#{estadisticoCertificacionesController.faseReporte}"
+                                    value="#{tabla}"
+                                    var="tablamensual"
+                                    style="margin: 30px;"
+                                    paginator="true"
+                                    paginatorAlwaysVisible="false"
+                                    rows="#{estadisticoCertificacionesController.NUMERO_REGISTROS_PAGINADOR/2}"
+                                    >
+                                 
+                                    <p:columns style="text-align: center;" var="var"
+                                               value="#{tabla[0]}" columnIndexVar="i">
+                                        <f:facet name="header">  
+                                            #{estadisticoCertificacionesController.headersReporte[i]}
+                                        </f:facet>
+                                        #{tablamensual[i]}
+                                        
+                                    </p:columns>
+                                    <p:columnGroup type="footer">  
+                                        <p:row>  
+                                            <p:column colspan="5" footerText="#{i18n['certificaciones.totalesMes']}"  
+                                                            style="text-align:right"  />  
+
+                                            <p:column footerText="#{estadisticoCertificacionesController.totalesReportes.get(status.index)[0] }" />  
+                                            <p:column footerText="#{estadisticoCertificacionesController.totalesReportes.get(status.index)[1] }" />  
+                                            <p:column footerText="#{estadisticoCertificacionesController.totalesReportes.get(status.index)[2]}" />  
+
+                                        </p:row>  
+                                    </p:columnGroup> 
+                                   
+                                </p:dataTable>
+                                 
+                             </c:forEach>
+                             
+                             <p:outputLabel style="margin-left: 30px;" value="#{i18n['certificacionese.resumenperiodo']}"></p:outputLabel>
+                             <!--|
+                                 | RESUMEN PARA EL PERIODO
+                             -->
+                             <p:dataTable id="resumen-periodo"
+                                          rendered="#{!estadisticoCertificacionesController.administradorCentral and 
+                                                      estadisticoCertificacionesController.faseReporte}"
+                                          style="width: 70%;margin: 30px;"
+                                          value="#{estadisticoCertificacionesController.resumenReporte}"
+                                          var="resumen"
+                                          paginator="true"
+                                          paginatorAlwaysVisible="false"
+                                          rows="#{estadisticoCertificacionesController.NUMERO_REGISTROS_PAGINADOR}"
+                                 >
+                                 
+                                 <p:columns style="text-align: center;" var="var"
+                                            value="#{estadisticoCertificacionesController.resumenReporte[0] }" 
+                                            columnIndexVar="i">
+                                        <f:facet name="header">  
+                                           #{estadisticoCertificacionesController.headerResumen[i]}
+                                        </f:facet>
+                                        #{resumen[i]}
+                                 </p:columns>
+                                 <p:columnGroup type="footer">  
+                                        <p:row>  
+                                            <p:column colspan="1" footerText="#{i18n['certificaciones.total']}"  style="text-align:right"  />  
+                                            <p:column footerText="#{estadisticoCertificacionesController.totalResumenReporte[0]}" />  
+                                            <p:column footerText="#{estadisticoCertificacionesController.totalResumenReporte[1]}" />  
+                                            <p:column footerText="#{estadisticoCertificacionesController.totalResumenReporte[2]}" />  
+
+                                        </p:row>  
+                                  </p:columnGroup> 
+                             </p:dataTable>
+                         </p:outputPanel>
+                        <!--|
+                            |Botones 
+                        -->
+                        <p:outputPanel  autoUpdate="true" id="botones">
+                                    
+                            <p:separator rendered="#{estadisticoCertificacionesController.mostrarFechas}" styleClass="separador"  />
+                             <p:panelGrid columns="8" styleClass="panelGridCSS"
+                                         style="margin: 20px;"
+                                         > 
+                                    <p:selectOneRadio id="seleccionar-formato" 
+                                                      value="#{estadisticoCertificacionesController.formatoSeleccionado}"
+                                                      rendered="#{estadisticoCertificacionesController.faseEstadistico or estadisticoCertificacionesController.faseReporte }"                                          
+                                            >
+                                                  <f:selectItem  itemValue="#{i18n['reporte.item.pdf']}" itemLabel="#{i18n['reporte.informe.exportar.pdf']}" />
+                                                  <f:selectItem itemValue="#{i18n['reporte.item.excel']}" itemLabel="#{i18n['reporte.informe.exportar.excel']}"/>
+                                    </p:selectOneRadio>
+                                    <p:commandButton 
+                                         rendered="#{estadisticoCertificacionesController.faseReporte or estadisticoCertificacionesController.faseEstadistico}" 
+                                              id="btn-exportar"
+                                              value="#{i18n['reporte.boton.exportar']}"
+                                              accesskey="x"
+                                              action="#{estadisticoCertificacionesController.etapaExportar()}"
+                                             ajax="false" 
+                                     />
+                                     <p:commandButton id="boton-continuar"
+                                                     ajax="false"
+                                        value="#{i18n['boton.continuar']}" 
+                                        accesskey="O"
+                                        update="panel-botones-exportar panel-fecha panel-oficinas panel-detalle tabla-estadistico-admin-oficina filtro-periodo panel-estadistico-ac  tabla-detalle panel-estadistico-admin-oficina"
+                                        action="#{estadisticoCertificacionesController.ejecutar()}"
+                                        rendered="#{estadisticoCertificacionesController.mostrarFechas and !estadisticoCertificacionesController.faseEstadistico  and !estadisticoCertificacionesController.faseReporte}"
+                                     />
+                                             
+                                     <p:button id="cancelar" rendered="#{estadisticoCertificacionesController.mostrarFechas}" value="#{i18n['boton.cancelar']}" accesskey="c"   href="index.jsp"/>
+                            
+                             </p:panelGrid>  
+                        </p:outputPanel>   
+                    </h:form> 
+                    
+                    
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Pestaña de documento que acredita con estilos como expedir RCN.
+    Autor: Carlos Tafur - Nitolo - 2023/10/30.
+    -->
+    <p:panelGrid id="datosDocumentoAcredita" style="width:100%;">
+        <!-- Documento que acredita el matrimonio -->
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">
+                    <h:outputText value="#{i18nMatrimonio['documentoAcreditaMatrimonio']}"/>
+                </p:column>
+            </p:row>
+        </f:facet> 
+        <p:row>
+            <!-- Tipo Documento -->
+            <p:column>
+                <p:outputLabel id="labelTipoDocAntecedenteRcmNew" 
+                               value="#{i18n['tipoDocumento']}:"  
+                               for="tipoDocAntecedenteRcmNew"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="tipoDocAntecedenteRcmNew"                                
+                                 value="#{expedirRCMController.rcmNuevo.tipoDocAntecedente}"
+                                 style="width: 100%;"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['alert.error.tipo.documento']}"
+                                 widgetVar="tipoDocAntecedenteRcmNew"
+                                 valueChangeListener="#{expedirRCMController.docAntecedenteValueChange}"
+                                 disabled="#{expedirRCMController.contiuarGrabar}">
+                    <p:ajax event="valueChange" ignoreAutoUpdate="true" 
+                            update="@this newNotasTable @form:correccionNotas"/> 
+                    <f:converter converterId="tipoDocAntecedenteJSFConverter"/>   
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{expedirRCMController.antecedentesDocs}"
+                                   var="antecedenteDoc"
+                                   itemValue="#{antecedenteDoc.tipoDocumentoAntecedente}"
+                                   itemLabel="#{antecedenteDoc.tipoDocumentoAntecedente.descripcion}"/>
+                </p:selectOneMenu>
+            </p:column>
+            <!-- Numero Documento -->
+            <p:column>
+                <p:outputLabel id="labelNumeroDocAntecedente"
+                               value="#{i18n['label.numero.documento']}:" 
+                               for="numeroDocAntecedente"/>
+            </p:column>
+            <p:column>
+                <h:inputText  id="numeroDocAntecedente"
+                              value="#{expedirRCMController.rcmNuevo.numeDocAntecedente}"
+                              maxlength="20"
+                              required="true"
+                              requiredMessage="#{i18n['alert.error.numero.documento']}"                            
+                              readonly="#{expedirRCMController.contiuarGrabar}" >
+                <p:ajax event="valueChange"
+                        update="@this @form"/>
+                </h:inputText>               
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!-- Descripcion  documento antecedente-->
+            <p:column>
+                <p:outputLabel id="labelDescAntecedente" 
+                               value="#{i18n['label.descripcion.antecedente']}:" 
+                               for="descripcionAntecedente"/>
+            </p:column>
+            <p:column colspan="6">
+                <p:inputTextarea id="descripcionAntecedente"
+                                 autoResize="false" 
+                                 value="#{expedirRCMController.descripcionAntecedente}" 
+                                 style="width: 100%;resize: none; height: 65px" 
+                                 disabled="#{expedirRCMController.contiuarGrabar}" 
+                                 maxlength="160"
+                                 rows="10"
+                                 cols="50" 
+                                 tabindex="0" >
+                <p:ajax event="valueChange"
+                        update="@this @form"/>
+                </p:inputTextarea>                           
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+
+</html>

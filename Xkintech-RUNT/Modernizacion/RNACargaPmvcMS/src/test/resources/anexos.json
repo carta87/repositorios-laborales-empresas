@@ -1,0 +1,12 @@
+[
+  {
+    "anexosId": 11,
+    "anexosTamano" : 2,
+    "anexosOpcional": "S",
+    "anexosExtension" : "pdf",
+    "anexosPedirPorPropietario": "S",
+    "anexosCantidad" : 1,
+    "anexosNombre" : "fotocopia de la Cédula del apoderado",
+    "anexosMsjInformativo" : "este documento debe ser cargado en caso de concederse el tramite"
+  }
+]

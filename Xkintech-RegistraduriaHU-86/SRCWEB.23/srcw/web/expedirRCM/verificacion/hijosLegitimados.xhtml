@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!--
+    Formulario para la presentación de los datos de los hijos que se registren como
+    legítimos
+    
+    Modificado: Las fechas se presenten con un calendario que permita 
+                seleccionar un rango amplio de años.
+    Auto:       Leonardo Herrera Rojas
+    Fecha:      21/04/2015
+    
+    -->
+    
+    <p:fieldset legend="#{i18nMatrimonio['hijosLegitimados']}"
+                rendered="#{not expedirRCMController.afterValidation}"
+                id="hijosLegitimadosFieldSet">
+
+        <!--Clase Documento Contrayente-->
+        <p:panelGrid styleClass="primePanelGrid" columns="3">
+            <p:outputLabel value="#{i18nMatrimonio['expedir.rcm.seVanAIncluirHijos']}:*" 
+                           styleClass="ani-normal"/>
+            <h:selectOneMenu value="#{expedirRCMController.incluirHijosLegitimados}" 
+                             required="true" 
+                             requiredMessage="#{i18nMatrimonio['expedir.rcm.siono.hijosLegitimados.requerido']}"
+                             id="incluirHijosLegitimados"
+                             style="width: 110%"
+                             styleClass="ani-normalgrisdiez"
+                             onchange="getOffset(this);">
+                <!-- PF('dlgHijoLegitimado').show(); -->
+                <!--                <f:ajax onevent="jsHijoLegitimoSi();"/>-->
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItem itemValue="#{true}" itemLabel="#{i18n['label.si']}"/>
+                <f:selectItem itemValue="#{false}" itemLabel="#{i18n['label.no']}"/>                               
+            </h:selectOneMenu>
+
+            <p:message for="incluirHijosLegitimados" showDetail="false" showSummary="true"/> 
+        </p:panelGrid>
+        <p:outputPanel id="hijosLegitimadosAddedPanel" autoUpdate="true">
+            <p:dataTable value="#{expedirRCMController.rcmNuevo.hijosLegitimos}"
+                         var="hijoLegitimado"
+                         id="hijosLegitimadosAdded"
+                         rendered="#{not empty expedirRCMController.rcmNuevo.hijosLegitimos}">
+                <p:column headerText="#{i18nMatrimonio['expedir.rcm.numeroSerialRCNHijoLegitimado']}">
+                    <h:outputText value="#{hijoLegitimado.serial}"/>
+                </p:column>
+                <p:column headerText="#{i18nDefuncion['exprcd.label.fechainscripcion']}">
+                    <h:outputText value="#{hijoLegitimado.fechaInscripcion}">
+                        <f:convertDateTime pattern="dd/MM/yyyy"
+                                           locale="es"
+                                           timeZone="GTM-5"/>
+                    </h:outputText>
+                </p:column>
+            </p:dataTable>
+        </p:outputPanel>
+
+    </p:fieldset>
+
+
+
+    <h:outputScript target="head">
+        function jsHijoLegitimoSi(){
+        var myselect = document.getElementById("mainForm:incluirHijosLegitimados_input").value;
+        if(myselect == "true"){
+        PF('dlgHijoLegitimado').show();
+        <!--alert(myselect);-->
+        }            
+        }
+
+        function handleLoginRequest(xhr, status, args) {  
+        if(args.validationFailed || args.invalidSon) {  
+        PF('dlgHijoLegitimado').jq.effect("shake", { times:5 }, 100);  
+        <!--        PF('dlgHijoLegitimado').show();-->
+        } else {
+        PF('dlgOtroHijo').show();
+        PF('dlgHijoLegitimado').hide();
+        }  
+        } 
+
+
+        function getOffset( dropdown ) {
+        var selectValue = dropdown.options[dropdown.selectedIndex].value;
+        <!--var myselect = minutesTemp.toString();-->
+        if(selectValue == "true"){
+        PF('dlgHijoLegitimado').show();
+        <!--alert(myselect);-->
+        }       
+        }
+    </h:outputScript>
+
+    <p:dialog widgetVar="dlgOtroHijo" 
+              resizable="false"
+              modal="true"
+              id="dlgOtroHijo"
+              position="center"
+              closable="false"> 
+
+        <h:panelGrid columns="1" style="margin-bottom:10px">  
+            <h:outputText value="#{i18nMatrimonio['expedir.rcm.otroHijo']}"
+                          escape="false"/>            
+        </h:panelGrid>  
+        <f:facet name="footer">
+            <p:commandButton value="#{i18n['continuar']}"                             
+                             oncomplete="PF('dlgHijoLegitimado').show();"
+                             actionListener="#{expedirRCMController.addNewHijoLegitimo}"
+                             update="dlgHijoLegitimadoId"
+                             process="@this"
+                             onstart="PF('dlgOtroHijo').hide();"/>
+            <p:commandButton value="#{i18nMatrimonio['retornar']}" 
+                             oncomplete="PF('dlgOtroHijo').hide(); PF('dlgHijoLegitimado').hide();" >
+            </p:commandButton>
+        </f:facet>
+
+
+    </p:dialog>
+
+    <p:dialog header="#{i18nMatrimonio['expedir.rcm.informacionHijoLegitimado']}" 
+              widgetVar="dlgHijoLegitimado" 
+              resizable="false"
+              modal="true"
+              id="dlgHijoLegitimadoId"
+              position="center"
+              dynamic="true"
+              closable="false">
+
+        <p:messages id="dlgHijoLegitimadoMsg" globalOnly="true"/>
+
+        <h:panelGrid columns="3" style="margin-bottom:10px"
+                     id="dialogPanelHijo">  
+            <h:outputLabel for="numeroSerialRegistroCivilNacimiento" 
+                           value="#{i18nMatrimonio['expedir.rcm.numeroSerialRCNHijoLegitimado']}:*" />  
+            <p:inputText id="numeroSerialRegistroCivilNacimiento" 
+                         value="#{expedirRCMController.hijoLegitimadoSelected.serial}" 
+                         required="true"
+                         onkeypress="return isNumberKey(event);" 
+                         onblur="isNumberText(this);"  
+                         maxlength="10" 
+                         requiredMessage="#{i18nMatrimonio['expedir.rcm.serial.hijosLegitimados.requerido']}"/>  
+            <p:message for="numeroSerialRegistroCivilNacimiento" 
+                       showDetail="false" 
+                       showSummary="true"/>
+            <h:outputLabel for="fechaInscripcion" 
+                           value="#{i18nDefuncion['exprcd.label.fechainscripcion']}:*" />
+            <p:calendar label="#{i18nDefuncion['exprcd.label.fechainscripcion']}:" 
+                        required="true"
+                        requiredMessage="#{i18nMatrimonio['expedir.rcm.fechaInscripcion.hijosLegitimados.requerido']}" 
+                        id="fechaInscripcion"
+                        value="#{expedirRCMController.hijoLegitimadoSelected.fechaInscripcion}"
+                        pattern="dd/MM/yyyy"
+                        styleClass="ani-normalgrisdiez"
+                        yearRange="c-60:c+1"
+                        navigator="true"
+                        maxdate="#{expedirRCMController.today}"
+                        locale="es"
+                        onkeyup="this.value = formateafecha(this.value);">
+                <f:validator validatorId="maxTodayJSFValidator" />
+                <f:converter converterId="dateJSFConverter"/>
+            </p:calendar>
+            <p:message for="fechaInscripcion" 
+                       showDetail="false" 
+                       showSummary="true"/>
+        </h:panelGrid>
+        <h:panelGrid columns="1" width="100%" style="text-align: center;">
+            <h:column>
+                <p:commandButton value="#{i18nNacimiento['exprcn.boton.grabar']}" 
+                                 oncomplete="handleLoginRequest(xhr, status, args)"
+                                 update="dialogPanelHijo dlgHijoLegitimadoMsg hijosLegitimadosAddedPanel"
+                                 process="@this dialogPanelHijo"
+                                 actionListener="#{expedirRCMController.addHijoLegitimoOnStart}"
+                                 accesskey="G"/>
+                <p:commandButton value="#{i18nMatrimonio['expedir.rcm.a-cancelar']}" 
+                                 oncomplete="PF('dlgHijoLegitimado').hide();" 
+                                 accesskey="A"
+                                 action="#{expedirRCMController.validateSons}"
+                                 update="incluirHijosLegitimados"
+                                 process="@this"/>
+            </h:column>                        
+        </h:panelGrid>
+
+    </p:dialog>
+
+</html>
+

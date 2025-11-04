@@ -1,0 +1,503 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"> 
+
+    <!--
+    Diálogos usados en la funcionalidad de reemplazo RCD.
+    Creado por la HU 85.
+    Autor: Maria Camila Herrera - Nitolo - 2023/10/30
+    -->
+
+    <p:dialog  
+        header="#{i18n['confirmacion']}" 
+        resizable="false"
+        modal="true"
+        dynamic="true"
+        widgetVar="idMensajesInconsistencias"              
+        styleClass="confimarDialogo" >
+        <h:panelGrid columns="1" cellpadding="5">  
+            <h:outputText value="#{i18n['inconsistencias.registro.original.alert']}" 
+                          style="color: black; font-size: larger"
+                          escape="false"/> 
+            <h:outputText value="#{reemplazoRCDController.mensajesConfirmacion}" 
+                          style="color: red; font-size: medium"
+                          escape="false"/> 
+        </h:panelGrid> 
+        <f:facet name="footer">   
+            <div style="display: flex; justify-content: center;">
+                <p:commandButton   value="#{i18n['label.aceptar']}"                           
+                                   type="submit"
+                                   styleClass="confimarDialogoBotones"
+                                   onclick="PF('idMensajesInconsistencias').hide();"
+                                   style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                    <p:ajax event="click"  process="@this" update="@this"   />
+                </p:commandButton>
+            </div>
+        </f:facet>
+    </p:dialog>
+
+    <p:dialog  
+        header="#{i18n['confirmacion']}" 
+        id="idMensajesConfirmacion"
+        resizable="false"
+        modal="true"
+        dynamic="true"        
+        widgetVar="idMensajesConfirmacion"              
+        styleClass="confimarDialogo" >
+        <h:panelGrid columns="1" cellpadding="5">  
+            <h:outputText value="#{reemplazoRCDController.mensajesConfirmacion}" 
+                          style="font-size: medium"
+                          escape="false"/> 
+        </h:panelGrid> 
+        <f:facet name="footer">   
+            <div style="display: flex; justify-content: center;">
+                <p:commandButton   value="#{i18n['label.aceptar']}"                           
+                                   type="submit"
+                                   styleClass="confimarDialogoBotones"
+                                   onclick="PF('idMensajesConfirmacion').hide();"
+                                   update="@this formularioRCX:numDocIdentidadFallecidoRCDNuevo"
+                                   style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                    <p:ajax event="click"  process="@this" update="@this formularioRCX:numDocIdentidadFallecidoRCDNuevo"/>
+                </p:commandButton>
+            </div>
+        </f:facet>
+    </p:dialog>
+
+    <!--
+    Dialogo para identificar cuando dos cédulas son iguales entre el fallecido,
+    el denunciante y los testigos.
+    -->
+    <p:confirmDialog  id="idMensajeRCDNoEncontrado" 
+                      header="#{i18n['confirmacion']}"   
+                      showEffect="fade" hideEffect="fade" 
+                      widgetVar="idMensajeRCDNoEncontrado" 
+                      message="#{reemplazoRCDController.mensajesConfirmacion}"
+                      styleClass="confimarDialogo" 
+                      width="17%">
+        <div style="display: flex; justify-content: center;">
+            <p:commandButton  
+                value="#{i18n['label.aceptar']}" 
+                styleClass="confimarDialogoBotones" 
+                id="aceptarNoEncontrado"
+                style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px; width: 50%"
+                onclick="PF('idMensajeRCDNoEncontrado').hide(); habilitarFinalizar({enable: true});"> 
+            </p:commandButton>
+        </div>
+    </p:confirmDialog> 
+
+    <!-- Dialogo para alerta de TestigoUno -->
+    <p:confirmDialog  
+        header="Advertencia" 
+        showEffect="fade"
+        hideEffect="fade" 
+        id="idMensajeTestigos"
+        widgetVar="idMensajeTestigos"  
+        height="30" width="350"
+        styleClass="confimarDialogo" 
+        message="#{i18n['clasedoc.sin.testigo']}">
+        <p:commandButton  
+            value="#{i18n['label.aceptar']}"
+            id="dlg4AceptarButton"
+            type="submit"
+            process="@this"
+            actionListener="#{reemplazoRCDController.resetTestigoUno}"
+            styleClass="confimarDialogoBotones" 
+            oncomplete="PF('idMensajeTestigos').hide(); habilitarFinalizar({enable: true});" 
+            style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;"/>
+        <p:commandButton  
+            value="#{i18n['label.cancelar']}"
+            id="dlg4CancelarButton"
+            type="submit"
+            process="@this"
+            actionListener="#{reemplazoRCDController.cancelarTestigo}"
+            styleClass="confimarDialogoBotones" 
+            oncomplete="PF('idMensajeTestigos').hide(); habilitarFinalizar({enable: true});" 
+            style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;"/>
+    </p:confirmDialog>
+
+    <!--Dialogo cuando se pospone el libro de varios-->
+    <p:confirmDialog
+        id="modalDialogpos"
+        visible="#{reemplazoRCDController.posponerLibroVarios}" 
+        header="#{i18n['libvar.label.validacion']}" 
+        widgetVar="modalDialogok" 
+        message="#{i18n['libvar.label.pos']}"
+        styleClass="confimarDialogo" 
+        showEffect="fade" 
+        hideEffect="fade" 
+        height="auto"
+        width="350">  
+        <div style="display: flex; justify-content: center;">
+            <p:button id="aceptarpos"  
+                      value="#{i18n['gencer.label.aceptar']}" 
+                      styleClass="confimarDialogoBotones"
+                      style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                      accesskey="c">
+                <p:ajax 
+                    event="click" 
+                    listener="#{reemplazoRCDController.setPosponerLibroVarios(false)}" 
+                    oncomplete="window.location.href='index.jsp'"/>
+            </p:button>
+        </div>
+    </p:confirmDialog>
+
+    <!--Dialogo de finalización de creación de libro de varios-->
+    <p:confirmDialog id="libroVarios_procesoFinalizado"  
+                     visible="#{reemplazoRCDController.libroVariosDTO.procesoFinalizado}" 
+                     header="#{i18n['libvar.label.validacion']}"  
+                     widgetVar="creacionLB" 
+                     styleClass="confimarDialogo" 
+                     showEffect="fade" 
+                     hideEffect="fade" 
+                     height="auto" 
+                     width="254" 
+                     message="#{i18n['libvar.label.gardadook']}">  
+        <div style="display: flex; justify-content: center;">
+            <p:commandButton id="aceptar"
+                             value="#{i18n['label.aceptar']}" 
+                             onblur="this.focus()"
+                             styleClass="confimarDialogoBotones"
+                             style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                             ajax="true">
+                <p:ajax event="click" listener="#{reemplazoRCDController.libroVariosDTO.setProcesoFinalizado(false)}" 
+                        oncomplete="PF('creacionLB').hide(); habilitarFinalizar({enable: true});" process="@this"/>
+            </p:commandButton>
+        </div>
+    </p:confirmDialog> 
+
+    <!--Dialogo de cancelación-->
+    <h:panelGroup id="cancelarButton">
+        <p:confirmDialog  
+            header="Advertencia" 
+            showEffect="fade" 
+            hideEffect="fade" 
+            widgetVar="dlgCancelar"
+            height="50" 
+            width="350" 
+            message="#{reemplazoRCDController.cancelarMensaje}"
+            styleClass="confimarDialogo" >
+            <p:button href="index.jsp"
+                      id="cancelarSi"
+                      value="#{i18n['label.si']}"
+                      styleClass="confimarDialogoBotones"                                  
+                      style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;"/>
+            <p:commandButton 
+                id="cancelarNo"
+                value="#{i18n['label.no']}" 
+                type="button" styleClass="confimarDialogoBotones" 
+                onclick="PF('dlgCancelar').hide(); habilitarFinalizar({enable: true});" 
+                style="float:right;color:white;color:white;border: none;font-weight: normal;text-shadow: none;"/>
+        </p:confirmDialog>
+    </h:panelGroup>
+
+    <!--Confirmar firma digital-->
+    <p:confirmDialog widgetVar="dlgFirma" 
+                     header="Advertencia" 
+                     id="dlgFirmaId"
+                     styleClass="confimarDialogo" 
+                     showEffect="fade" 
+                     hideEffect="fade" 
+                     message="#{i18n['confirmar.mensaje.firma.digital']}">
+        <div style="display: flex; justify-content: center;">
+            <p:button value="#{i18n['label.si']}"
+                      id="dlgFirmaAceptarButton"
+                      styleClass="confimarDialogoBotones"
+                      style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                      href="firmaDigitalRcx.xhtml"/>
+            <p:commandButton value="#{i18n['label.no']}"
+                             id="dlgFirmaCancelarButton"
+                             styleClass="confimarDialogoBotones"
+                             style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                             onclick="PF('dlgAdvertenciaFirmaDigital').show(); PF('dlgFirma').hide();"/>
+        </div>
+    </p:confirmDialog>
+    <!--Cuando No se muestra la firma digital-->
+    <p:confirmDialog widgetVar="dlgAdvertenciaFirmaDigital" 
+                     header="Advertencia" 
+                     showEffect="fade" 
+                     hideEffect="fade" 
+                     message="#{i18n['confirmar.mensaje.conocer.implicados']}" 
+                     styleClass="confimarDialogo">
+        <div style="display: flex; justify-content: center;">
+            <p:commandButton value="#{i18n['label.aceptar']}"
+                             styleClass="confimarDialogoBotones"
+                             style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                             onclick="PF('dlgAdvertenciaFirmaDigital').hide(); habilitarFinalizar({enable: true});"
+                             onblur="this.focus()"/>
+        </div>
+    </p:confirmDialog>
+
+    <!-- Dialogo para alerta de TestigoUno  -->
+    <p:confirmDialog  
+        header="Advertencia" 
+        showEffect="fade"
+        hideEffect="fade" 
+        id="idMensajeTestigosUno"
+        widgetVar="idMensajeTestigosUno"  
+        height="30" width="350"
+        styleClass="confimarDialogo" 
+        message="#{i18n['clasedoc.sin.testigo']}">
+        <p:commandButton  
+            value="#{i18n['label.aceptar']}"
+            id="dlg4AceptarButtonTestigoUno"
+            type="submit"
+            process="@this"
+            actionListener="#{reemplazoRCDController.resetTestigoUno}"
+            styleClass="confimarDialogoBotones" 
+            oncomplete="PF('idMensajeTestigosUno').hide(); habilitarFinalizar({enable: true});" 
+            style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;"/>
+        <p:commandButton  
+            value="#{i18n['label.cancelar']}"
+            id="dlg4CancelarButtonTestigoUno"
+            type="submit"
+            process="@this"
+            actionListener="#{reemplazoRCDController.cancelarTestigo}"
+            styleClass="confimarDialogoBotones" 
+            oncomplete="PF('idMensajeTestigosUno').hide(); habilitarFinalizar({enable: true});" 
+            style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;"/>
+    </p:confirmDialog>
+
+    <!-- Dialogo para alerta de TestigoDos -->
+    <p:confirmDialog  
+        header="Advertencia" 
+        showEffect="fade"
+        hideEffect="fade" 
+        id="idMensajeTestigosDos"
+        widgetVar="idMensajeTestigosDos"  
+        height="30" width="350"
+        styleClass="confimarDialogo" 
+        message="#{i18n['clasedoc.sin.testigo']}">
+        <p:commandButton  
+            value="#{i18n['label.aceptar']}"
+            id="dlg4AceptarButtonTestigoDos"
+            type="submit"
+            process="@this"
+            action="#{reemplazoRCDController.resetTestigoDos}"
+            styleClass="confimarDialogoBotones" 
+            oncomplete="PF('idMensajeTestigosDos').hide(); habilitarFinalizar({enable: true});" 
+            style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;"/>
+        <p:commandButton  
+            value="#{i18n['label.cancelar']}"
+            id="dlg4CancelarButtonTestigoDos"
+            type="submit"
+            process="@this"
+            actionListener="#{reemplazoRCDController.cancelarTestigoDos}"
+            styleClass="confimarDialogoBotones" 
+            oncomplete="PF('idMensajeTestigosDos').hide(); habilitarFinalizar({enable: true});" 
+            style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;"/>
+    </p:confirmDialog>
+
+    <!-- Dialogo para alerta de Testigos -->
+    <p:confirmDialog  id="idMensajesConfirmacionTestigo" 
+                      header="#{i18n['confirmacion']}"   
+                      showEffect="fade" hideEffect="fade" 
+                      widgetVar="idMensajesConfirmacionTestigo" 
+                      message="#{reemplazoRCDController.mensajesConfirmacion}"
+                      width="30%"
+                      styleClass="confimarDialogo" >
+        <div style="display: flex; justify-content: center;">
+            <p:commandButton  
+                value="#{i18n['label.aceptar']}" 
+                styleClass="confimarDialogoBotones" 
+                id="aceptarInformacionTestigo" 
+                update="@this numeroDocTestigoUnoRCDNuevo numeroDocTestigoDosRCDNuevo" 
+                style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                onclick="PF('idMensajesConfirmacionTestigo').hide(); habilitarFinalizar({enable: true});"
+                onblur="this.focus()">                               
+            </p:commandButton>
+        </div>
+    </p:confirmDialog>
+
+    <!--Testigos No Encontrados en la BD!!!-->
+    <!--Testigo Uno -->
+    <p:confirmDialog  id="idMensajeRCDNoEncontradoTestigoUno" 
+                      header="#{i18n['confirmacion']}"   
+                      showEffect="fade" hideEffect="fade" 
+                      widgetVar="idMensajeRCDNoEncontradoTestigoUno" 
+                      message="#{reemplazoRCDController.mensajesConfirmacion}"
+                      styleClass="confimarDialogo" 
+                      width="25%">
+        <div style="display: flex; justify-content: center;">
+            <p:commandButton  
+                value="#{i18n['label.aceptar']}" 
+                styleClass="confimarDialogoBotones" 
+                id="aceptarNoEncontradoTestigoUno"
+                process="@this numeroDocTestigoUnoRCDNuevo" 
+                actionListener="#{reemplazoRCDController.resetNumTestigoUno()}"
+                update="@this numeroDocTestigoUnoRCDNuevo" 
+                style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px; width: 50%"
+                onclick="PF('idMensajeRCDNoEncontradoTestigoUno').hide(); habilitarFinalizar({enable: true});">                               
+            </p:commandButton>
+        </div>
+    </p:confirmDialog> 
+
+    <!--Testigo Dos -->
+    <p:confirmDialog  id="idMensajeRCDNoEncontradoTestigoDos" 
+                      header="#{i18n['confirmacion']}"   
+                      showEffect="fade" hideEffect="fade" 
+                      widgetVar="idMensajeRCDNoEncontradoTestigoDos" 
+                      message="#{reemplazoRCDController.mensajesConfirmacion}"
+                      styleClass="confimarDialogo" 
+                      width="25%">
+        <div style="display: flex; justify-content: center;">
+            <p:commandButton  
+                value="#{i18n['label.aceptar']}" 
+                styleClass="confimarDialogoBotones" 
+                id="aceptarNoEncontradoTestigoDos"
+                process="@this" 
+                actionListener="#{reemplazoRCDController.resetNumTestigoDos()}"
+                update="@this @form" 
+                style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px; width: 50%"
+                onclick="PF('idMensajeRCDNoEncontradoTestigoDos').hide(); habilitarFinalizar({enable: true});">                               
+            </p:commandButton>
+        </div>
+    </p:confirmDialog>
+    
+    <!--Serial No Encontrado -->
+    <p:dialog  
+        header="#{i18n['confirmacion']}" 
+        id="idMensajesNoExisteRegistro"
+        resizable="false"
+        modal="true"
+        dynamic="true"        
+        widgetVar="idMensajesNoExisteRegistro"              
+        styleClass="confimarDialogo" >
+        <h:panelGrid columns="1" cellpadding="5">  
+            <h:outputText value="#{reemplazoRCDController.mensajesConfirmacion}" 
+                          style="font-size: medium"
+                          escape="false"/> 
+        </h:panelGrid> 
+        <f:facet name="footer">   
+            <div style="display: flex; justify-content: center;">
+                <p:commandButton value="#{i18n['label.aceptar']}"
+                 styleClass="confimarDialogoBotones"
+                 onclick="modalNoExisteRegistro();"
+                 style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+    <p:ajax event="click" process="@this" update="@this" />
+</p:commandButton>
+            </div>
+        </f:facet>
+    </p:dialog> 
+    
+    <!--Testigo Dos -->
+    <p:confirmDialog  id="idMensajeSerialNoEncontrado" 
+                      header="#{i18n['confirmacion']}"   
+                      showEffect="fade" hideEffect="fade" 
+                      widgetVar="idMensajeSerialNoEncontrado" 
+                      message="#{reemplazoRCDController.mensajesConfirmacion}"
+                      styleClass="confimarDialogo" 
+                      width="25%">
+        <div style="display: flex; justify-content: center;">
+            <p:commandButton  
+                value="#{i18n['label.aceptar']}" 
+                styleClass="confimarDialogoBotones"
+                process="@this" 
+                actionListener="#{reemplazoRCDController.redirigirPagina()}"
+                update="@this @form" 
+                style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px; width: 50%"
+                onclick="PF('idMensajeRCDNoEncontrado').hide(); habilitarFinalizar({enable: true});">                               
+            </p:commandButton>
+        </div>
+    </p:confirmDialog>
+    
+    <!-- Dialogo para alerta de grabación de Registro -->
+    <p:dialog id="idAlertaGrabacion"
+              header="#{i18n['confirmacion']}" 
+              resizable="false"
+              modal="true"
+              dynamic="true"
+              widgetVar="idAlertaGrabacion"
+              styleClass="confimarDialogo"
+              width="40%">
+        <h:panelGrid columns="1" cellpadding="5">  
+            <h:outputText value="#{reemplazoRCDController.mensajesConfirmacion}" 
+                          escape="false"/> 
+        </h:panelGrid> 
+        <f:facet name="footer">
+            <div style="display: flex; justify-content: center;">
+                <p:commandButton   id="buttonSi"
+                                   value="#{i18n['label.si']}"   
+                                   type="submit"
+                                   actionListener="#{reemplazoRCDController.actualizar()}"
+                                   styleClass="confimarDialogoBotones"
+                                   onclick="PF('idAlertaGrabacion').hide();"
+                                   oncomplete="PF('wiz').next();"
+                                   style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                </p:commandButton>
+                <p:commandButton  id="buttonNo"
+                                  value="#{i18n['label.no']}"
+                                  type="submit"
+                                  onclick="PF('idAlertaGrabacion').hide();"
+                                  styleClass="confimarDialogoBotones"
+                                  style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                </p:commandButton>
+            </div>
+        </f:facet>
+    </p:dialog>
+    
+    <!-- INICIO HU-86-->
+    <!-- Dialogo para alerta de grabación de Registro Edición de Seriales-->
+    <p:dialog id="idAlertaGrabacionEdicion"
+              header="#{i18n['confirmacion']}" 
+              resizable="false"
+              modal="true"
+              dynamic="true"
+              widgetVar="idAlertaGrabacionEdicion"
+              styleClass="confimarDialogo"
+              width="40%">
+        <h:panelGrid columns="1" cellpadding="5">  
+            <h:outputText value="#{reemplazoRCDController.mensajesConfirmacion}" 
+                          escape="false"/> 
+        </h:panelGrid> 
+        <f:facet name="footer">
+            <div style="display: flex; justify-content: center;">
+                <p:commandButton   id="buttonSiEdicion"
+                                   value="#{i18n['label.si']}"   
+                                   type="submit"
+                                   actionListener="#{edicionBeanReemplazoRCD.actualizar()}"
+                                   styleClass="confimarDialogoBotones"
+                                   onclick="PF('idAlertaGrabacionEdicion').hide();"
+                                   oncomplete="PF('wiz').next();"
+                                   style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                </p:commandButton>
+                <p:commandButton  id="buttonNoEdicion"
+                                  value="#{i18n['label.no']}"
+                                  type="submit"
+                                  onclick="PF('idAlertaGrabacionEdicion').hide();"
+                                  styleClass="confimarDialogoBotones"
+                                  style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                </p:commandButton>
+            </div>
+        </f:facet>
+    </p:dialog>
+    <!-- FIN HU-86-->
+    
+    <p:dialog  
+        header="#{i18n['confirmacion']}" 
+        id="idNotasConfirmacion"
+        resizable="false"
+        modal="true"
+        dynamic="true"        
+        widgetVar="idNotasConfirmacion"              
+        styleClass="confimarDialogo" >
+        <h:panelGrid columns="1" cellpadding="5">  
+            <h:outputText value="#{reemplazoRCDController.mensajesConfirmacion}" 
+                          style="font-size: medium"
+                          escape="false"/> 
+        </h:panelGrid> 
+        <f:facet name="footer">   
+            <div style="display: flex; justify-content: center;">
+                <p:commandButton   value="#{i18n['label.aceptar']}"                           
+                                   type="submit"
+                                   styleClass="confimarDialogoBotones"
+                                   onclick="PF('idNotasConfirmacion').hide();"
+                                   style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                    <p:ajax event="click"  process="@this" update="@this"/>
+                </p:commandButton>
+            </div>
+        </f:facet>
+    </p:dialog>
+</html>

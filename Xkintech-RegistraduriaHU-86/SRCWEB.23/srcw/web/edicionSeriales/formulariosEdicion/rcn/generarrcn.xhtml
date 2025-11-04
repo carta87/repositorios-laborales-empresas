@@ -1,0 +1,527 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-86
+    Vista principal donde se presentan las pestañas del formulario, llamado de 
+    los mensajes y botones principales con estilos como expedir RCN.
+    Autor:  Kenne Arenas -2023/12/12
+    -->
+     
+    <h:head>
+         <script type="text/javascript" src="js/nacimiento/generarRcn.js"></script>
+    </h:head>
+    <ui:composition template="../../../mainTemplate.xhtml">
+        <ui:define name="content">
+            <h:form id="formularioRCN">
+                <f:event type="preRenderView" listener="#{edicionBeanExpedirRCN.recuperarDatos()}"/>
+                <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                <input type="hidden" name="item" id="item" value="${param.item}"/>
+                
+                <p:remoteCommand 
+                    id="updaterInput" 
+                    name="updaterInput"
+                    update="@this"
+                    process="@this"
+                    actionListener="#{edicionBeanExpedirRCN.eventoActualizar}"/>
+
+                <!--Modal de carga cuando sucede un ajax-->
+                <p:ajaxStatus 
+                    onstart="PF('statusDialog').show(); habilitarFinalizar({enable: false});" 
+                    onsuccess="ajaxStatusCtrl.onSuccess()" />
+                <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+                    <p:graphicImage value="/images/ajax-loader.gif" />
+                </p:dialog> 
+
+                <!--Dialogo cuando se pospone el libro de varios-->
+                <p:confirmDialog
+                    id="modalDialogpos"
+                    visible="#{ManageBeanRCN.posponerLibroVarios}" 
+                    header="#{i18n['libvar.label.validacion']}" 
+                    widgetVar="modalDialogok" 
+                    message="#{i18n['libvar.label.pos']}"
+                    styleClass="confimarDialogo" 
+                    showEffect="fade" 
+                    hideEffect="fade" 
+                    height="auto"
+                    width="350">  
+                    <div style="display: flex; justify-content: center;">
+                        <p:button id="aceptarpos"  
+                                  value="#{i18n['gencer.label.aceptar']}" 
+                                  styleClass="confimarDialogoBotones"
+                                  style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                                  accesskey="c">
+                            <p:ajax 
+                                event="click" 
+                                listener="#{ManageBeanRCN.setPosponerLibroVarios(false)}" 
+                                oncomplete="window.location.href='index.jsp'"/>
+                        </p:button>
+                    </div>
+                </p:confirmDialog>
+                <!-- Confirmar firma digital-->
+                <p:confirmDialog widgetVar="dlgFirma" 
+                                 header="Advertencia" 
+                                 id="dlgFirmaId"
+                                 styleClass="confimarDialogo" 
+                                 showEffect="fade" 
+                                 hideEffect="fade" 
+                                 message="#{i18n['confirmar.mensaje.firma.digital']}">
+                    <div style="display: flex; justify-content: center;">
+                        <p:button value="#{i18n['adminUsuarios.boton.si']}" 
+                                  id="dlgFirmaAceptarButton"
+                                  styleClass="confimarDialogoBotones"
+                                  style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                                  href="firmaDigitalRcx.xhtml"/>
+                        <p:commandButton value="#{i18n['adminUsuarios.boton.no']}" 
+                                         id="dlgFirmaCancelarButton"
+                                         styleClass="confimarDialogoBotones"
+                                         style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                                         onclick="PF('dlgAdvertenciaFirmaDigital').show(); PF('dlgFirma').hide();"/>
+                    </div>
+                </p:confirmDialog>
+                <!--Cuando No se muestra la firma digital-->
+                <p:confirmDialog widgetVar="dlgAdvertenciaFirmaDigital" 
+                                 header="Advertencia" 
+                                 showEffect="fade" 
+                                 hideEffect="fade" 
+                                 message="#{i18n['confirmar.mensaje.conocer.implicados']}" 
+                                 styleClass="confimarDialogo">
+                    <div style="display: flex; justify-content: center;">
+                        <p:commandButton value="#{i18n['aceptar']}"
+                                         styleClass="confimarDialogoBotones"
+                                         style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                                         onclick="PF('dlgAdvertenciaFirmaDigital').hide(); habilitarFinalizar({enable: true});"
+                                         onblur="this.focus()"/>
+                    </div>
+                </p:confirmDialog>
+                <!--Dialogo de finalización de creación de libro de varios-->
+                <p:confirmDialog id="libroVarios_procesoFinalizado"  
+                                 visible="#{ManageBeanRCN.libroVariosDTO.procesoFinalizado}" 
+                                 header="#{i18n['libvar.label.validacion']}"  
+                                 widgetVar="creacionLB" 
+                                 styleClass="confimarDialogo" 
+                                 showEffect="fade" 
+                                 hideEffect="fade" 
+                                 height="auto" 
+                                 width="254" 
+                                 message="#{i18n['libvar.label.gardadook']}">  
+                    <div style="display: flex; justify-content: center;">
+                        <p:commandButton id="aceptar"
+                                         value="#{i18n['gencer.label.aceptar']}" 
+                                         onblur="this.focus()"
+                                         styleClass="confimarDialogoBotones"
+                                         style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                                         ajax="true">
+                            <p:ajax event="click" listener="#{ManageBeanRCN.libroVariosDTO.setProcesoFinalizado(false)}" 
+                                    oncomplete="PF('creacionLB').hide(); habilitarFinalizar({enable: true});" process="@this"/>
+                        </p:commandButton>
+                    </div>
+                </p:confirmDialog> 
+
+                <!--Dialogo Para cuando Se encontrá un RCN -->
+                <p:confirmDialog  id="idMensageExisteRcn" header="Advertencia" showEffect="fade" hideEffect="fade" 
+                                  widgetVar="dlgEncontroRCN" width="40%" message="#{ManageBeanRCN.mensageExisteRcn}"
+                                  styleClass="confimarDialogo" >
+                    <div style="display: flex; justify-content: center;">
+                        <p:commandButton  
+                            value="#{i18n['aceptar']}"
+                            type="submit"
+                            process="@this"
+                            id="aceptarButtonValidateRCN"
+                            styleClass="confimarDialogoBotones" 
+                            onclick="formularioController.dialogos.existeRcn.aceptar.onclick(event)" 
+                            style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                            <p:ajax event="click" listener="#{ManageBeanRCN.existeRcn()}"
+                                    update="formularioRCN:panelNacimiento formularioRCN:datosInscrito" 
+                                    oncomplete="borrarGrupoRequerido({grupoLabel: 'inscrito'});"/>
+                        </p:commandButton>
+                        <p:commandButton  
+                            value="#{i18n['admingrupos.mensaje.cancelar']}"
+                            id="cancelarButtonValidateRCN"
+                            type="submit"
+                            process="@this"
+                            styleClass="confimarDialogoBotones" 
+                            onclick="formularioController.dialogos.existeRcn.aceptar.onclick(event, formularioController.nacimiento.inscrito.documento.id)" 
+                            style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                            >
+                            <p:ajax event="click" listener="#{ManageBeanRCN.datosInscritoNull()}"
+                                    update="formularioRCN:panelNacimiento formularioRCN:datosInscrito"
+                                    oncomplete="borrarGrupoRequerido({grupoLabel: 'inscrito'});"/>
+                        </p:commandButton>
+                    </div>
+
+                </p:confirmDialog>
+                <!--VALIDAR APELLIDOS-->
+                <p:confirmDialog  
+                        header="Advertencia" 
+                        showEffect="fade" 
+                        hideEffect="fade" 
+                        widgetVar="dlgApellidos"  
+                        height="50" 
+                        width="250" 
+                        message="#{i18n['error.inscrito.apellidopadres']}" 
+                        styleClass="confimarDialogo">
+                    
+                    <p:commandButton  
+                        value="#{i18n['aceptar']}"
+                        type="button"
+                        process="@this"
+                        styleClass="confimarDialogoBotones"
+                        oncomplete=""
+                        onblur="this.focus()"
+                        onclick="PF('dlgApellidos').hide(); habilitarFinalizar({enable: true}); PF('dlgApellidos').cfg.onHide = _ => componentUtils.inicioTab('denunc_tipoDenunciante_focus');" 
+                        style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 26%;right: 0px;"/>
+                </p:confirmDialog>
+
+                <!--Dialogo de cancelación-->
+                <h:panelGroup id="cancelarButton">
+                    <p:confirmDialog  
+                        header="Advertencia" 
+                        showEffect="fade" 
+                        hideEffect="fade" 
+                        widgetVar="dlgCancelar"
+                        height="50" 
+                        width="350" 
+                        message="#{ManageBeanRCN.cancelarMensaje}" 
+                        styleClass="confimarDialogo" >
+                        <p:button href="index.jsp"
+                                  id="cancelarSi"
+                                  value="#{i18n['adminUsuarios.boton.si']}"
+                                  styleClass="confimarDialogoBotones"
+                                  onclick="#{ManageBeanRCN.init()}"
+                                  style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;"/>
+                        <p:commandButton 
+                            id="cancelarNo"
+                            value="#{i18n['adminUsuarios.boton.si']}" 
+                            type="button" styleClass="confimarDialogoBotones" 
+                            onclick="PF('dlgCancelar').hide(); habilitarFinalizar({enable: true});" 
+                            style="float:right;color:white;color:white;border: none;font-weight: normal;text-shadow: none;"/>
+                    </p:confirmDialog>
+                </h:panelGroup>
+                
+                <!--Dialogo de particula-->
+                <h:panelGroup id="dlgConfirmarParticula">
+                    <p:confirmDialog  
+                        header="Advertencia" 
+                        showEffect="fade" 
+                        hideEffect="fade" 
+                        id="dlgParticula"
+                        widgetVar="dlgParticula"
+                        height="50" 
+                        width="450" 
+                        message="#{ManageBeanRCN.particulaMensaje}" 
+                        styleClass="confimarDialogo" >
+                        <div style="display: flex; justify-content: center;">
+                            <p:commandButton 
+                                    value="#{i18n['aceptar']}" 
+                                    type="button" 
+                                    styleClass="confimarDialogoBotones" 
+                                    onclick="formularioController.dialogos.dlgParticula.aceptar.onclick(event)" 
+                                    onblur="this.focus()"
+                                    style="float:right;color:white;color:white;border: none;font-weight: normal;text-shadow: none;"/>
+                        </div>
+                    </p:confirmDialog>
+                </h:panelGroup>
+
+                <!--Modales de confirmacion del borrador-->
+                <h:panelGroup id="dlgConfirmacionBorrador">
+
+                    <p:confirmDialog  
+                        header="Advertencia" 
+                        showEffect="fade" 
+                        hideEffect="fade" 
+                        widgetVar="dlg3"  
+                        height="80" 
+                        width="350" 
+                        message="#{i18n['val.error.reconfirmar.borrador']}" 
+                        styleClass="confimarDialogo" 
+                        rendered="#{not (ManageBeanRCN.activaLibroVarios and ManageBeanRCN.numeroActual eq ManageBeanRCN.numeroPestanias)}">
+                        <p:commandButton  
+                            id="dlg3AceptarButton"
+                            value="#{i18n['aceptar']}"
+                            type="button"
+                            styleClass="confimarDialogoBotones" 
+                            onclick="PF('dlg3').hide();"
+                            style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;">
+                            <p:ajax 
+                                event="click"
+                                process="#{ManageBeanRCN.asignarReconfirmarMensaje()}" 
+                                update=":formularioRCN:dlgConfirmacionBorrador"
+                                oncomplete="PF('dlg4').show();habilitarFinalizar({enable: false});
+                                let modal4 = PF('dlg4');
+                                componentUtils.controlTabkey();
+                                modal4.cfg.onShow = ()=>componentUtils.controlTabkey.customTabBehavior(['dlg4AceptarButton', 'dlg4CancelarButton']);
+                                modal4.cfg.onHide = componentUtils.controlTabkey;"
+                                />
+                        </p:commandButton>
+                        <p:commandButton 
+                            id="dlg3CancelarButton"
+                            value="#{i18n['boton.cancelar']}" 
+                            type="button" 
+                            styleClass="confimarDialogoBotones" 
+                            onclick="PF('dlg3').hide(); habilitarFinalizar({enable: true});" 
+                            style="float:right;color:white;color:white;border: none;font-weight: normal;text-shadow: none;"/>
+                    </p:confirmDialog>
+                    <!--Me parece que ak llama ese modal que llama la grabación se modifica por la actualización-->
+                    <p:confirmDialog  
+                        header="Advertencia" showEffect="fade" hideEffect="fade" id="validarBorrador"
+                        widgetVar="dlg4"  height="80" width="350" styleClass="confimarDialogo" 
+                        message="#{ManageBeanRCN.reconfirmarMensaje}">
+                        <p:commandButton  
+                            value="#{i18n['aceptar']}"
+                            id="dlg4AceptarButton"
+                            type="submit"
+                            process="@this"
+                            action="#{edicionBeanExpedirRCN.actualizar()}"
+                            styleClass="confimarDialogoBotones" 
+                            oncomplete="PF('wiz').next();  PF('dlg4').hide(); habilitarFinalizar({enable: true});" 
+                            style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;"/>
+                        <p:commandButton 
+                            id="dlg4CancelarButton"
+                            value="#{i18n['boton.cancelar']}" 
+                            type="button" 
+                            styleClass="confimarDialogoBotones" 
+                            onclick="PF('dlg4').hide(); habilitarFinalizar({enable: true});" 
+                            style="float:right;color:white;color:white;border: none;font-weight: normal;text-shadow: none;"/>
+                    </p:confirmDialog>
+                </h:panelGroup>
+
+                <!--finalizar-->
+                <p:confirmDialog  header="Advertencia" showEffect="fade" hideEffect="fade" widgetVar="dlgFinalizar"  height="50" width="350" message="#{i18n['alert.finalizar']}" styleClass="confimarDialogo" >
+                    <p:button href="index.jsp"
+                              value="#{i18n['adminUsuarios.boton.si']}"
+                              styleClass="confimarDialogoBotones"
+                              onclick="#{ManageBeanRCN.init()}"
+                              style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;"/>
+                    <p:commandButton value="#{i18n['adminUsuarios.boton.no']}" type="button" styleClass="confimarDialogoBotones" 
+                                     onclick="PF('dlgFinalizar').hide(); habilitarFinalizar({enable: true});" 
+                                     style="float:right;color:white;color:white;border: none;font-weight: normal;text-shadow: none;"/>
+                </p:confirmDialog>
+                
+                <!--Mensaje de error en la fecha-->
+                <h:panelGroup id="erroresFecha">
+                    <p:confirmDialog  
+                        header="Advertencia" 
+                        showEffect="fade" 
+                        hideEffect="fade" 
+                        widgetVar="dlgFechaIncorecta"  
+                        height="50" 
+                        width="250" 
+                        message="#{i18n['fecha.mayoractual']}/#{i18n['fecha.incompleta']}/#{i18n['fecha.noexiste']}" 
+                        styleClass="confimarDialogo">
+                        <div style="display: flex; justify-content: center;">
+                            <p:commandButton value="#{i18n['gencer.label.aceptar']}" 
+                                             type="button" 
+                                             onblur="this.focus()"
+                                             styleClass="confimarDialogoBotones" 
+                                             onclick="PF('dlgFechaIncorecta').hide(); habilitarFinalizar({enable: true});
+                                                      controlSiguiente.concluirEvento('fechaincorrecta');" 
+                                             style="float:right;color:white;color:white;border: none;font-weight: normal;text-shadow: none;">
+                                <p:ajax update="erroresFecha" oncomplete="componentUtils.getPFElement('datosNac_fechaNacimiento').input.focus()"/>
+                            </p:commandButton>
+                        </div>
+                    </p:confirmDialog>
+                    <p:confirmDialog  
+                        header="Advertencia" 
+                        showEffect="fade" 
+                        hideEffect="fade" 
+                        widgetVar="dlgHoraIncorecta"  
+                        height="50" 
+                        width="350" 
+                        message="#{i18n['fechaHora.mayoractual']}" 
+                        styleClass="confimarDialogo">
+                        <div style="display: flex; justify-content: center;">
+                            <p:commandButton value="#{i18n['gencer.label.aceptar']}" 
+                                             type="button" 
+                                             styleClass="confimarDialogoBotones"
+                                             onblur="this.focus()"
+                                             onclick="
+                                                 PF('dlgHoraIncorecta').hide(); 
+                                                 habilitarFinalizar({enable: true});
+                                                 controlSiguiente.concluirEvento('horaincorrecta');"
+                                             style="float:right;color:white;color:white;border: none;font-weight: normal;text-shadow: none;">
+                                <p:ajax update="erroresFecha" oncomplete="componentUtils.getPFElement('datosNac_horaNacimiento').input.focus()"/>
+                            </p:commandButton>
+                        </div>
+                    </p:confirmDialog>
+                </h:panelGroup>
+
+                <!--Encabezado del formulario-->
+                <h:panelGroup id="headerDiv" layout="block" style="height:50px;">
+
+                    <!--Titulo del formulario-->
+                    <h:outputText value="#{i18n['label.edicion']}  - #{i18n['titulo.titulo2']}" style="font-weight:900;font-size: x-large;"/>
+
+                    <h:panelGroup id="buttonHeaderDiv" layout="block" style="float: right;">
+                        <!--Boton posponer-->
+                        <p:commandButton
+                            id="botonPosponerLibroVarios" 
+                            value="#{i18n['libvar.label.posponer']}" 
+                            styleClass="wizzard_posponer"  
+                            type="button"
+                            accesskey="P"
+                            rendered="#{ManageBeanRCN.activaLibroVarios and (ManageBeanRCN.numeroPestanias-1 eq ManageBeanRCN.numeroActual)}">
+                            <p:ajax update="modalDialogpos" listener="#{ManageBeanRCN.setPosponerLibroVarios(true)}"></p:ajax>
+                        </p:commandButton>
+
+                        <!---Botton Cancelar-->
+                        <p:commandButton 
+                            id="cancelarSL"
+                            value="#{i18n['adminOficinas.boton.cancelarAnun']}"
+                            type="reset" 
+                            styleClass="wizzard_cancelar" 
+                            accesskey="C" 
+                            icon="ui-icon-close"
+                            iconPos="right"
+                            onclick="controlSiguiente.cancelar()"
+                            rendered="#{!(ManageBeanRCN.activaLibroVarios and ManageBeanRCN.numeroActual eq ManageBeanRCN.numeroPestanias-1)}"/>
+                    </h:panelGroup>
+                </h:panelGroup>
+                <div style="display: flex; justify-content: center;">
+
+                    <!--Boton anterior arriba-->
+                    <h:panelGroup id="anteriorButtonArriba">
+                        <p:commandButton
+                            id="anteriorArriba"
+                            value="#{i18n['boton.anterior']}" 
+                            styleClass="wizzard_atras"
+                            type="button" 
+                            onclick=" controlSiguiente.persistirDatosOnAnterior();PF('wiz').back();"
+                            accesskey="A"
+                            rendered="#{(ManageBeanRCN.numeroActual gt 1) and (ManageBeanRCN.numeroActual lt 7)}">
+                            <p:ajax update="wizard"/>
+                        </p:commandButton>
+                    </h:panelGroup>
+
+                    <!--Muestro los pasos en el cual se encuentra y el total de pasos-->
+                    <p:outputLabel 
+                        id="pasos1" 
+                        value="#{i18n['label.paso']} #{ManageBeanRCN.numeroActual} #{i18n['label.de']} #{ManageBeanRCN.numeroPestanias}" 
+                        style="text-align: center; color: #CCCCCC; font-size: medium; font-weight: 500; align-self: center; flex: 1;"/>
+
+                    <h:panelGroup id="siguienteButtonGroupArriba">
+                        <p:commandButton 
+                            value="#{ManageBeanRCN.textoBotonSiguiente}" 
+                            styleClass="wizzard_delante" 
+                            type="button" 
+                            onclick="controlSiguiente.siguiente(event)"
+                            id="siguienteArriba" 
+                            style="float:right;"
+                            accesskey="#{ManageBeanRCN.teclaAccesoBotonSiguiente}"
+                            rendered="#{not (ManageBeanRCN.numeroPestanias eq ManageBeanRCN.numeroActual)}"
+                            >
+                        </p:commandButton>
+                        
+                        <!--Actualiza el wizard completo al llegar a notas, siempre que no haya mensajes de error-->
+                        <p:remoteCommand
+                            id="updateWizard"
+                            onstart="console.log('updateWizard')"
+                            name="updateWizard"
+                            update="wizard" />
+                    </h:panelGroup>
+                </div>
+                <h:panelGroup id="wizard">
+                    <p:wizard nextLabel="Siguiente" showNavBar="false"  showStepStatus="true" widgetVar="wiz" flowListener="#{edicionBeanExpedirRCN.handleFlow}"> 
+
+                        <p:tab id="oficinaRegistro" titletip="oficinaRegistro" title="#{i18n['pexrcn.label.ofireg']}" titleStyle="text-transform: uppercase;">
+                            <p:panel header="#{i18n['titulo.pestanaOficina']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include  src="../../../generarrcn/oficinaregistro.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                        <p:tab id="datosNacimiento" titletip="datosNacimiento" title="#{i18n['subtitulo.datos.wizard.nacimiento']}">
+                            <p:panel header="#{i18n['titulo.datos_nacimiento_inscrito']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="../../../generarrcn/datosnacimiento.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                        <p:tab id="denunciante" titletip="denunciante" title="#{i18n['prercn.label.decla']}" titleStyle="text-transform: uppercase;">
+                            <p:panel header="#{i18n['subtitulo.datosDeclarante']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="../../../generarrcn/denunciante.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                        <p:tab id="documentoPresentado" titletip="documentoPresentado" title="#{i18n['exprcd.subtitulo.documento']}" titleStyle="text-transform: uppercase;">
+                            <p:panel header="#{i18n['subtitulo.datos.doc.presentado']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="../../../generarrcn/documentopresentado.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                        <p:tab id="notas" titletip="notas" title="#{i18n['prercn.label.notas']}" titleStyle="text-transform: uppercase;">
+                            <p:panel header="#{i18n['subtitulo.datos.notas']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="../../../generarrcn/notas.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                        <p:tab id="borrador" titletip="borrador" title="#{i18n['rcx.pestaña.ver.borrador']}" titleStyle="text-transform: uppercase;">
+                            <p:panel header="#{i18n['subtitulo.datosRCN']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="../../../generarrcn/verborrador.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+                        <p:tab id="libroVarios" title="#{i18n['libvar.label.titulo']}" titletip="libroVarios" rendered="#{ManageBeanRCN.activaLibroVarios}" titleStyle="text-transform: uppercase;">
+                            <p:panel header="#{i18n['subtitulo.datosLibroVarios']}">
+                                <script type="text/javascript">componentUtils.controlTabkey(); initializeData({navigate: false});</script>
+                                <ui:include src="../../../generarrcn/libroVarios.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                        <p:tab id="imprimirBorrador" titletip="imprimirBorrador" title="#{i18n['imprimirBorrador']}" titleStyle="text-transform: uppercase;">
+                            <p:panel header="#{i18n['imprimirBorrador']}">
+                                <script type="text/javascript">habilitarFinalizar({enable: ($("div.ui-wizard").find("li").length !== 8)});</script>
+                                <ui:include src="../../../generarrcn/imprimirBorrador.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                    </p:wizard>
+                </h:panelGroup>
+
+                <div style="display: flex; justify-content: center;">
+                    <h:panelGroup id="anteriorButtonAbajo">
+                        <p:commandButton
+                            id="anteriorAbajo"
+                            value="#{i18n['boton.anterior']}" 
+                            styleClass="wizzard_atras"  
+                            type="button" 
+                            onclick="PF('wiz').back()" 
+                            rendered="#{(ManageBeanRCN.numeroActual gt 1) and (ManageBeanRCN.numeroActual lt 7)}">
+                            <p:ajax update="wizard" process="@form"/>
+                        </p:commandButton>
+                    </h:panelGroup>
+
+                    <!--Muestro los pasos en el cual se encuentra y el total de pasos-->
+                    <p:outputLabel 
+                        id="pasos2" 
+                        value="#{i18n['label.paso']} #{ManageBeanRCN.numeroActual} #{i18n['label.de']} #{ManageBeanRCN.numeroPestanias}" 
+                        style="text-align: center; color: #CCCCCC; font-size: medium; font-weight: 500; align-self: center; flex: 1;"/>
+
+                    <h:panelGroup id="siguienteButtonGroupAbajo">
+                        <p:commandButton 
+                            value="#{ManageBeanRCN.textoBotonSiguiente}" 
+                            styleClass="wizzard_delante" 
+                            type="button" 
+                            id="siguienteAbajo"
+                            style="float:right;" ajax="true" 
+                            onclick="controlSiguiente.siguiente(event);
+                                componentUtils.getPFElement('siguienteArriba').getJQ().focus()"
+                            rendered="#{not (ManageBeanRCN.numeroPestanias eq ManageBeanRCN.numeroActual)}"/>
+                    </h:panelGroup>
+                    <input id="finalFocus" style="height: 0px; border: 0px; width: 0px;"></input>
+                </div>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+    <style>
+        .ui-messages-close .ui-icon-close {
+            display: none !important;
+        }
+    </style>
+</html>
+

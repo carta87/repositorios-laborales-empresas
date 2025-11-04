@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Pestaña selección de acto con estilos como expedir RCN.
+    Autor: Carlos Tafur - Nitolo - 2023/10/30.
+     -->
+    <p:panelGrid style="width: 100%">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="2">
+                    <p:outputLabel value="#{i18n['libvar.label.selacto']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+            <!-- Naturaleza Jurídica del Acto-->
+            <p:column style="width: 30%;">
+                <p:outputLabel id="labelNaturalezaCaso" value="#{i18n['libvar.label.acto']}" for="libroVarios_NaturalezaCaso"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu 
+                    value="#{reemplazoSerialRCMCtrl.libroVariosDTO.actoSeleccionado}" 
+                    id="libroVarios_NaturalezaCaso" 
+                    required="true" 
+                    filter="true"
+                    requiredMessage="#{i18n['alert.libvar.seleccionar.acto']}"
+                    onchange="borrarRequirido('mainForm:labelNaturalezaCaso')">
+                    <f:converter converterId="actoLibroVariosJSFConverter"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems 
+                        value="#{reemplazoSerialRCMCtrl.libroVariosDTO.listadoActos}" 
+                        var="acto" 
+                        itemLabel="#{acto.descripcion}"
+                        itemValue="#{acto}"/>
+                    <!--p:ajax process="@form" update="wizard"/-->
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

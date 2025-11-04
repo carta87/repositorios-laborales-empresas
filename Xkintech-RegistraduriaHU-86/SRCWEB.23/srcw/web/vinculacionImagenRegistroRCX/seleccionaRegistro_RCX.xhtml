@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui" >
+
+    <!-- Modificado:
+    Debe cambiarse por el nombre  Seleccionar Documento Antecedente, 
+    para estandarizar el nombre en la app y en la web. 
+    
+    Leonardo Herrera Rojas - 09-09-2019
+    -->
+    
+    <p:panel id="vincularYconsultar" rendered="#{vincularImagenRegistroRCXBean.banderaVincularYconsultar}">
+        <p:panelGrid id="panelRegristroRCX" styleClass="panelGridPersonalizado">
+            <p:growl autoUpdate="true" globalOnly="false" showDetail="true"/>
+            <p:row>
+                <p:messages for="dtOficinas" autoUpdate="true" showDetail="true"/>
+                <p:column>
+                    <p:dataTable id="table" value="#{vincularImagenRegistroRCXBean.rcxList}"
+                                 var="rcxItem" selection="#{vincularImagenRegistroRCXBean.rcxSeleccionado}"
+                                 rowKey="#{rcxItem.tipoRegistro}#{rcxItem.id}"
+                                 emptyMessage="No Existe inscrito por busqueda de criterio "
+
+                                 paginator="true" rows="10" paginatorPosition="bottom"  selectionMode="single"
+                                 paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100">
+
+                        <p:ajax event="rowSelect" process="@this" update="@form"
+                                listener="#{vincularImagenRegistroRCXBean.onRowSelectRcx}"/>
+                        <p:ajax event="rowUnselect" process="@this" update="@form"
+                                listener="#{vincularImagenRegistroRCXBean.onRowUnselectRcx}"/>
+
+
+                        <p:column headerText="Oficina">
+                            <h:outputText value="#{rcxItem.oficina.codOficina}"/>
+                        </p:column>
+
+                        <p:column headerText="Tipo Registro">
+                            <h:outputText value="#{rcxItem.tipoRegistro}"/>
+                        </p:column>
+
+                        <p:column headerText="Fecha de Inscripcion">
+                            <h:outputText value="#{rcxItem.fechaInscripcion}"/>
+                        </p:column>
+
+                        <p:column headerText="Inscrito o Contrayentes">
+                            <h:outputText value="#{rcxItem.inscritoOContrayentes}"/>
+                        </p:column>
+
+                        <p:column headerText="Evento">
+                            <h:outputText value="#{rcxItem.tipoEventoRCx.descripcion}"/>
+                        </p:column>                       
+
+                        <p:column headerText="Consultar Antecedentes">
+                            <p:commandButton process="@this" update="@form" icon="ui-icon-search"
+                                             actionListener="#{vincularImagenRegistroRCXBean.listenerBtVisualizarPDFRcx(rcxItem)}"/>
+                        </p:column>
+
+                    </p:dataTable>                
+                </p:column>
+            </p:row>        
+        </p:panelGrid>
+
+        <p:fileUpload fileUploadListener="#{vincularImagenRegistroRCXBean.cargarPDFRcx}" update="@form"
+                      allowTypes="/(\.|\/)(pdf)$/" sizeLimit="500000" label="Seleccionar Documento Antecedente"
+                      invalidFileMessage="Debe seleccionar un archivo PDF"
+                      invalidSizeMessage="El tamaño maximo del archivo debe ser de 500 KB"
+                      uploadLabel="Vincular Antecedente"
+                      cancelLabel="Cancelar"
+                      disabled="#{vincularImagenRegistroRCXBean.disabledFileUpload}"/>
+     
+        <p:messages autoUpdate="true" globalOnly="true" showDetail="true" showSummary="false"/>
+     
+
+        <p:separator></p:separator>
+        <p:button  value="Cancelar"  id="volver" href="index.jsp"/>
+
+    </p:panel>
+    <p:panel id="opVisualizarPDF" 
+             rendered="#{vincularImagenRegistroRCXBean.renderedPanelVisualizarPDF}"
+             header="Visualizar PDF">
+        <p:outputPanel style="text-align: center">
+            <p:media value="/pdf/dynamic/report.pdf" width="600" height="800"/>       
+        </p:outputPanel>
+        <br></br>
+        <br></br>
+        <br></br>
+        <p:commandButton value="Volver" process="@this" update="@form"
+                         actionListener="#{vincularImagenRegistroRCXBean.iniciaHospitalYFuncionario()}"/>
+    </p:panel>
+</html>
+

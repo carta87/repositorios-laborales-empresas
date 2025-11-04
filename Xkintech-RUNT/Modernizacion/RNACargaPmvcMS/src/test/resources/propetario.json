@@ -1,0 +1,16 @@
+[
+  {
+    "id" : 15402755,
+    "estado" : "ACTIVO",
+    "fechaFinPropiedad" : "2022-01-01T12:30:45.000Z",
+    "personaHQ" : {
+      "nombreCompletoORsocial" : "NOMBRE COMPLETO",
+      "tipoDocumento" : "123456789",
+      "tipoDocumentoAbrev" :  "CC",
+      "email" : "email@dominio.com.co",
+      "empresaEntidad" : {
+        "empresaMail" : "gurstl@gmail.com"
+      }
+    }
+  }
+]

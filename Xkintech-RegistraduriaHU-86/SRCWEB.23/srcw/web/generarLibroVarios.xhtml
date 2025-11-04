@@ -1,0 +1,585 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!--
+    Modificado: Incluir un nuevo campo con la información de la oficina del 
+                documento registrado en el libro de varios
+    
+    Leonartdo Herrera Rojas   10-10-2016
+    
+    -->
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['libvar.label.titulo']}"/>
+                    </h1>
+                </p:outputPanel>
+
+                <h:form id="form">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:messages id="messages"  autoUpdate="true"  />  
+
+                    <!-- Seleccionar tipo de consulta --> 
+                    <p:outputPanel id="panelTipoProceso" rendered="#{ctrlLibroVariosNota.proceso=='VL-1'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['libvar.label.tippro']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:outputPanel  >  
+                            <p:selectOneRadio id="tipoproceso" value="#{ctrlLibroVariosNota.tipoProceso}" layout="custom">  
+                                <f:selectItem itemLabel="#{i18n['libvar.label.rcd']}" itemValue="1" />  
+                                <f:selectItem itemLabel="#{i18n['libvar.label.rcm']}" itemValue="0" />  
+                            </p:selectOneRadio>  
+
+                            <br/>
+                            <h:panelGrid columns="2">  
+
+                                <p:radioButton id="optipoproceso1" for="tipoproceso" itemIndex="0"  />  
+                                <h:outputLabel for="optiporegistro1" value="#{i18n['libvar.label.emitir']}" />  
+
+                                <p:radioButton id="optipoproceso2" for="tipoproceso" itemIndex="1"/>  
+                                <h:outputLabel for="optiporegistro2" value="#{i18n['libvar.label.nota']}" />  
+
+
+                            </h:panelGrid>  
+                        </p:outputPanel>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['libvar.label.continuar']}"  
+                                             action="#{ctrlLibroVariosNota.validarTipoProceso}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button  value="#{i18n['libvar.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+                    <p:outputPanel  id="panelBuscar" rendered="#{ctrlLibroVariosNota.proceso=='VL-2'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['libvar.label.tipreg']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:outputPanel  >  
+                            <p:selectOneRadio id="tiporegistro" value="#{ctrlLibroVariosNota.tipoRegistro}" layout="custom">  
+                                <f:selectItem itemLabel="#{i18n['libvar.label.rcd']}" itemValue="RCD" />  
+                                <f:selectItem itemLabel="#{i18n['libvar.label.rcm']}" itemValue="RCM" />  
+                                <f:selectItem itemLabel="#{i18n['libvar.label.rcn']}" itemValue="RCN" />  
+                            </p:selectOneRadio>  
+
+                            <br/>
+                            <h:panelGrid columns="2">  
+
+                                <p:radioButton id="optiporegistro1" for="tiporegistro" itemIndex="0"  />  
+                                <h:outputLabel for="optiporegistro1" value="#{i18n['libvar.label.rcd']}" />  
+
+                                <p:radioButton id="optiporegistro2" for="tiporegistro" itemIndex="1"/>  
+                                <h:outputLabel for="optiporegistro2" value="#{i18n['libvar.label.rcm']}" />  
+
+                                <p:radioButton id="optiporegistro3" for="tiporegistro" itemIndex="2"/>  
+                                <h:outputLabel for="optiporegistro3" value="#{i18n['libvar.label.rcn']}" />  
+
+                            </h:panelGrid>  
+                        </p:outputPanel>
+
+                        <p:separator></p:separator>
+
+                        <p:selectOneRadio id="buscarSerial" value="#{ctrlLibroVariosNota.buscaPorSerial}" layout="custom" >
+                            <p:ajax event="valueChange"
+                                    update="areaBuscar"/>
+                            <f:selectItem itemValue="true"  />
+                            <f:selectItem itemValue="false" />
+
+                        </p:selectOneRadio>
+
+                        <h:panelGrid columns="4"   cellpadding="5">
+                            <p:radioButton id="optMod1" for="buscarSerial" itemIndex="0"  />
+                            <h:outputLabel for="optMod1" value="#{i18n['libvar.label.porserial']}" />
+                            <p:radioButton id="optMod2" for="buscarSerial" itemIndex="1" />
+                            <h:outputLabel for="optMod2" value="#{i18n['libvar.label.porinfo']}" />
+                        </h:panelGrid>
+
+
+                        <p:separator></p:separator>
+                        <p:outputPanel  id="areaBuscar"  >
+                            <h:panelGrid    columns="2" cellpadding="5" rendered="#{ctrlLibroVariosNota.buscaPorSerial}">
+                                <p:outputLabel for="serial" value="#{i18n['libvar.label.serial']} *" />
+                                <p:inputText value="#{ctrlLibroVariosNota.serial}" 
+                                             id="serial"
+                                             size="10"
+                                             converterMessage="#{i18n['valorNumerico']}"
+                                             styleClass="numbersOnly ani-normalgrisdiez"
+                                             onkeypress="return isNumberKey(event)"
+                                             maxlength="10">
+                                    <f:convertNumber pattern="##########"/>
+                                </p:inputText> 
+
+                                <p:outputLabel for="fechaInsc" value="#{i18n['libvar.label.fecins']} *" />
+                                <p:calendar value="#{ctrlLibroVariosNota.fechaInscripcion}" 
+                                            id="fechaInsc" 
+                                            pattern="dd/MM/yyyy"
+                                            locale="es"
+                                            size="10"
+                                            onkeyup="this.value = formateafecha(this.value);"
+                                            maxdate="#{ctrlLibroVariosNota.today}" 
+                                            >  
+                                    <f:converter converterId="dateJSFConverter"/>
+                                    <f:validator validatorId="maxTodayJSFValidator" /> 
+                                </p:calendar>
+                            </h:panelGrid>
+
+                            <h:panelGrid  columns="2" cellpadding="5" rendered="#{!ctrlLibroVariosNota.buscaPorSerial}">
+                                <p:outputLabel for="tfPrimerApellido" value="#{i18n['libvar.label.priape']} *" />
+                                <p:inputText id="tfPrimerApellido" value="#{ctrlLibroVariosNota.apellido1}" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+
+                                <p:outputLabel for="tfSegundoApellido" value="#{i18n['libvar.label.segape']}" />
+                                <p:inputText id="tfSegundoApellido" value="#{ctrlLibroVariosNota.apellido2}" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+
+                                <p:outputLabel for="tfPrimerNombre" value="#{i18n['libvar.label.prinom']} *" />
+                                <p:inputText id="tfPrimerNombre" value="#{ctrlLibroVariosNota.nombre1}" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+
+                                <p:outputLabel for="tfSegundoNombre" value="#{i18n['libvar.label.segnom']}" />
+                                <p:inputText id="tfSegundoNombre" value="#{ctrlLibroVariosNota.nombre2}" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+
+                                <p:outputLabel for="tfFecNacimiento" value="#{i18n['libvar.label.fecact']} *" />
+                                <p:calendar value="#{ctrlLibroVariosNota.fechaActo}" 
+                                            id="tfFecNacimiento" 
+                                            pattern="dd/MM/yyyy"
+                                            locale="es"
+                                            yearRange="c-120:c+10"
+                                            size="8"
+                                            navigator="true"
+                                            onkeyup="this.value = formateafecha(this.value);"
+                                            maxdate="#{ctrlLibroVariosNota.today}"
+                                            >
+                                    <f:converter converterId="dateJSFConverter"/>
+                                    <f:validator validatorId="maxTodayJSFValidator" /> 
+                                </p:calendar>
+
+                                <p:outputLabel for="tfSexo" value="#{i18n['libvar.label.sexo']} *" />
+                                <p:selectOneMenu 
+                                    id="tfSexo" 
+                                    value="#{ctrlLibroVariosNota.sexo}" 
+                                    style="width: 150px"
+                                    >
+                                    <f:converter converterId="sexoJSFConverter"/>    
+                                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                    <f:selectItems value="#{ctrlLibroVariosNota.listaSexo}" var="sexo" itemLabel="#{sexo.descripcion}" itemValue="#{sexo}"  />
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+                        </p:outputPanel>
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['libvar.label.continuar']}"  
+                                             action="#{ctrlLibroVariosNota.presentarRegistros}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <!-- <p:commandButton value="#{i18n['libvar.label.regresar']}"  
+                                             action="#{ctrlLibroVariosNota.init()}" 
+                                             update="modalDialog"
+                                             accesskey="c"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> -->
+
+                            <p:button  value="#{i18n['libvar.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+
+                    <p:outputPanel id="panelRegistro" rendered="#{ctrlLibroVariosNota.proceso=='VL-3'}">
+
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['libvar.label.selreg']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:dataTable id="tablarcd" 
+                                     var="registro" 
+                                     value="#{ctrlLibroVariosNota.listaRcx}"  
+                                     selection="#{ctrlLibroVariosNota.rcxSeleccionado}"
+                                     rowKey="#{registro.id}"  
+                                     paginator="true" 
+                                     rows="20" 
+                                     sortOrder="descending"
+                                     >
+
+                            <p:column selectionMode="single" style="width:5%; text-align:  center"  headerText="#{i18n['libvar.label.seleccione']}"  />
+
+                            <p:column headerText="#{i18n['libvar.label.oficina']}" style="width:5%"  sortBy="#{registro.oficina.codOficina}">  
+                                #{registro.oficina.codOficina} 
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['libvar.label.oficina']}" style="width:20%" sortBy="#{registro.oficina.descripcion}">  
+                                #{registro.oficina.descripcion}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['libvar.label.serial']}" style="width:10%"  sortBy="#{registro.serial}">  
+                                #{registro.serial}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['libvar.label.fecins']}" style="width:10%"  sortBy="#{registro.fechaInscripcion}">  
+                                <h:outputText value="#{registro.fechaInscripcion}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="#{i18n['libvar.label.fecact']}" style="width:10%"  sortBy="#{registro.fechaActo}">  
+                                <h:outputText value="#{registro.fechaActo}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="#{i18n['libvar.label.nomins']}" style="width:20%"  sortBy="#{registro.inscrito}">  
+                                #{registro.inscrito} 
+                            </p:column> 
+
+                            <p:column headerText="#{i18n['libvar.label.evento']}" style="width:30%"  sortBy="#{registro.evento}">  
+                                #{registro.evento}
+                            </p:column> 
+
+
+
+                        </p:dataTable>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['libvar.label.continuar']}"  
+                                             action="#{ctrlLibroVariosNota.presentarActos}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <!-- <p:commandButton value="#{i18n['libvar.label.regresar']}"  
+                                             action="#{ctrlLibroVariosNota.validarTipoProceso()}" 
+                                             update="modalDialog"
+                                             accesskey="c"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  -->
+
+                            <p:button  value="#{i18n['libvar.label.cancelar']}" accesskey="p"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <p:outputPanel id="panelActo" rendered="#{ctrlLibroVariosNota.proceso=='VL-4'}">
+
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['libvar.label.selacto']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="2" cellpadding="5">
+                            <p:outputLabel for="tipoActo" value="#{i18n['libvar.label.acto']} *" />
+                            <p:selectOneMenu 
+                                id="tipoActo" 
+                                value="#{ctrlLibroVariosNota.actoSeleccionado}" 
+                                >
+                                <f:converter converterId="actoLibroVariosJSFConverter"/>   
+                                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                <f:selectItems value="#{ctrlLibroVariosNota.listaActos}" 
+                                               var="acto" 
+                                               itemLabel="#{acto.descripcion}" 
+                                               itemValue="#{acto}"  />
+                            </p:selectOneMenu>
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['libvar.label.continuar']}"  
+                                             action="#{ctrlLibroVariosNota.consultarDatos()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <!-- <p:commandButton value="#{i18n['libvar.label.regresar']}"  
+                                             action="#{ctrlLibroVariosNota.presentarRegistros()}" 
+                                             update="modalDialog"
+                                             accesskey="c"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> -->
+
+
+                            <p:button  value="#{i18n['libvar.label.cancelar']}" accesskey="p"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+
+                    <p:outputPanel id="panelDatos" rendered="#{ctrlLibroVariosNota.proceso=='VL-5'}">
+
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['libvar.label.infoacto']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="2" cellpadding="5">
+                            <p:outputLabel for="descActo" value="#{i18n['libvar.label.acto']}" />
+                            <p:inputText id="descActo" value="#{ctrlLibroVariosNota.actoSeleccionado.descripcion}" styleClass="ani-normalgrisdiez" size="80" readonly="true" />
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+
+                        <p:outputLabel value="#{i18n['libvar.label.ofireg']}" /><br/><br/>
+                        
+                        <h:panelGrid columns="2" cellpadding="0" columnClasses="column1,column2">
+                            <p:outputLabel for="oficina" value="#{i18n['libvar.label.oficina']}" />
+                            <p:inputText id="oficina" value="#{ctrlLibroVariosNota.oficina.codOficina} - #{ctrlLibroVariosNota.oficina.descripcion}" styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+                            
+                            <p:outputLabel for="pais" value="#{i18n['libvar.label.pais']}" />
+                            <p:inputText id="pais" value="#{ctrlLibroVariosNota.oficina.pais.descripcion}" styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+                            
+                            <p:outputLabel for="depar" value="#{i18n['libvar.label.depar']}" />
+                            <p:inputText id="depar" value="#{ctrlLibroVariosNota.oficina.depto.descripcion}" styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+                            
+                            <p:outputLabel for="muni" value="#{i18n['libvar.label.muni']}" />
+                            <p:inputText id="muni" value="#{ctrlLibroVariosNota.oficina.mpioDescripcion}" styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+                        </h:panelGrid>
+
+
+                        
+                        <p:separator></p:separator>
+                        <p:outputLabel value="#{i18n['libvar.label.decla']}" />
+
+                        <h:panelGrid  columns="4"  cellpadding="3"  >
+                            <p:outputLabel for="claseDocIdentidadDeclarante" value="#{i18n['prercn.label.clasedoc']} *" />
+                            <p:selectOneMenu 
+                                id="claseDocIdentidadDeclarante" 
+                                value="#{ctrlLibroVariosNota.claseDocDeclarante}" 
+                                >
+                                <p:ajax event="valueChange" 
+                                        update="primerApellidoDeclarante segundoApellidoDeclarante primerNombreDeclarante segundoNombreDeclarante" 
+                                        listener="#{ctrlLibroVariosNota.actualizarDatosDeclarante()}" />
+                                <f:converter converterId="claseDocJSFConverter"/>    
+                                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                <f:selectItems value="#{ctrlLibroVariosNota.listaClaseDoc}" var="clasedoc" itemLabel="#{clasedoc.descripcion}" itemValue="#{clasedoc}"  />
+                            </p:selectOneMenu>
+
+
+
+                            <p:outputLabel for="numDocIdentidadDeclarante" value="#{i18n['prercn.label.numdoc']} *" />
+                            <p:inputText value="#{ctrlLibroVariosNota.numDocDeclarante}" 
+                                         id="numDocIdentidadDeclarante">
+                                <p:ajax event="blur" 
+                                        update="primerApellidoDeclarante segundoApellidoDeclarante primerNombreDeclarante segundoNombreDeclarante" 
+                                        listener="#{ctrlLibroVariosNota.actualizarDatosDeclarante()}" />
+                            </p:inputText>  
+
+                            <p:outputLabel for="primerApellidoDeclarante" value="#{i18n['prercn.label.priape']} *" />
+                            <p:inputText value="#{ctrlLibroVariosNota.primerApellidoDeclarante}" 
+                                         id="primerApellidoDeclarante" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);"
+                                         readonly="#{ctrlLibroVariosNota.claseDocDeclarante.claseDoc == 'CC' || ctrlLibroVariosNota.claseDocDeclarante.claseDoc == 'TI'}">
+                            </p:inputText>  
+
+                            <p:outputLabel for="segundoApellidoDeclarante" value="#{i18n['prercn.label.segape']} " />
+                            <p:inputText value="#{ctrlLibroVariosNota.segundoApellidoDeclarante}" 
+                                         id="segundoApellidoDeclarante" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" 
+                                         readonly="#{ctrlLibroVariosNota.claseDocDeclarante.claseDoc == 'CC' || ctrlLibroVariosNota.claseDocDeclarante.claseDoc == 'TI'}">
+                            </p:inputText>  
+
+
+                            <p:outputLabel for="primerNombreDeclarante" value="#{i18n['prercn.label.prinom']} *" />
+                            <p:inputText value="#{ctrlLibroVariosNota.primerNombreDeclarante}" 
+                                         id="primerNombreDeclarante"  styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" 
+                                         readonly="#{ctrlLibroVariosNota.claseDocDeclarante.claseDoc == 'CC' || ctrlLibroVariosNota.claseDocDeclarante.claseDoc == 'TI'}">
+                            </p:inputText>  
+
+
+                            <p:outputLabel for="segundoNombreDeclarante" value="#{i18n['prercn.label.segnom']} " />
+                            <p:inputText value="#{ctrlLibroVariosNota.segundoNombreDeclarante}" 
+                                         id="segundoNombreDeclarante"  styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" 
+                                         readonly="#{ctrlLibroVariosNota.claseDocDeclarante.claseDoc == 'CC' || ctrlLibroVariosNota.claseDocDeclarante.claseDoc == 'TI'}">
+                            </p:inputText>  
+
+
+
+                        </h:panelGrid>
+
+
+                        <p:separator></p:separator>
+                        <p:outputLabel  value="#{i18n['libvar.label.personas']}"/><br/>
+
+                        <h:panelGrid columns="2" cellpadding="5" columnClasses="column1,column2" rendered="#{ctrlLibroVariosNota.tipoRegistro=='RCD'}">
+                            <p:outputLabel for="insrcd" value="#{i18n['libvar.label.nomins']}" />
+                            <p:inputText id="insrcd" value="#{ctrlLibroVariosNota.rcxSeleccionado.inscrito} " styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+
+                            <p:outputLabel for="docinsrcd" value="" />
+                            <p:inputText id="docinsrcd" value="#{ctrlLibroVariosNota.rcxSeleccionado.idInscrito.replaceAll('SI', '').replaceAll('null', '')}" styleClass="ani-normalgrisdiez" size="30"  readonly="true" />
+                        </h:panelGrid>
+
+                        <h:panelGrid columns="2" cellpadding="5" columnClasses="column1,column2" rendered="#{ctrlLibroVariosNota.tipoRegistro=='RCN'}">
+                            <p:outputLabel for="insrcd" value="#{i18n['libvar.label.nomins']}" />
+                            <p:inputText id="insrcn" value="#{ctrlLibroVariosNota.rcxSeleccionado.inscrito} " styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+                            
+                            <p:outputLabel for="docinsrcn" value="" />
+                            <p:inputText id="docinsrcn" value="#{ctrlLibroVariosNota.rcxSeleccionado.idInscrito.replaceAll('SI', '').replaceAll('null', '')}" styleClass="ani-normalgrisdiez" size="30"  readonly="true" />
+                        </h:panelGrid>
+
+
+                        <p:outputPanel  rendered="#{ctrlLibroVariosNota.tipoRegistro=='RCM'}">
+
+                            <p:outputPanel  rendered="#{ctrlLibroVariosNota.presentarHijos}">
+                                <p:dataTable id="hijos" 
+                                             var="hijo" 
+                                             value="#{ctrlLibroVariosNota.listaHijoLegitimo}"
+                                             sortBy="fechaInscripcion"
+                                             sortOrder="descending"
+                                             >
+
+                                    <p:column headerText="#{i18n['libvar.label.serial']}" style="width:10%"  >  
+                                        #{hijo.serial}
+                                    </p:column>  
+
+                                    <p:column headerText="#{i18n['libvar.label.fecins']}" style="width:10%"  >  
+                                        <h:outputText value="#{hijo.fechaInscripcion}" >
+                                            <f:convertDateTime pattern="dd/MM/yyyy" />
+                                        </h:outputText>
+                                    </p:column>
+
+                                    <p:column headerText="#{i18n['libvar.label.ideins']}" style="width:20%"  >  
+                                        #{hijo.numeroDocIdentidadInscrito}
+                                    </p:column> 
+
+                                    <p:column headerText="#{i18n['libvar.label.nomins']}" style="width:30%"  >  
+                                        #{hijo.primerNombre}  #{hijo.segundoNombre}  #{hijo.primerApellido} #{hijo.segundoApellido}
+                                    </p:column> 
+                                </p:dataTable>
+                            </p:outputPanel> 
+
+
+                        </p:outputPanel>
+
+
+                        <p:separator></p:separator>
+                        <p:outputLabel  value="#{i18n['libvar.label.docreg']}"/><br/>
+
+                        <h:panelGrid columns="2" cellpadding="5" >
+                            <p:outputLabel for="claseDocReg" value="#{i18n['libvar.label.cladocreg']}" />
+                            <p:inputText id="claseDocReg" value="#{ctrlLibroVariosNota.claseDocReg}" styleClass="ani-normalgrisdiez" size="50"  maxlength="45"  />
+                            
+                            <p:outputLabel for="numDocReg" value="#{i18n['libvar.label.numdocreg']}" />
+                            <p:inputText value="#{ctrlLibroVariosNota.numDocReg}" 
+                                         id="numDocReg"
+                                         converterMessage="#{i18n['valorNumerico']}"
+                                         styleClass="numbersOnly ani-normalgrisdiez"
+                                         onkeypress="return isNumberKey(event)"
+                                         maxlength="14"/>
+                            
+                            <p:outputLabel for="fecDocReg" value="#{i18n['libvar.label.fecdocreg']}" />
+                            <p:calendar value="#{ctrlLibroVariosNota.fecDocReg}" 
+                                        id="fecDocReg" 
+                                        pattern="dd/MM/yyyy"
+                                        locale="es"
+                                        yearRange="c-120:c+10"
+                                        size="8"
+                                        navigator="true"
+                                        onkeyup="this.value = formateafecha(this.value);"
+                                        maxdate="#{ctrlLibroVariosNota.today}"
+                                        >
+                                <f:converter converterId="dateJSFConverter"/>
+                                <f:validator validatorId="maxTodayJSFValidator" /> 
+                            </p:calendar>
+                            
+                            <p:outputLabel for="ofiDocReg" value="#{i18n['libvar.label.ofidocreg']}" />
+                            <p:inputText id="ofiDocReg" value="#{ctrlLibroVariosNota.ofiDocReg}" styleClass="ani-normalgrisdiez" size="115"  maxlength="70"  />
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputLabel  value="#{i18n['libvar.label.datadi']}"/><br/>
+
+                        <h:panelGrid columns="1" cellpadding="5" >
+                            <p:inputText id="datadi" value="#{ctrlLibroVariosNota.descBefeniciarios}" styleClass="ani-normalgrisdiez" size="150"  maxlength="500"  />
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputLabel  value="#{i18n['libvar.label.obser']}"/><br/>
+
+                        <h:panelGrid columns="1" cellpadding="5" >
+                            <p:inputText id="obser" value="#{ctrlLibroVariosNota.infoAdicional}" styleClass="ani-normalgrisdiez" size="150"  maxlength="500"  />
+                        </h:panelGrid>
+
+
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['libvar.label.grabar']}"  
+                                             action="#{ctrlLibroVariosNota.validarDatos()}" 
+                                             accesskey="g"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <!-- <p:commandButton value="#{i18n['libvar.label.regresar']}"  
+                                             action="#{ctrlLibroVariosNota.presentarActos()}" 
+                                             update="modalDialog"
+                                             accesskey="c"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> -->
+
+
+                            <p:button  value="#{i18n['libvar.label.cancelar']}" accesskey="p"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>   
+                    
+                    <p:dialog id="modalDialogok"  
+                              visible="#{ctrlLibroVariosNota.proceso=='VL-6'}" 
+                              header="#{i18n['libvar.label.validacion']}"  
+                              modal="true"  
+                              widgetVar="modalDialogok" 
+                              closable="false" 
+                              resizable="false"  >  
+                        <h:outputText value="#{i18n['libvar.label.gardadook']}" />  
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+
+                            <p:button  id="aceptar"  value="#{i18n['gencer.label.aceptar']}" accesskey="c"   href="index.jsp"/>
+                        </p>
+                    </p:dialog> 
+                    
+                </h:form>
+            </ui:define>
+        </ui:composition>
+
+    </body>
+
+</html>

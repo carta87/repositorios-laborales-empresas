@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:ns="http://morpho.com/col/rnec/rcx/type/" 
+	targetNamespace="http://morpho.com/col/rnec/rcx/type/"
+	version="0.2">
+	<!-- Import basics (or common) -->
+	<xs:include schemaLocation="BaseElements.xsd"/>
+	<!-- Elements -->
+	<xs:element name="consultaVRCMRequest" type="ns:consultaVRCMRequest" />
+	<xs:element name="consultaVRCMResponse" type="ns:consultaVRCMResponse" />
+	<!-- Complex types -->
+	<xs:complexType name="consultaVRCMRequest">
+		<xs:sequence>
+			<xs:choice>
+				<xs:element name="caso1" type="ns:caso1VRCM"/>
+				<xs:element name="caso2" type="ns:caso2VRCM"/>
+				<xs:element name="caso3" type="ns:caso3VRCM"/>
+			</xs:choice>
+			<xs:element name="cliente" type="ns:cliente"/>
+		</xs:sequence>
+	</xs:complexType>
+	
+	<xs:complexType name="caso1VRCM">
+		<xs:sequence>
+			<xs:element name="serial" type="ns:serial"/>
+			<xs:element name="fechaInscripcion" type="ns:fecha" minOccurs="0" />
+			<xs:element name="estado" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="1"/>
+						<xs:pattern value="[A-Z]{1,1}"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="codOficina" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="3"/>
+						 <xs:pattern value="[A-Z0-9]{3,3}"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	
+	<xs:complexType name="caso2VRCM">
+		<xs:sequence>
+			<xs:element name="tipodocDoc" type="ns:tipodocDoc"/>
+		</xs:sequence>
+	</xs:complexType>
+	
+	<xs:complexType name="caso3VRCM">
+		<xs:sequence>
+			<xs:element name="NAF" type="ns:NAF" />
+			<xs:element name="fechaNacimiento" type="ns:fecha" minOccurs="0" />
+		</xs:sequence>
+	</xs:complexType>
+	
+	<xs:complexType name="consultaVRCMResponse">
+		<xs:sequence>
+			<xs:element name="NUT" type="ns:NUT"/>
+			<xs:element name="codigoRespuesta" type="ns:codigoRespuesta"/>
+			<xs:element name="registroVRCM" type="ns:registroVRCM" minOccurs="0" maxOccurs="10000" />
+		</xs:sequence>
+	</xs:complexType>
+	
+	<xs:complexType name="registroVRCM">
+		<xs:sequence>
+			<xs:element name="serial" type="xs:string" minOccurs="0"/>
+			<xs:element name="fechaInscripcion" type="xs:string" minOccurs="0"/>
+			<xs:element name="estado" type="xs:string" minOccurs="0"/>
+			<xs:element name="codOficina" type="xs:string" minOccurs="0"/>
+			<xs:element name="paisCelebracion" type="xs:string" minOccurs="0"/>
+			<xs:element name="deptoCelebracion" type="xs:string" minOccurs="0"/>
+			<xs:element name="mpioCelebracion" type="xs:string" minOccurs="0"/>
+			<xs:element name="fechaCelebracionMatrimonio" type="xs:string" minOccurs="0"/>
+			<xs:element name="primerApellidoContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="segundoApellidoContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="primerNombreContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="segundoNombreContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="claseDocContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="numDocContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="primerApellidoDeLaContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="segundoApellidoDeLaContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="primerNombreDeLaContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="segundoNombreDeLaContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="claseDocDeLaContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="numDocDeLaContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="tipoDeclarante" type="xs:string" minOccurs="0"/>
+			<xs:element name="tipoDeclaranteJuridico" type="xs:string" minOccurs="0"/>
+			<xs:element name="claseDocDenunciante" type="xs:string" minOccurs="0"/>
+			<xs:element name="numDocDenunciante" type="xs:string" minOccurs="0"/>
+			<xs:element name="primerApellidoDenunciante" type="xs:string" minOccurs="0"/>
+			<xs:element name="segundoApellidoDenunciante" type="xs:string" minOccurs="0"/>
+			<xs:element name="primerNombreDenunciante" type="xs:string" minOccurs="0"/>
+			<xs:element name="segundoNombreDenunciante" type="xs:string" minOccurs="0"/>
+			<xs:element name="claseMatrimonio" type="xs:string" minOccurs="0"/>
+			<xs:element name="tipoDocAntecedente" type="xs:string" minOccurs="0"/>
+			<xs:element name="numDocAntecedente" type="xs:string" minOccurs="0"/>
+			<xs:element name="entidadCapitulaciones" type="xs:string" minOccurs="0"/>
+			<xs:element name="descrentidadCapitulaciones" type="xs:string" minOccurs="0"/>
+			<xs:element name="numNotaria" type="xs:string" minOccurs="0"/>
+			<xs:element name="numEscritura" type="xs:string" minOccurs="0"/>
+			<xs:element name="fechaOtorgamientoEscritura" type="xs:string" minOccurs="0"/>
+			<xs:element name="fechaNacimientoElContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="fechaNacimientoLaContrayente" type="xs:string" minOccurs="0"/>
+			<xs:element name="datosHijosLegitimados1" type="xs:string" minOccurs="0"/>
+			<xs:element name="datosHijosLegitimados2" type="xs:string" minOccurs="0"/>
+			<xs:element name="datosHijosLegitimados3" type="xs:string" minOccurs="0"/>
+			<xs:element name="datosHijosLegitimados4" type="xs:string" minOccurs="0"/>
+			<xs:element name="datosHijosLegitimados5" type="xs:string" minOccurs="0"/>
+			<xs:element name="datosHijosLegitimados6" type="xs:string" minOccurs="0"/>
+			<xs:element name="datosHijosLegitimados7" type="xs:string" minOccurs="0"/>
+			<xs:element name="datosHijosLegitimados8" type="xs:string" minOccurs="0"/>
+			<xs:element name="datosHijosAdicionales" type="xs:string" minOccurs="0"/>
+			<xs:element name="funcionarioQueAutoriza" type="xs:string" minOccurs="0"/>
+			<xs:element name="notas" type="xs:string" minOccurs="0"/>
+			<xs:element name="celextmpiocod" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	
+</xs:schema>

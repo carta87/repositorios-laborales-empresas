@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core" >
+    <p:panelGrid style="width:100%;" rendered="#{ManageBeanRCN.denuncianteNatural}"> 
+        <p:row>
+            <p:column style="width: 275px">
+                <p:outputLabel id="labelClaseDocumentoDenunciante" value="#{i18nNacimiento['exprcn.label.clasedocIdentidad']}:" for="denuncNat_claseDocIdent"/>
+            </p:column>
+            <p:column style="width: 450px">
+                <p:selectOneMenu id="denuncNat_claseDocIdent" style="width: 100%;"
+                                 widgetVar="denuncNat_claseDocIdent"
+                                 value="#{ManageBeanRCN.registroRCN.claseDocIdentidadDeclarante}"
+                                 valueChangeListener="#{ManageBeanRCN.cargarTipoDocumentoDeclarante}"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18nNacimiento['exprcn.error.denunciante.clasedoc']}"
+                                 disabled="#{ManageBeanRCN.bloquearTipoDocDenuciante}"
+                                 onchange="borrarRequirido('formularioRCN:labelClaseDocumentoDenunciante')"
+                                 >
+                    <p:ajax event="valueChange" update="@this denuncNat_docIdentidad 
+                            denuncNat_primerApellido denuncNat_segundoApellido 
+                            denuncNat_primerNombre denuncNat_segundoNombre
+                            denuncNat_particula" 
+                            oncomplete="borrarGrupoRequerido({grupoLabel: 'denunciante'})"/>
+                    <f:converter converterId="claseDocJSFConverter"/>
+                    <f:selectItem itemLabel="#{i18n['cmb.contenidobase']}" itemValue="#{null}" /> 
+                    <f:selectItems value="#{ManageBeanRCN.tiposDocumentosDenunciante}" var="tipoDocumentoD" itemValue="#{tipoDocumentoD.tipoDoc}" itemLabel="#{tipoDocumentoD.tipoDoc.descripcion}"/>
+                </p:selectOneMenu>
+            </p:column>
+
+            <p:column style="width: 240px">
+                <p:outputLabel id="labelNumeroDocumentoDenunciante" value="#{i18nNacimiento['exprcn.label.numerodoc']}:" for="denuncNat_docIdentidad"/>
+            </p:column>
+            <p:column style="width: 350px">
+                <p:inputText id="denuncNat_docIdentidad" value="#{ManageBeanRCN.registroRCN.numDocIdentidadDeclarante}"
+                             required="true"
+                             widgetVar="denuncNat_docIdentidad"
+                             requiredMessage="#{i18nNacimiento['exprcn.error.denunciante.numdoc']}"
+                             type="#{ManageBeanRCN.tipoInputNumeroDocDeclarante}"
+                             maxlength="20"
+                             onfocus="componentController.sanitizar(this)"
+                             onkeyup="this.value = this.value.replace(/[^A-Za-z0-9]/g, '');"
+                             onkeypress="borrarRequirido('formularioRCN:labelNumeroDocumentoDenunciante');
+                                         if(event.keyCode === 13) {event.preventDefault();};"
+                             disabled="#{ManageBeanRCN.bloquearNumeroDenuciante}"
+                             autocomplete="off"
+                             >
+                    <p:ajax event="blur"
+                            onstart="controlSiguiente.registrarEvento('denuncNat_docIdentidad')"
+                            oncomplete="controlSiguiente.concluirEvento('denuncNat_docIdentidad')
+                                ;formularioController.denunciante.natural.documento.validarVacio()"
+                            update="@this denuncNat_primerApellido denuncNat_claseDocIdent denuncNat_segundoApellido 
+                            denuncNat_primerNombre denuncNat_segundoNombre denuncNat_docIdentidad
+                            denuncNat_particula, labelClaseDocumentoDenunciante labelNumeroDocumentoDenunciante" 
+                            process="denuncNat_claseDocIdent, @this"
+                            listener="#{ManageBeanRCN.cargarDatosAni('denunciante')}" />
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelApellido1Declarante" value="#{i18nNacimiento['exprcn.label.apellido1']}:" for="denuncNat_primerApellido"/>
+            </p:column> 
+            <p:column style="display: flex;">
+                <p:inputText id="denuncNat_primerApellido" required="true" 
+                             widgetVar="denuncNat_primerApellido"
+                             value="#{ManageBeanRCN.registroRCN.primerApellidoDeclarante}"
+                             maxlength="60"
+                             autocomplete="off"
+                             style="width: 100% !important;"
+                             disabled="#{ManageBeanRCN.bloquearDatosDenuciante}"
+                             requiredMessage="#{i18n['exprcn.val.error.denunciante.apellido1']}"
+                             onfocus="componentController.sanitizarString(this);"
+                             onkeypress="borrarRequirido('formularioRCN:labelApellido1Declarante'); if(event.keyCode === 13) {event.preventDefault();};"
+                             >
+                    <p:ajax event="change" update="@this, labelApellido1Declarante"/>
+                </p:inputText>
+                <p:selectOneMenu id="denuncNat_particula" 
+                                 value="#{ManageBeanRCN.registroRCN.particulaDeclarante}"
+                                 valueChangeListener="#{ManageBeanRCN.validarParticulaDeclarante}"
+                                 disabled="#{ManageBeanRCN.bloquearDatosDenuciante}"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 style="width: 60% !important; min-width: 0%; top: 1px; left: 2%; margin-right: 6px;">
+                    <p:ajax event="valueChange" update="@this denuncNat_segundoApellido denuncNat_segundoApellidoLabel"/> 
+                    <f:selectItems value="#{ManageBeanRCN.listadoParticulas}" var="particula" itemLabel="#{particula.PARDescr}" itemValue="#{particula.PARId}"/>
+                </p:selectOneMenu>
+            </p:column>
+
+            <p:column>
+                <p:outputLabel id="denuncNat_segundoApellidoLabel" value="#{i18nNacimiento['exprcn.label.apellido2']}:" for="denuncNat_segundoApellido"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="denuncNat_segundoApellido" 
+                             value="#{ManageBeanRCN.registroRCN.segundoApellidoDeclarante}"
+                             required="#{ManageBeanRCN.segundoApellDeclaranteRequerido}"
+                             maxlength="60"
+                             autocomplete="off"
+                             requiredMessage="#{i18n['exprcn.val.error.denunciante.apellido2']}"
+                             disabled="#{ManageBeanRCN.bloquearDatosDenuciante}"
+                             onfocus="componentController.sanitizarString(this);"
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};"
+                             >
+                    <p:ajax event="valueChange" update="@this"/> 
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelNombre1Declarante" value="#{i18nNacimiento['exprcn.label.nombre1']}:" for="denuncNat_primerNombre"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="denuncNat_primerNombre" 
+                             widgetVar="denuncNat_primerNombre"
+                             required="true" 
+                             requiredMessage="#{i18n['exprcn.val.error.denunciante.nombre1']}"
+                             value="#{ManageBeanRCN.registroRCN.primerNombreDeclarante}"
+                             maxlength="60"
+                             autocomplete="off"
+                             disabled="#{ManageBeanRCN.bloquearDatosDenuciante}"
+                             onfocus="componentController.sanitizarString(this);"
+                             onkeypress="borrarRequirido('formularioRCN:labelNombre1Declarante'); if(event.keyCode === 13) {event.preventDefault();};"
+                             >
+                    <p:ajax event="change" update="@this, labelNombre1Declarante"/>
+                </p:inputText>
+            </p:column>
+
+            <p:column>
+                <p:outputLabel value="#{i18nNacimiento['exprcn.label.nombre2']}:" for="denuncNat_segundoNombre"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="denuncNat_segundoNombre" 
+                             value="#{ManageBeanRCN.registroRCN.segundoNombreDeclarante}"
+                             maxlength="60"
+                             autocomplete="off"
+                             disabled="#{ManageBeanRCN.bloquearDatosDenuciante}"
+                             onfocus="componentController.sanitizarString(this);"
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};"
+                             >
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>
+

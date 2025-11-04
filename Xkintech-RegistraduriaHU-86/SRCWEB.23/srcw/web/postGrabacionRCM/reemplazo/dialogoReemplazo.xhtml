@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--Eleccion de serial o tomo y folio-->
+    <h:form rendered="#{postGrabarExpedirRCMBean.renderSeleccionOpcion}">
+        <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+        <input type="hidden" name="item" id="item" value="${param.item}"/>
+        
+            <p:growl autoUpdate="true" globalOnly="false" showDetail="true"/>
+            <h:outputText value="#{i18n['postgrabacion.expedir.rcm.reemplazomensajeopciones']}"/>
+            <p:separator style="color: green; background-color: green;" />
+            <p:selectOneRadio layout="grid" id="sorOpcionesReemplazo" columns="2"
+                              value="#{navegacionReemplazoRCMBean.opcionSeleccionada}">
+                <f:selectItem itemLabel="#{i18n['postgrabacion.expedir.rcm.opcionserial']}"
+                              itemValue="#{1}"/>
+                <f:selectItem itemLabel="#{i18n['postgrabacion.expedir.rcm.opciontomofolio']}"
+                              itemValue="#{2}"/>
+                <p:ajax process="@this" update="btAceptarOpcionReemplazo"
+                        listener="#{postGrabarExpedirRCMBean.sorSeleccionOpcionListener()}"/>
+            </p:selectOneRadio>
+            <p:separator  styleClass="separador"/>
+            <h:panelGrid columns="2" style="text-align: center">
+                <p:commandButton id="btAceptarOpcionReemplazo" disabled="#{postGrabarExpedirRCMBean.deshabilitarBotonAceptar}"
+                                 value="#{i18n['postgrabacion.expedir.rcm.aceptaropcion']}"
+                                 update="@all"
+                                 action="#{postGrabarExpedirRCMBean.btAceptarSeleccionReemplazoListener}"/>
+                <p:commandButton id="btCancelarOpcionReemplazo" type="button" onclick="PF('dlgSeleccionOpcion').hide()"
+                                 value="#{i18n['postgrabacion.expedir.rcm.cancelaropcion']}"
+                                 action="#{postGrabarExpedirRCMBean.btnCancelarSerialYTomo}"/>
+            </h:panelGrid>
+        </h:form>
+</html>

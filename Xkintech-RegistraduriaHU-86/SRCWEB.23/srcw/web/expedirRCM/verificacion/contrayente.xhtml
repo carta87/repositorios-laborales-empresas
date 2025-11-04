@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:fieldset legend="#{i18nMatrimonio['expedir.rcm.identificacionContrayente']}"
+                rendered="#{not expedirRCMController.afterValidation}"
+                id="fieldSetContrayente">
+
+        <!--Clase Documento Contrayente-->
+        <h:panelGrid columns="2">
+            <h:panelGrid columns="3">
+                <p:outputLabel value="#{i18n['label.clasedoc']}:*" 
+                               styleClass="ani-normal"/>
+
+                <h:selectOneMenu value="#{expedirRCMController.rcmNuevo.claseDocContrayente}" 
+                                 required="true" 
+                                 requiredMessage="#{i18nMatrimonio['expedir.rcm.claseDoc.contrayente.requerido']}"
+                                 id="tipoDocElContrayenteRCMNuevo"
+                                 styleClass="ani-normalgrisdiez"
+                                 valueChangeListener="#{expedirRCMController.docContratanteValueChange}">
+                    <p:ajax update="numeroDocumentoElContrayente"
+                            event="valueChange"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{expedirRCMController.claseDocumentosElContrayente}"
+                                   var="claseDocumentoElContrayente"
+                                   itemValue="#{claseDocumentoElContrayente.tipoDoc}"
+                                   itemLabel="#{claseDocumentoElContrayente.tipoDoc.descripcion}"/>
+                    <f:converter converterId="claseDocJSFConverter"/>
+                </h:selectOneMenu>
+                <p:message for="tipoDocElContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            
+            <h:panelGrid columns="3">
+                <p:outputLabel value="#{i18n['label.numdoc']}:*" 
+                               styleClass="ani-normal"/>
+                <h:inputText value="#{expedirRCMController.rcmNuevo.numDocContrayente}"
+                             required="true"
+                             requiredMessage="#{i18nMatrimonio['expedir.rcm.numeroDoc.contrayente.requerido']}"
+                             styleClass="ani-normalgrisdiez"
+                             id="numeroDocumentoElContrayente"
+                             maxlength="20"
+                             readonly="${not expedirRCMController.numDocContrayenteEditable}"
+                             valueChangeListener="#{expedirRCMController.docContratanteValueChange}">
+                    <p:ajax update="numeroDocumentoElContrayente :mainForm:messages"
+                            event="blur"/>
+                </h:inputText>
+                
+                <p:message for="numeroDocumentoElContrayente" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+        </h:panelGrid>
+
+    </p:fieldset>
+
+</html>
+

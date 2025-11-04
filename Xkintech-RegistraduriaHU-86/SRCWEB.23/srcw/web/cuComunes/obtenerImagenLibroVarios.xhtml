@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+    <p:panel header="Obtener Imagen Firma Responsable">
+        <p:panelGrid columns="2">
+            <h:outputText value="id Imagen Responsable"/>
+            <p:inputText id="itIdImagenABuscarResponsable" value="#{imagenesBeanLibroVarios.responsableIdImagenABuscar}"/>        
+        </p:panelGrid>
+
+        <p:commandButton value="Obtener Imagen" process="@this, itIdImagenABuscarResponsable"
+                         update="@form" actionListener="#{imagenesBeanLibroVarios.obtenerImagenFirmaResponsableBaseDatos(imagenesBeanLibroVarios.responsableIdImagenABuscar)}"/>
+
+        <p:graphicImage value="/images/dynamic/?posIni=#{imagenesBeanLibroVarios.responsableFirmaPosInicial}&amp;longi=#{imagenesBeanLibroVarios.responsableFirmaLongitud}&amp;ruta=#{imagenesBeanLibroVarios.obtenerRutaArchivoDat()}"
+                        height="80" width="200" />
+    </p:panel>
+
+    <p:panel header="Obtener Imagen Firma Declarante">
+        <p:panelGrid columns="2">
+            <h:outputText value="id Imagen Declarante"/>
+            <p:inputText id="itIdImagenABuscarDeclarante" value="#{imagenesBeanLibroVarios.declaranteIdImagenABuscar}"/>        
+        </p:panelGrid>
+
+        <p:commandButton value="Obtener Imagen" process="@this, itIdImagenABuscarDeclarante"
+                         update="@form" actionListener="#{imagenesBeanLibroVarios.obtenerImagenFirmaYHuellaDeclaranteBD(imagenesBeanLibroVarios.declaranteIdImagenABuscar)}"/>
+
+        <p:graphicImage value="/images/dynamic/?posIni=#{imagenesBeanLibroVarios.declaranteFirmaPosInicial}&amp;longi=#{imagenesBeanLibroVarios.declaranteFirmaLongitud}&amp;ruta=#{imagenesBeanLibroVarios.obtenerRutaArchivoDat()}"
+                        height="80" width="200" />
+
+        <p:graphicImage value="/images/dynamic/?posIni=#{imagenesBeanLibroVarios.declaranteHuellaPosInicial}&amp;longi=#{imagenesBeanLibroVarios.declaranteHuellaLongitud}&amp;ruta=#{imagenesBeanLibroVarios.obtenerRutaArchivoDat()}"
+                        height="80" width="200" />
+    </p:panel>
+</html>
+

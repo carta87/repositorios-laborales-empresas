@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ns="http://morpho.com/col/rnec/rcx/type/" targetNamespace="http://morpho.com/col/rnec/rcx/type/"  version="0.2">
+	
+	<!-- Common elements -->
+	<xs:simpleType name="serial">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[0-9]+"/>
+			<xs:maxLength value="10"/>
+			<xs:minLength value="10"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:complexType name="tipodocDoc">
+		<xs:sequence>
+			<xs:element name="tipodoc" type="ns:tipodoc"/>
+			<xs:element name="doc" type="ns:doc"/>
+		</xs:sequence>
+	</xs:complexType>
+	
+	
+	<xs:complexType name="NAF">
+		<xs:sequence>
+			<xs:element name="nombres" type="ns:nombres"/>
+			<xs:element name="apellidos" type="ns:apellidos"/>
+			<xs:element name="fecha" type="ns:fecha"/>
+		</xs:sequence>
+	</xs:complexType>
+	
+	<xs:complexType name="NAFS">
+		<xs:sequence>
+			<xs:element name="nombres" type="ns:nombres"/>
+			<xs:element name="apellidos" type="ns:apellidos"/>
+			<xs:element name="fecha" type="ns:fecha"/>
+			<xs:element name="genero" type="ns:genero"/>
+		</xs:sequence>
+	</xs:complexType>
+	
+	<xs:complexType name="nombres">
+		<xs:sequence>
+			<xs:element name="nombre1" type="ns:nombre" />
+			<xs:element name="nombre2" type="ns:nombre" minOccurs="0" />
+		</xs:sequence>
+	</xs:complexType>	
+	<xs:complexType name="apellidos">
+		<xs:sequence>
+			<xs:element name="apellido1" type="ns:apellido" />
+			<xs:element name="apellido2" type="ns:apellido" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="tipodoc">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[A-Z]{1,2}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="doc">
+		<xs:restriction base="xs:string">
+		 	<xs:pattern value="[\p{L}\p{P}\p{N}\p{Z}]+"/>
+			<xs:maxLength value="20"/>
+			<xs:minLength value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="nombre">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[\p{L}\p{P}\p{N}\p{Z}]+"/>
+			<xs:maxLength value="60"/>
+			<xs:minLength value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="apellido">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[\p{L}\p{P}\p{N}\p{Z}]+"/>
+			<xs:maxLength value="60"/>
+			<xs:minLength value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="fecha">
+		<xs:restriction base="xs:date">
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="genero">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1"/>
+			<xs:pattern value="[F|M|S]"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="NUT">
+		<xs:restriction base="xs:long">
+		  <xs:minInclusive value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="NUIPNIP">
+		<xs:restriction base="xs:string">
+		  <xs:maxLength value="11"/>
+		  <xs:pattern value="[0-9]{11,11}"/>
+		  <xs:pattern value="[A-Z0-9]{10,10}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:complexType name="notaRCx">
+		<xs:sequence>
+			<xs:element name="idComentario" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:integer">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="tipoComentario" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="detalle" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="1880"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="fechaCreacion" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+			
+	<xs:simpleType name="sino">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	
+	<xs:complexType name="cliente">
+		<xs:sequence>
+			<xs:element name="IPHost">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<!-- MAX Length to IPV6 -->
+						<xs:pattern value="[\p{L}\p{P}\p{N}]+"/>
+						<xs:maxLength value="39"/>
+						<xs:minLength value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="IPCliente">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<!-- MAX Length to IPV6 -->
+						<xs:pattern value="[\p{L}\p{P}\p{N}]+"/>
+						<xs:maxLength value="39"/>
+						<xs:minLength value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			
+			<xs:element name="MACHost">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:pattern value="[\p{L}\p{P}\p{N}]+"/>
+						<xs:maxLength value="18"/>
+						<xs:minLength value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="MACCliente">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:pattern value="[\p{L}\p{P}\p{N}]+"/>
+						<xs:maxLength value="18"/>
+						<xs:minLength value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			
+			<xs:element name="IDCliente">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:pattern value="[\p{L}\p{P}\p{N}]+"/>
+						<xs:maxLength value="30"/>
+						<xs:minLength value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			
+			<xs:element name="ClaveCliente">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="64"/>
+						<xs:minLength value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	
+	<xs:complexType name="respuesta">
+		<xs:sequence>
+			<xs:element name="NUT" type="ns:NUT"/>
+			<xs:element name="codigoRespuesta" type="ns:codigoRespuesta"/>
+			<xs:element name="registrosEncontrados" type="xs:integer" minOccurs="0" />
+			<xs:element name="registrosDevueltos" type="xs:integer"  minOccurs="0" />
+		</xs:sequence>
+	</xs:complexType>
+	
+	
+	<xs:complexType name="codigoRespuesta">
+		<xs:sequence>
+			<xs:element name="estado" type="ns:ok"/>
+			<xs:element name="codigoError" type="ns:codigoError" minOccurs="0" />
+			<xs:element name="error" type="xs:string" minOccurs="0" />
+		</xs:sequence>
+	</xs:complexType>
+	
+	<xs:complexType name="arrayIrgCodAnom">
+		<xs:sequence>
+			<xs:element maxOccurs="unbounded" name="irgCodAnomValue" type="xs:integer"/>
+		</xs:sequence>
+	</xs:complexType>
+	
+	<xs:complexType name="arrayIrgDescAnom">
+		<xs:sequence>
+			<xs:element maxOccurs="unbounded" name="irgDescAnomValue" type="ns:descripcion"/>
+		</xs:sequence>
+	</xs:complexType>
+  
+	<xs:simpleType name="ok">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2"/>
+			<xs:enumeration value="OK"/>
+			<xs:enumeration value="KO"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="codigoError">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="REQUEST_ERROR"/>
+			<xs:enumeration value="CLIENTE_AUTENTICACION_ERROR"/>
+			<xs:enumeration value="CLIENTE_ESTADO_ERROR"/>
+			<xs:enumeration value="CLIENTE_VIGENCIA_ERROR"/>
+			<xs:enumeration value="CLIENTE_LIMITE_TX_ERROR"/>
+			<xs:enumeration value="PERFIL_PERMISO_ERROR"/>
+			<xs:enumeration value="DB_TIEMPO_ESPERA"/>
+			<xs:enumeration value="DB_EXCEPCION"/>
+			<xs:enumeration value="DB_DATOS_NO_ENCONTRADOS"/>
+			<xs:enumeration value="SW_ERROR"/>
+			<xs:enumeration value="API_REST_UNAVAILABLE"/>
+			
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="resultado">
+		<xs:sequence>
+			<xs:element name="NUT" type="ns:NUT"/>
+			<xs:element name="codigoRespuesta" type="ns:codigoRespuesta"/>			
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="nuip">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[0-9]+"/>
+			<xs:maxLength value="10"/>
+			<xs:minLength value="10"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="nip">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[0-9]+"/>
+			<xs:maxLength value="11"/>
+			<xs:minLength value="11"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="sfecha">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="(2\d{3}|19\d{2})(0[1-9]|1[012])(0[1-9]|[12][0-9]|3[01])"/>
+            <xs:maxLength value="8"/>
+            <xs:minLength value="8"/>
+        </xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="paisNacimiento">
+		<xs:restriction base="xs:long">
+		  <xs:minInclusive value="1"/>
+		  <xs:maxInclusive value="99999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="nacimientoDepartamento">
+		<xs:restriction base="xs:long">
+		  <xs:minInclusive value="1"/>
+		  <xs:maxInclusive value="99"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="nacimientoMunicipio">
+		<xs:restriction base="xs:long">
+		  <xs:minInclusive value="1"/>
+		  <xs:maxInclusive value="999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="nacimientoCorregimiento">
+		<xs:restriction base="xs:long">
+		  <xs:minInclusive value="1"/>
+		  <xs:maxInclusive value="99999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="nacimientoExteriorMunicipio">
+		<xs:restriction base="xs:long">
+		  <xs:minInclusive value="1"/>
+		  <xs:maxInclusive value="999999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="descripcion">
+		<xs:restriction base="xs:string">			
+			<xs:maxLength value="60"/>			
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

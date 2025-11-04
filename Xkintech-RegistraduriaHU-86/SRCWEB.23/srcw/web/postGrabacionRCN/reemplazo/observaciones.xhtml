@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:outputText value="Observaciones del usuario"/>
+    <p:dataTable id="dtObservaciones"
+                 value="#{ctrlPostReemplazoRCN.listaObservacionesCampo.get(ctrlPostReemplazoRCN.campoActual)}"
+                 var="obs" 
+                 rowKey="#{obs.id}"
+                 selection="#{ctrlPostReemplazoRCN.observacionesActual}"                 	
+                 >
+
+        <p:column selectionMode="multiple" style="width:5%"/>
+
+        <p:column headerText="#{i18n['prercn.label.codigo']}" style="width:5%">
+            <h:outputText value="#{obs.codObservacion.codObservacion}"/>
+        </p:column>
+        <p:column headerText="#{i18n['prercn.label.descripcion']}">
+            <h:outputText value="#{obs.codObservacion.descrObservacion}"/>
+        </p:column>
+        <p:column headerText="#{i18n['prercn.label.comentario']}">
+            <p:inputText value="#{obs.comentario}"/>            
+        </p:column>
+    </p:dataTable>
+
+    <p:separator></p:separator>
+    <h:outputText value="Observaciones del sistema"/>
+    <p:dataTable id="dtObservacionesSis"
+                 value="#{ctrlPostReemplazoRCN.sistemaObservacionesCampo.get(ctrlPostReemplazoRCN.campoActual)}"
+                 var="obs" 
+                 rowKey="#{obs.id}">
+
+        <p:column headerText="#{i18n['prercn.label.codigo']}" style="width:5%">
+            <h:outputText value="#{obs.codObservacion.codObservacion}"/>
+        </p:column>
+        <p:column headerText="#{i18n['prercn.label.descripcion']}">
+            <h:outputText value="#{obs.codObservacion.descrObservacion}"/>
+        </p:column>
+        <p:column headerText="#{i18n['prercn.label.comentario']}">
+            <h:outputText value="#{obs.comentario}"/>
+        </p:column>
+    </p:dataTable>
+    <p:separator></p:separator>
+
+    <p:commandButton value="#{i18n['prercn.label.aceptar']}"  actionListener="#{ctrlPostReemplazoRCN.cerrarDialogoObservaciones()}" />
+</html>
+

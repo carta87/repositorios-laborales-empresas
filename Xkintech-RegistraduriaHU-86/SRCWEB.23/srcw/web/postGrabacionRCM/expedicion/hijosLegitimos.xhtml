@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--Tabla donde se muestran los hijos registrados de los contrayentes-->
+    <p:scrollPanel mode="native" style="width: 100%">
+        <p:dataTable id="hijosTablepostRCM" var="hijo" rowKey="#{hijo.id}"
+                     value="#{postGrabarExpedirRCMBean.listaHijos}" 
+                     style="width: 100%"
+                     emptyMessage="#{i18n['datatable.empty']}">
+            <f:facet name="header">
+                <p:commandButton icon="ui-icon-plus" process="@this hijosTablepostRCM"
+                                 update="hijosTablepostRCM"
+                                 action="#{postGrabarExpedirRCMBean.agregarHijoLegitimo}"/>
+            </f:facet>
+            <p:column headerText="#{i18n['postgrabacion.expedir.rcm.titulotablaserial']}"
+                      width="10px">
+                <p:inputText value="#{hijo.serial}" 
+                             id="itHijoSerial" 
+                             required="#{postGrabarExpedirRCMBean.renderHijoRequerido}"
+                             requiredMessage="#{i18n['postgrabacion.expedir.rcm.serialhijorequerido']}"
+                             maxlength="10">
+                    <p:ajax process="@this"/>
+                </p:inputText>
+                <p:message for="itHijoSerial"/>
+            </p:column>
+            <p:column headerText="#{i18n['label.clasedoc']}">
+                <p:selectOneMenu value="#{hijo.claseDocIdentidadInscrito}" 
+                                 required="#{postGrabarExpedirRCMBean.renderHijoRequerido}" 
+                                 id="somTipoDocumentoHijos"
+                                 requiredMessage="#{i18n['postgrabacion.expedir.rcm.tipodocumentohijorequerido']}"
+                                 styleClass="ani-normalgrisdiez">
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{postGrabarExpedirRCMBean.claseDocumentosHijos}"
+                                   var="claseDocumentoLaContrayente"
+                                   itemValue="#{claseDocumentoLaContrayente.tipoDoc}"
+                                   itemLabel="#{claseDocumentoLaContrayente.tipoDoc.descripcion}"/>
+                    <p:ajax process="@this"
+                            event="change"
+                            update="hijosTablepostRCM itNumDocHijo"/>
+                    <f:converter converterId="claseDocJSFConverter"/>
+                </p:selectOneMenu>
+                <p:message for="somTipoDocumentoHijos"/>
+            </p:column>
+            <p:column headerText="#{i18n['label.numdoc']}">
+                <p:inputText id="itNumDocHijo" value="#{hijo.numeroDocIdentidadInscrito}"
+                             required="#{postGrabarExpedirRCMBean.renderHijoRequerido}" 
+                             requiredMessage="#{i18n['postgrabacion.expedir.rcm.documentohijo']}"
+                             maxlength="20">
+                    <p:ajax process="@this" update="hijosTablepostRCM" event="change"
+                            listener="#{postGrabarExpedirRCMBean.itNumeroDocumentoHijoListener(hijo)}"/>
+                </p:inputText>
+                <p:message for="itNumDocHijo"/>
+            </p:column>
+            <p:column headerText="#{i18n['label.apellido1']}">
+                <p:inputText value="#{hijo.primerApellido}" 
+                             required="#{postGrabarExpedirRCMBean.renderHijoRequerido}" id="itPrimerApellidoHijo"
+                             requiredMessage="#{i18n['postgrabacion.expedir.rcm.primerapellidohijo']}"/>                
+                <p:message for="itPrimerApellidoHijo"/>
+            </p:column>
+            <p:column headerText="#{i18n['label.apellido2']}">
+                <p:inputText value="#{hijo.segundoApellido}"/>
+            </p:column>
+            <p:column headerText="#{i18n['label.nombre1']}">
+                <p:inputText value="#{hijo.primerNombre}" 
+                             required="#{postGrabarExpedirRCMBean.renderHijoRequerido}" id="itPrimerNombreHijo"
+                             requiredMessage="#{i18n['postgrabacion.expedir.rcm.primernombrehijo']}"/>
+                <p:message for="itPrimerNombreHijo"/>
+            </p:column>
+            <p:column headerText="#{i18n['label.nombre2']}">
+                <p:inputText value="#{hijo.segundoNombre}"/>
+            </p:column>
+            <p:column>
+                <p:commandButton icon="ui-icon-minus" process="@this"
+                                 oncomplete="PF('dlgQuitarHijo').show()"
+                                 actionListener="#{postGrabarExpedirRCMBean.hijoRequerido()}">
+                    <f:setPropertyActionListener target="#{postGrabarExpedirRCMBean.hijoLegitimoSeleccionado}"
+                                                 value="#{hijo}"/>
+                </p:commandButton>
+            </p:column>
+        </p:dataTable>
+    </p:scrollPanel>
+    <p:confirmDialog widgetVar="dlgQuitarHijo" appendTo="@(body)" message="¿Desea eliminar el registro?"
+                     closable="true" closeOnEscape="true">
+        <p:commandButton value="Sí" process="@this hijosTablepostRCM" update="hijosTablepostRCM"
+                         oncomplete="PF('dlgQuitarHijo').hide()"
+                         actionListener="#{postGrabarExpedirRCMBean.btEliminarHijoListener}"/>
+        <p:commandButton value="No" onclick="PF('dlgQuitarHijo').hide()" process="@this"/>
+    </p:confirmDialog>
+</html>

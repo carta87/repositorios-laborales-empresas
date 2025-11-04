@@ -1,0 +1,39 @@
+[
+  {
+    "smodercargId" : 6556,
+    "placa": "ABC123",
+    "estado": "ACTIVO",
+    "valorReconocimiento" : 1000000,
+    "fechaHechos" : "2022-03-08T10:39:18.000Z",
+    "estadoModernizacion" : {
+      "estadoNombre" : "REGISTRO INICIAL"
+    },
+    "personaCrei" : {
+      "id" : 1,
+      "tipoDoc": "CC",
+      "numeroDoc" : "123456789",
+      "primerNombre" : "Arnulfo",
+      "segundoNombre" : "Maurin",
+      "primerApellido" : "Gucci",
+      "segundoApellido" : "Armani",
+      "email" : "email@dominio.com.co"
+    },
+    "solicitudProcesoCiudadano" : {
+      "id" : 1,
+      "placa" : "FUZ68D",
+      "fechaRegistro" : "2021-01-03T12:33:15.000Z",
+      "estado": "ACTIVO",
+      "tipoProceso": {
+        "nombre" : "MODERNIZACION"
+      },
+      "personaCrei" : {
+        "id" : 2,
+        "tipoDoc": "CC",
+        "numeroDoc" : "9308138"
+      },
+      "subTipoProceso" : {
+        "codigo" : "RECON_ECO_CON_TRM_SOAT"
+      }
+    }
+  }
+]

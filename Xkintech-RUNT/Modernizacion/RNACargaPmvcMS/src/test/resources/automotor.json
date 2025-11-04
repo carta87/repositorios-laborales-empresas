@@ -1,0 +1,33 @@
+[
+  {
+    "nroRegistro" : 7453488,
+    "placa": "VAG261",
+    "modelo" : 1966,
+    "motivoCancelacion" : "PERDIDA_TOTAL",
+    "idAutoridad" : 63594000,
+    "nroSerie" : "B61SX-55528",
+    "automotorNrochasis": "B61SX-55528",
+    "idautoridad" : 68081000,
+    "linea" : { "nombre" : "R 600"
+    },
+    "color" : {
+      "colorPrimario" : "AZUL"
+    },
+    "marca" : {
+      "nombre" : "MACK"
+    },
+    "claseVehiculo" : {
+      "id": 4,
+      "nombre" :"CAMION"
+    }
+  },
+  {
+    "nroRegistro" : 7458986,
+    "placa": "UZU380",
+    "modelo" : 200,
+    "claseVehiculo" : {
+      "id": 8,
+      "nombre" :"TRACTOCAMION"
+    }
+  }
+]

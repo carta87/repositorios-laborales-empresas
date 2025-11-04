@@ -1,0 +1,2412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="FirmaCertificadoDigitalRCN" pageWidth="612" pageHeight="1008" whenNoDataType="AllSectionsNoDetail" columnWidth="612" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="9e60ebde-bd2d-4305-b437-b1ddad9af9a7">
+	<property name="ireport.zoom" value="1.866029520838974"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 2">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 2_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 2_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 2_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Notas" uuid="44968c31-7df0-44ed-bb8c-c5c132299dc5">
+		<parameter name="idRC" class="java.lang.Integer"/>
+		<queryString>
+			<![CDATA[SELECT nRC.codNota,
+       IFNULL(n.descripcionNota, '') AS descripcionNota,
+       DATE_FORMAT(nRC.fechaRegistro, '%d/%m/%Y') AS fechaRegistro,
+       IFNULL(nRC.descripcionUsuario, '') AS descripcionUsuario
+      ,r.tipoDocAntecedente
+FROM notaRCTemp nRC
+JOIN notas n ON n.codNota = nRC.codNota
+INNER JOIN RCN r ON r.idRCN=$P{idRC}
+WHERE nRC.tipoRC = 'RCN'
+ AND n.codNota NOT IN(116,118,205)
+  AND nRC.idRC = $P{idRC}
+ORDER BY nRC.fechaRegistro DESC
+LIMIT 7;]]>
+		</queryString>
+		<field name="codNota" class="java.lang.Integer">
+			<fieldDescription><![CDATA[]]></fieldDescription>
+		</field>
+		<field name="descripcionNota" class="java.lang.String">
+			<fieldDescription><![CDATA[]]></fieldDescription>
+		</field>
+		<field name="fechaRegistro" class="java.lang.String">
+			<fieldDescription><![CDATA[]]></fieldDescription>
+		</field>
+		<field name="descripcionUsuario" class="java.lang.String">
+			<fieldDescription><![CDATA[]]></fieldDescription>
+		</field>
+		<field name="tipoDocAntecedente" class="java.lang.String">
+			<fieldDescription><![CDATA[]]></fieldDescription>
+		</field>
+	</subDataset>
+	<subDataset name="Notas2" uuid="8c6d81fe-0c42-48bd-93c5-62fcff94e303">
+		<parameter name="idRC" class="java.lang.Integer"/>
+		<queryString>
+			<![CDATA[SELECT nRC.codNota,
+       IFNULL(n.descripcionNota, '') AS descripcionNota,
+       DATE_FORMAT(nRC.fechaRegistro, '%d/%m/%Y') AS fechaRegistro,
+       IFNULL(nRC.descripcionUsuario, '') AS descripcionUsuario
+FROM notaRCTemp nRC
+JOIN notas n ON n.codNota = nRC.codNota
+WHERE nRC.tipoRC = 'RCN'
+  AND nRC.idRC = $P{idRC}
+ORDER BY nRC.fechaRegistro DESC
+LIMIT 7, 10000;]]>
+		</queryString>
+		<field name="codNota" class="java.lang.Integer">
+			<fieldDescription><![CDATA[]]></fieldDescription>
+		</field>
+		<field name="descripcionNota" class="java.lang.String">
+			<fieldDescription><![CDATA[]]></fieldDescription>
+		</field>
+		<field name="fechaRegistro" class="java.lang.String">
+			<fieldDescription><![CDATA[]]></fieldDescription>
+		</field>
+		<field name="descripcionUsuario" class="java.lang.String">
+			<fieldDescription><![CDATA[]]></fieldDescription>
+		</field>
+	</subDataset>
+	<subDataset name="NotasDataset" uuid="7480831b-c250-438c-b1c3-2fd8882f1555">
+		<field name="name" class="java.lang.String"/>
+		<field name="firmaFuncionario" class="java.io.InputStream"/>
+	</subDataset>
+	<parameter name="NOTAS_STRING" class="java.lang.String"/>
+	<parameter name="idRCN" class="java.lang.Integer"/>
+	<parameter name="FIRMA_FUNCIONARIO_AUTORIZA" class="java.io.InputStream"/>
+	<parameter name="FIRMA_DECLARANTE" class="java.io.InputStream"/>
+	<parameter name="FIRMA_TESTIGO1" class="java.io.InputStream"/>
+	<parameter name="FIRMA_TESTIGO2" class="java.io.InputStream"/>
+	<parameter name="HUELLA_RUEGO" class="java.io.InputStream"/>
+	<parameter name="HUELLA_INSCRITO_DER" class="java.io.InputStream"/>
+	<parameter name="HUELLA_INSCRITO_IZQ" class="java.io.InputStream"/>
+	<parameter name="PLANTAR_INSCRITO" class="java.io.InputStream"/>
+	<parameter name="FIRMA_PADRE" class="java.io.InputStream"/>
+	<parameter name="DIF_HUELLA_DER" class="java.lang.String"/>
+	<parameter name="DIF_HUELLA_IZQ" class="java.lang.String"/>
+	<parameter name="DIF_PLANTAR" class="java.lang.String"/>
+	<parameter name="FIRMA_RECONOCIMIENTO" class="java.io.InputStream"/>
+	<parameter name="FIRMA_FUNCIONARIO_AUTORIZA_FN" class="java.io.InputStream"/>
+	<parameter name="TABLENOTAS_AUX" class="java.lang.Boolean"/>
+	<parameter name="ItemDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<queryString>
+		<![CDATA[SELECT o.codOficina,
+       SUBSTRING(o.codOficina,1,1) AS codOficinaP1,
+       SUBSTRING(o.codOficina,2,1) AS codOficinaP2,
+       SUBSTRING(o.codOficina,3,1) AS codOficinaP3,
+       o.descripcion AS NombreOficina,
+       o.tipoOficina AS tipoOficina,
+       paisO.descripcion AS PaisOficina,
+       deptoO.codDepto AS codDptoOficina,
+       deptoO.descripcion AS DptoOficina,
+       mpioO.descripcion AS MpioOficina,
+
+       ifnull(r.serial, "") AS SERIAL,
+       r.fechaInscripcion AS fechaInscripcion,
+       CAST(YEAR(r.fechaInscripcion) AS CHAR) AS annoInscripcion,
+       MONTH(r.fechaInscripcion) AS mesInscripcion,
+       CAST(DAY(r.fechaInscripcion) AS CHAR) AS diaInscripcion,
+
+       r.claseDocIdentidadInscrito AS claseDocIdentidadInscrito,
+       r.numeroDocIdentidadInscrito AS numeroDocIdentidadInscrito,
+       r.primerApellidoInscrito AS primerApellidoInscrito,
+       IF (r.particulaInscrito IN (1,2), pInscrito.PARDescr, '') AS particulaInscrito,
+       r.segundoApellidoInscrito AS segundoApellidoInscrito,
+       r.primerNombreInscrito AS primerNombreInscrito,
+       r.segundoNombreInscrito AS segundoNombreInscrito,
+       r.sexo AS sexo,
+       s.descripcion AS sexoDescripcion,
+       r.codGrupoSang AS codGrupoSang,
+       r.factorRh AS factorRh,
+
+       CAST(YEAR(r.fechaNacimientoInscrito) AS CHAR) AS annoNacimiento,
+       MONTH(r.fechaNacimientoInscrito) AS mesNacimiento,
+       CAST(DAY(r.fechaNacimientoInscrito) AS CHAR) AS diaNacimiento,
+
+       paisN.descripcion AS paisNacimiento,
+       deptoN.codDepto AS codDptoNacimiento,
+       deptoN.descripcion AS deptoNacimiento,
+       mpioN.descripcion AS mpioNacimiento,
+       corregN.codCorreg AS codCorregNacimiento,
+       corregN.descripcion AS corregNacimiento,
+
+       r.claseDocIdentidadMadre AS claseDocIdentidadMadre,
+       r.numDocIdentidadMadre AS numDocIdentidadMadre,
+       r.primerApellidoMadre AS primerApellidoMadre,
+       IF (r.particulaMadre IN (1,2), pMadre.PARDescr, '') AS particulaMadre,
+       r.segundoApellidoMadre AS segundoApellidoMadre,
+       r.primerNombreMadre AS primerNombreMadre,
+       r.segundoNombreMadre AS segundoNombreMadre,
+
+       r.claseDocIdentidadPadre AS claseDocIdentidadPadre,
+       r.numeroDocIdentidadPadre AS numeroDocIdentidadPadre,
+       r.primerApellidoPadre AS primerApellidoPadre,
+       r.segundoApellidoPadre AS segundoApellidoPadre,
+       r.primerNombrePadre AS primerNombrePadre,
+       r.segundoNombrePadre AS segundoNombrePadre,
+
+       r.tipoDeclarante AS tipoDeclarante,
+       decJ.descripcion AS tipoDeclaranteJuridico,
+       r.claseDocIdentidadDeclarante AS claseDocIdentidadDeclarante,
+       r.numDocIdentidadDeclarante AS numDocIdentidadDeclarante,
+       r.primerApellidoDeclarante AS primerApellidoDeclarante,
+       IF (r.particulaDeclarante IN (1,2), pDec.PARDescr, '') AS particulaDeclarante,
+       r.segundoApellidoDeclarante AS segundoApellidoDeclarante,
+       r.primerNombreDeclarante AS primerNombreDeclarante,
+       r.segundoNombreDeclarante AS segundoNombreDeclarante,
+
+       r.claseDocIdentidadTestigo1 AS claseDocIdentidadTestigo1,
+       r.numDocIdentidadTestigo1 AS numDocIdentidadTestigo1,
+       r.primerApellidoTestigo1 AS primerApellidoTestigo1,
+       IF (r.particulaTestigo1 IN (1,2), pTe1.PARDescr, '') AS particulaTestigo1,
+       r.segundoApellidoTestigo1 AS segundoApellidoTestigo1,
+       r.primerNombreTestigo1 AS primerNombreTestigo1,
+       r.segundoNombreTestigo1 AS segundoNombreTestigo1,
+
+       r.claseDocIdentidadTestigo2 AS claseDocIdentidadTestigo2,
+       r.numDocIdentidadTestigo2 AS numDocIdentidadTestigo2,
+       r.primerApellidoTestigo2 AS primerApellidoTestigo2,
+       IF (r.particulaTestigo2 IN (1,2), pTe2.PARDescr, '') AS particulaTestigo2,
+       r.segundoApellidoTestigo2 AS segundoApellidoTestigo2,
+       r.primerNombreTestigo2 AS primerNombreTestigo2,
+       r.segundoNombreTestigo2 AS segundoNombreTestigo2,
+
+       nacMadre.descripcion AS primeraNacionalidadMadre,
+       nacPadre.descripcion AS primeraNacionalidadPadre,
+
+       tDA.descripcion AS tipoDocAntecedente,
+       r.numCertificadoNacidoVivo AS numCertificadoNacidoVivo,
+
+       r.reconocimientoPaterno AS reconocimientoPaterno,
+       r.funcionarioReconocimiento AS funcionarioReconocimiento,
+
+       r.nombreFuncionarioAutoriza AS nombreFuncionarioAutoriza,
+       r.notas AS notas,
+       (SELECT COUNT(*) FROM notaRCTemp WHERE tipoRC = 'RCN' AND idRC = $P{idRCN}) as cantNotas,r.tipoEventoRCx,
+       r.estadoProceso,r.fechaNacimientoInscritoINV,r.fechaInscripcionINV,
+       ifnull(r.numeroPreparacionRegistro, "") as numeroPreparacionRegistro,
+r.estadoProceso
+
+FROM RCN r
+
+LEFT JOIN oficina o ON o.codOficina = r.codOficina
+LEFT JOIN pais paisO ON paisO.codPais = o.pais
+LEFT JOIN depto deptoO ON deptoO.codDepto = o.depto
+LEFT JOIN mpio mpioO ON (mpioO.pais = o.pais AND mpioO.depto = o.depto AND mpioO.mpio = o.mpio)
+LEFT JOIN pais paisN ON paisN.codPais = r.paisNacimientoInscrito
+LEFT JOIN depto deptoN ON deptoN.codDepto = r.deptoNacimientoInscrito
+LEFT JOIN mpio mpioN ON mpioN.codMpio = r.mpioNacimientoInscrito
+LEFT JOIN correg corregN ON corregN.idCorreg = r.corregNacimientoInscrito
+LEFT JOIN sexo s ON s.codSexo = r.sexo
+LEFT JOIN particula pInscrito ON pInscrito.PARId = r.particulaInscrito
+LEFT JOIN particula pMadre ON pMadre.PARId = r.particulaMadre
+LEFT JOIN particula pDec ON pDec.PARId = r.particulaDeclarante
+LEFT JOIN particula pTe1 ON pTe1.PARId = r.particulaTestigo1
+LEFT JOIN particula pTe2 ON pTe2.PARId = r.particulaTestigo2
+LEFT JOIN pais nacMadre ON nacMadre.codPais = r.primeraNacionalidadMadre
+LEFT JOIN pais nacPadre ON nacPadre.codPais = r.primeraNacionalidadPadre
+LEFT JOIN tipoDocAntecedente tDA ON tDA.codTipoDocAntecedente = r.tipoDocAntecedente
+LEFT JOIN tipoDeclaranteJuridico decJ ON decJ.codTipoDeclaranteJuridico = r.tipoDeclaranteJuridico
+
+WHERE (estadoProceso = 'BI' or estadoProceso = 'AU' or estadoProceso = 'BQ' or estadoProceso = 'PF')
+  AND idRCN = $P{idRCN}
+LIMIT 1]]>
+	</queryString>
+	<field name="codOficina" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="codOficinaP1" class="java.lang.String"/>
+	<field name="codOficinaP2" class="java.lang.String"/>
+	<field name="codOficinaP3" class="java.lang.String"/>
+	<field name="NombreOficina" class="java.lang.String"/>
+	<field name="tipoOficina" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="PaisOficina" class="java.lang.String"/>
+	<field name="codDptoOficina" class="java.lang.Integer"/>
+	<field name="DptoOficina" class="java.lang.String"/>
+	<field name="MpioOficina" class="java.lang.String"/>
+	<field name="SERIAL" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fechaInscripcion" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="annoInscripcion" class="java.lang.String"/>
+	<field name="mesInscripcion" class="java.lang.Long"/>
+	<field name="diaInscripcion" class="java.lang.String"/>
+	<field name="claseDocIdentidadInscrito" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="numeroDocIdentidadInscrito" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerApellidoInscrito" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="particulaInscrito" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoApellidoInscrito" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerNombreInscrito" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoNombreInscrito" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="sexo" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="sexoDescripcion" class="java.lang.String"/>
+	<field name="codGrupoSang" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="factorRh" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="annoNacimiento" class="java.lang.String"/>
+	<field name="mesNacimiento" class="java.lang.Long"/>
+	<field name="diaNacimiento" class="java.lang.String"/>
+	<field name="paisNacimiento" class="java.lang.String"/>
+	<field name="codDptoNacimiento" class="java.lang.Integer"/>
+	<field name="deptoNacimiento" class="java.lang.String"/>
+	<field name="mpioNacimiento" class="java.lang.String"/>
+	<field name="codCorregNacimiento" class="java.lang.Integer"/>
+	<field name="corregNacimiento" class="java.lang.String"/>
+	<field name="claseDocIdentidadMadre" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="numDocIdentidadMadre" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerApellidoMadre" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="particulaMadre" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoApellidoMadre" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerNombreMadre" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoNombreMadre" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="claseDocIdentidadPadre" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="numeroDocIdentidadPadre" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerApellidoPadre" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoApellidoPadre" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerNombrePadre" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoNombrePadre" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tipoDeclarante" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tipoDeclaranteJuridico" class="java.lang.String"/>
+	<field name="claseDocIdentidadDeclarante" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="numDocIdentidadDeclarante" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerApellidoDeclarante" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="particulaDeclarante" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoApellidoDeclarante" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerNombreDeclarante" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoNombreDeclarante" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="claseDocIdentidadTestigo1" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="numDocIdentidadTestigo1" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerApellidoTestigo1" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="particulaTestigo1" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoApellidoTestigo1" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerNombreTestigo1" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoNombreTestigo1" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="claseDocIdentidadTestigo2" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="numDocIdentidadTestigo2" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerApellidoTestigo2" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="particulaTestigo2" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoApellidoTestigo2" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerNombreTestigo2" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoNombreTestigo2" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primeraNacionalidadMadre" class="java.lang.String"/>
+	<field name="primeraNacionalidadPadre" class="java.lang.String"/>
+	<field name="tipoDocAntecedente" class="java.lang.String"/>
+	<field name="numCertificadoNacidoVivo" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="reconocimientoPaterno" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="funcionarioReconocimiento" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nombreFuncionarioAutoriza" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="notas" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="cantNotas" class="java.lang.Long"/>
+	<field name="tipoEventoRCx" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="estadoProceso" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fechaNacimientoInscritoINV" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fechaInscripcionINV" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="numeroPreparacionRegistro" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<variable name="mesNacimiento" class="java.lang.String">
+		<variableExpression><![CDATA[$F{mesNacimiento} == 1L ? "ENE" :
+$F{mesNacimiento} == 2L ? "FEB" :
+$F{mesNacimiento} == 3L ? "MAR" :
+$F{mesNacimiento} == 4L ? "ABR" :
+$F{mesNacimiento} == 5L ? "MAY" :
+$F{mesNacimiento} == 6L ? "JUN" :
+$F{mesNacimiento} == 7L ? "JUL" :
+$F{mesNacimiento} == 8L ? "AGO" :
+$F{mesNacimiento} == 9L ? "SEP" :
+$F{mesNacimiento} == 10L ? "OCT" :
+$F{mesNacimiento} == 11L ? "NOV" :
+$F{mesNacimiento} == 12L ?"DIC": ""]]></variableExpression>
+	</variable>
+	<variable name="mesInscripcion" class="java.lang.String">
+		<variableExpression><![CDATA[$F{mesInscripcion} == 1L ? "ENE" :
+$F{mesInscripcion} == 2L ? "FEB" :
+$F{mesInscripcion} == 3L ? "MAR" :
+$F{mesInscripcion} == 4L ? "ABR" :
+$F{mesInscripcion} == 5L ? "MAY" :
+$F{mesInscripcion} == 6L ? "JUN" :
+$F{mesInscripcion} == 7L ? "JUL" :
+$F{mesInscripcion} == 8L ? "AGO" :
+$F{mesInscripcion} == 9L ? "SEP" :
+$F{mesInscripcion} == 10L ? "OCT" :
+$F{mesInscripcion} == 11L ? "NOV" :
+$F{mesInscripcion} == 12L ? "DIC" : ""]]></variableExpression>
+	</variable>
+	<variable name="mesNacimientoInvalida" class="java.lang.String">
+		<variableExpression><![CDATA[($F{fechaNacimientoInscritoINV}!=null?
+($F{fechaNacimientoInscritoINV}.length()>=10?
+($F{fechaNacimientoInscritoINV}.substring(3,5).equals("01")?"ENE":
+($F{fechaNacimientoInscritoINV}.substring(3,5).equals("02")?"FEB":
+($F{fechaNacimientoInscritoINV}.substring(3,5).equals("03")?"MAR":
+($F{fechaNacimientoInscritoINV}.substring(3,5).equals("04")?"ABR":
+($F{fechaNacimientoInscritoINV}.substring(3,5).equals("05")?"MAY":
+($F{fechaNacimientoInscritoINV}.substring(3,5).equals("06")?"JUN":
+($F{fechaNacimientoInscritoINV}.substring(3,5).equals("07")?"JUL":
+($F{fechaNacimientoInscritoINV}.substring(3,5).equals("08")?"AGO":
+($F{fechaNacimientoInscritoINV}.substring(3,5).equals("09")?"SEP":
+($F{fechaNacimientoInscritoINV}.substring(3,5).equals("10")?"OCT":
+($F{fechaNacimientoInscritoINV}.substring(3,5).equals("11")?"NOV":
+($F{fechaNacimientoInscritoINV}.substring(3,5).equals("12")?"DIC":""
+)))))))))))):""):"")]]></variableExpression>
+	</variable>
+	<variable name="mesInscripcionInvalida" class="java.lang.String">
+		<variableExpression><![CDATA[($F{fechaInscripcionINV}!=null?
+($F{fechaInscripcionINV}.length()>=10?
+($F{fechaInscripcionINV}.substring(3,5).equals("01")?"ENE":
+($F{fechaInscripcionINV}.substring(3,5).equals("02")?"FEB":
+($F{fechaInscripcionINV}.substring(3,5).equals("03")?"MAR":
+($F{fechaInscripcionINV}.substring(3,5).equals("04")?"ABR":
+($F{fechaInscripcionINV}.substring(3,5).equals("05")?"MAY":
+($F{fechaInscripcionINV}.substring(3,5).equals("06")?"JUN":
+($F{fechaInscripcionINV}.substring(3,5).equals("07")?"JUL":
+($F{fechaInscripcionINV}.substring(3,5).equals("08")?"AGO":
+($F{fechaInscripcionINV}.substring(3,5).equals("09")?"SEP":
+($F{fechaInscripcionINV}.substring(3,5).equals("10")?"OCT":
+($F{fechaInscripcionINV}.substring(3,5).equals("11")?"NOV":
+($F{fechaInscripcionINV}.substring(3,5).equals("12")?"DIC":
+(""))))))))))))):""):"")]]></variableExpression>
+	</variable>
+	<group name="detailNotas">
+		<groupFooter>
+			<band>
+				<printWhenExpression><![CDATA[$F{cantNotas} > 7]]></printWhenExpression>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="916" splitType="Stretch">
+			<componentElement>
+				<reportElement uuid="54bc866a-4d4a-40c8-b1c5-7d98d129b20f" key="" mode="Opaque" x="47" y="772" width="460" height="15">
+					<printWhenExpression><![CDATA[$P{HUELLA_RUEGO} != null]]></printWhenExpression>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="NotasDataset" uuid="07cccf1a-ef4b-4515-92c3-def3195c611e">
+						<dataSourceExpression><![CDATA[$P{ItemDataSource}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:column width="460" uuid="550fdc0c-f354-4760-b9eb-2f361dfd8313">
+						<jr:columnFooter height="24" rowSpan="1">
+							<image scaleImage="FillFrame" hAlign="Center" vAlign="Top" isUsingCache="true">
+								<reportElement uuid="c7f1efc0-8cdf-4611-bc40-44437305553c" x="160" y="0" width="80" height="24"/>
+								<imageExpression><![CDATA[$F{firmaFuncionario}]]></imageExpression>
+							</image>
+						</jr:columnFooter>
+						<jr:detailCell height="10" rowSpan="1">
+							<textField isStretchWithOverflow="true">
+								<reportElement uuid="6b895801-141c-4e29-a0dc-165576d0d1a9" isPrintRepeatedValues="false" x="0" y="0" width="460" height="10" isPrintWhenDetailOverflows="true"/>
+								<textElement>
+									<font size="8"/>
+									<paragraph lineSpacing="Proportional" lineSpacingSize="1.1"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<componentElement>
+				<reportElement uuid="2d1ca674-b00d-463d-b594-e27fd6b15278" key="" mode="Opaque" x="47" y="772" width="502" height="10">
+					<printWhenExpression><![CDATA[$P{HUELLA_RUEGO} == null]]></printWhenExpression>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="NotasDataset" uuid="9dc12e22-99cf-44c3-ae76-ad44cd726e4f">
+						<dataSourceExpression><![CDATA[$P{ItemDataSource}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:column width="502" uuid="cd314611-5d22-496e-b20f-785d229da300">
+						<jr:columnFooter height="24" rowSpan="1">
+							<image scaleImage="FillFrame" hAlign="Center" vAlign="Top">
+								<reportElement uuid="e8683698-b444-4ad9-8998-32d04f9cd232" x="206" y="0" width="80" height="24"/>
+								<imageExpression><![CDATA[$F{firmaFuncionario}]]></imageExpression>
+							</image>
+						</jr:columnFooter>
+						<jr:detailCell height="10" rowSpan="1">
+							<textField isStretchWithOverflow="true">
+								<reportElement uuid="68f32204-fce5-4192-8315-7bfe8ff3a243" isPrintRepeatedValues="false" x="0" y="0" width="502" height="10" isPrintWhenDetailOverflows="true"/>
+								<textElement>
+									<font size="8"/>
+									<paragraph lineSpacing="Proportional" lineSpacingSize="1.1"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<rectangle radius="3">
+				<reportElement uuid="52fb1239-6d2c-4ed0-8b0a-e8c6270fac69" x="45" y="95" width="155" height="23"/>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="9a6bc204-84dd-4efe-85fe-08fb23ebff08" x="46" y="95" width="43" height="24"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="DejaVu Sans" size="11" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[NUIP]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="5fc3bc69-2de7-4d06-adf2-b8915e3b52c6" x="218" y="92" width="150" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="DejaVu Sans" size="13" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[REGISTRO CIVIL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="8d99e49e-1209-4197-b9da-846e2e0170c1" x="223" y="106" width="142" height="17"/>
+				<textElement textAlignment="Center" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="DejaVu Sans" size="13" isBold="true" isUnderline="false" isStrikeThrough="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[DE NACIMIENTO]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="f966530b-4620-4c1e-bb6a-6c7c2538d7a4" x="88" y="95" width="1" height="23"/>
+			</line>
+			<staticText>
+				<reportElement uuid="7f17b6ee-6231-4df0-b1bb-6e9f3903c64d" x="385" y="95" width="59" height="27"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="8" isBold="true"/>
+					<paragraph lineSpacing="Fixed" lineSpacingSize="6.0"/>
+				</textElement>
+				<text><![CDATA[Indicativo Serial]]></text>
+			</staticText>
+			<rectangle radius="3">
+				<reportElement uuid="ddc2417b-72dc-4748-b910-3cd70defcbd8" x="45" y="123" width="505" height="55"/>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="dcdaf83c-68c0-43ca-aae5-4316354c7525" x="46" y="122" width="210" height="11"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true" isItalic="true"/>
+					<paragraph tabStopWidth="50"/>
+				</textElement>
+				<text><![CDATA[Datos de la oficina de registro - Clase de oficina]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="7199c896-fea8-478b-a877-8a0be59991ec" x="530" y="133" width="1" height="22"/>
+			</line>
+			<line>
+				<reportElement uuid="25d373df-76ca-4ee6-910a-4f614cc08ea1" x="511" y="133" width="1" height="22"/>
+			</line>
+			<line>
+				<reportElement uuid="2647eabc-9fb0-474f-b9ef-9d5386821bd5" x="493" y="133" width="1" height="22"/>
+			</line>
+			<line>
+				<reportElement uuid="21888ac7-24e9-4e6e-8421-87e9c872d93e" x="453" y="133" width="1" height="22"/>
+			</line>
+			<line>
+				<reportElement uuid="ff25086d-b4ba-4f89-92d8-ea4a9e4dfc27" x="368" y="133" width="1" height="22"/>
+			</line>
+			<line>
+				<reportElement uuid="e6bc85c5-43c8-4f05-b6ae-8d8592b6b003" x="297" y="133" width="1" height="22"/>
+			</line>
+			<line>
+				<reportElement uuid="1e012aa2-d7d3-4f28-bce2-0613ff748d41" x="239" y="133" width="1" height="22"/>
+			</line>
+			<line>
+				<reportElement uuid="fcbc5baf-8ba5-4eae-b0c0-b2e8bdca8e09" x="110" y="133" width="1" height="22"/>
+			</line>
+			<staticText>
+				<reportElement uuid="8b07bf2c-f007-4837-bfbb-2ae1cc385757" x="46" y="155" width="292" height="9"/>
+				<textElement>
+					<font fontName="SansSerif" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[País - Departamento - Municipio - Corregimiento e/o Inspección de Policía]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="d4dc4b1f-4f1e-45b2-95e4-a16d522669a6" x="45" y="133" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="7e9fefbc-4620-4b71-b0f7-74f255a1730a" x="45" y="155" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="bb7b4fec-2cfb-4911-896e-2a2cea149c30" x="45" y="163" width="505" height="1"/>
+			</line>
+			<rectangle>
+				<reportElement uuid="79d69b41-00bf-4a4b-89af-ed6efa1de153" x="92" y="142" width="14" height="11"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="bbb0784c-4ab0-4977-a90b-a8990ec2202b" x="149" y="142" width="14" height="11"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="e1cca8da-a099-4705-9598-674c0cbf1e43" x="210" y="142" width="13" height="11"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="52ac247b-4679-46f6-9e89-70380dd3e86c" x="223" y="142" width="13" height="11"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="0e3b4d81-1844-4845-983b-810303bc3fc3" x="278" y="142" width="14" height="11"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="51fc605e-178d-455c-8a0a-b996408e0237" x="349" y="142" width="14" height="11"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="16ea0c7f-a1a3-4709-98b9-313fa0c4c6cb" x="436" y="142" width="14" height="11"/>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="20a31722-c831-4fc0-a34a-603b2f9943b7" x="46" y="142" width="43" height="11"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6"/>
+				</textElement>
+				<text><![CDATA[Registraduría]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="6c485706-29b4-47f8-ad7a-d1259965063c" x="111" y="142" width="35" height="11"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6"/>
+				</textElement>
+				<text><![CDATA[Notaria]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="f42fa5fa-c749-4e41-9653-54ab3b26adcb" x="165" y="142" width="42" height="11"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6"/>
+				</textElement>
+				<text><![CDATA[Número]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="1c7a9945-0b1b-4365-9915-c9a8324fc5c1" x="240" y="142" width="35" height="11"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6"/>
+				</textElement>
+				<text><![CDATA[Consulado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="7e53b519-d245-420a-98b1-33d03bb93060" x="298" y="142" width="48" height="11"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6"/>
+				</textElement>
+				<text><![CDATA[Corregimiento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="27dcc120-23d0-44e3-bbd7-167f0ab9fab3" x="369" y="142" width="64" height="11"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6"/>
+				</textElement>
+				<text><![CDATA[Inspección de Policía]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="1b81cb9d-df07-46e7-b226-2858ed4a1b55" x="453" y="141" width="40" height="11"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Código]]></text>
+			</staticText>
+			<rectangle radius="3">
+				<reportElement uuid="53f29282-39e6-40c7-9222-0c550d32e068" x="45" y="183" width="505" height="109"/>
+			</rectangle>
+			<rectangle radius="3">
+				<reportElement uuid="ff3f249c-66ca-43e5-87be-6bd377a8697a" x="45" y="297" width="505" height="28"/>
+			</rectangle>
+			<line>
+				<reportElement uuid="49d4eff8-7dc2-43d2-aad0-54e0b68825b1" x="45" y="192" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="1a5cd44b-606e-41ef-957b-5f531fe7905d" x="45" y="200" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="5ca547ad-fe36-490f-bac9-324d0138c4f5" x="45" y="215" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="17a898e8-76f3-4a87-9517-1922d31b65cf" x="45" y="223" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="a31368be-9b8a-4d19-b24c-6ae0f0b4c11c" x="45" y="240" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="c6090d3b-a965-4fbe-9945-3e04d6dd5a08" x="45" y="249" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="a96a7f40-ff6b-445f-b99e-b6d74265c5ac" x="45" y="263" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="dce8892c-2ba2-4eb5-a5d8-6c66f57b6161" x="45" y="271" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="2beec2b8-3472-43ac-99a2-a8e4269e3881" x="45" y="304" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="9f8f12e6-3dd7-419e-8e54-42c261145fe7" x="297" y="193" width="1" height="22"/>
+			</line>
+			<line>
+				<reportElement uuid="7e65d049-94aa-4f78-941b-48489cb300ed" x="296" y="241" width="1" height="23"/>
+			</line>
+			<line>
+				<reportElement uuid="3b07fe99-e3be-45aa-9623-ccbdc5643664" x="404" y="297" width="1" height="28"/>
+			</line>
+			<line>
+				<reportElement uuid="64498b8f-af96-4da8-a97e-b963cfd8bada" x="77" y="250" width="1" height="13"/>
+			</line>
+			<line>
+				<reportElement uuid="cd7993ed-b474-4e31-b337-cbbea5e12b10" x="91" y="250" width="1" height="13"/>
+			</line>
+			<line>
+				<reportElement uuid="d7be2f49-4bef-4f11-b093-ec99511c83a6" x="105" y="250" width="1" height="13"/>
+			</line>
+			<line>
+				<reportElement uuid="e1918fdd-c518-45f3-885c-63bfcf48b5b4" x="120" y="250" width="1" height="13"/>
+			</line>
+			<line>
+				<reportElement uuid="a1ad2551-fb4f-4d07-9791-dcceecf08e8d" x="134" y="250" width="1" height="13"/>
+			</line>
+			<line>
+				<reportElement uuid="71f541c1-e56e-48ab-a88f-d4bccf6562c6" x="178" y="250" width="1" height="13"/>
+			</line>
+			<line>
+				<reportElement uuid="c9cbd59d-d27a-488b-a390-1d933bf3f95f" x="192" y="250" width="1" height="13"/>
+			</line>
+			<line>
+				<reportElement uuid="9b690d6d-1795-41cb-b8c1-e79eb99dddf4" x="206" y="250" width="1" height="13"/>
+			</line>
+			<line>
+				<reportElement uuid="c6c9cab5-1b1d-4595-a6ad-0c69118180e4" x="220" y="250" width="1" height="13"/>
+			</line>
+			<line>
+				<reportElement uuid="3425c5e6-4061-441f-a460-d97adfcf37a4" x="267" y="250" width="1" height="13"/>
+			</line>
+			<line>
+				<reportElement uuid="0aeac585-7c0e-4de3-a9c6-d7df2ecfe1ab" x="281" y="250" width="1" height="13"/>
+			</line>
+			<line>
+				<reportElement uuid="bd99b350-8a3b-46a5-b2f1-13dd1b726657" x="421" y="241" width="1" height="23"/>
+			</line>
+			<line>
+				<reportElement uuid="6fdeaeaa-ec3d-4e05-8a4e-bbadc8b6f646" x="483" y="241" width="1" height="23"/>
+			</line>
+			<staticText>
+				<reportElement uuid="27116c4b-2e0c-4fe5-bfd0-0e298bab4919" x="46" y="182" width="292" height="11"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Datos del Inscrito]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="071703ac-1921-4ea8-85c9-18088b3305bf" x="46" y="192" width="251" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Primer Apellido]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="b922b5af-dfc9-4beb-9d8a-4bc544aeccb8" x="298" y="192" width="251" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Segundo Apellido]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="7cc2dd74-8907-4116-9ea2-5ff5fbcc1fdc" x="46" y="215" width="503" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Nombre(s)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="96d9aaee-cb40-427d-9471-e1eb48bc1672" x="46" y="240" width="251" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Fecha de nacimiento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="8d59f95d-4ff2-43f0-849e-0edec1b29bd1" x="135" y="252" width="43" height="11"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Mes]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="196c2f45-44ea-4b7a-9e3c-536d10c321fa" x="223" y="252" width="44" height="11"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Día]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="f3b8ea9d-65f3-4439-8eb1-73908f075b84" x="46" y="252" width="31" height="11"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Año]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="514ece69-fa78-4033-8e5b-e11cf28284bb" x="297" y="240" width="124" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Sexo (en letras)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="0f76dedb-3186-47f3-9352-980c749e65f0" x="422" y="240" width="61" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Grupo sanguíneo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="8cc95563-69e5-4f9b-aef5-103f583d59f1" x="484" y="240" width="65" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Factor RH]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="ede01800-047a-4f65-9ce1-1df9e03c16da" x="46" y="263" width="503" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Lugar de nacimiento (País - Departamento - Municipio - Corregimiento e/o Inspección)]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="3bb3d025-4735-4e01-978f-57de92afd8ac" x="77" y="249" width="15" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{annoNacimiento} != null && !$F{annoNacimiento}.equals("")&& !$F{annoNacimiento}.equals("0")? $F{annoNacimiento}.charAt(0):
+($F{fechaNacimientoInscritoINV}!=null?($F{fechaNacimientoInscritoINV}.length()<=10?$F{fechaNacimientoInscritoINV}.charAt(6):""):""))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="26527457-d52f-4fd8-a13e-fe1f68061c3f" x="91" y="249" width="15" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{annoNacimiento} != null && !$F{annoNacimiento}.equals("")&& !$F{annoNacimiento}.equals("0") ? $F{annoNacimiento}.charAt(1):
+($F{fechaNacimientoInscritoINV}!=null?($F{fechaNacimientoInscritoINV}.length()<=10?$F{fechaNacimientoInscritoINV}.charAt(7):""):""))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="efacebc9-e452-4074-bfb5-7f3b410e0c56" x="105" y="249" width="16" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{annoNacimiento} != null && !$F{annoNacimiento}.equals("")&& !$F{annoNacimiento}.equals("0") ? $F{annoNacimiento}.charAt(2):
+($F{fechaNacimientoInscritoINV}!=null?($F{fechaNacimientoInscritoINV}.length()<=10?$F{fechaNacimientoInscritoINV}.charAt(8):""):""))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="9feba9c9-0e03-4f60-bd5e-5a1beb400203" x="120" y="249" width="15" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{annoNacimiento} != null && !$F{annoNacimiento}.equals("")&& !$F{annoNacimiento}.equals("0") ? $F{annoNacimiento}.charAt(3):
+($F{fechaNacimientoInscritoINV}!=null?($F{fechaNacimientoInscritoINV}.length()<=10?$F{fechaNacimientoInscritoINV}.charAt(9):""):""))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="9df6b0e7-fa0c-4511-ba17-96247b69a710" x="178" y="249" width="15" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(!$F{mesNacimiento}.equals(0L)? $V{mesNacimiento}.charAt(0):
+($F{fechaNacimientoInscritoINV}!=null?$V{mesNacimientoInvalida}.charAt(0):""))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="7483dca1-ee3c-41a1-aef0-1ad370403fd9" x="192" y="249" width="15" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(!$F{mesNacimiento}.equals(0L)? $V{mesNacimiento}.charAt(1):
+($F{fechaNacimientoInscritoINV}!=null?$V{mesNacimientoInvalida}.charAt(1):""))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="bd80d19a-4076-4766-a525-a284d2213c61" x="206" y="249" width="17" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(!$F{mesNacimiento}.equals(0L)? $V{mesNacimiento}.charAt(2):
+($F{fechaNacimientoInscritoINV}!=null?$V{mesNacimientoInvalida}.charAt(2):""))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="f1cbdbb9-27dc-46ef-a8bc-84d9e0c31f7c" x="267" y="249" width="15" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{diaNacimiento} != null && !$F{diaNacimiento}.equals("")&& !$F{diaNacimiento}.equals("0")? (Integer.parseInt($F{diaNacimiento}) < 10 ? "0" : $F{diaNacimiento}.charAt(0)):
+($F{fechaNacimientoInscritoINV}!=null?($F{fechaNacimientoInscritoINV}.length()>=10?$F{fechaNacimientoInscritoINV}.charAt(0):""):""))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="d25eb83c-2d5a-489d-84b8-bf4165f24080" x="281" y="249" width="15" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{diaNacimiento} != null && !$F{diaNacimiento}.equals("")&& !$F{diaNacimiento}.equals("0")?
+    (Integer.parseInt($F{diaNacimiento}) >= 10 ? $F{diaNacimiento}.charAt(1) : $F{diaNacimiento})
+:($F{fechaNacimientoInscritoINV}!=null?($F{fechaNacimientoInscritoINV}.length()>=10?$F{fechaNacimientoInscritoINV}.charAt(1):""):""))]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="562121bf-c957-40b0-8be9-953484d51f2f" x="46" y="297" width="359" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="SansSerif" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tipo de documento antecedente o Declaración de testigos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="b7c7e60f-3027-422f-875c-db4a193ab8ed" x="405" y="297" width="144" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="SansSerif" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Número certificado de nacido vivo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="c68ee269-c238-488f-9ceb-599c5509ef17" x="92" y="142" width="14" height="11">
+					<printWhenExpression><![CDATA[$F{tipoOficina}.equals("REG")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[X]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="81c550f1-cbb8-4562-8136-4b45652448f3" x="149" y="142" width="14" height="11">
+					<printWhenExpression><![CDATA[$F{tipoOficina}.equals("NOT")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[X]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="2cfd2483-dcdf-43d8-b5c8-6dfbf26c63a3" x="278" y="142" width="14" height="11">
+					<printWhenExpression><![CDATA[$F{tipoOficina}.equals("CON")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[X]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="f6179001-db21-4cf9-a1e2-30086cae4364" x="349" y="142" width="14" height="11">
+					<printWhenExpression><![CDATA[$F{tipoOficina}.equals("COR")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[X]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="0ab9646b-6c8d-4e0d-888e-9a4998e92483" x="493" y="133" width="19" height="23"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codOficinaP1}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="2668f5d9-25a8-4919-b4e0-203f54e65639" x="436" y="142" width="14" height="11">
+					<printWhenExpression><![CDATA[$F{tipoOficina}.equals("INS")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[X]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="43ace4d6-4504-4ad0-a784-14e6d162418d" x="511" y="133" width="20" height="23"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codOficinaP2}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="ef36ce8e-04da-4214-a125-206b95bcd723" x="530" y="133" width="20" height="23"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codOficinaP3}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="cbbbcca8-b8a4-4a9e-98cf-abf223bdfb53" x="46" y="165" width="503" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                        $F{PaisOficina}
+                        + ($F{codDptoOficina}.equals( new Integer("0") ) ? "" : " - " + $F{DptoOficina})
+                        + ($F{MpioOficina} != null ? " - " + $F{MpioOficina} : "")
+                        +(" "+$F{NombreOficina})
+                    )
+                    +
+                    " "
+                    +
+                    String.format(
+                        "%"+
+                        (Math.abs(((
+                            $F{PaisOficina}
+                            + ($F{codDptoOficina}.equals( new Integer("0") ) ? "" : " - " + $F{DptoOficina})
+                            + ($F{MpioOficina} != null ? " - " + $F{MpioOficina} : "")
+                            +(" "+$F{NombreOficina})
+                        ).length()-68))+1)
+                        + "s","*"
+                    ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="2a94f545-6787-4e10-8ad9-f05431dcece0" x="46" y="200" width="251" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{primerApellidoInscrito}.toUpperCase())
+                    +
+                    " "
+                    +
+                    String.format(
+                        "%"+
+                        (Math.abs((($F{primerApellidoInscrito}.toUpperCase()).length()-34))+1)
+                        + "s","*"
+                    ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="f2edf0d5-3c23-4889-87db-55b7ab5dc816" x="298" y="200" width="251" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                        $F{particulaInscrito}.toUpperCase()
+                        + ($F{particulaInscrito}.isEmpty() ? "" : " ")
+                        + ($F{segundoApellidoInscrito} != null ? $F{segundoApellidoInscrito}.toUpperCase() : "")
+                    )
+                    +
+                    " "
+                    +
+                    String.format(
+                        "%"+
+                        (Math.abs(((
+                            $F{particulaInscrito}.toUpperCase()
+                            + ($F{particulaInscrito}.isEmpty() ? "" : " ")
+                            + ($F{segundoApellidoInscrito} != null ? $F{segundoApellidoInscrito}.toUpperCase() : "")
+                        ).length()-34))+1)
+                        + "s","*"
+                    ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="935785d7-3905-469d-9018-3b91774dae69" x="46" y="223" width="503" height="16"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                        $F{primerNombreInscrito}.toUpperCase()
+                        + ($F{segundoNombreInscrito} != null && !($F{segundoNombreInscrito}.isEmpty()) ? " " + $F{segundoNombreInscrito}.toUpperCase() : "")
+                    )
+                    +
+                    " "
+                    +
+                    String.format(
+                        "%"+
+                        (Math.abs(((
+                            $F{primerNombreInscrito}.toUpperCase()
+                            + ($F{segundoNombreInscrito} != null && !($F{segundoNombreInscrito}.isEmpty()) ? " " + $F{segundoNombreInscrito}.toUpperCase() : "")
+                        ).length()-68))+1)
+                        + "s","*"
+                    ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="1555e5dc-0cf5-41d0-8b47-9d8c198ae997" x="297" y="249" width="124" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sexoDescripcion} != null ? $F{sexoDescripcion} : ""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="357cdf3e-cbfc-4a6b-a372-d3cc40953fc7" x="422" y="249" width="62" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codGrupoSang} != null ? $F{codGrupoSang} : ""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="60d5cf8e-3397-4efb-b01a-e5fbc72abc4d" x="484" y="249" width="65" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{factorRh} != null
+    ? $F{factorRh}.trim().equals("+")
+        ? "POSITIVO"
+        : $F{factorRh}.trim().equals("-")
+            ? "NEGATIVO"
+            : ""
+    : ""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="eca31d0e-66ed-4232-b2a9-375fba837780" x="46" y="272" width="503" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                        ($F{paisNacimiento} != null ? $F{paisNacimiento}.toUpperCase() : "")
+                        + ($F{codDptoNacimiento} == null || $F{codDptoNacimiento}.equals( new Integer("0") ) ? "" : " - " + $F{deptoNacimiento}.toUpperCase())
+                        + ($F{mpioNacimiento} != null ? " - " + $F{mpioNacimiento}.toUpperCase() : "")
+                        + ($F{corregNacimiento} != null ? " - " + $F{corregNacimiento}.toUpperCase() : "")
+                    )
+                    +
+                    " "
+                    +
+                    String.format(
+                        "%"+
+                        (Math.abs(((
+                            ($F{paisNacimiento} != null ? $F{paisNacimiento}.toUpperCase() : "")
+                            + ($F{codDptoNacimiento} == null || $F{codDptoNacimiento}.equals( new Integer("0") ) ? "" : " - " + $F{deptoNacimiento}.toUpperCase())
+                            + ($F{mpioNacimiento} != null ? " - " + $F{mpioNacimiento}.toUpperCase() : "")
+                            + ($F{corregNacimiento} != null ? " - " + $F{corregNacimiento}.toUpperCase() : "")
+                        ).length()-68))+1)
+                        + "s","*"
+                    ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="e2004f6c-51d6-4c67-b8fe-48c9fb438eb1" x="46" y="305" width="358" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+	$F{tipoDocAntecedente} != null ? $F{tipoDocAntecedente}.toUpperCase() : ""
+).trim()
++
+" "
++
+String.format(
+	"%"+
+	(Math.abs(((
+		$F{tipoDocAntecedente} != null ? $F{tipoDocAntecedente}.toUpperCase() : ""
+	).trim().length()-68))+1)
+	+ "s","*"
+).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="55e907e4-4d8a-4390-ac2f-2c299b84971a" x="405" y="305" width="144" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                        $F{numCertificadoNacidoVivo} != null ? $F{numCertificadoNacidoVivo}.toUpperCase() : ""
+                    )
+                    +
+                    " "
+                    +
+                    String.format(
+                        "%"+
+                        ((
+                            $F{numCertificadoNacidoVivo} != null ? $F{numCertificadoNacidoVivo}.toUpperCase() : ""
+                        ).length()-24)
+                        + "s","*"
+                    ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<rectangle radius="3">
+				<reportElement uuid="8f0d7282-c8ee-4321-a24d-1edfadd10a69" x="45" y="330" width="505" height="56"/>
+			</rectangle>
+			<rectangle radius="3">
+				<reportElement uuid="89f09865-3e4e-473f-a37f-ced7cdbb0a1b" mode="Transparent" x="45" y="391" width="505" height="63"/>
+			</rectangle>
+			<rectangle radius="3">
+				<reportElement uuid="0f82107d-05e8-4c1a-9bd4-20dfe409b8e1" x="45" y="657" width="505" height="48"/>
+			</rectangle>
+			<rectangle radius="3">
+				<reportElement uuid="f2e079d2-a11b-447c-9d85-155ccb78efdd" mode="Transparent" x="45" y="709" width="505" height="48"/>
+			</rectangle>
+			<line>
+				<reportElement uuid="3725c4be-f7c5-4c9e-807c-00a843e2dfab" x="404" y="362" width="1" height="24"/>
+			</line>
+			<line>
+				<reportElement uuid="5f9d0f08-2b1e-4847-bbb2-f529a90efe1a" x="404" y="429" width="1" height="25"/>
+			</line>
+			<line>
+				<reportElement uuid="a6683e07-ef79-4d7a-b272-8d121c67a13d" x="404" y="492" width="1" height="26"/>
+			</line>
+			<line>
+				<reportElement uuid="68e5b9eb-728c-48ae-a76e-6962b32f6d2c" x="404" y="564" width="1" height="23"/>
+			</line>
+			<line>
+				<reportElement uuid="c500fbcf-6431-4e47-948c-a24beddb5eea" x="404" y="625" width="1" height="27"/>
+			</line>
+			<line>
+				<reportElement uuid="3cdeb2b2-7b0c-4fa6-a4c7-c2fb70602c92" x="45" y="338" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="80c474ca-5435-4bd3-911a-c4ac0d4cc5d9" x="45" y="344" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="8ff72210-06a8-4ebb-90d9-586b23aae148" x="45" y="361" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="7a7a603d-ddca-4a87-818f-c49d263a6ada" x="45" y="368" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="8d164435-6683-4d29-8fc2-06f59903cde7" x="45" y="398" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="00c4c0cd-1eb8-4b41-bf4a-705b8e3e5acd" x="45" y="405" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="b5249aa0-5c64-43d4-87a7-be6f18e9189d" x="45" y="428" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="8fc4710f-113e-400f-a241-f1eb7f3f0dd0" x="45" y="435" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="f0a9f14c-b770-4a10-9159-78ff309ef691" x="45" y="467" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="1c8649ea-b93f-43ab-968a-5a3856798a9d" x="45" y="475" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="460041fb-131b-4f0e-97eb-5ed2fae3f5a7" x="45" y="492" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="9f64f546-e727-4c90-9783-6a42ec01104b" x="45" y="536" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="d97e545c-97ea-4e5d-b9db-1c0be25f3f5a" x="45" y="544" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="9cee0417-1733-49e5-b53b-1cdc2ac716c0" x="45" y="563" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="c5aa4d1c-a559-4f97-bc27-47bd45152291" x="45" y="601" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="0aac8e60-724c-48e8-b119-aa3ff0c08159" x="45" y="608" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="8d2d6f52-fd84-4a15-8472-ffbad3d43312" x="45" y="624" width="505" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="f3980607-0e06-4bce-86e4-7c70441f6c9d" x="45" y="770" width="505" height="1"/>
+			</line>
+			<staticText>
+				<reportElement uuid="25993b9b-9f36-487f-96b2-e8a2ed209378" x="47" y="458" width="292" height="11"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="SansSerif" size="7" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Datos del declarante]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="559bd744-64b2-493f-a02a-4142a5944825" x="46" y="526" width="292" height="11"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="SansSerif" size="7" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Datos primer testigo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="28e86f85-066b-4996-9303-06807d4a867a" x="46" y="592" width="292" height="11"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="SansSerif" size="7" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Datos segundo testigo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="7384614d-e5a1-4b31-82db-89292235d15c" x="46" y="658" width="257" height="11"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Fecha de Inscripción]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="5ac99213-586b-4c12-8578-74c849bc3b23" x="303" y="657" width="1" height="48"/>
+			</line>
+			<line>
+				<reportElement uuid="37f1e6df-4d81-4880-b772-f441f631ea9d" x="303" y="709" width="1" height="48"/>
+			</line>
+			<staticText>
+				<reportElement uuid="403fbc3b-71f9-4b6c-8e83-f4f8f1eeac9f" x="45" y="709" width="257" height="11"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Reconocimiento paterno]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="4e5bd420-28af-4d5a-83ae-a90e17bab0ed" x="304" y="658" width="245" height="11"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Nombre y firma del funcionario que autoriza]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="7e95ca8b-b9b1-4f9c-98d6-19a72ea84068" x="46" y="762" width="503" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="7" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[ESPACIO PARA NOTAS]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="7fb187b4-ef03-4b68-a756-91a938761e72" x="308" y="745" width="236" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="42a267f6-950a-4b80-a83a-237f001f755b" x="308" y="695" width="236" height="1"/>
+			</line>
+			<staticText>
+				<reportElement uuid="023ef910-10ff-42bf-afcd-b007306547df" x="46" y="336" width="503" height="10"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Apellidos y nombres completos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="fd09a66b-2ca6-46e1-9daa-80451906b36a" x="46" y="398" width="503" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Apellidos y nombres completos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="f0a2ecd5-8c99-48da-a893-5146f30da08e" x="46" y="467" width="503" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Apellidos y nombres completos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="78c060de-004a-4ea0-8d2c-1de7122e08ad" x="46" y="536" width="503" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Apellidos y nombres completos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="27e53a68-bae8-4488-bfd4-a352eec15a14" x="46" y="600" width="503" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Apellidos y nombres completos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="a3cf70d8-c622-4f8c-8b4e-df0f6a2aeb70" x="308" y="745" width="236" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Nombre y firma]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="07bec552-f7f0-4663-b227-8a97994dadf4" x="308" y="696" width="236" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Nombre y firma]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement uuid="4171fb27-b76c-4a1d-8993-c40b40d1337c" x="90" y="675" width="14" height="20"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="137423b7-0afb-4331-b332-6739a06f1aec" x="104" y="675" width="14" height="20"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="2e617e41-dc2b-4e76-a662-a090b37ac9c4" x="118" y="675" width="14" height="20"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="f6d29cd8-f555-4b79-9ace-813adb29e0e1" x="132" y="675" width="15" height="20"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="3baf5c6f-d94e-4e40-b792-3240649c611f" x="211" y="675" width="14" height="20"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="8955ee01-e499-4ed7-a021-f49d1912a7ce" x="183" y="675" width="14" height="20"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="0be1ea2c-055c-419c-b5e6-efa833a46d04" x="197" y="675" width="14" height="20"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="a35a43a2-3f1d-4bd9-a48b-0f8d1fdbd263" x="269" y="676" width="14" height="20"/>
+			</rectangle>
+			<rectangle>
+				<reportElement uuid="e06ac2d4-fd20-401f-8ad0-7ac54fc65c69" x="255" y="676" width="14" height="20"/>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="3cfd99ed-974e-44b0-ab0b-960f034e738c" x="234" y="676" width="20" height="19"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Día]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="9b1d92cf-2654-4d6b-b183-7cec9da23e49" x="67" y="676" width="22" height="19"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Año]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="74babcc3-205d-41bb-a831-54fcdc8c5376" x="156" y="676" width="26" height="19"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Mes]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="c07b4853-8616-4ed5-bf5c-9f975b555b15" x="46" y="624" width="358" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Documento de Identificación (Clase y número)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="e8cb576d-dcae-4b58-8d8c-ca17f6b522eb" x="46" y="563" width="358" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Documento de Identificación (Clase y número)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="233dbd23-4333-47a2-9745-90bc766479cd" x="46" y="491" width="358" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Documento de Identificación (Clase y número)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="b45211de-2fc6-486c-9e80-e17be8c7812f" x="46" y="427" width="358" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Documento de Identificación (Clase y número)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="8a601f68-1e98-4f47-9c02-7d3f052128fc" x="46" y="360" width="358" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Documento de Identificación (Clase y número)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="cd45e783-a76e-4bdf-a267-f2aa2f895fff" x="405" y="360" width="144" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nacionalidad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="d6f0d0eb-113b-4c9a-af6f-2b43fc910012" x="405" y="427" width="144" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nacionalidad]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="1a88bd26-d56c-46bd-ba72-ec6aa66ad8bb" x="90" y="675" width="15" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{annoInscripcion}!=null && !$F{annoInscripcion}.equals("")&& !$F{annoInscripcion}.equals("0")?$F{annoInscripcion}.charAt(0):
+    ($F{fechaInscripcionINV}!=null?($F{fechaInscripcionINV}.length()>=10?$F{fechaInscripcionINV}.charAt(6)+"":""):"")
+)]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="35cfa9ce-cbb2-4536-aedd-4131e3e8a134" x="104" y="675" width="15" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{annoInscripcion}!=null && !$F{annoInscripcion}.equals("")&&!$F{annoInscripcion}.equals("0")?$F{annoInscripcion}.charAt(1):
+($F{fechaInscripcionINV}!=null?($F{fechaInscripcionINV}.length()>=10?$F{fechaInscripcionINV}.charAt(7):""):"")
+)]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="a0ac2762-7de5-459f-a28f-94505ad9aeef" x="118" y="675" width="15" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{annoInscripcion}!=null && !$F{annoInscripcion}.equals("")&&!$F{annoInscripcion}.equals("0")?$F{annoInscripcion}.charAt(2):
+    ($F{fechaInscripcionINV}!=null?($F{fechaInscripcionINV}.length()>=10?$F{fechaInscripcionINV}.charAt(8):""):"")
+)]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="daa08af1-c296-4e19-8cfb-7a0be2305e03" x="132" y="675" width="15" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{annoInscripcion}!=null && !$F{annoInscripcion}.equals("")&&!$F{annoInscripcion}.equals("0")?$F{annoInscripcion}.charAt(3):
+    ($F{fechaInscripcionINV}!=null?($F{fechaInscripcionINV}.length()>=10?$F{fechaInscripcionINV}.charAt(9):""):"")
+)]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="cf0be360-94f1-4fac-90a1-959e4f1cf900" x="183" y="675" width="15" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{mesInscripcion}!=null && !$F{mesInscripcion}.equals(0L) ? $V{mesInscripcion}.charAt(0)
+:($V{mesInscripcionInvalida}!=null && !$V{mesInscripcionInvalida}.equals("")?$V{mesInscripcionInvalida}.charAt(0):"")
+)]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="d6a11da5-2280-4e96-87b3-530e856f585a" x="197" y="675" width="15" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{mesInscripcion}!=null && !$F{mesInscripcion}.equals(0L)?$V{mesInscripcion}.charAt(1):
+($V{mesInscripcionInvalida}!=null && !$V{mesInscripcionInvalida}.equals("")?$V{mesInscripcionInvalida}.charAt(1):"")
+)]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="58de383d-26fa-4a2e-9fbd-0dd81afa2b67" x="211" y="675" width="15" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{mesInscripcion}!=null && !$F{mesInscripcion}.equals(0L)?$V{mesInscripcion}.charAt(2):
+($V{mesInscripcionInvalida}!=null && !$V{mesInscripcionInvalida}.equals("")?$V{mesInscripcionInvalida}.charAt(2):"")
+)]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="e20f6355-a0d5-4aaf-acd5-02043a28ccf3" x="255" y="675" width="15" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{diaInscripcion} != null && !$F{diaInscripcion}.equals("") && !$F{diaInscripcion}.equals("0")?(Integer.parseInt($F{diaInscripcion}) < 10 ? "0" : $F{diaInscripcion}.charAt(0))
+: ($F{fechaInscripcionINV}!=null?($F{fechaInscripcionINV}.length()>=10?$F{fechaInscripcionINV}.charAt(0):""):""))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="c94cd1bf-6d8f-4898-8a9a-ca54f9f04547" x="269" y="675" width="15" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{diaInscripcion} != null && !$F{diaInscripcion}.equals("") && !$F{diaInscripcion}.equals("0")
+? (Integer.parseInt($F{diaInscripcion}) >= 10 ? $F{diaInscripcion}.charAt(1) : $F{diaInscripcion})
+: ($F{fechaInscripcionINV}!=null?($F{fechaInscripcionINV}.length()>=10?$F{fechaInscripcionINV}.charAt(1):""):""))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="f65bac90-ea8e-4161-8e2f-2eed293e3a1e" x="46" y="344" width="503" height="18"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                        ($F{primerApellidoMadre} != null ? $F{primerApellidoMadre}.toUpperCase() : "")
+                        + (!($F{particulaMadre}.isEmpty()) ? " " + $F{particulaMadre}.toUpperCase() : "")
+                        + ($F{segundoApellidoMadre} != null ? " " + $F{segundoApellidoMadre}.toUpperCase() : "")
+                        + ($F{primerNombreMadre} != null ? " " + $F{primerNombreMadre}.toUpperCase(): "")
+                        + ($F{segundoNombreMadre} != null ? " " + $F{segundoNombreMadre}.toUpperCase() : "")
+                    )
+                    +
+                    " "
+                    +
+                    String.format(
+                        "%"+
+                        (Math.abs(((
+                            ($F{primerApellidoMadre} != null ? $F{primerApellidoMadre}.toUpperCase() : "")
+                            + (!($F{particulaMadre}.isEmpty()) ? " " + $F{particulaMadre}.toUpperCase() : "")
+                            + ($F{segundoApellidoMadre} != null ? " " + $F{segundoApellidoMadre}.toUpperCase() : "")
+                            + ($F{primerNombreMadre} != null ? " " + $F{primerNombreMadre}.toUpperCase(): "")
+                            + ($F{segundoNombreMadre} != null ? " " + $F{segundoNombreMadre}.toUpperCase() : "")
+                        ).length()-68))+1)
+                        + "s","*"
+                    ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="edfd9747-dd9a-48a0-9b03-b437741655cc" x="46" y="476" width="503" height="18"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                    $F{tipoDeclaranteJuridico} != null ? $F{tipoDeclaranteJuridico}.toUpperCase()
+                    : (($F{primerApellidoDeclarante} != null ? $F{primerApellidoDeclarante}.toUpperCase() : "")
+                    + ($F{particulaDeclarante}.isEmpty() ? "" : " " + $F{particulaDeclarante}.toUpperCase())
+                    + ($F{segundoApellidoDeclarante} != null ? " " + $F{segundoApellidoDeclarante}.toUpperCase() : "")
+                    + ($F{primerNombreDeclarante} != null ? " " + $F{primerNombreDeclarante}.toUpperCase(): "")
+                    + ($F{segundoNombreDeclarante} != null ? " " + $F{segundoNombreDeclarante}.toUpperCase() : ""))
+                )
+                +
+                " "
+                +
+                String.format(
+                    "%"+
+                    (Math.abs(((
+                        $F{tipoDeclaranteJuridico} != null ? $F{tipoDeclaranteJuridico}.toUpperCase()
+                        : (($F{primerApellidoDeclarante} != null ? $F{primerApellidoDeclarante}.toUpperCase() : "")
+                        + ($F{particulaDeclarante}.isEmpty() ? "" : " " + $F{particulaDeclarante}.toUpperCase())
+                        + ($F{segundoApellidoDeclarante} != null ? " " + $F{segundoApellidoDeclarante}.toUpperCase() : "")
+                        + ($F{primerNombreDeclarante} != null ? " " + $F{primerNombreDeclarante}.toUpperCase(): "")
+                        + ($F{segundoNombreDeclarante} != null ? " " + $F{segundoNombreDeclarante}.toUpperCase() : ""))
+                    ).length()-68))+1)
+                    + "s","*"
+                ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="3ba8bbc8-5775-4047-afbf-19e266b49734" x="46" y="368" width="358" height="18"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                    (
+                        $F{claseDocIdentidadMadre} != null ?
+                        (
+                                $F{claseDocIdentidadMadre}.trim().equals("SI")?
+                                "SIN INFORMACIÓN":
+                                $F{claseDocIdentidadMadre}.trim()
+                        ):
+                        ""
+                    )
+                    +
+                    (
+                        $F{claseDocIdentidadMadre} != null && $F{claseDocIdentidadMadre}.equals("CC") && $F{numDocIdentidadMadre} != null && $F{numDocIdentidadMadre}.matches("\\d+") ?
+                        " No. " + new BigInteger($F{numDocIdentidadMadre}):
+                        $F{numDocIdentidadMadre} != null && !$F{numDocIdentidadMadre}.isEmpty() ?
+                        " No. " + $F{numDocIdentidadMadre} :
+                        ""
+                    )
+                )
+                +
+                " "
+                +
+                String.format(
+                    "%"+
+                    (Math.abs(((
+                        (
+                            $F{claseDocIdentidadMadre} != null ?
+                            (
+                                    $F{claseDocIdentidadMadre}.trim().equals("SI")?
+                                    "SIN INFORMACIÓN":
+                                    $F{claseDocIdentidadMadre}.trim()
+                            ):
+                            ""
+                        )
+                        +
+                        (
+                            $F{claseDocIdentidadMadre} != null && $F{claseDocIdentidadMadre}.equals("CC") && $F{numDocIdentidadMadre} != null && $F{numDocIdentidadMadre}.matches("\\d+") ?
+                            " No. " + new BigInteger($F{numDocIdentidadMadre}):
+                            $F{numDocIdentidadMadre} != null && !$F{numDocIdentidadMadre}.isEmpty() ?
+                            " No. " + $F{numDocIdentidadMadre} :
+                            ""
+                        )
+                    ).length()-44))+1)
+                    + "s","*"
+                ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="c624e20c-9b32-49b5-8bc9-798cebad22ee" x="405" y="368" width="144" height="18"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{primeraNacionalidadMadre} != null ? $F{primeraNacionalidadMadre}.toUpperCase() : "")
+                +
+                " "
+                +
+                String.format(
+                    "%"+
+                    (Math.abs((($F{primeraNacionalidadMadre} != null ? $F{primeraNacionalidadMadre}.toUpperCase() : "").length()-24))+1)
+                    + "s","*"
+                ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="d2e07aba-f1be-460d-b7f4-bbc6fdbae156" x="46" y="406" width="503" height="23"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                        ($F{primerApellidoPadre} != null ? $F{primerApellidoPadre}.toUpperCase() : "")
+                        + ($F{segundoApellidoPadre} != null ? " " + $F{segundoApellidoPadre}.toUpperCase() : "")
+                        + ($F{primerNombrePadre} != null ? " " + $F{primerNombrePadre}.toUpperCase(): "")
+                        + ($F{segundoNombrePadre} != null ? " " + $F{segundoNombrePadre}.toUpperCase() : "")
+                    )
+                    +
+                    " "
+                    +
+                    String.format(
+                        "%"+
+                        (Math.abs(((
+                            ($F{primerApellidoPadre} != null ? $F{primerApellidoPadre}.toUpperCase() : "")
+                            + ($F{segundoApellidoPadre} != null ? " " + $F{segundoApellidoPadre}.toUpperCase() : "")
+                            + ($F{primerNombrePadre} != null ? " " + $F{primerNombrePadre}.toUpperCase(): "")
+                            + ($F{segundoNombrePadre} != null ? " " + $F{segundoNombrePadre}.toUpperCase() : "")
+                        ).length()-68))+1)
+                        + "s","*"
+                    ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="8b24fdca-1600-4b13-ad41-505abbc5d2b4" x="405" y="435" width="144" height="19"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{primeraNacionalidadPadre} != null ? $F{primeraNacionalidadPadre}.toUpperCase() : "")
+                    +
+                    " "
+                    +
+                    String.format(
+                        "%"+
+                        (Math.abs((($F{primeraNacionalidadPadre} != null ? $F{primeraNacionalidadPadre}.toUpperCase() : "").length()-24))+1)
+                        + "s","*"
+                    ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="fa5152c9-75ef-4ba2-bd11-e1d65d47f609" x="46" y="435" width="358" height="19"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                    (
+                        $F{claseDocIdentidadPadre} != null ?
+                        (
+                            $F{claseDocIdentidadPadre}.trim().equals("SI") ?
+                            "SIN INFORMACIÓN":
+                            $F{claseDocIdentidadPadre}.trim()
+                        ):
+                        ""
+                    )
+                    +
+                    (
+                        $F{claseDocIdentidadPadre} != null && $F{claseDocIdentidadPadre}.equals("CC") && $F{numeroDocIdentidadPadre} != null && $F{numeroDocIdentidadPadre}.matches("\\d+") ?
+                        " No. " + new BigInteger($F{numeroDocIdentidadPadre}):
+                        $F{numeroDocIdentidadPadre} != null && !$F{numeroDocIdentidadPadre}.isEmpty() ?
+                        " No. " + $F{numeroDocIdentidadPadre} :
+                        ""
+                    )
+                )
+                +
+                " "
+                +
+                String.format(
+                    "%"+
+                    (Math.abs(((
+                        (
+                            $F{claseDocIdentidadPadre} != null ?
+                            (
+                                $F{claseDocIdentidadPadre}.trim().equals("SI") ?
+                                "SIN INFORMACIÓN":
+                                $F{claseDocIdentidadPadre}.trim()
+                            ):
+                            ""
+                        )
+                        +
+                        (
+                            $F{claseDocIdentidadPadre} != null && $F{claseDocIdentidadPadre}.equals("CC") && $F{numeroDocIdentidadPadre} != null && $F{numeroDocIdentidadPadre}.matches("\\d+") ?
+                            " No. " + new BigInteger($F{numeroDocIdentidadPadre}):
+                            $F{numeroDocIdentidadPadre} != null && !$F{numeroDocIdentidadPadre}.isEmpty() ?
+                            " No. " + $F{numeroDocIdentidadPadre} :
+                            ""
+                        )
+                    ).length()-44))+1)
+                    + "s","*"
+                ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="38ec1293-bef0-4f64-9045-1d95bd1f685f" x="47" y="498" width="358" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                    (
+                        $F{claseDocIdentidadDeclarante} != null ?
+                        (
+                            $F{claseDocIdentidadDeclarante}.trim().equals("SI")?
+                            "SIN INFORMACIÓN":
+                            $F{claseDocIdentidadDeclarante}.trim()
+                        ):
+                        ""
+                    )
+                    +
+                    (
+                        $F{claseDocIdentidadDeclarante} != null && $F{claseDocIdentidadDeclarante}.equals("CC") && $F{numDocIdentidadDeclarante} != null && $F{numDocIdentidadDeclarante}.matches("\\d+") ?
+                        " No. " + new BigInteger($F{numDocIdentidadDeclarante}) :
+                        $F{numDocIdentidadDeclarante} != null && !($F{numDocIdentidadDeclarante}).isEmpty() ?
+                        " No. " + $F{numDocIdentidadDeclarante} :
+                        ""
+                    )
+                )
+                +
+                " "
+                +
+                String.format(
+                    "%"+
+                    (Math.abs(((
+                        (
+                            $F{claseDocIdentidadDeclarante} != null ?
+                            (
+                                $F{claseDocIdentidadDeclarante}.trim().equals("SI")?
+                                "SIN INFORMACIÓN":
+                                $F{claseDocIdentidadDeclarante}.trim()
+                            ):
+                            ""
+                        )
+                        +
+                        (
+                            $F{claseDocIdentidadDeclarante} != null && $F{claseDocIdentidadDeclarante}.equals("CC") && $F{numDocIdentidadDeclarante} != null && $F{numDocIdentidadDeclarante}.matches("\\d+") ?
+                            " No. " + new BigInteger($F{numDocIdentidadDeclarante}) :
+                            $F{numDocIdentidadDeclarante} != null && !($F{numDocIdentidadDeclarante}).isEmpty() ?
+                            " No. " + $F{numDocIdentidadDeclarante} :
+                            ""
+                        )
+                    ).length()-44))+1)
+                    + "s","*"
+                ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="4e10e7e7-3fa2-4f95-bee4-9de3e27e6e07" x="46" y="544" width="503" height="20">
+					<printWhenExpression><![CDATA[!($F{tipoEventoRCx}.equals("RS")||$F{tipoEventoRCx}.equals("PR"))]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                    ($F{primerApellidoTestigo1} != null ? $F{primerApellidoTestigo1}.toUpperCase() : "")
+                    + ($F{particulaTestigo1}.isEmpty() ? "" : " " + $F{particulaTestigo1}.toUpperCase())
+                    + ($F{segundoApellidoTestigo1} != null ? " " + $F{segundoApellidoTestigo1}.toUpperCase() : "")
+                    + ($F{primerNombreTestigo1} != null ? " " + $F{primerNombreTestigo1}.toUpperCase(): "")
+                    + ($F{segundoNombreTestigo1} != null ? " " + $F{segundoNombreTestigo1}.toUpperCase() : "")
+                )
+                +
+                " "
+                +
+                String.format(
+                    "%"+
+                    (Math.abs(((
+                        ($F{primerApellidoTestigo1} != null ? $F{primerApellidoTestigo1}.toUpperCase() : "")
+                        + ($F{particulaTestigo1}.isEmpty() ? "" : " " + $F{particulaTestigo1}.toUpperCase())
+                        + ($F{segundoApellidoTestigo1} != null ? " " + $F{segundoApellidoTestigo1}.toUpperCase() : "")
+                        + ($F{primerNombreTestigo1} != null ? " " + $F{primerNombreTestigo1}.toUpperCase(): "")
+                        + ($F{segundoNombreTestigo1} != null ? " " + $F{segundoNombreTestigo1}.toUpperCase() : "")
+                    ).length()-68))+1)
+                    + "s","*"
+                ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="4e10e7e7-3fa2-4f95-bee4-9de3e27e6e07" x="46" y="544" width="503" height="20">
+					<printWhenExpression><![CDATA[($F{tipoEventoRCx}.equals("RS")||$F{tipoEventoRCx}.equals("PR"))]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[String.format("%68s","*").replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="3c70a8f5-730e-4e62-bc7c-8c5cecc71f9a" x="46" y="570" width="358" height="17">
+					<printWhenExpression><![CDATA[!($F{tipoEventoRCx}.equals("RS")||$F{tipoEventoRCx}.equals("PR"))]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                    (
+                        $F{claseDocIdentidadTestigo1} != null  && !($F{claseDocIdentidadTestigo1}).equals("ST") ?
+                        (
+                            $F{claseDocIdentidadTestigo1}.trim().equals("SI") ?
+                            "SIN INFORMACIÓN":
+                            $F{claseDocIdentidadTestigo1}.trim()
+                        ):
+                        ""
+                    )
+                    +
+                    (
+                        $F{claseDocIdentidadTestigo1} != null && $F{claseDocIdentidadTestigo1}.equals("CC") && $F{numDocIdentidadTestigo1} != null && $F{numDocIdentidadTestigo1}.matches("\\d+") ?
+                        " No. " + new BigInteger($F{numDocIdentidadTestigo1}):
+                        $F{numDocIdentidadTestigo1} != null && !($F{numDocIdentidadTestigo1}).isEmpty() ?
+                        " No. " + $F{numDocIdentidadTestigo1} :
+                        ""
+                    )
+                )
+                +
+                " "
+                +
+                String.format(
+                    "%"+
+                    (Math.abs(((
+                        (
+                            $F{claseDocIdentidadTestigo1} != null && !($F{claseDocIdentidadTestigo1}).equals("ST") ?
+                            (
+                                $F{claseDocIdentidadTestigo1}.trim().equals("SI") ?
+                                "SIN INFORMACIÓN":
+                                $F{claseDocIdentidadTestigo1}.trim()
+                            ):
+                            ""
+                        )
+                        +
+                        (
+                            $F{claseDocIdentidadTestigo1} != null && $F{claseDocIdentidadTestigo1}.equals("CC") && $F{numDocIdentidadTestigo1} != null && $F{numDocIdentidadTestigo1}.matches("\\d+") ?
+                            " No. " + new BigInteger($F{numDocIdentidadTestigo1}):
+                            $F{numDocIdentidadTestigo1} != null && !($F{numDocIdentidadTestigo1}).isEmpty() ?
+                            " No. " + $F{numDocIdentidadTestigo1} :
+                            ""
+                        )
+                    ).length()-44))+1)
+                    + "s","*"
+                ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="3c70a8f5-730e-4e62-bc7c-8c5cecc71f9a" x="46" y="570" width="358" height="17">
+					<printWhenExpression><![CDATA[($F{tipoEventoRCx}.equals("RS")||$F{tipoEventoRCx}.equals("PR"))]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[String.format("%44s","*").replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="3181f7d6-aa1d-4f9d-b3db-0528d9f7167a" x="46" y="608" width="503" height="17">
+					<printWhenExpression><![CDATA[!($F{tipoEventoRCx}.equals("RS")||$F{tipoEventoRCx}.equals("PR"))]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                    ($F{primerApellidoTestigo2} != null ? $F{primerApellidoTestigo2}.toUpperCase() : "")
+                    + ($F{particulaTestigo2}.isEmpty() ? "" : " " + $F{particulaTestigo2}.toUpperCase())
+                    + ($F{segundoApellidoTestigo2} != null ? " " + $F{segundoApellidoTestigo2}.toUpperCase() : "")
+                    + ($F{primerNombreTestigo2} != null ? " " + $F{primerNombreTestigo2}.toUpperCase(): "")
+                    + ($F{segundoNombreTestigo2} != null ? " " + $F{segundoNombreTestigo2}.toUpperCase() : "")
+                )
+                +
+                " "
+                +
+                String.format(
+                    "%"+
+                    (Math.abs(((
+                        ($F{primerApellidoTestigo2} != null ? $F{primerApellidoTestigo2}.toUpperCase() : "")
+                        + ($F{particulaTestigo2}.isEmpty() ? "" : " " + $F{particulaTestigo2}.toUpperCase())
+                        + ($F{segundoApellidoTestigo2} != null ? " " + $F{segundoApellidoTestigo2}.toUpperCase() : "")
+                        + ($F{primerNombreTestigo2} != null ? " " + $F{primerNombreTestigo2}.toUpperCase(): "")
+                        + ($F{segundoNombreTestigo2} != null ? " " + $F{segundoNombreTestigo2}.toUpperCase() : "")
+                    ).length()-68))+1)
+                    + "s","*"
+                ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="3181f7d6-aa1d-4f9d-b3db-0528d9f7167a" x="46" y="608" width="503" height="17">
+					<printWhenExpression><![CDATA[($F{tipoEventoRCx}.equals("RS")||$F{tipoEventoRCx}.equals("PR"))]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[String.format("%68s","*").replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="9cf80d48-7c9e-4fff-880c-5bff8c8b9b36" x="46" y="631" width="358" height="21">
+					<printWhenExpression><![CDATA[!($F{tipoEventoRCx}.equals("RS")||$F{tipoEventoRCx}.equals("PR"))]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+                        (
+                            $F{claseDocIdentidadTestigo2} != null && !($F{claseDocIdentidadTestigo2}).equals("ST") ?
+                            (
+                                $F{claseDocIdentidadTestigo2}.trim().equals("SI")?
+                                "SIN INFORMACIÓN":
+                                $F{claseDocIdentidadTestigo2}.trim()
+                            ):
+                            ""
+                        )
+                        +
+                        (
+                            $F{claseDocIdentidadTestigo2} != null && $F{claseDocIdentidadTestigo2}.equals("CC") && $F{numDocIdentidadTestigo2} != null && $F{numDocIdentidadTestigo2}.matches("\\d+") ?
+                            " No. " + new BigInteger($F{numDocIdentidadTestigo2}):
+                            $F{numDocIdentidadTestigo2} != null && !($F{numDocIdentidadTestigo2}).isEmpty() ?
+                            " No. " + $F{numDocIdentidadTestigo2} :
+                            ""
+                        )
+                    )
+                    +
+                    " "
+                    +
+                    String.format(
+                        "%"+
+                        (Math.abs(((
+                            (
+                                $F{claseDocIdentidadTestigo2} != null && !($F{claseDocIdentidadTestigo2}).equals("ST") ?
+                                (
+                                    $F{claseDocIdentidadTestigo2}.trim().equals("SI")?
+                                    "SIN INFORMACIÓN":
+                                    $F{claseDocIdentidadTestigo2}.trim()
+                                ):
+                                ""
+                            )
+                            +
+                            (
+                                $F{claseDocIdentidadTestigo2} != null && $F{claseDocIdentidadTestigo2}.equals("CC") && $F{numDocIdentidadTestigo2} != null && $F{numDocIdentidadTestigo2}.matches("\\d+") ?
+                                " No. " + new BigInteger($F{numDocIdentidadTestigo2}):
+                                $F{numDocIdentidadTestigo2} != null && !($F{numDocIdentidadTestigo2}).isEmpty() ?
+                                " No. " + $F{numDocIdentidadTestigo2} :
+                                ""
+                            )
+                        ).length()-44))+1)
+                        + "s","*"
+                    ).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="9cf80d48-7c9e-4fff-880c-5bff8c8b9b36" x="46" y="631" width="358" height="21">
+					<printWhenExpression><![CDATA[($F{tipoEventoRCx}.equals("RS")||$F{tipoEventoRCx}.equals("PR"))]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[String.format("%44s","*").replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="bf7e105c-4f08-45e3-a530-f8c31fd72f31" x="308" y="685" width="236" height="11"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[Boolean.FALSE ? $F{nombreFuncionarioAutoriza} : ""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="204808e5-10df-4231-a0c0-3dec9ad1de02" x="308" y="735" width="236" height="11"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[Boolean.FALSE ?
+($F{reconocimientoPaterno} != null
+&& $F{reconocimientoPaterno}.equals("1")
+? $F{funcionarioReconocimiento}
+: "")
+: ""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="9361ff9e-10c5-4162-b7fa-36956f448a07" x="88" y="95" width="112" height="23"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{claseDocIdentidadInscrito} != null && $F{claseDocIdentidadInscrito}.equals("CC") && $F{numeroDocIdentidadInscrito} != null && $F{numeroDocIdentidadInscrito}.matches("\\d+")
+    ? new BigInteger($F{numeroDocIdentidadInscrito}) : $F{numeroDocIdentidadInscrito})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="506a2b79-fe85-4299-a052-32f937d274d6" x="53" y="745" width="244" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Firma]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="da037b85-acd8-48af-b92e-556c5e3c9505" x="221" y="7" width="150" height="14"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPÚBLICA DE COLOMBIA]]></text>
+			</staticText>
+			<image hAlign="Center" vAlign="Middle" onErrorType="Icon">
+				<reportElement uuid="dbb9d63d-a0b1-4229-b8ce-ddd8cad8b0c3" x="267" y="21" width="50" height="40"/>
+				<imageExpression><![CDATA["../images/logo_registraduria_1.png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement uuid="c555cde9-bd80-416e-9433-bc71dc8161c0" x="194" y="72" width="200" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<text><![CDATA[REGISTRADURIA NACIONAL DEL ESTADO CIVIL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="0396d527-63c8-4ed5-b127-25aebbfd035f" x="205" y="82" width="180" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<text><![CDATA[DIRECCIÓN NACIONAL DE REGISTRO CIVIL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="b7901ad9-7423-4c5a-b5b2-e4eb5f8f8713" x="221" y="62" width="150" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<text><![CDATA[ORGANIZACIÓN ELECTORAL]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="a25ed5ba-178a-432b-b34d-7d12e6ddfda2" x="433" y="96" width="116" height="24"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="15" isBold="true"/>
+					<paragraph tabStopWidth="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{SERIAL}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="7f84e173-b187-404a-a8c8-00235755c617" x="405" y="572" width="144" height="15">
+					<printWhenExpression><![CDATA[(
+                        $F{tipoEventoRCx}.equals("RS")||
+                        $F{tipoEventoRCx}.equals("PR")||
+                        $F{claseDocIdentidadTestigo1}.trim().equals("ST")
+                    )]]></printWhenExpression>
+				</reportElement>
+				<textElement/>
+				<textFieldExpression><![CDATA[String.format("%24s","*").replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="5064798c-3ee8-4be5-adfe-236198633ac0" x="405" y="631" width="144" height="20">
+					<printWhenExpression><![CDATA[(
+                        $F{tipoEventoRCx}.equals("RS")||
+                        $F{tipoEventoRCx}.equals("PR")||
+                        $F{claseDocIdentidadTestigo2}.trim().equals("ST")
+                    )]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[String.format("%24s","*").replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<image scaleImage="FillFrame" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement uuid="f8173927-bd9d-483d-a9cc-e2f3c1a18975" x="436" y="630" width="80" height="24">
+					<printWhenExpression><![CDATA[!($F{tipoEventoRCx}.equals("RS") || $F{tipoEventoRCx}.equals("PR"))]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$P{FIRMA_TESTIGO2}]]></imageExpression>
+			</image>
+			<image scaleImage="FillFrame" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement uuid="75cd9da1-6b53-4dd1-b8d4-99503e59c7d6" x="436" y="567" width="80" height="24">
+					<printWhenExpression><![CDATA[!($F{tipoEventoRCx}.equals("RS") || $F{tipoEventoRCx}.equals("PR"))]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$P{FIRMA_TESTIGO1}]]></imageExpression>
+			</image>
+			<image scaleImage="FillFrame" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement uuid="2f68ea9a-dfdb-4125-9751-190e4b5abb72" x="436" y="497" width="80" height="24"/>
+				<imageExpression><![CDATA[$P{FIRMA_DECLARANTE}]]></imageExpression>
+			</image>
+			<image hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement uuid="5452028e-4590-4fe5-b8cc-85e700e0cf82" x="511" y="779" width="35" height="39"/>
+				<imageExpression><![CDATA[$P{HUELLA_RUEGO}]]></imageExpression>
+			</image>
+			<image scaleImage="FillFrame" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement uuid="fdd7ec8f-c56d-49be-b365-78c25e966359" x="140" y="723" width="80" height="24"/>
+				<imageExpression><![CDATA[$P{FIRMA_PADRE}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement uuid="1b7f7d95-7abf-483d-92ca-e803d9c72cc0" x="47" y="854" width="95" height="12">
+					<printWhenExpression><![CDATA[$P{TABLENOTAS_AUX} == null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[NÚMERO DE PREPARACIÓN]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement uuid="14194080-459d-4779-8c56-8ea0e8d4b631" x="553" y="34" width="26" height="134">
+					<printWhenExpression><![CDATA[$F{SERIAL}.isEmpty() == false]]></printWhenExpression>
+				</reportElement>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="3of9" drawText="false" checksumRequired="false" barWidth="0" barHeight="30" rotation="Left">
+					<jr:codeExpression><![CDATA[$F{SERIAL}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+			<image scaleImage="FillFrame" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement uuid="452076c2-6222-4aed-800a-2ab0431be2af" x="385" y="716" width="80" height="24">
+					<printWhenExpression><![CDATA[$F{reconocimientoPaterno} != null
+&& $F{reconocimientoPaterno}.equals("1")]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$P{FIRMA_RECONOCIMIENTO}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement uuid="d9b6ec8c-c394-4051-b7b1-efeb706bc687" x="308" y="733" width="236" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{reconocimientoPaterno} != null
+&& $F{reconocimientoPaterno}.equals("1")
+? $F{nombreFuncionarioAutoriza}.toUpperCase()
+: "")]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement uuid="33fbddd6-25a7-44b7-a458-31f782bba8b3" x="45" y="719" width="505" height="1"/>
+			</line>
+			<image scaleImage="FillFrame" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement uuid="9ddea637-b73d-4bac-b064-26893f74deed" x="385" y="667" width="80" height="24"/>
+				<imageExpression><![CDATA[$P{FIRMA_FUNCIONARIO_AUTORIZA}]]></imageExpression>
+			</image>
+			<line>
+				<reportElement uuid="f47026a0-592a-4bc2-8a82-fd15f94c0977" x="45" y="668" width="505" height="1"/>
+			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="bfd2d6b1-b944-4781-9f89-3a79ba6f7794" x="305" y="683" width="244" height="12"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{nombreFuncionarioAutoriza}!=null?$F{nombreFuncionarioAutoriza}.toUpperCase():"")]]></textFieldExpression>
+			</textField>
+			<rectangle radius="3">
+				<reportElement uuid="5093cb3f-8c36-4193-a220-a2b30965b09d" mode="Transparent" x="45" y="761" width="505" height="90" backcolor="#FFFFFF">
+					<printWhenExpression><![CDATA[$P{TABLENOTAS_AUX} == null]]></printWhenExpression>
+				</reportElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="1f2f8047-22bb-4890-bb71-1aaa49c3359d" x="144" y="853" width="140" height="15">
+					<printWhenExpression><![CDATA[$P{TABLENOTAS_AUX} == null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numeroPreparacionRegistro}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement uuid="e4c94fa8-83fa-4514-bc2c-8f26a16979c8" x="53" y="745" width="245" height="1"/>
+			</line>
+			<staticText>
+				<reportElement uuid="4ada3043-2f37-4a37-8aac-745def8bd402" x="405" y="624" width="144" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="SansSerif" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Firma]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="d5d2b135-100b-4200-b7f1-9f9816525a00" x="45" y="631" width="505" height="1"/>
+			</line>
+			<rectangle radius="3">
+				<reportElement uuid="08edaac9-074c-4642-b204-c12bdbe548fc" mode="Transparent" x="45" y="524" width="505" height="63"/>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="04caca04-fd5d-4d21-86b0-b88da793bd0f" x="405" y="563" width="144" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="SansSerif" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Firma]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="da60963e-9150-4d86-a938-34ffbb6ed299" x="45" y="570" width="505" height="1"/>
+			</line>
+			<staticText>
+				<reportElement uuid="31584395-c856-4e5c-8fca-4a07a004ac00" x="405" y="492" width="144" height="9"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="SansSerif" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Firma]]></text>
+			</staticText>
+			<rectangle radius="3">
+				<reportElement uuid="4ec59a93-0315-4cea-a20a-0a3b62ac53d7" mode="Transparent" x="45" y="459" width="505" height="60"/>
+			</rectangle>
+			<line>
+				<reportElement uuid="ed36b1bf-5138-4a87-a6a4-2a0b710c123c" x="45" y="499" width="505" height="1"/>
+			</line>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="30a98bed-c6b6-4abb-bc22-f86d0b44b678" x="579" y="37" width="18" height="120"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" rotation="Left">
+					<font fontName="DejaVu Sans" size="9" isBold="false"/>
+					<paragraph tabStopWidth="60"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{SERIAL}.replaceAll("","  ")]]></textFieldExpression>
+			</textField>
+			<rectangle radius="3">
+				<reportElement uuid="3e022239-0027-408b-82d8-b64daaaa10d1" mode="Transparent" x="45" y="592" width="505" height="60"/>
+			</rectangle>
+			<image scaleImage="FillFrame" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement uuid="e2428338-de9d-40bb-bccc-afbfde695b62" x="469" y="867" width="80" height="24"/>
+				<imageExpression><![CDATA[$P{FIRMA_FUNCIONARIO_AUTORIZA_FN}]]></imageExpression>
+			</image>
+			<rectangle radius="3">
+				<reportElement uuid="a143ab03-cf43-41ca-b7b9-0ecb1f2e36db" mode="Transparent" x="45" y="761" width="505" height="105" backcolor="#FFFFFF">
+					<printWhenExpression><![CDATA[$P{TABLENOTAS_AUX} != null]]></printWhenExpression>
+				</reportElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="13c21078-ff84-44e5-9d32-da4293733ee5" x="144" y="865" width="140" height="15">
+					<printWhenExpression><![CDATA[$P{TABLENOTAS_AUX} != null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numeroPreparacionRegistro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="0a9d75ac-0e10-4e41-8b0e-ff85570e0725" x="47" y="867" width="95" height="12">
+					<printWhenExpression><![CDATA[$P{TABLENOTAS_AUX} != null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="6" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[NÚMERO DE PREPARACIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="c45a09a0-3878-4f17-958a-349f56814a55" x="47" y="330" width="555" height="9"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="5" isBold="true" isItalic="true"/>
+					<paragraph tabStopWidth="400"/>
+				</textElement>
+				<text><![CDATA[Datos de madre o padre (Para casos de pueblos indígenas con linea matrilineal, o parejas del mismo sexo, anotar el progenitor que indiquen los declarantes para el primer apellido del inscrito)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3c4ca430-29be-4dc8-80b7-7d4cc19a19ab" x="46" y="390" width="555" height="9"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="5" isBold="true" isItalic="true" isPdfEmbedded="false"/>
+					<paragraph tabStopWidth="400"/>
+				</textElement>
+				<text><![CDATA[Datos de padre o madre (Para casos de pueblos indígenas con linea matrilineal, o parejas del mismo sexo, anotar el progenitor que indiquen los declarantes para el segundo apellido del inscrito)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="d3f5bcb2-011d-46c1-a66c-a4ae0c65367d" x="312" y="709" width="280" height="11"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true" isItalic="true"/>
+					<paragraph tabStopWidth="100"/>
+				</textElement>
+				<text><![CDATA[Nombre y firma del funcionario ante quien se hace el reconocimiento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="c4f8ec26-4406-4038-8d9f-e98946dff5b9" x="45" y="45" width="147" height="27">
+					<printWhenExpression><![CDATA[$F{estadoProceso}.equals( "AU" ) || $F{estadoProceso}.equals( "BQ" )]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REGISTRO CIVIL
+FIRMADO DIGITALMENTE]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+</jasperReport>

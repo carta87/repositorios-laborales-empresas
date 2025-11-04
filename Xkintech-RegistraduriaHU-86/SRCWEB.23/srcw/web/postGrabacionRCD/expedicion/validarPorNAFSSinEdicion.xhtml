@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel  value="Datos del Registro a Post Grabar"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid columns="2" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+        <h:outputText value="Fecha Inscripción"/>
+        <p:calendar value="#{postGrabacionRCDBean.fechaInscripcion}"                                
+                    converter="fechaInvalidaConverter"
+                    disabled="true"
+                    navigator="true"
+                    pattern="dd/MM/yyyy"
+                    readonlyInput="false"
+                    yearRange="1900:2030">
+        </p:calendar>
+
+        <h:outputText value="Tomo*"/>
+        <p:inputText value="#{postGrabacionRCDBean.rcd.tomo}"                     
+                     disabled="true">
+            <f:validateDoubleRange minimum="0" maximum="9999999999"/>
+        </p:inputText>
+
+        <h:outputText value="Folio*"/>
+        <p:inputText value="#{postGrabacionRCDBean.rcd.folio}"
+                     disabled="true">
+            <f:validateDoubleRange minimum="0" maximum="9999999999"/>
+        </p:inputText>
+        
+    </p:panelGrid> 
+
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator styleClass="separador"/><br/>
+        <p:outputLabel value="Datos Basicos del Inscrito"/><br/>
+        <p:separator styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid columns="2" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+
+        <h:outputText value="Primer Apellido*"/>
+        <p:inputText value="#{postGrabacionRCDBean.nafsPrimerApellido}"
+                     disabled="true"/>
+
+        <h:outputText value="Segundo Apellido"/>
+        <p:inputText value="#{postGrabacionRCDBean.nafsSegundoApellido}"
+                     disabled="true"/>
+
+        <h:outputText value="Primer Nombre*"/>
+        <p:inputText value="#{postGrabacionRCDBean.nafsPrimerNombre}"
+                     disabled="true"/>
+
+        <h:outputText value="Segundo Nombre"/>
+        <p:inputText value="#{postGrabacionRCDBean.nafsSegundoNombre}"
+                     disabled="true"/>
+
+        <h:outputText value="Fecha Defunción*"/>
+        <p:calendar value="#{postGrabacionRCDBean.fechaDefuncion}"
+                    disabled="true"
+                    converter="fechaInvalidaConverter"
+                    navigator="true"
+                    pattern="dd/MM/yyyy"
+                    readonlyInput="false"
+                    yearRange="1900:2030">
+        </p:calendar>
+
+        <h:outputText value="Sexo"/>
+        <p:selectOneMenu value="#{postGrabacionRCDBean.nafsSexo}"
+                         disabled="true"
+                         converter="sexoConverter">
+            <p:ajax event="change" process="@this"/>
+            <f:selectItem itemLabel="-Seleccione-" itemValue="#{null}"/>
+            <f:selectItems value="#{postGrabacionRCDBean.sexoList}"
+                           var="sex"
+                           itemLabel="#{sex.codSexo} --- #{sex.descripcion}"/>
+        </p:selectOneMenu>        
+    </p:panelGrid>
+
+</html>
+

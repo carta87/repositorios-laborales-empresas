@@ -1,0 +1,282 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-86
+    Vista principal donde se presentan las pestañas del formulario, llamado de 
+    los mensajes y botones principales con estilos como expedir RCN.
+    Autor:  David santana - Nitolo - 2023-12-12   
+    -->
+    <h:head>
+        <script type="text/javascript" src="js/nacimiento/RCNWizard.js"></script>
+    </h:head>   
+    <ui:composition template="../../../mainTemplate.xhtml">
+        <ui:define name="content"  >
+
+            <h:form id="mainForm" >
+                <f:event type="preRenderView" listener="#{edicionBeanReemplazoRCN.recuperarDatos}"/>
+                <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                <input type="hidden" name="item" id="item" value="${param.item}"/>
+                <p:growl id="growl"  for="form" showDetail="true" sticky="true" /> 
+                <p:messages id="messages" globalOnly="true"/>
+                <!--Modal de carga cuando sucede un ajax-->
+                <p:ajaxStatus 
+                    onstart="PF('statusDialog').show(); habilitarFinalizar({enable: false});" 
+                    onsuccess="ajaxStatusCtrl.onSuccess()" />
+                <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+                    <p:graphicImage value="/images/ajax-loader.gif" />
+                </p:dialog> 
+
+                <h:panelGroup id="headerDiv" layout="block" style="height:50px;">
+
+                    <!--Titulo del formulario-->
+                    <h:outputText value="#{i18n['label.edicion']} - #{i18n['rrcn.titulo.titulo']}" style="font-weight:900;font-size: x-large;"/>
+
+                    <h:panelGroup id="buttonHeaderDiv" layout="block" style="float: right;">
+                        <!--Boton posponer-->
+                        <p:commandButton
+                            id="botonPosponerLibroVarios" 
+                            value="#{i18n['libvar.label.posponer']}" 
+                            styleClass="wizzard_posponer"  
+                            type="button"
+                            accesskey="P"
+                            rendered="#{ManageBeanReemplazoRCN.activaLibroVarios and (ManageBeanReemplazoRCN.numeroPestanias-1 eq ManageBeanReemplazoRCN.numeroActual)}">
+                            <p:ajax update="modalDialogpos" listener="#{ManageBeanReemplazoRCN.setPosponerLibroVarios(true)}"></p:ajax>
+                        </p:commandButton>
+
+                        <!---Botton Cancelar-->
+                        <p:commandButton 
+                            id="cancelarSL"
+                            value="#{i18n['boton.cancelar']}"            
+                            styleClass="wizzard_cancelar" 
+                            type="reset" 
+                            accesskey="C" 
+                            icon="ui-icon-close"
+                            iconPos="right"              
+                            onclick="controlSiguiente.cancelar()"
+                            rendered="#{!(ManageBeanReemplazoRCN.activaLibroVarios and ManageBeanReemplazoRCN.numeroActual 
+                                        eq ManageBeanReemplazoRCN.numeroPestanias-1)}"/>
+                    </h:panelGroup>
+                </h:panelGroup>
+                <div style="display: flex; justify-content: center;">
+
+                    <!--Boton anterior arriba-->
+                    <h:panelGroup id="anteriorButtonArriba">
+                        <p:commandButton
+                            id="anteriorArriba"
+                            value="#{i18n['boton.anterior']}" 
+                            styleClass="wizzard_atras"
+                            type="button" 
+                            onclick="PF('wiz').back();"
+                            accesskey="A"
+                            rendered="#{(ManageBeanReemplazoRCN.numeroActual le 8 and ManageBeanReemplazoRCN.numeroActual ge 2)
+                                        and ManageBeanReemplazoRCN.mostrarPrimerDialogoGrabacion}">
+                            <p:ajax update="wizard"/>
+                        </p:commandButton>
+                    </h:panelGroup>
+
+                    <!--Muestro los pasos en el cual se encuentra y el total de pasos-->
+                    <p:outputLabel 
+                        id="pasos1" 
+                        value="#{i18n['label.paso']} #{ManageBeanReemplazoRCN.numeroActual} #{i18n['label.de']} #{ManageBeanReemplazoRCN.numeroPestanias}" 
+                        style="text-align: center; color: #CCCCCC; font-size: medium; font-weight: 500; align-self: center; flex: 1;"/>
+
+                    <h:panelGroup id="siguienteButtonGroupArriba">
+                        <p:commandButton id="siguienteArriba"
+                                         value="#{ManageBeanReemplazoRCN.textoBotonSiguiente}" 
+                                         styleClass="wizzard_delante" 
+                                         type="button" 
+                                         update="@form"
+                                         onclick="controlSiguiente.siguiente(event)"
+                                         style="float:right;"
+                                         accesskey="#{ManageBeanReemplazoRCN.teclaAccesoBotonSiguiente}"
+                                         rendered="#{(not (ManageBeanReemplazoRCN.numeroPestanias eq ManageBeanReemplazoRCN.numeroActual))
+                                                     or ManageBeanReemplazoRCN.numeroPestanias le 8 }"
+                                         >
+                        </p:commandButton>
+
+                        <!--Actualiza el wizard completo al llegar a notas, siempre que no haya mensajes de error-->
+                        <p:remoteCommand
+                            id="updateWizard"
+                            onstart="console.log('updateWizard')"
+                            name="updateWizard"
+                            update="wizard" />
+                    </h:panelGroup>
+                </div>
+                <h:panelGroup id="wizard">
+                    <h:panelGroup id="panelnoSerialAReemplazarEncabezado">
+                        <h:inputText 
+                            id="noSerialAReemplazarEncabezado" 
+                            styleClass="wizzard_atras"  
+                            style="text-align:  center; margin-top: 10px" 
+                            value="#{i18n['label.numero.serial.reemplazar']}:  #{ManageBeanReemplazoRCN.serialAReemplazarRCN}"                                 
+                            maxlength="10"
+                            disabled="true"
+                            readonly="true"
+                            size="30"
+                            rendered="#{(ManageBeanReemplazoRCN.numeroActual gt 1) and (ManageBeanReemplazoRCN.numeroActual lt 8)}">                        
+                        </h:inputText>
+                    </h:panelGroup>
+                    <h:panelGroup id="panelfechaInscripcionEnbabezado">
+                        <h:inputText 
+                            id="fechaInscripcionEnbabezado" 
+                            styleClass="wizzard_delante"  
+                            style="text-align:  center; margin-top: 10px" 
+                            value="#{i18n['label.fecha.inscripcion']}:  #{ManageBeanReemplazoRCN.formattedDate}"                                 
+                            maxlength="12"
+                            disabled="true"
+                            readonly="true"
+                            size="30"
+                            rendered="#{(ManageBeanReemplazoRCN.numeroActual gt 1) and (ManageBeanReemplazoRCN.numeroActual lt 8)}">                        
+                        </h:inputText>
+                    </h:panelGroup>
+
+                    <p:wizard nextLabel="Siguiente" 
+                              showNavBar="false"  
+                              showStepStatus="true" 
+                              widgetVar="wiz" 
+                              flowListener="#{edicionBeanReemplazoRCN.handleFlow}"> 
+                        <p:tab id="busqueda" titletip="busqueda" title="#{i18n['label.busqueda']}" titleStyle="text-transform: uppercase;">
+                            <p:panel header="#{i18n['label.verificacion.reemplazo.rcn']}">
+                                <ui:include  src="busqueda.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+                        
+                        <p:tab id="oficinaRegistro" titletip="oficinaRegistro" 
+                               title="#{i18n['exprcd.subtitulo.oficina']}"
+                               titleStyle="text-transform: uppercase;"
+                               rendered="#{ManageBeanReemplazoRCN.mostrarPestanias}">
+                            <p:panel header="#{i18n['exprcn.subtitulo.oficina']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include  src="../../../reemplazoSerialRCN/oficinaRegistro.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                        <p:tab id="datosNacimiento" titletip="datosNacimiento" title="#{i18n['exprcn.subtitulo.inscrito']}" 
+                               titleStyle="text-transform: uppercase;" rendered="#{ManageBeanReemplazoRCN.mostrarPestanias}">
+                            <p:panel header="#{i18n['exprcn.subtitulo.inscrito']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="../../../reemplazoSerialRCN/inscrito.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                        <p:tab id="padres" titletip="padres" title="#{i18n['exprcn.subtitulo.padres']}" 
+                               titleStyle="text-transform: uppercase;" rendered="#{ManageBeanReemplazoRCN.mostrarPestanias}">
+                            <p:panel header="#{i18n['exprcn.subtitulo.padres']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="../../../reemplazoSerialRCN/padres.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                        <p:tab id="tipoDeclarante" titletip="tipoDeclarante" title="#{i18n['exprcn.subtitulo.declarante']}" 
+                               titleStyle="text-transform: uppercase;" rendered="#{ManageBeanReemplazoRCN.mostrarPestanias}">
+                            <p:panel header="#{i18n['exprcn.subtitulo.declarante']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="../../../reemplazoSerialRCN/declarante.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                        <p:tab id="testigos" titletip="testigos" title="#{i18n['exprcn.subtitulo.testigos']}" 
+                               titleStyle="text-transform: uppercase;" rendered="#{ManageBeanReemplazoRCN.mostrarPestanias}">
+                            <p:panel header="#{i18n['exprcn.subtitulo.testigos']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="../../../reemplazoSerialRCN/testigos.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                        <p:tab id="notas" titletip="notas" title="#{i18n['exprcn.subtitulo.notas']}"
+                               titleStyle="text-transform: uppercase;"
+                               rendered="#{ManageBeanReemplazoRCN.mostrarPestanias}">
+                            <p:panel header="#{i18n['subtitulo.datos.notas']}">
+                                <ui:include src="../../../reemplazoSerialRCN/notas.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                        <p:tab id="borrador" titletip="borrador" title="#{i18n['rcx.pestaña.ver.borrador']}" 
+                               titleStyle="text-transform: uppercase;"
+                               rendered="#{ManageBeanReemplazoRCN.mostrarPestanias}">
+                            <p:panel header="#{i18n['subtitulo.datosRCN']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="../../../reemplazoSerialRCN/verBorrador.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+                        <p:tab id="libroVarios" title="#{i18n['libvar.label.titulo']}"
+                               titleStyle="text-transform: uppercase;"
+                               titletip="libroVarios"
+                               rendered="#{ManageBeanReemplazoRCN.activaLibroVarios}">
+                            <p:panel header="#{i18n['subtitulo.datosLibroVarios']}">
+                                <script type="text/javascript">componentUtils.controlTabkey(); initializeData({navigate: false});</script>
+                                <ui:include src="../../../reemplazoSerialRCN/libroVarios.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+
+                        <p:tab id="imprimirBorrador" titletip="imprimirBorrador" 
+                               title="#{i18n['imprimirBorrador']}"
+                               titleStyle="text-transform: uppercase;"
+                               rendered="#{ManageBeanReemplazoRCN.mostrarPestanias}">
+                            <p:panel header="#{i18n['imprimirBorrador']}">
+                                <script type="text/javascript">initializeData({navigate: false}); habilitarFinalizar({enable: ($("div.ui-wizard").find("li").length !== 10)});</script>
+                                <ui:include src="../../../reemplazoSerialRCN/imprimirBorrador.xhtml"></ui:include>
+                            </p:panel>
+                        </p:tab>
+                        
+                    </p:wizard>
+                </h:panelGroup>
+                <div style="display: flex; justify-content: center;">
+                    <h:panelGroup id="anteriorButtonAbajo">
+                        <p:commandButton
+                            id="anteriorAbajo"
+                            value="#{i18n['boton.anterior']}" 
+                            styleClass="wizzard_atras"  
+                            type="button" 
+                            onclick="PF('wiz').back()" 
+                            rendered="#{(ManageBeanReemplazoRCN.numeroActual le 8 and ManageBeanReemplazoRCN.numeroActual ge 2)
+                                        and ManageBeanReemplazoRCN.mostrarPrimerDialogoGrabacion}">
+                            <p:ajax update="wizard" process="@form"/>
+                        </p:commandButton>
+                    </h:panelGroup>
+
+                    <!--Muestro los pasos en el cual se encuentra y el total de pasos-->
+                    <p:outputLabel 
+                        id="pasos2" 
+                        value="#{i18n['label.paso']} #{ManageBeanReemplazoRCN.numeroActual} #{i18n['label.de']} #{ManageBeanReemplazoRCN.numeroPestanias}" 
+                        style="text-align: center; color: #CCCCCC; font-size: medium; font-weight: 500; align-self: center; flex: 1;"/>
+
+                    <h:panelGroup id="siguienteButtonGroupAbajo">
+                        <p:commandButton id="siguienteAbajo"
+                                         value="#{ManageBeanReemplazoRCN.textoBotonSiguiente}" 
+                                         styleClass="wizzard_delante" 
+                                         type="button" 
+                                         accesskey="S"
+                                         style="float:right;" ajax="true" 
+                                         onclick="controlSiguiente.siguiente(event);
+                                                 componentUtils.getPFElement('siguienteArriba').getJQ().focus()"
+                                         rendered="#{(not (ManageBeanReemplazoRCN.numeroPestanias eq ManageBeanReemplazoRCN.numeroActual))
+                                                     or ManageBeanReemplazoRCN.numeroPestanias eq 1 }"
+                                         >
+                        </p:commandButton>
+                    </h:panelGroup>
+                    <input id="finalFocus" style="height: 0px; border: 0px; width: 0px;"></input>
+                </div>
+                <ui:repeat value="#{ManageBeanReemplazoRCN.tiposDocumentos}" var="entrada">
+                    <input type="hidden" name="tipoDocumento" id="#{entrada.id}" value="#{entrada.value}" />
+                </ui:repeat>
+                <ui:include src="../../../reemplazoSerialRCN/dialogos.xhtml" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+    <style>
+        .ui-messages-close .ui-icon-close {
+            display: none !important;
+        }
+    </style>
+    <script type="text/javascript">
+        function goToTop() {
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</html>
+

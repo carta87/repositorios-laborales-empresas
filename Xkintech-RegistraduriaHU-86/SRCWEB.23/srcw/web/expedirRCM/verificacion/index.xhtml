@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <style type="text/css">
+        /*        .ui-selectonemenu-label{
+                    width: 110% !important;
+                }
+                .ui-selectonemenu{
+                    width: 110% !important;
+                }*/
+        /*
+        .full-width
+        {
+            width: 100%;
+        }
+        */
+        .primePanelGrid tr, .primePanelGrid td {
+            border: none;
+        }
+        .width100Percent{
+            width: fit-content;
+        }
+    </style>
+
+    <p:outputPanel id="verificacionOutPutPanel">
+
+        <ui:include src="buttons.xhtml"/>
+        <ui:include src="contrayente.xhtml"/>
+        <ui:include src="laContrayente.xhtml"/>
+        <ui:include src="denunciante.xhtml"/>
+        <ui:include src="hijosLegitimados.xhtml"/>
+
+    </p:outputPanel>
+
+    <p:dialog id="dlgConfirmacionDivorcioEl" 
+              header="#{i18nMatrimonio['confirmacion']}" 
+              widgetVar="dlgConfirmacionDivorcioEl" 
+              resizable="false"
+              modal="true"
+              dynamic="true">  
+
+        <h:panelGrid columns="1" cellpadding="5">  
+            <h:outputText value="#{expedirRCMController.mensajeConfirmacionDivorcio}#{i18nMatrimonio['expedir.rcm.confirmeNotaDivorcio']}" 
+                          escape="false"/> 
+        </h:panelGrid> 
+
+        <f:facet name="footer">  
+            <p:commandButton value="#{i18n['label.si']}" 
+                             update="growl messages @form"   
+                             action="#{expedirRCMController.validation}"   
+                             oncomplete="handleValidationRequest(xhr, status, args);"
+                             onstart="PF('dlgConfirmacionDivorcioEl').hide();">
+                <f:setPropertyActionListener target="#{expedirRCMController.notaDivorcioContrayente}"
+                                             value="#{true}"/>
+            </p:commandButton>
+            <p:commandButton value="#{i18n['label.no']}" 
+                             update="growl messages" 
+                             oncomplete="PF('dlgConfirmacionDivorcioEl').hide();"
+                             action="#{expedirRCMController.validation}" >  
+                <f:setPropertyActionListener target="#{expedirRCMController.notaDivorcioContrayente}"
+                                             value="#{false}"/>
+            </p:commandButton>
+        </f:facet>  
+
+
+    </p:dialog>
+
+    <p:dialog id="dlgConfirmacionDivorcioElla" 
+              header="#{i18nMatrimonio['confirmacion']}" 
+              widgetVar="dlgConfirmacionDivorcioElla" 
+              resizable="false"
+              modal="true"
+              dynamic="true">  
+
+        <h:panelGrid columns="1" cellpadding="5">  
+            <h:outputText value="#{expedirRCMController.mensajeConfirmacionDivorcio}#{i18nMatrimonio['expedir.rcm.confirmeNotaDivorcio']}" 
+                          escape="false"/> 
+        </h:panelGrid> 
+
+        <f:facet name="footer">  
+            <p:commandButton value="#{i18n['label.si']}" 
+                             update="growl messages @form"   
+                             action="#{expedirRCMController.validation}"   
+                             oncomplete="handleValidationRequest(xhr, status, args);"
+                             onstart="PF('dlgConfirmacionDivorcioElla').hide();">
+                <f:setPropertyActionListener target="#{expedirRCMController.notaDivorcioLaContrayente}"
+                                             value="#{true}"/>
+            </p:commandButton>
+            <p:commandButton value="#{i18n['label.no']}" 
+                             update="growl messages" 
+                             oncomplete="PF('dlgConfirmacionDivorcioElla').hide();"
+                             action="#{expedirRCMController.validation}" >
+                <f:setPropertyActionListener target="#{expedirRCMController.notaDivorcioLaContrayente}"
+                                             value="#{false}"/>
+            </p:commandButton>
+        </f:facet>  
+
+
+    </p:dialog>
+    
+    <!--  Creación: Dialogo para permitir agregar nota complementaria - Autor  Carlos Tafur – Fecha 15-12-2022   -->
+    <p:dialog id="dlgConfirmacionEstadoContrayentes" 
+              header="#{i18nMatrimonio['agregarNota']}" 
+              widgetVar="dlgConfirmacionEstadoContrayentes" 
+              resizable="false"
+              modal="true"
+              dynamic="true">  
+
+        <h:panelGrid columns="1" cellpadding="5">  
+            <h:outputText value="#{expedirRCMController.mensajeNotaComplentaria}#{i18nMatrimonio['expedir.rcm.incluirNotaComplementaria']}" 
+                          escape="false"/> 
+        </h:panelGrid> 
+
+        <f:facet name="footer">  
+            <p:commandButton value="#{i18n['label.si']}" 
+                             update="growl messages @form"   
+                             action="#{expedirRCMController.agregarNotaComplementaria}"   
+                             oncomplete="handleValidationRequest(xhr, status, args);"
+                             onstart="PF('dlgConfirmacionEstadoContrayentes').hide();">
+                <f:setPropertyActionListener target="#{expedirRCMController.notaComplentariaContrayentes}"
+                                             value="#{true}"/>
+            </p:commandButton>
+            <p:commandButton value="#{i18n['label.no']}" 
+                             update="growl messages" 
+                             oncomplete="PF('dlgConfirmacionEstadoContrayentes').hide();"
+                             action="#{expedirRCMController.agregarNotaComplementaria}" >
+                <f:setPropertyActionListener target="#{expedirRCMController.notaComplentariaContrayentes}"
+                                             value="#{false}"/>
+            </p:commandButton>
+        </f:facet>  
+
+
+    </p:dialog>
+    
+     <!--  Creación: propósito informativo y cambia según el cargue en el  Bean - Autor Carlos Tafur – Fecha 15-12-2022 -->
+     <!--  Modificación: se agrega botón aceptar para permanecer en formulario - Autor Carlos Tafur – Fecha  20-06-2023 -->
+    <p:dialog id="dlgRegistroConNota" 
+              header="#{i18nMatrimonio['confirmacion']}" 
+              widgetVar="dlgRegistroConNota" 
+              resizable="false"
+              modal="true"
+              dynamic="true">  
+        
+        <h:panelGrid columns="1" cellpadding="5">  
+            <h:outputText value="#{expedirRCMController.mensajeNotaComplentaria}" 
+                          escape="false"/> 
+        </h:panelGrid> 
+        <br/>
+        <p  align="center">
+               <p:commandButton value="#{i18n['boton.aceptar.a']}"            
+                                             accesskey="A"  
+                                             onclick="dlgRegistroConNota.hide();"
+                                             ajax="false"                     
+                                             />  
+           </p>
+
+    </p:dialog>
+
+   <!--  Modificación: se agrega el llamado de los diálogos dlgRegistroConNota y dlgConfirmacionEstadoContrayentes   
+    Autor  Carlos Tafur – Fecha 15-12-2022   -->
+    <h:outputScript target="head">
+        function handleValidationRequest(xhr, status, args) {
+        if(!args.notaDelContrayenteNoConfirmada){
+        if (args.confirmarEstadoCivilDiferente){
+        PF('dlgConfirmacionEstadoContrayentes').show();
+        }
+        if(args.confirmarNotaDelContrayente) {
+        PF('dlgConfirmacionDivorcioEl').show();
+        }   
+        if (args.confirmarNotaDeLaContrayente) {
+        PF('dlgConfirmacionDivorcioElla').show();
+        }
+        if (args.notificarRegistroConNota) {
+        PF('dlgRegistroConNota').show();
+        }
+        }         
+        } 
+    </h:outputScript>
+
+</html>
+

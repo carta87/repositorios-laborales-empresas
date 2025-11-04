@@ -1,0 +1,2762 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="EstadisticoCotejo" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="79427f92-fde8-449a-91e7-9d773177c62a">
+	<property name="ireport.zoom" value="1.2100000000000009"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="64"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#00FFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[new Boolean($V{REPORT_COUNT}.intValue()%2==0)]]></conditionExpression>
+			<style backcolor="#EFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<subDataset name="detalleEstadistico" uuid="ad5eecb4-8ca9-4819-a8b0-db2ec6239c76">
+		<parameter name="anual" class="java.lang.String" isForPrompting="false"/>
+		<parameter name="mes" class="java.lang.String" isForPrompting="false"/>
+		<parameter name="codigoEntidad" class="java.lang.String" isForPrompting="false"/>
+		<queryString>
+			<![CDATA[SELECT c.descripcion AS tipoDocumento, e.mes, e.anual,
+       SUM(e.numRegistrosReportados) AS reportados,
+       SUM(e.numRegistrosReportadosCotejados) AS reportadosCotejados,
+       SUM(e.numRegistrosReportadosNoCotejados) AS reportadosNoCotejados,
+       SUM(e.numRegistrosCotejadosMes) AS cotejados,
+       SUM(e.numRegistrosCotejadosRCD) AS cotejadosRCD,
+       SUM(e.numRegistrosCotejadosSIRC_RCD) AS cotejadosSircRCD,
+       SUM(e.numRegistrosCotejadosNovedades) AS cotejadosNov,
+       SUM(e.numRegistrosCotejadosANI) AS cotejadosANI
+FROM estadisticoRD e, claseDoc c
+WHERE e.claseDocIdentidadFallecido = c.claseDoc
+  AND e.anual = $P{anual}
+  AND e.mes = $P{mes}
+  AND e.codOficina = $P{codigoEntidad}
+GROUP BY e.claseDocIdentidadFallecido
+ORDER BY c.descripcion]]>
+		</queryString>
+		<field name="tipoDocumento" class="java.lang.String"/>
+		<field name="mes" class="java.lang.String">
+			<fieldDescription><![CDATA[]]></fieldDescription>
+		</field>
+		<field name="anual" class="java.lang.String">
+			<fieldDescription><![CDATA[]]></fieldDescription>
+		</field>
+		<field name="reportados" class="java.math.BigDecimal"/>
+		<field name="reportadosCotejados" class="java.math.BigDecimal"/>
+		<field name="reportadosNoCotejados" class="java.math.BigDecimal"/>
+		<field name="cotejados" class="java.math.BigDecimal"/>
+		<field name="cotejadosRCD" class="java.math.BigDecimal"/>
+		<field name="cotejadosSircRCD" class="java.math.BigDecimal"/>
+		<field name="cotejadosNov" class="java.math.BigDecimal"/>
+		<field name="cotejadosANI" class="java.math.BigDecimal"/>
+		<variable name="totalReportados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportados}]]></variableExpression>
+		</variable>
+		<variable name="totalReportadosCotejados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportadosCotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalReportadosNoCotejados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportadosNoCotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosRCD" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosRCD}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosSircRCD" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosSircRCD}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosNov" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosNov}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosANI" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosANI}]]></variableExpression>
+		</variable>
+	</subDataset>
+	<subDataset name="estadisticoDpto" uuid="80e2fa5e-1da1-47bd-87a3-387845dd18b3">
+		<parameter name="anualInicial" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="anualFinal" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="mesInicial" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="mesFinal" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="entidades" class="java.util.List" isForPrompting="false"/>
+		<queryString>
+			<![CDATA[SELECT d.descripcion AS dpto,
+       SUM(e.numRegistrosReportados) AS reportados,
+       SUM(e.numRegistrosReportadosCotejados) AS reportadosCotejados,
+       SUM(e.numRegistrosReportadosNoCotejados) AS reportadosNoCotejados,
+       SUM(e.numRegistrosCotejadosMes) AS cotejados,
+       SUM(e.numRegistrosCotejadosRCD) AS cotejadosRCD,
+       SUM(e.numRegistrosCotejadosSIRC_RCD) AS cotejadosSircRCD,
+       SUM(e.numRegistrosCotejadosNovedades) AS cotejadosNov,
+       SUM(e.numRegistrosCotejadosANI) AS cotejadosANI
+FROM estadisticoRD e
+LEFT JOIN oficina o ON o.codOficina = e.codOficina
+LEFT JOIN tipoOficina t ON t.tipoOficina = o.tipoOficina
+LEFT JOIN depto d ON d.codDepto = o.depto
+LEFT JOIN mpio m ON (m.pais = o.pais AND m.depto = o.depto AND m.mpio = o.mpio)
+WHERE (e.anual >= $P{anualInicial} AND e.anual <= $P{anualFinal})
+  AND (e.mes >= $P{mesInicial} AND e.mes <= $P{mesFinal})
+  AND $X{IN, e.codOficina, entidades}
+GROUP BY d.codDepto
+ORDER BY d.descripcion;]]>
+		</queryString>
+		<field name="dpto" class="java.lang.String"/>
+		<field name="reportados" class="java.math.BigDecimal"/>
+		<field name="reportadosCotejados" class="java.math.BigDecimal"/>
+		<field name="reportadosNoCotejados" class="java.math.BigDecimal"/>
+		<field name="cotejados" class="java.math.BigDecimal"/>
+		<field name="cotejadosRCD" class="java.math.BigDecimal"/>
+		<field name="cotejadosSircRCD" class="java.math.BigDecimal"/>
+		<field name="cotejadosNov" class="java.math.BigDecimal"/>
+		<field name="cotejadosANI" class="java.math.BigDecimal"/>
+		<variable name="totalReportados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportados}]]></variableExpression>
+		</variable>
+		<variable name="totalReportadosCotejados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportadosCotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalReportadosNoCotejados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportadosNoCotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosRCD" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosRCD}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosSircRCD" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosSircRCD}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosNov" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosNov}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosANI" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosANI}]]></variableExpression>
+		</variable>
+	</subDataset>
+	<subDataset name="estadisticoMpio" uuid="4ed2df12-76a8-425f-8c5d-ecc3a44a85fc">
+		<parameter name="anualInicial" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="anualFinal" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="mesInicial" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="mesFinal" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="entidades" class="java.util.List" isForPrompting="false"/>
+		<queryString>
+			<![CDATA[SELECT m.descripcion AS mpio,
+       SUM(e.numRegistrosReportados) AS reportados,
+       SUM(e.numRegistrosReportadosCotejados) AS reportadosCotejados,
+       SUM(e.numRegistrosReportadosNoCotejados) AS reportadosNoCotejados,
+       SUM(e.numRegistrosCotejadosMes) AS cotejados,
+       SUM(e.numRegistrosCotejadosRCD) AS cotejadosRCD,
+       SUM(e.numRegistrosCotejadosSIRC_RCD) AS cotejadosSircRCD,
+       SUM(e.numRegistrosCotejadosNovedades) AS cotejadosNov,
+       SUM(e.numRegistrosCotejadosANI) AS cotejadosANI
+FROM estadisticoRD e
+LEFT JOIN oficina o ON o.codOficina = e.codOficina
+LEFT JOIN tipoOficina t ON t.tipoOficina = o.tipoOficina
+LEFT JOIN depto d ON d.codDepto = o.depto
+LEFT JOIN mpio m ON (m.pais = o.pais AND m.depto = o.depto AND m.mpio = o.mpio)
+WHERE (e.anual >= $P{anualInicial} AND e.anual <= $P{anualFinal})
+  AND (e.mes >= $P{mesInicial} AND e.mes <= $P{mesFinal})
+  AND $X{IN, e.codOficina, entidades}
+GROUP BY m.codMpio
+ORDER BY m.descripcion;]]>
+		</queryString>
+		<field name="mpio" class="java.lang.String">
+			<fieldDescription><![CDATA[]]></fieldDescription>
+		</field>
+		<field name="reportados" class="java.math.BigDecimal"/>
+		<field name="reportadosCotejados" class="java.math.BigDecimal"/>
+		<field name="reportadosNoCotejados" class="java.math.BigDecimal"/>
+		<field name="cotejados" class="java.math.BigDecimal"/>
+		<field name="cotejadosRCD" class="java.math.BigDecimal"/>
+		<field name="cotejadosSircRCD" class="java.math.BigDecimal"/>
+		<field name="cotejadosNov" class="java.math.BigDecimal"/>
+		<field name="cotejadosANI" class="java.math.BigDecimal"/>
+		<variable name="totalReportados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportados}]]></variableExpression>
+		</variable>
+		<variable name="totalReportadosCotejados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportadosCotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalReportadosNoCotejados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportadosNoCotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosRCD" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosRCD}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosSircRCD" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosSircRCD}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosNov" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosNov}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosANI" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosANI}]]></variableExpression>
+		</variable>
+	</subDataset>
+	<subDataset name="estadisticoPeriodo" uuid="99190b72-a621-4271-a1c9-09380ae474db">
+		<parameter name="anualInicial" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="anualFinal" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="mesInicial" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="mesFinal" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="entidades" class="java.util.List" isForPrompting="false"/>
+		<queryString>
+			<![CDATA[SELECT CONCAT(anual, '-', IF(LENGTH(mes) < 10, '0', ''), mes) AS periodo,
+       SUM(e.numRegistrosReportados) AS reportados,
+       SUM(e.numRegistrosReportadosCotejados) AS reportadosCotejados,
+       SUM(e.numRegistrosReportadosNoCotejados) AS reportadosNoCotejados,
+       SUM(e.numRegistrosCotejadosMes) AS cotejados,
+       SUM(e.numRegistrosCotejadosRCD) AS cotejadosRCD,
+       SUM(e.numRegistrosCotejadosSIRC_RCD) AS cotejadosSircRCD,
+       SUM(e.numRegistrosCotejadosNovedades) AS cotejadosNov,
+       SUM(e.numRegistrosCotejadosANI) AS cotejadosANI
+FROM estadisticoRD e
+LEFT JOIN oficina o ON o.codOficina = e.codOficina
+LEFT JOIN tipoOficina t ON t.tipoOficina = o.tipoOficina
+LEFT JOIN depto d ON d.codDepto = o.depto
+LEFT JOIN mpio m ON (m.pais = o.pais AND m.depto = o.depto AND m.mpio = o.mpio)
+WHERE (e.anual >= $P{anualInicial} AND e.anual <= $P{anualFinal})
+  AND (e.mes >= $P{mesInicial} AND e.mes <= $P{mesFinal})
+  AND $X{IN, e.codOficina, entidades}
+GROUP BY e.anual, e.mes
+ORDER BY periodo;]]>
+		</queryString>
+		<field name="periodo" class="java.lang.String">
+			<fieldDescription><![CDATA[Periodo al que corresponde el consolidado]]></fieldDescription>
+		</field>
+		<field name="reportados" class="java.math.BigDecimal"/>
+		<field name="reportadosCotejados" class="java.math.BigDecimal"/>
+		<field name="reportadosNoCotejados" class="java.math.BigDecimal"/>
+		<field name="cotejados" class="java.math.BigDecimal"/>
+		<field name="cotejadosRCD" class="java.math.BigDecimal"/>
+		<field name="cotejadosSircRCD" class="java.math.BigDecimal"/>
+		<field name="cotejadosNov" class="java.math.BigDecimal"/>
+		<field name="cotejadosANI" class="java.math.BigDecimal"/>
+		<variable name="totalReportados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportados}]]></variableExpression>
+		</variable>
+		<variable name="totalReportadosCotejados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportadosCotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalReportadosNoCotejados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportadosNoCotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosRCD" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosRCD}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosSircRCD" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosSircRCD}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosNov" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosNov}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosANI" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosANI}]]></variableExpression>
+		</variable>
+	</subDataset>
+	<subDataset name="estadisticoTipoOficina" uuid="b17cad1b-76cc-4c2f-b944-bd5e078a935c">
+		<parameter name="anualInicial" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="anualFinal" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="mesInicial" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="mesFinal" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="entidades" class="java.util.List" isForPrompting="false"/>
+		<queryString>
+			<![CDATA[SELECT t.descripcion AS tipoOficina,
+       SUM(e.numRegistrosReportados) AS reportados,
+       SUM(e.numRegistrosReportadosCotejados) AS reportadosCotejados,
+       SUM(e.numRegistrosReportadosNoCotejados) AS reportadosNoCotejados,
+       SUM(e.numRegistrosCotejadosMes) AS cotejados,
+       SUM(e.numRegistrosCotejadosRCD) AS cotejadosRCD,
+       SUM(e.numRegistrosCotejadosSIRC_RCD) AS cotejadosSircRCD,
+       SUM(e.numRegistrosCotejadosNovedades) AS cotejadosNov,
+       SUM(e.numRegistrosCotejadosANI) AS cotejadosANI
+FROM estadisticoRD e
+LEFT JOIN oficina o ON o.codOficina = e.codOficina
+LEFT JOIN tipoOficina t ON t.tipoOficina = o.tipoOficina
+LEFT JOIN depto d ON d.codDepto = o.depto
+LEFT JOIN mpio m ON (m.pais = o.pais AND m.depto = o.depto AND m.mpio = o.mpio)
+WHERE (e.anual >= $P{anualInicial} AND e.anual <= $P{anualFinal})
+  AND (e.mes >= $P{mesInicial} AND e.mes <= $P{mesFinal})
+  AND $X{IN, e.codOficina, entidades}
+GROUP BY t.tipoOficina
+ORDER BY t.descripcion;]]>
+		</queryString>
+		<field name="tipoOficina" class="java.lang.String">
+			<fieldDescription><![CDATA[]]></fieldDescription>
+		</field>
+		<field name="reportados" class="java.math.BigDecimal"/>
+		<field name="reportadosCotejados" class="java.math.BigDecimal"/>
+		<field name="reportadosNoCotejados" class="java.math.BigDecimal"/>
+		<field name="cotejados" class="java.math.BigDecimal"/>
+		<field name="cotejadosRCD" class="java.math.BigDecimal"/>
+		<field name="cotejadosSircRCD" class="java.math.BigDecimal"/>
+		<field name="cotejadosNov" class="java.math.BigDecimal"/>
+		<field name="cotejadosANI" class="java.math.BigDecimal"/>
+		<variable name="totalReportados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportados}]]></variableExpression>
+		</variable>
+		<variable name="totalReportadosCotejados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportadosCotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalReportadosNoCotejados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportadosNoCotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosRCD" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosRCD}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosSircRCD" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosSircRCD}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosNov" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosNov}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosANI" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosANI}]]></variableExpression>
+		</variable>
+	</subDataset>
+	<subDataset name="estadisticoOficina" uuid="8c6210b9-d825-47a6-b56a-c5e007bae838">
+		<parameter name="anualInicial" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="anualFinal" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="mesInicial" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="mesFinal" class="java.lang.Integer" isForPrompting="false"/>
+		<parameter name="entidades" class="java.lang.Integer" isForPrompting="false"/>
+		<queryString>
+			<![CDATA[SELECT o.descripcion AS oficina,
+       SUM(e.numRegistrosReportados) AS reportados,
+       SUM(e.numRegistrosReportadosCotejados) AS reportadosCotejados,
+       SUM(e.numRegistrosReportadosNoCotejados) AS reportadosNoCotejados,
+       SUM(e.numRegistrosCotejadosMes) AS cotejados,
+       SUM(e.numRegistrosCotejadosRCD) AS cotejadosRCD,
+       SUM(e.numRegistrosCotejadosSIRC_RCD) AS cotejadosSircRCD,
+       SUM(e.numRegistrosCotejadosNovedades) AS cotejadosNov,
+       SUM(e.numRegistrosCotejadosANI) AS cotejadosANI
+FROM estadisticoRD e
+LEFT JOIN oficina o ON o.codOficina = e.codOficina
+LEFT JOIN tipoOficina t ON t.tipoOficina = o.tipoOficina
+LEFT JOIN depto d ON d.codDepto = o.depto
+LEFT JOIN mpio m ON (m.pais = o.pais AND m.depto = o.depto AND m.mpio = o.mpio)
+WHERE (e.anual >= $P{anualInicial} AND e.anual <= $P{anualFinal})
+  AND (e.mes >= $P{mesInicial} AND e.mes <= $P{mesFinal})
+  AND $X{IN, e.codOficina, entidades}
+GROUP BY o.codOficina
+ORDER BY o.descripcion;]]>
+		</queryString>
+		<field name="oficina" class="java.lang.String"/>
+		<field name="reportados" class="java.math.BigDecimal"/>
+		<field name="reportadosCotejados" class="java.math.BigDecimal"/>
+		<field name="reportadosNoCotejados" class="java.math.BigDecimal"/>
+		<field name="cotejados" class="java.math.BigDecimal"/>
+		<field name="cotejadosRCD" class="java.math.BigDecimal"/>
+		<field name="cotejadosSircRCD" class="java.math.BigDecimal"/>
+		<field name="cotejadosNov" class="java.math.BigDecimal"/>
+		<field name="cotejadosANI" class="java.math.BigDecimal"/>
+		<variable name="totalReportados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportados}]]></variableExpression>
+		</variable>
+		<variable name="totalReportadosCotejados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportadosCotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalReportadosNoCotejados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{reportadosNoCotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajados" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejados}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosRCD" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosRCD}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosSircRCD" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosSircRCD}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosNov" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosNov}]]></variableExpression>
+		</variable>
+		<variable name="totalCotajadosANI" class="java.lang.Long" calculation="Sum">
+			<variableExpression><![CDATA[$F{cotejadosANI}]]></variableExpression>
+		</variable>
+	</subDataset>
+	<parameter name="listaOficinas" class="java.util.List">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mesInicialInt" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mesFinalInt" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="anualInicial" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="anualFinal" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mostrarEstDpto" class="java.lang.Boolean"/>
+	<parameter name="mostrarEstMpio" class="java.lang.Boolean"/>
+	<parameter name="mostrarEstTipoOficina" class="java.lang.Boolean"/>
+	<queryString>
+		<![CDATA[SELECT e.codOficina, o.descripcion AS ENTIDAD,
+       t.descripcion AS TIPO,
+       d.descripcion AS DEPARTAMENTO,
+       m.descripcion AS MUNICIPIO, e.anual, e.mes
+FROM estadisticoRD e, oficina o, tipoOficina t, depto d, mpio m , pais p
+WHERE e.anual >= $P{anualInicial} AND e.anual <= $P{anualFinal}
+  AND e.mes >= $P{mesInicialInt} AND e.mes <= $P{mesFinalInt}
+  AND e.codOficina = o.codOficina
+  AND o.tipoOficina = t.tipoOficina
+  AND o.depto = d.codDepto
+  AND d.codDepto = m.depto
+  AND o.mpio = m.mpio
+  AND m.pais = p.codPais
+  AND o.pais = p.codPais
+  AND $X{IN, e.codOficina, listaOficinas}
+GROUP BY d.descripcion, m.descripcion, t.tipoOficina, o.codOficina, o.descripcion, e.anual, e.mes
+ORDER BY d.descripcion, m.descripcion, o.descripcion, e.anual, e.mes, t.tipoOficina, e.claseDocIdentidadFallecido]]>
+	</queryString>
+	<field name="codOficina" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DEPARTAMENTO" class="java.lang.String"/>
+	<field name="TIPO" class="java.lang.String"/>
+	<field name="ENTIDAD" class="java.lang.String"/>
+	<field name="MUNICIPIO" class="java.lang.String"/>
+	<field name="anual" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="mes" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<group name="estadisticoOficina" isStartNewPage="true">
+		<groupFooter>
+			<band height="50">
+				<componentElement>
+					<reportElement uuid="7cc1e629-402f-4955-b9d0-1450c3c66176" key="table" style="table" mode="Opaque" x="0" y="18" width="572" height="32" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" forecolor="#000000"/>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="estadisticoOficina" uuid="9258189e-ad24-4c25-a87c-22b7e7fb2157">
+							<datasetParameter name="anualInicial">
+								<datasetParameterExpression><![CDATA[$P{anualInicial}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="mesInicial">
+								<datasetParameterExpression><![CDATA[$P{mesInicialInt}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="anualFinal">
+								<datasetParameterExpression><![CDATA[$P{anualFinal}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="mesFinal">
+								<datasetParameterExpression><![CDATA[$P{mesFinalInt}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="entidades">
+								<datasetParameterExpression><![CDATA[$P{listaOficinas}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:columnGroup width="571" uuid="bcb4d084-e8f3-48df-b161-2eaf602b64ef">
+							<jr:tableHeader style="table_CH" height="30" rowSpan="1">
+								<staticText>
+									<reportElement uuid="b7f1f644-ec02-4ac8-86b2-7256fe5576c6" x="0" y="0" width="571" height="30" isRemoveLineWhenBlank="true"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[ESTADÍSTICO POR OFICINA]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:column width="63" uuid="61fba7f9-d067-4b66-8296-54f9a0f44143">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<staticText>
+										<reportElement uuid="14030cbf-20ae-47c3-9e43-939c13d79cff" x="0" y="0" width="63" height="30"/>
+										<textElement verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+											<paragraph lineSpacing="Proportional"/>
+										</textElement>
+										<text><![CDATA[TOTAL]]></text>
+									</staticText>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="151a5add-1c4e-4a76-98e6-3c251e87535a" x="0" y="0" width="63" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[OFICINA]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField isStretchWithOverflow="true">
+										<reportElement uuid="5c67a291-9363-4a49-8b5d-272d0489396d" stretchType="RelativeToTallestObject" x="2" y="0" width="59" height="20" isPrintWhenDetailOverflows="true"/>
+										<textElement verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{oficina}.trim()]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:column width="59" uuid="6a2d3e96-5e2b-48cb-b09b-805b50d0bb58">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<textField>
+										<reportElement uuid="563010c9-5ab7-4abf-9669-8ca4542734cf" x="0" y="0" width="57" height="30"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$V{totalReportados}]]></textFieldExpression>
+									</textField>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="de0cb9cc-c9cb-4730-9672-f29e545a90ec" x="0" y="0" width="59" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[REGISTROS REPORTADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField>
+										<reportElement uuid="679ce7f0-40ee-4af9-8d86-db2b7acc2ca8" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{reportados}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:columnGroup width="95" uuid="3fbbf809-9bba-4e03-b895-05cc4af1a82f">
+								<jr:columnHeader style="table_CH" height="21" rowSpan="1">
+									<staticText>
+										<reportElement uuid="05bf0e6a-a339-4731-8808-75d72222bf95" x="0" y="0" width="95" height="21"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[NÚMERO COTEJADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:column width="59" uuid="c2bc5d36-6a26-4ed4-bdaa-41be85650431">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="d0adbb1c-5b1e-425a-b492-e2d251c806a2" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalReportadosCotejados}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<box>
+											<topPen lineWidth="0.5"/>
+										</box>
+										<staticText>
+											<reportElement uuid="74907980-b3f4-44d6-ae7d-fe0f313944f6" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[TOTAL]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="17d3ecaa-3692-4347-929c-f2e5a7111060" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{reportadosCotejados}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="36" uuid="4eb5a20c-2285-4ef3-86e8-15771599b1ff">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="270767cb-e5d4-4798-a055-ae56ec0f39dd" x="0" y="0" width="36" height="30"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalReportados}.longValue() != 0
+? new DecimalFormat("#.##").format($V{totalReportadosCotejados}.doubleValue() * 100 / $V{totalReportados}.longValue())
+: "0"]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="58dc6b63-0c7e-40de-9c32-b789fe18eda3" x="0" y="0" width="36" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[%]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="496b482c-bc75-4301-9fa2-f12b0e66641c" stretchType="RelativeToTallestObject" x="0" y="0" width="36" height="20"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{reportados}.longValue() != 0
+? new DecimalFormat("#.##").format($F{reportadosCotejados}.doubleValue() * 100 / $F{reportados}.longValue())
+: "0"]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+							</jr:columnGroup>
+							<jr:column width="59" uuid="f2147307-2a40-4dbd-9712-a1bf592c98bd">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<textField>
+										<reportElement uuid="89b4d3b6-6bd4-482c-979e-7db98dbd0da3" x="0" y="0" width="57" height="30"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$V{totalReportadosNoCotejados}]]></textFieldExpression>
+									</textField>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="403427e4-0cf5-4c9d-a137-aa9fe680b514" x="0" y="0" width="59" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[NÚMERO NO COTEJADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField>
+										<reportElement uuid="f2cd3de5-e715-4b73-a2da-785514ef38a3" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{reportadosNoCotejados}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:columnGroup width="295" uuid="8ca37d89-fa96-4bbd-bdc3-0bbd2419529a">
+								<jr:columnHeader style="table_CH" height="21" rowSpan="1">
+									<staticText>
+										<reportElement uuid="d0dcefce-100d-43b2-a7f6-6c2df05ec569" x="0" y="0" width="295" height="21"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[COTEJADOS EN EL MES]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:column width="59" uuid="8be8a4f7-003f-4ce4-804c-84249f9516f8">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="256e3573-1d97-4b3b-bf81-6d928c7e3703" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajados}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="c01a409a-0050-4173-a861-0cf8a95c388c" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[TOTAL]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="2febaa73-aaf5-4623-a690-ec52917061df" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejados}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="6e37c11b-0df9-4062-9313-05e16bf99e26">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="5af36343-65d0-4bcf-b3b7-3c5704795c33" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosRCD}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="167230ce-3253-4dee-9ca2-2c5992379fc0" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[RCD]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="b50bbc2f-c169-47ff-b2ef-a60ea4185a10" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosRCD}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="41a91025-8ce2-453a-a3f0-6c122d383bd4">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="be615b02-77e0-4622-be21-db2ebf1346df" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosSircRCD}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="532992d8-eade-4197-939b-e01cc2f79511" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[SIRC-RCD]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="6e1a72e7-2e37-477e-86f4-5b5dfe4e9994" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosSircRCD}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="baa0d38a-5fc4-4510-83db-4e103a17640f">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="4c41ad87-9ba7-43b7-be29-e5fffcd077e4" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosNov}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="4dcbc209-bd8b-49ff-9f59-1020f3bd6b4a" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[NOVEDADES]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="f0ff1951-9b7f-4cd0-8d86-5d2a21a9e935" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosNov}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="2eb14178-c233-424c-af1b-a05019bcb1bb">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="02f46eb8-bebf-413b-8310-40727871558e" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosANI}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="099726b6-80bb-40b5-8b00-53ad98886060" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[ANI]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="6adc8dd6-9a1d-47c8-9744-b68ed5bc2865" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosANI}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+							</jr:columnGroup>
+						</jr:columnGroup>
+					</jr:table>
+				</componentElement>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="estadisticoTipoOficina" isStartNewPage="true">
+		<groupFooter>
+			<band height="50">
+				<printWhenExpression><![CDATA[$P{mostrarEstTipoOficina} != null && $P{mostrarEstTipoOficina}.booleanValue()]]></printWhenExpression>
+				<componentElement>
+					<reportElement uuid="2fffea1b-c0f2-4786-8b9e-d43d2adc105a" key="table" style="table" mode="Opaque" x="0" y="18" width="572" height="32" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true"/>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="estadisticoTipoOficina" uuid="7d25b5e2-ae9a-4f90-86e7-6ed82387c378">
+							<datasetParameter name="anualInicial">
+								<datasetParameterExpression><![CDATA[$P{anualInicial}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="mesInicial">
+								<datasetParameterExpression><![CDATA[$P{mesInicialInt}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="anualFinal">
+								<datasetParameterExpression><![CDATA[$P{anualFinal}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="mesFinal">
+								<datasetParameterExpression><![CDATA[$P{mesFinalInt}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="entidades">
+								<datasetParameterExpression><![CDATA[$P{listaOficinas}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:columnGroup width="571" uuid="2220c871-6cb8-4319-8a56-c4fc9a433cf9">
+							<jr:tableHeader style="table_CH" height="30" rowSpan="1">
+								<staticText>
+									<reportElement uuid="cfd31b94-35db-4aa2-af56-6c71e8812ba7" x="0" y="0" width="571" height="30"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[ESTADÍSTICO POR TIPO DE OFICINA]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:column width="63" uuid="be1c4c10-ad7c-446c-88be-bb1e83826cea">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<staticText>
+										<reportElement uuid="822a4911-4c3b-4b46-ab9b-865b0d3276a2" x="0" y="0" width="63" height="30"/>
+										<textElement verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+											<paragraph lineSpacing="Proportional"/>
+										</textElement>
+										<text><![CDATA[TOTAL]]></text>
+									</staticText>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="e96fd800-046b-4e59-8086-bb7c71a78bce" x="0" y="0" width="63" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[TIPO DE OFICINA]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField isStretchWithOverflow="true">
+										<reportElement uuid="4cd0f345-83dc-48ee-b910-4c2f0e02fc94" stretchType="RelativeToTallestObject" x="2" y="0" width="59" height="20" isPrintWhenDetailOverflows="true"/>
+										<textElement verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{tipoOficina}.trim()]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:column width="59" uuid="a9f4e240-e745-4807-93e1-4ab408632a5a">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<textField>
+										<reportElement uuid="10f43235-388d-4016-b5f3-f3474d259c72" x="0" y="0" width="57" height="30"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$V{totalReportados}]]></textFieldExpression>
+									</textField>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="85f84755-5713-4328-b09e-c7177c98da55" x="0" y="0" width="59" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[REGISTROS REPORTADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField>
+										<reportElement uuid="e25ae1e1-18a8-4975-8bca-33ae085d3c4d" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{reportados}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:columnGroup width="95" uuid="79ab562e-c9b1-4bfd-8bd9-1635cce5d110">
+								<jr:columnHeader style="table_CH" height="21" rowSpan="1">
+									<staticText>
+										<reportElement uuid="f494ffa8-ae4f-4b0f-8ef0-6b579fe34fef" x="0" y="0" width="95" height="21"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[NÚMERO COTEJADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:column width="59" uuid="bc758bc4-c79a-449f-8c08-005909edb86b">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="40c98b7b-65f1-4559-83f0-7a8636583e71" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalReportadosCotejados}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<box>
+											<topPen lineWidth="0.5"/>
+										</box>
+										<staticText>
+											<reportElement uuid="4b173a61-ed35-443c-95d0-52c22ffa8794" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[TOTAL]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="808e2fbc-8e61-4fc0-b94a-0e4ebe53c3f5" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{reportadosCotejados}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="36" uuid="8197545f-ac28-4145-9070-8e0574c7c42a">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="50e70eeb-e7be-4dd4-a7b9-869c35997075" x="0" y="0" width="36" height="30"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalReportados}.longValue() != 0
+? new DecimalFormat("#.##").format($V{totalReportadosCotejados}.doubleValue() * 100 / $V{totalReportados}.longValue())
+: "0"]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="386b9a2f-345d-4819-9fb2-8977163de124" x="0" y="0" width="36" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[%]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="f585c96a-a2d5-46dc-91a0-94528ddf4597" stretchType="RelativeToTallestObject" x="0" y="0" width="36" height="20"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{reportados}.longValue() != 0
+? new DecimalFormat("#.##").format($F{reportadosCotejados}.doubleValue() * 100 / $F{reportados}.longValue())
+: "0"]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+							</jr:columnGroup>
+							<jr:column width="59" uuid="c07fca12-f77e-4fa8-9c5c-3d9399156aa0">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<textField>
+										<reportElement uuid="f86d9a6a-709b-4742-b9cc-f6d06b21027f" x="0" y="0" width="57" height="30"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$V{totalReportadosNoCotejados}]]></textFieldExpression>
+									</textField>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="1c687fb4-9936-47c0-9496-81b999e8c5a3" x="0" y="0" width="59" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[NÚMERO NO COTEJADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField>
+										<reportElement uuid="71596d71-4926-418f-86f2-b4ca6b2704af" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{reportadosNoCotejados}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:columnGroup width="295" uuid="acf681b2-dcc8-4099-b7a8-dcb5ed09eb11">
+								<jr:columnHeader style="table_CH" height="21" rowSpan="1">
+									<staticText>
+										<reportElement uuid="9e99070c-0f18-4119-b7b8-2c467d252c72" x="0" y="0" width="295" height="21"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[COTEJADOS EN EL MES]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:column width="59" uuid="3251643a-45cb-4416-a29b-916807c559eb">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="a40e1315-9887-4196-b965-4afa2d5aa004" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajados}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="de2cb468-816b-4fdd-8a62-af496f68a524" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[TOTAL]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="994fc915-7657-4efe-878d-bef17d844be0" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejados}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="584dd435-1eb4-4bc5-a344-0b1adc757a05">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="183dda70-6c67-4e3b-8775-54b01614f0a3" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosRCD}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="db013d16-1dfe-4bad-974a-656274382a24" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[RCD]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="ade841d0-1714-4e0f-b931-51559e085119" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosRCD}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="7da88993-1aba-4672-9246-db79cfd9ee22">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="af668cb9-f2a5-4039-8b3b-0a2b0066a492" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosSircRCD}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="a3f4bc42-ae70-46d6-9d8f-c991474a0098" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[SIRC-RCD]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="d68079fc-539a-404e-96e5-9e41088e8b72" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosSircRCD}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="5ddcb573-f217-44a3-b3fd-0e39b62fe2a5">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="72d69a37-2876-4ab6-a0cd-c135aa22a250" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosNov}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="c606b272-b28f-4f48-a6aa-29f3d55b3f04" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[NOVEDADES]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="287f4f9c-feb1-4d2c-90c0-1e2008f0f7b0" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosNov}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="18150f53-dfa5-4315-bdd8-e47e98dc5c90">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="9653f11b-3344-44a8-96ed-dc069b75c4ee" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosANI}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="e57388d4-29d2-4c51-af81-8f1da761d33c" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[ANI]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="09ed2491-be6f-492b-9119-1460b488acb7" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosANI}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+							</jr:columnGroup>
+						</jr:columnGroup>
+					</jr:table>
+				</componentElement>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="estadisticoPeriodo" isStartNewPage="true">
+		<groupFooter>
+			<band height="50">
+				<componentElement>
+					<reportElement uuid="ec4a0515-94ce-4e84-9200-abe5800a904a" key="table" style="table" mode="Opaque" x="0" y="18" width="572" height="32" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true"/>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="estadisticoPeriodo" uuid="b0f44679-18a9-40c6-b365-9f8f8234b018">
+							<datasetParameter name="anualInicial">
+								<datasetParameterExpression><![CDATA[$P{anualInicial}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="mesInicial">
+								<datasetParameterExpression><![CDATA[$P{mesInicialInt}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="anualFinal">
+								<datasetParameterExpression><![CDATA[$P{anualFinal}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="mesFinal">
+								<datasetParameterExpression><![CDATA[$P{mesFinalInt}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="entidades">
+								<datasetParameterExpression><![CDATA[$P{listaOficinas}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:columnGroup width="571" uuid="ca7ba1d8-7ad0-4156-830a-ae80acd69189">
+							<jr:tableHeader style="table_CH" height="30" rowSpan="1">
+								<staticText>
+									<reportElement uuid="aca35865-96cf-4a33-88df-637d089313ea" x="0" y="0" width="571" height="30"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[ESTADÍSTICO POR PERIODO]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:column width="63" uuid="b8396d92-9d7b-49c0-9f2b-2dda9162b2f0">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<staticText>
+										<reportElement uuid="4cc0ed0c-7fe2-4410-9cf4-6c0526cd3d7c" x="0" y="0" width="63" height="30"/>
+										<textElement verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+											<paragraph lineSpacing="Proportional"/>
+										</textElement>
+										<text><![CDATA[TOTAL]]></text>
+									</staticText>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="3b7e1377-f2cb-47c6-9357-89c205403eac" x="0" y="0" width="63" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[PERIODO]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField isStretchWithOverflow="true">
+										<reportElement uuid="0ccf3698-4182-423f-baff-e053111bbe54" stretchType="RelativeToTallestObject" x="2" y="0" width="59" height="20" isPrintWhenDetailOverflows="true"/>
+										<textElement verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{periodo}.trim()]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:column width="59" uuid="fdc27022-746f-48ef-8b0a-1e46e9ada7e4">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<textField>
+										<reportElement uuid="c8ea49af-65a6-48c2-94be-bede64973a51" x="0" y="0" width="57" height="30"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$V{totalReportados}]]></textFieldExpression>
+									</textField>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="15a961a4-af4e-469d-ad62-13645b1f079d" x="0" y="0" width="59" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[REGISTROS REPORTADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField>
+										<reportElement uuid="fe340012-32f0-4458-b9ae-836c2974b0ae" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{reportados}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:columnGroup width="95" uuid="37d64640-e9ec-4587-b749-64a794257b7b">
+								<jr:columnHeader style="table_CH" height="21" rowSpan="1">
+									<staticText>
+										<reportElement uuid="f2de4035-e72c-4ba0-b9fd-ef6bfedb0273" x="0" y="0" width="95" height="21"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[NÚMERO COTEJADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:column width="59" uuid="92e81b31-5997-43f9-9f20-fadc5ca0c2df">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="d6e68bf6-cbfb-4bd7-abda-914870251e8a" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalReportadosCotejados}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<box>
+											<topPen lineWidth="0.5"/>
+										</box>
+										<staticText>
+											<reportElement uuid="5c508c73-ecf1-4e9b-a54e-0f2da6439409" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[TOTAL]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="b4972380-8f6c-451f-9de1-ff7ccde39310" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{reportadosCotejados}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="36" uuid="25f0dc5e-43d3-417c-bd64-236002afbb30">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="c1fe1b76-d4b6-4930-a862-ed98d0c2fe65" x="0" y="0" width="36" height="30"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalReportados}.longValue() != 0
+? new DecimalFormat("#.##").format($V{totalReportadosCotejados}.doubleValue() * 100 / $V{totalReportados}.longValue())
+: "0"]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="19cd29e7-74f9-467f-927d-2a6342c08f41" x="0" y="0" width="36" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[%]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="a5126439-c541-4e64-880a-c94252633f71" stretchType="RelativeToTallestObject" x="0" y="0" width="36" height="20"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{reportados}.longValue() != 0
+? new DecimalFormat("#.##").format($F{reportadosCotejados}.doubleValue() * 100 / $F{reportados}.longValue())
+: "0"]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+							</jr:columnGroup>
+							<jr:column width="59" uuid="53992d00-c777-4a1d-877a-c0de7e20f8a9">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<textField>
+										<reportElement uuid="05e8b3b9-5f9f-41f0-9d0c-7df5e1473bb3" x="0" y="0" width="57" height="30"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$V{totalReportadosNoCotejados}]]></textFieldExpression>
+									</textField>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="e13e7f8a-3496-4b10-95e2-a100d62fab41" x="0" y="0" width="59" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[NÚMERO NO COTEJADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField>
+										<reportElement uuid="69b21dec-ea1d-4ffa-84f8-5db825fce845" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{reportadosNoCotejados}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:columnGroup width="295" uuid="2c87179b-2f08-4f8c-97b3-a97ea0344e06">
+								<jr:columnHeader style="table_CH" height="21" rowSpan="1">
+									<staticText>
+										<reportElement uuid="c6cba030-b497-4cd9-a1f8-95bfb6261e8c" x="0" y="0" width="295" height="21"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[COTEJADOS EN EL MES]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:column width="59" uuid="0294189b-46be-4cc4-b45b-a75fcd7855ef">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="16a1af23-ffcc-4f55-abe9-75ddf686363e" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajados}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="092d6e9e-2e21-4694-adae-3befba4f9c14" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[TOTAL]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="9cbacca4-3917-42c6-bf25-6481578b5869" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejados}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="c7c07106-7429-4823-aafe-d2bb4d43d6f6">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="7db302a6-1104-4a42-87fb-417bf806bc4b" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosRCD}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="e39cce37-b321-4290-9dc6-4ed61ebe43ba" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[RCD]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="95967a66-676d-4a43-8f76-4bb8f2039849" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosRCD}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="2c0c88d7-85e1-4f1d-8c45-d43317527225">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="40cd6d65-b16a-439f-98f9-4cb175835e92" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosSircRCD}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="c47ba4f9-804b-46bf-b570-ebace84daa78" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[SIRC-RCD]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="208cb292-23e1-46be-9477-4b107f1a8bc9" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosSircRCD}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="2977ec7f-db9f-496c-b99a-9193c5617cc9">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="a9ae7111-c24c-4f4d-a9ec-aa224de5c725" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosNov}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="dfb90088-26b9-4ea7-a1dd-50b82f9fc49d" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[NOVEDADES]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="e1eef34f-1c85-458c-9130-b83cba0e77ba" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosNov}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="3d58ea45-95be-4500-ae6c-cd844fea34c9">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="a639f07c-3339-43ab-93c5-b068a9ce0bf1" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosANI}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="09f6368d-240d-4b1e-9df7-054d48dc1960" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[ANI]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="193748ef-2431-42ed-a01f-dd74dbecfc03" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosANI}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+							</jr:columnGroup>
+						</jr:columnGroup>
+					</jr:table>
+				</componentElement>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="estadisticoMpio" isStartNewPage="true">
+		<groupFooter>
+			<band height="50">
+				<printWhenExpression><![CDATA[$P{mostrarEstMpio} != null && $P{mostrarEstMpio}.booleanValue()]]></printWhenExpression>
+				<componentElement>
+					<reportElement uuid="d855d730-753c-45c5-abb0-2f79dead9654" key="table" style="table" mode="Opaque" x="0" y="18" width="572" height="32" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true"/>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="estadisticoMpio" uuid="ebdcab1f-7890-4342-8afa-bacab3f4223e">
+							<datasetParameter name="anualInicial">
+								<datasetParameterExpression><![CDATA[$P{anualInicial}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="mesInicial">
+								<datasetParameterExpression><![CDATA[$P{mesInicialInt}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="anualFinal">
+								<datasetParameterExpression><![CDATA[$P{anualFinal}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="mesFinal">
+								<datasetParameterExpression><![CDATA[$P{mesFinalInt}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="entidades">
+								<datasetParameterExpression><![CDATA[$P{listaOficinas}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:columnGroup width="571" uuid="7c18e98a-4639-4314-a5f6-7adfc6f818e1">
+							<jr:tableHeader style="table_CH" height="30" rowSpan="1">
+								<staticText>
+									<reportElement uuid="b3ec3181-f529-4cb2-a386-dc4a59a53ea7" x="0" y="0" width="571" height="30"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[ESTADÍSTICO POR MUNICIPIO]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:column width="63" uuid="41e6980f-a735-49e6-ba63-226d83b1c5c2">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<staticText>
+										<reportElement uuid="6460d400-3f78-42ea-aa9d-c1a67fba1c10" x="0" y="0" width="63" height="30"/>
+										<textElement verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+											<paragraph lineSpacing="Proportional"/>
+										</textElement>
+										<text><![CDATA[TOTAL]]></text>
+									</staticText>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="c1b65426-56b8-4c21-bf89-cb601bdf637c" x="0" y="0" width="63" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[MUNICIPIO]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField isStretchWithOverflow="true">
+										<reportElement uuid="eb938544-fdd3-4fa5-942a-31e5ecf78fdb" stretchType="RelativeToTallestObject" x="2" y="0" width="59" height="20" isPrintWhenDetailOverflows="true"/>
+										<textElement verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{mpio}.trim()]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:column width="59" uuid="90b95f10-3fd3-4eef-8b5a-cbc4c54143a0">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<textField>
+										<reportElement uuid="eedf65e8-cbc6-4668-a88f-b4acb2f6685f" x="0" y="0" width="57" height="30"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$V{totalReportados}]]></textFieldExpression>
+									</textField>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="2bdf19fd-5d43-44e8-b552-ca833539b27c" x="0" y="0" width="59" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[REGISTROS REPORTADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField>
+										<reportElement uuid="b9cd4c86-65f5-4ced-943d-3fdcc8d08809" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{reportados}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:columnGroup width="95" uuid="7557fa2b-29c6-4062-b6ce-97f322ca6a5f">
+								<jr:columnHeader style="table_CH" height="21" rowSpan="1">
+									<staticText>
+										<reportElement uuid="a2d68ed2-f8a6-44a4-ab0d-c65f0bab772c" x="0" y="0" width="95" height="21"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[NÚMERO COTEJADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:column width="59" uuid="124880d4-a4b7-4821-89a8-5aca3a78502c">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="1a5893aa-dac2-48fc-9a45-13d620156992" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalReportadosCotejados}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<box>
+											<topPen lineWidth="0.5"/>
+										</box>
+										<staticText>
+											<reportElement uuid="eb2d4518-7103-4edd-89f8-b445f35a3f11" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[TOTAL]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="bf7a7ac5-d5e8-4e51-9549-8a2b58cb7bf6" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{reportadosCotejados}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="36" uuid="235f3c7e-3fe6-40bd-8f87-8f825cd9aad7">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="d59cc853-d569-42fe-b7c1-47272ded5a79" x="0" y="0" width="36" height="30"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalReportados}.longValue() != 0
+? new DecimalFormat("#.##").format($V{totalReportadosCotejados}.doubleValue() * 100 / $V{totalReportados}.longValue())
+: "0"]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="25082efe-102d-48c8-8cdc-8c84fb9dfc01" x="0" y="0" width="36" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[%]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="4fdecdd5-9678-4d63-b638-f53d3aeddb30" stretchType="RelativeToTallestObject" x="0" y="0" width="36" height="20"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{reportados}.longValue() != 0
+? new DecimalFormat("#.##").format($F{reportadosCotejados}.doubleValue() * 100 / $F{reportados}.longValue())
+: "0"]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+							</jr:columnGroup>
+							<jr:column width="59" uuid="b3be0c95-a8fc-46a0-b948-db6ebcfa03b7">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<textField>
+										<reportElement uuid="ca013ff9-6826-42f1-8c01-31009f06f282" x="0" y="0" width="57" height="30"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$V{totalReportadosNoCotejados}]]></textFieldExpression>
+									</textField>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="1bff8592-4d0a-4911-9404-259f07b57878" x="0" y="0" width="59" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[NÚMERO NO COTEJADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField>
+										<reportElement uuid="9d7a85eb-3270-4568-888c-bcbf533fec67" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{reportadosNoCotejados}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:columnGroup width="295" uuid="f8b4aa06-1f65-426a-b125-65b13c5257fc">
+								<jr:columnHeader style="table_CH" height="21" rowSpan="1">
+									<staticText>
+										<reportElement uuid="607092b7-4141-4fbc-9889-922b8adbd713" x="0" y="0" width="295" height="21"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[COTEJADOS EN EL MES]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:column width="59" uuid="4b770a65-47cd-4763-a3b7-35225a16b210">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="be718a5c-3581-44c1-8408-f0228667f885" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajados}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="a9b6b774-6182-4f18-9cf0-68a9f2a23f2f" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[TOTAL]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="f6c79bac-bcd5-47d9-af80-4c492be176c1" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejados}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="1cc72e55-3341-424e-aeb6-7dbd8d4b6731">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="b5d1ff95-28a7-4b1f-ae42-2b56a905161f" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosRCD}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="00ba32f8-c9e9-4ddb-a3bc-a630aa156513" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[RCD]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="b0fa3dc4-dc66-45e8-8d39-ff0cd00cc826" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosRCD}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="a07490f5-198d-47e6-bdae-39dd8b37091f">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="2abb24e9-7264-4cf1-aef9-3de5332737d7" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosSircRCD}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="43064dfe-beda-44da-b5f6-015f26a53e3a" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[SIRC-RCD]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="8db3d6fd-ac26-4f08-823e-1d81056fd614" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosSircRCD}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="704c3e61-9579-4dd2-8a27-e22101427026">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="0907388a-fe3a-4796-b981-c5c488ecbfa1" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosNov}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="cde6a13e-bcdd-42f3-8398-baa5da06d85f" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[NOVEDADES]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="8fcc30ae-b971-4d1e-b3bf-7c769b7b6f2e" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosNov}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="08d31029-2ec6-4b45-846b-1d5cf7366ccd">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="b3ed8c0d-91c2-4d08-b131-8a4e3953d092" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosANI}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="31007de9-a93c-45d2-b916-979937b2a304" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[ANI]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="b04c4931-e97a-4d4a-9ce2-9f1308ab3b6a" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosANI}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+							</jr:columnGroup>
+						</jr:columnGroup>
+					</jr:table>
+				</componentElement>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="estadisticoDpto">
+		<groupFooter>
+			<band height="50">
+				<printWhenExpression><![CDATA[$P{mostrarEstDpto} != null && $P{mostrarEstDpto}.booleanValue()]]></printWhenExpression>
+				<componentElement>
+					<reportElement uuid="6180692b-4bc5-485a-9009-6c7433d7836e" key="table" style="table" mode="Opaque" x="0" y="18" width="572" height="32" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true"/>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="estadisticoDpto" uuid="645becf1-242c-42bd-b052-4a56c73a7826">
+							<datasetParameter name="anualInicial">
+								<datasetParameterExpression><![CDATA[$P{anualInicial}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="mesInicial">
+								<datasetParameterExpression><![CDATA[$P{mesInicialInt}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="anualFinal">
+								<datasetParameterExpression><![CDATA[$P{anualFinal}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="mesFinal">
+								<datasetParameterExpression><![CDATA[$P{mesFinalInt}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="entidades">
+								<datasetParameterExpression><![CDATA[$P{listaOficinas}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:columnGroup width="571" uuid="8b38bc83-6ad6-4066-9f32-d270fd340c84">
+							<jr:tableHeader style="table_CH" height="30" rowSpan="1">
+								<staticText>
+									<reportElement uuid="7a8aaf3b-f79c-4ec0-b5f8-c78289e30e93" x="0" y="0" width="571" height="30"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[ESTADÍSTICO POR DEPARTAMENTO]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:column width="63" uuid="df0c46b5-1652-43fb-94ef-27a9486ff7a9">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<staticText>
+										<reportElement uuid="c18dd655-a82f-401d-9b4e-dd1ce1f0e3bf" x="0" y="0" width="63" height="30"/>
+										<textElement verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+											<paragraph lineSpacing="Proportional"/>
+										</textElement>
+										<text><![CDATA[TOTAL]]></text>
+									</staticText>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="6234104a-ccb8-479f-b7fd-e8b9447d22e6" x="0" y="0" width="63" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[DEPARTAMENTO]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField isStretchWithOverflow="true">
+										<reportElement uuid="3f0b4ba5-fd5c-4ee0-bc23-de8d585475b6" stretchType="RelativeToTallestObject" x="2" y="0" width="59" height="20" isPrintWhenDetailOverflows="true"/>
+										<textElement verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{dpto}.trim()]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:column width="59" uuid="8fd74659-3a8a-410d-991d-06ef57fb884e">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<textField>
+										<reportElement uuid="5c842121-0c21-4dea-a0be-3181aeef626a" x="0" y="0" width="57" height="30"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$V{totalReportados}]]></textFieldExpression>
+									</textField>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="6e391512-6015-4908-8d58-a6ec550e4617" x="0" y="0" width="59" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[REGISTROS REPORTADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField>
+										<reportElement uuid="a0ab3c30-4583-482f-8085-03ff280420d9" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{reportados}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:columnGroup width="95" uuid="f2a22f89-0cb8-49ac-8020-bd85e5b2e548">
+								<jr:columnHeader style="table_CH" height="21" rowSpan="1">
+									<staticText>
+										<reportElement uuid="6b801003-9c54-44f8-943d-6f6216228f4a" x="0" y="0" width="95" height="21"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[NÚMERO COTEJADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:column width="59" uuid="8bdd5170-ef24-4b1f-b248-95e7db82f931">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="78eae2a9-ae85-496d-b3d0-f9892adfb839" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalReportadosCotejados}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<box>
+											<topPen lineWidth="0.5"/>
+										</box>
+										<staticText>
+											<reportElement uuid="ac9ceb16-2347-46f0-9e37-c5370b7dff68" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[TOTAL]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="764cff5e-d40d-4792-b66d-e8c30cb28d8f" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{reportadosCotejados}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="36" uuid="f5e7c8ab-e120-4ea7-885b-078634368535">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="2415eaec-148a-4da5-9be8-f6352c8dbc57" x="0" y="0" width="36" height="30"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalReportados}.longValue() != 0
+? new DecimalFormat("#.##").format($V{totalReportadosCotejados}.doubleValue() * 100 / $V{totalReportados}.longValue())
+: "0"]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="0838b49d-cc55-4f9c-8b7c-9cf2d793f9a8" x="0" y="0" width="36" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[%]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="7165fa9d-d3d6-4f39-817a-058c97a47957" stretchType="RelativeToTallestObject" x="0" y="0" width="36" height="20"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{reportados}.longValue() != 0
+? new DecimalFormat("#.##").format($F{reportadosCotejados}.doubleValue() * 100 / $F{reportados}.longValue())
+: "0"]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+							</jr:columnGroup>
+							<jr:column width="59" uuid="e46f53e2-f057-45fc-8a29-e44f841de46b">
+								<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+									<textField>
+										<reportElement uuid="119b71bb-4593-41dd-b638-b3b625cfb75e" x="0" y="0" width="57" height="30"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7" isBold="true"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$V{totalReportadosNoCotejados}]]></textFieldExpression>
+									</textField>
+								</jr:tableFooter>
+								<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+									<staticText>
+										<reportElement uuid="6d6e758e-cd83-4403-b9b3-0398269d361a" x="0" y="0" width="59" height="43"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[NÚMERO NO COTEJADOS]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell style="table_TD" height="20" rowSpan="1">
+									<textField>
+										<reportElement uuid="a62f0a8f-7f3c-498d-b262-6c36fcadc044" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+										<textElement textAlignment="Right" verticalAlignment="Middle">
+											<font fontName="Serif" size="7"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{reportadosNoCotejados}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:columnGroup width="295" uuid="0448814d-0f75-4971-83a3-28c32b4b0217">
+								<jr:columnHeader style="table_CH" height="21" rowSpan="1">
+									<staticText>
+										<reportElement uuid="575a3ce3-d763-4c5c-aa84-fe1886842329" x="0" y="0" width="295" height="21"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Serif" size="6" isBold="true"/>
+										</textElement>
+										<text><![CDATA[COTEJADOS EN EL MES]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:column width="59" uuid="fd86b602-fbc8-4e19-80df-e50d7aceaf44">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="4cdd2e15-ca6e-4cd2-b081-99ef808d99bc" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajados}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="bcb3006e-cf51-40d0-952c-40b40c194890" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[TOTAL]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="4a7b33de-43e0-4f1e-b001-71c2e9e14287" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejados}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="867c235e-6eed-460f-b1d1-0902516c7664">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="bc60f4a2-a054-42ea-8900-a1b5e4bc4d7e" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosRCD}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="0aa38f87-5a6b-45ae-a761-ec779da9d691" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[RCD]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="65af39e4-56e2-46a6-b4f9-3b0d96195e71" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosRCD}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="94827a5c-3264-4be9-89c8-f76b01108357">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="efd16841-c470-4e15-aad9-82be33db0f3f" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosSircRCD}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="0ae608fb-a296-47fe-8bbd-3d05edfa1b1e" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[SIRC-RCD]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="22777ef7-98a8-4531-a484-002aad544f5f" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosSircRCD}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="6e6b05b5-03fb-41ae-93f5-bcc61b797ec0">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="c1a3e5cc-824a-4ecd-8718-067962410c41" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosNov}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="710c2344-2d5d-49f2-a827-0c060811e8dd" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[NOVEDADES]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="d6538a3b-672b-4449-9ca1-e3c52bb3971a" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosNov}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+								<jr:column width="59" uuid="c42e2e7e-45af-4ff6-869b-a4d69324c37d">
+									<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+										<textField>
+											<reportElement uuid="34ff0b22-0603-420b-887b-cabb55eb7690" x="0" y="0" width="57" height="30"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7" isBold="true"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$V{totalCotajadosANI}]]></textFieldExpression>
+										</textField>
+									</jr:tableFooter>
+									<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+										<staticText>
+											<reportElement uuid="b62502cb-59e6-4c99-b719-e1e5676f8884" x="0" y="0" width="59" height="22"/>
+											<textElement textAlignment="Center" verticalAlignment="Middle">
+												<font fontName="Serif" size="6" isBold="true"/>
+											</textElement>
+											<text><![CDATA[ANI]]></text>
+										</staticText>
+									</jr:columnHeader>
+									<jr:detailCell style="table_TD" height="20" rowSpan="1">
+										<textField>
+											<reportElement uuid="ba4d7513-3746-4496-8bbe-7ddf87178e82" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+											<textElement textAlignment="Right" verticalAlignment="Middle">
+												<font fontName="Serif" size="7"/>
+											</textElement>
+											<textFieldExpression><![CDATA[$F{cotejadosANI}]]></textFieldExpression>
+										</textField>
+									</jr:detailCell>
+								</jr:column>
+							</jr:columnGroup>
+						</jr:columnGroup>
+					</jr:table>
+				</componentElement>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="encabezado">
+		<groupExpression><![CDATA[$F{codOficina}]]></groupExpression>
+		<groupHeader>
+			<band height="64">
+				<textField>
+					<reportElement uuid="4e2bff03-41d1-4f6d-8a56-3f1d0f9f273b" x="127" y="12" width="409" height="13"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Serif" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{DEPARTAMENTO}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement uuid="3261f795-5071-4ba9-9a07-aea9a5c8ee4c" x="27" y="12" width="100" height="13"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Serif" size="7" isBold="true"/>
+					</textElement>
+					<text><![CDATA[DEPARTAMENTO]]></text>
+				</staticText>
+				<textField>
+					<reportElement uuid="5f915656-4d4c-4e0b-9752-5a46924d5b00" x="127" y="25" width="409" height="13"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Serif" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{MUNICIPIO}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement uuid="c5d573ec-424a-44f1-8541-12fe5423eaf7" x="27" y="25" width="100" height="13"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Serif" size="7" isBold="true"/>
+					</textElement>
+					<text><![CDATA[MUNICIPIO]]></text>
+				</staticText>
+				<textField>
+					<reportElement uuid="364dd5e8-e562-4f0d-9283-4906c4407451" x="127" y="38" width="409" height="13"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Serif" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{TIPO}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement uuid="a2780068-4500-4a49-8960-7bc51468b56a" x="27" y="38" width="100" height="13"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Serif" size="7" isBold="true"/>
+					</textElement>
+					<text><![CDATA[TIPO]]></text>
+				</staticText>
+				<textField>
+					<reportElement uuid="61e55f74-462c-4f36-97ef-324373383687" x="127" y="51" width="409" height="13"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Serif" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{ENTIDAD}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement uuid="863be358-ce60-44a1-abe0-1278677800c7" x="27" y="51" width="100" height="13"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Serif" size="7" isBold="true"/>
+					</textElement>
+					<text><![CDATA[ENTIDAD]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="47" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="746130d2-51ae-44b3-91f2-f08b348da484" x="88" y="0" width="389" height="47"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Serif" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADÍSTICO DE RESULTADOS DE COTEJO PARA REPORTES DE DEFUNCIÓN]]></text>
+			</staticText>
+			<image>
+				<reportElement uuid="0817670c-56c1-4a4f-8007-e4848416d548" x="22" y="0" width="66" height="47"/>
+				<imageExpression><![CDATA["../images/logorneclittle.jpg"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<detail>
+		<band height="55" splitType="Stretch">
+			<textField>
+				<reportElement uuid="f5537211-aec2-4196-805f-7163146fc3f2" x="54" y="5" width="73" height="11"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Serif" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{anual}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="623267b4-7ef8-45d6-b011-f7ba6fc83592" x="127" y="5" width="30" height="11"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Serif" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Mes:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="637301c0-7654-4dca-9265-517ba1ee7a05" x="27" y="5" width="27" height="11"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Serif" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[AÑO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="6e806bc1-1fcd-44de-9ee9-5f7561ac5301" x="157" y="5" width="100" height="11"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Serif" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mes}.equals("1")  ? "Enero"
+: ($F{mes}.equals("2")  ?  "Febrero"
+: ($F{mes}.equals("3")  ? "Marzo"
+: ($F{mes}.equals("4")  ? "Abril"
+: ($F{mes}.equals("5")  ? "Mayo"
+: ($F{mes}.equals("6")  ? "Junio"
+: ($F{mes}.equals("7")  ? "Julio"
+: ($F{mes}.equals("8")  ? "Agosto"
+: ($F{mes}.equals("9")  ? "Septiembre"
+: ($F{mes}.equals("10") ? "Octubre"
+: ($F{mes}.equals("11") ? "Noviembre"
+: ($F{mes}.equals("12") ? "Diciembre" : $F{mes}  ))) ) ) ) ))  ) )
+)]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement uuid="24ab44e7-961e-4857-b51c-922570642e7f" key="table" style="table" x="0" y="20" width="572" height="32" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="detalleEstadistico" uuid="852dbec6-45bb-4ff8-b0ee-d9b6c5fe7b1c">
+						<datasetParameter name="anual">
+							<datasetParameterExpression><![CDATA[$F{anual}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="mes">
+							<datasetParameterExpression><![CDATA[$F{mes}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="codigoEntidad">
+							<datasetParameterExpression><![CDATA[$F{codOficina}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column width="63" uuid="ca40a461-21d1-48c8-95f9-9abd63a08e0d">
+						<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement uuid="4d807959-f381-4dac-b25a-fabb0c5a6f0d" x="2" y="0" width="61" height="10"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Serif" size="7" isBold="true"/>
+									<paragraph lineSpacing="Proportional"/>
+								</textElement>
+								<text><![CDATA[TOTAL]]></text>
+							</staticText>
+							<staticText>
+								<reportElement uuid="0bc757dd-610f-456c-82dc-d762c004da46" x="2" y="10" width="16" height="10"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Serif" size="7" isBold="true"/>
+									<paragraph lineSpacing="Proportional"/>
+								</textElement>
+								<text><![CDATA[Año:]]></text>
+							</staticText>
+							<textField>
+								<reportElement uuid="1f5e90fe-c637-43d4-89c2-02d317e095fe" x="18" y="10" width="45" height="10"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Serif" size="7"/>
+									<paragraph lineSpacing="Proportional"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{anual}]]></textFieldExpression>
+							</textField>
+							<staticText>
+								<reportElement uuid="115e202b-080f-4dfe-9602-181f019b4a67" x="2" y="20" width="16" height="10"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Serif" size="7" isBold="true"/>
+									<paragraph lineSpacing="Proportional"/>
+								</textElement>
+								<text><![CDATA[Mes:]]></text>
+							</staticText>
+							<textField>
+								<reportElement uuid="05a3c044-c441-4fe2-953f-e5fb6e40063f" x="18" y="20" width="45" height="10"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Serif" size="7"/>
+									<paragraph lineSpacing="Proportional"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{mes}.equals("1")  ? "Enero"
+: ($F{mes}.equals("2")  ?  "Febrero"
+: ($F{mes}.equals("3")  ? "Marzo"
+: ($F{mes}.equals("4")  ? "Abril"
+: ($F{mes}.equals("5")  ? "Mayo"
+: ($F{mes}.equals("6")  ? "Junio"
+: ($F{mes}.equals("7")  ? "Julio"
+: ($F{mes}.equals("8")  ? "Agosto"
+: ($F{mes}.equals("9")  ? "Septiembre"
+: ($F{mes}.equals("10") ? "Octubre"
+: ($F{mes}.equals("11") ? "Noviembre"
+: ($F{mes}.equals("12") ? "Diciembre" : $F{mes}  ))) ) ) ) ))  ) )
+)]]></textFieldExpression>
+							</textField>
+						</jr:tableFooter>
+						<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+							<staticText>
+								<reportElement uuid="5d6eb305-c0ce-42ba-b69b-cc04fa029591" x="0" y="0" width="63" height="43"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Serif" size="6" isBold="true"/>
+								</textElement>
+								<text><![CDATA[TIPO DOCUMENTO]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField isStretchWithOverflow="true">
+								<reportElement uuid="40bc6f88-6bb0-4d35-9444-46e4a8429bb5" stretchType="RelativeToTallestObject" x="2" y="0" width="59" height="20" isPrintWhenDetailOverflows="true"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Serif" size="7"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{tipoDocumento}.trim()]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="59" uuid="fd8b36ec-1bf8-4b67-9294-fe0c51667b9c">
+						<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+							<textField>
+								<reportElement uuid="40ca020d-e36d-45de-bc2a-21ebc9084b71" x="0" y="0" width="57" height="30"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<font fontName="Serif" size="7" isBold="true"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{totalReportados}]]></textFieldExpression>
+							</textField>
+						</jr:tableFooter>
+						<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+							<staticText>
+								<reportElement uuid="f0301238-82ab-49e4-b7bc-86f9436b4547" x="0" y="0" width="59" height="43"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Serif" size="6" isBold="true"/>
+								</textElement>
+								<text><![CDATA[REGISTROS REPORTADOS]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField>
+								<reportElement uuid="6157fbbc-7502-48ff-9890-2b392ba33c00" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<font fontName="Serif" size="7"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{reportados}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:columnGroup width="95" uuid="0579d228-9223-4296-bffb-0be1654fed3a">
+						<jr:columnHeader style="table_CH" height="21" rowSpan="1">
+							<staticText>
+								<reportElement uuid="31c3bd4d-7671-4652-887c-52b9d332c628" x="0" y="0" width="95" height="21"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Serif" size="6" isBold="true"/>
+								</textElement>
+								<text><![CDATA[NÚMERO COTEJADOS]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:column width="59" uuid="5f691970-77c0-427b-889c-a45c613e55c0">
+							<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+								<textField>
+									<reportElement uuid="ed372b1a-59b5-42ca-8d5b-599b2e0a1af8" x="0" y="0" width="57" height="30"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Serif" size="7" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{totalReportadosCotejados}]]></textFieldExpression>
+								</textField>
+							</jr:tableFooter>
+							<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.5"/>
+								</box>
+								<staticText>
+									<reportElement uuid="3d353c47-338b-4ff1-9f81-bf42472a23bc" x="0" y="0" width="59" height="22"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="6" isBold="true"/>
+									</textElement>
+									<text><![CDATA[TOTAL]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="table_TD" height="20" rowSpan="1">
+								<textField>
+									<reportElement uuid="67166892-86cd-4802-af43-2f70ee6ecc11" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Serif" size="7"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{reportadosCotejados}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="36" uuid="e59e9d18-2135-42fc-bd1f-2ac601848026">
+							<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+								<textField>
+									<reportElement uuid="0e7b915d-68c7-4890-a025-24f4cfd535bf" x="0" y="0" width="36" height="30"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="7" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{totalReportados}.longValue() != 0
+? new DecimalFormat("#.##").format($V{totalReportadosCotejados}.doubleValue() * 100 / $V{totalReportados}.longValue())
+: "0"]]></textFieldExpression>
+								</textField>
+							</jr:tableFooter>
+							<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+								<staticText>
+									<reportElement uuid="4a986f73-416c-463c-a710-5b1a97055814" x="0" y="0" width="36" height="22"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="6" isBold="true"/>
+									</textElement>
+									<text><![CDATA[%]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="table_TD" height="20" rowSpan="1">
+								<textField>
+									<reportElement uuid="b72172bc-3678-417c-b8b2-f63c7ccb8549" stretchType="RelativeToTallestObject" x="0" y="0" width="36" height="20"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="7"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{reportados}.longValue() != 0
+? new DecimalFormat("#.##").format($F{reportadosCotejados}.doubleValue() * 100 / $F{reportados}.longValue())
+: "0"]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:columnGroup>
+					<jr:column width="59" uuid="63afd4cb-c6db-4b4e-a96d-95e4db269cdb">
+						<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+							<textField>
+								<reportElement uuid="6c461c55-3d38-430f-841d-7398773539ca" x="0" y="0" width="57" height="30"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<font fontName="Serif" size="7" isBold="true"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{totalReportadosNoCotejados}]]></textFieldExpression>
+							</textField>
+						</jr:tableFooter>
+						<jr:columnHeader style="table_CH" height="43" rowSpan="2">
+							<staticText>
+								<reportElement uuid="54d4f0d3-5534-47a8-ad7e-eca8d13793c5" x="0" y="0" width="59" height="43"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Serif" size="6" isBold="true"/>
+								</textElement>
+								<text><![CDATA[NÚMERO NO COTEJADOS]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField>
+								<reportElement uuid="feb71b2e-c15b-4746-b2d3-8a7ba935c02c" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<font fontName="Serif" size="7"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{reportadosNoCotejados}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:columnGroup width="295" uuid="b9b252ac-d235-40dc-a62e-d3833f0abfb8">
+						<jr:columnHeader style="table_CH" height="21" rowSpan="1">
+							<staticText>
+								<reportElement uuid="0d6a9a12-25c1-4265-b708-2cca0059ef1d" x="0" y="0" width="295" height="21"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Serif" size="6" isBold="true"/>
+								</textElement>
+								<text><![CDATA[COTEJADOS EN EL MES]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:column width="59" uuid="4a1ab0dc-cde2-40ff-af74-db9cba13b24c">
+							<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+								<textField>
+									<reportElement uuid="ccf26aff-09fa-45c0-acef-7e1bca24ea45" x="0" y="0" width="57" height="30"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Serif" size="7" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{totalCotajados}]]></textFieldExpression>
+								</textField>
+							</jr:tableFooter>
+							<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+								<staticText>
+									<reportElement uuid="e1ca0ba3-133f-4480-b0c9-70573a1d58da" x="0" y="0" width="59" height="22"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="6" isBold="true"/>
+									</textElement>
+									<text><![CDATA[TOTAL]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="table_TD" height="20" rowSpan="1">
+								<textField>
+									<reportElement uuid="d8bf3ded-00ad-43c6-a23b-840db616e804" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Serif" size="7"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{cotejados}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="59" uuid="a2733924-56cd-4550-9add-17b10f486ba4">
+							<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+								<textField>
+									<reportElement uuid="044c7eb1-2ed9-4104-aa23-23534c479ff4" x="0" y="0" width="57" height="30"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Serif" size="7" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{totalCotajadosRCD}]]></textFieldExpression>
+								</textField>
+							</jr:tableFooter>
+							<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+								<staticText>
+									<reportElement uuid="d6882a57-35ad-42aa-8e01-30a30a105e02" x="0" y="0" width="59" height="22"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="6" isBold="true"/>
+									</textElement>
+									<text><![CDATA[RCD]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="table_TD" height="20" rowSpan="1">
+								<textField>
+									<reportElement uuid="d255a7fc-2ae5-4f44-a82c-b8bf9321517f" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Serif" size="7"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{cotejadosRCD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="59" uuid="112b2bfa-e06e-4743-a773-9830796d2f12">
+							<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+								<textField>
+									<reportElement uuid="7c8415b2-5fd6-4982-800a-cf4fe04bac4c" x="0" y="0" width="57" height="30"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Serif" size="7" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{totalCotajadosSircRCD}]]></textFieldExpression>
+								</textField>
+							</jr:tableFooter>
+							<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+								<staticText>
+									<reportElement uuid="c93ad9ff-e74c-4244-9f7b-8938051a5a5b" x="0" y="0" width="59" height="22"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="6" isBold="true"/>
+									</textElement>
+									<text><![CDATA[SIRC-RCD]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="table_TD" height="20" rowSpan="1">
+								<textField>
+									<reportElement uuid="71fcdfcb-4d47-48a2-bef6-ae02cc582162" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Serif" size="7"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{cotejadosSircRCD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="59" uuid="37bee341-2c1d-4e58-a9bb-0393e4c4a30d">
+							<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+								<textField>
+									<reportElement uuid="d3a3433d-228a-4a18-9298-8f5f6891d12c" x="0" y="0" width="57" height="30"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Serif" size="7" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{totalCotajadosNov}]]></textFieldExpression>
+								</textField>
+							</jr:tableFooter>
+							<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+								<staticText>
+									<reportElement uuid="1cd7917c-3e73-409c-a6e8-8adb090cb930" x="0" y="0" width="59" height="22"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="6" isBold="true"/>
+									</textElement>
+									<text><![CDATA[NOVEDADES]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="table_TD" height="20" rowSpan="1">
+								<textField>
+									<reportElement uuid="e21e16aa-5435-4062-a8ee-57f5742e648c" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Serif" size="7"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{cotejadosNov}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="59" uuid="ffc0be0a-23d9-45bb-b0cd-3c78a02bd7e8">
+							<jr:tableFooter style="table_CH" height="30" rowSpan="1">
+								<textField>
+									<reportElement uuid="4d96bd69-fada-4553-9656-49dc0b482922" x="0" y="0" width="57" height="30"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Serif" size="7" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{totalCotajadosANI}]]></textFieldExpression>
+								</textField>
+							</jr:tableFooter>
+							<jr:columnHeader style="table_CH" height="22" rowSpan="1">
+								<staticText>
+									<reportElement uuid="bc95775d-2e8c-44f5-b658-584dd46a8fda" x="0" y="0" width="59" height="22"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Serif" size="6" isBold="true"/>
+									</textElement>
+									<text><![CDATA[ANI]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="table_TD" height="20" rowSpan="1">
+								<textField>
+									<reportElement uuid="d7024c9a-fe3c-42b4-bbdc-e08b0fc77e6f" stretchType="RelativeToTallestObject" x="0" y="0" width="57" height="20"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Serif" size="7"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{cotejadosANI}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:columnGroup>
+				</jr:table>
+			</componentElement>
+		</band>
+	</detail>
+</jasperReport>

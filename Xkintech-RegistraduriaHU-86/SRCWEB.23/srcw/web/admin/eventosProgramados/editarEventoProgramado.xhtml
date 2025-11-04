@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <ui:composition>
+        <h:form id="editarEventProg">
+            <p:commandButton style="display: none"/>
+            <p:outputPanel rendered="#{administrarEventosProgramadosBean.editarPage}" >
+                <h1><h:outputText  value="#{i18n['adminEventosProgamados.label.editarEP']}"/></h1>
+                <p:separator styleClass="separador"/>
+                    <p:messages id="mensajeParamEdit" 
+                        showSummary="true"
+                        autoUpdate="true"/> 
+                    <p:focus context="mensajeParamEdit" 
+                        rendered="true"/>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{i18n['adminEventosProgamados.label.nombreEP']}:"
+                        style="width: 160px; display: table"/>
+                    <p:inputTextarea value="#{administrarEventosProgramadosBean.eventProgramadoSelect.nombreEvento}"
+                        style="width: 442px"
+                        id="idNombreParametro"
+                        readonly="true">
+                    </p:inputTextarea>
+                    <h:outputLabel value="#{i18n['adminEventosProgamados.label.expresion']}:*"
+                        style="width: 160px; display: table"/>
+                    <p:inputTextarea id="idValorParametro" 
+                        value="#{administrarEventosProgramadosBean.eventProgramadoSelect.expresion}"
+                        required="true"
+                        requiredMessage="#{i18n['adminEventosProgamados.msg.faltaDiligenc']} #{i18n['adminEventosProgamados.label.expresion']}"
+                        maxlength="60"
+                        style="width: 442px">
+                    </p:inputTextarea>
+                </h:panelGrid>
+                <p:separator styleClass="separador"/>
+                <p:outputPanel>
+                    <h:panelGrid  columns="3"
+                                  styleClass="panelGridCentrado">
+                        <p:row>
+                            <p:commandButton value="#{i18n['adminEventosProgamados.boton.actualizar']}"
+                                widgetVar="editarParam"
+                                actionListener="#{administrarEventosProgramadosBean.confirmarEdicion()}"
+                                onclick="editarParam.disable();"
+                                oncomplete="editarParam.enable();"
+                                accesskey="a"
+                                update=":editarEventProg">
+                            </p:commandButton>
+                            <p:confirmDialog message="#{i18n['adminEventosProgamados.msg.cambiosParamentro']}"
+                                header="#{i18n['adminEventosProgamados.label.advertencia']}" 
+                                severity="alert"
+                                widgetVar="actualizar"
+                                style="font-size: 12px;">
+                                <div Class="centrar_botones">
+                                    <p:commandButton value="#{i18n['adminEventosProgamados.boton.aceptarAnun']}" 
+                                        actionListener="#{administrarEventosProgramadosBean.editarEventoProgramado()}"
+                                        oncomplete="PF('actualizar').hide();"
+                                        update=":consultarEventsProg :editarEventProg"/>
+                                    <p:commandButton value="#{i18n['adminEventosProgamados.boton.cancelarAnun']}" 
+                                        onclick="PF('actualizar').hide();"/>
+                                </div>
+                            </p:confirmDialog>
+                            <p:confirmDialog message="#{i18n['adminEventosProgamados.msg.modificExitosa']}"
+                                header="#{i18n['adminEventosProgamados.label.advertencia']}" 
+                                severity="alert"
+                                widgetVar="actualizado"
+                                style="font-size: 12px;">
+                                <div Class="centrar_botones">
+                                    <p:commandButton value="#{i18n['adminEventosProgamados.boton.aceptarAnun']}" 
+                                        onclick="PF('actualizado').hide()"
+                                        onfocus="PF('parametroEdit').clearFilters()"
+                                        onkeypress="PF('parametroEdit').clearFilters()"
+                                        actionListener="#{administrarEventosProgramadosBean.navegar('regresar_a_consultar')}"
+                                        update=":consultarEventsProg :editarEventProg :consultarEventsProg"/>
+                                </div>
+                            </p:confirmDialog>
+                           <p:commandButton value="#{i18n['adminEventosProgamados.boton.regresar']}"                                                                                                 
+                                accesskey="r"
+                                immediate="true"
+                                actionListener="#{administrarEventosProgramadosBean.navegar('regresar_a_consultar')}"
+                                style="margin-left:50px"
+                                update=":consultarEventsProg :editarEventProg">
+                                <p:confirm header="#{i18n['adminEventosProgamados.label.advertencia']}"
+                                    message="#{i18n['adminEventosProgamados.label.confirmarR']}"
+                                    icon="ui-icon-alert"/>
+                            </p:commandButton>
+                            <p:confirmDialog global="true">
+                                <div Class="centrar_botones">
+                                    <p:commandButton value="#{i18n['adminEventosProgamados.boton.aceptarAnun']}"
+                                        immediate="true"
+                                        actionListener="#{administrarEventosProgramadosBean.navegar('regresar_a_consultar')}"
+                                        styleClass="ui-confirmdialog-yes"/>
+                                    <p:commandButton value="#{i18n['adminEventosProgamados.boton.cancelarAnun']}"
+                                        immediate="true"
+                                        styleClass="ui-confirmdialog-no"/>
+                                </div>
+                            </p:confirmDialog>
+                            <p:commandButton id="bonCancelar"
+                                accesskey="c"
+                                value="#{i18n['adminEventosProgamados.boton.cancelar']}"                                                                                                 
+                                style="margin-left:50px"
+                                action="#{administrarEventosProgramadosBean.navegar('cancelar')}"
+                                immediate="true"/>
+                        </p:row>
+                    </h:panelGrid>
+                </p:outputPanel>
+            </p:outputPanel>
+        </h:form>
+    </ui:composition>
+</html>

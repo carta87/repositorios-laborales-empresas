@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <ui:composition>
+        <h:form id="editarParametro">
+            <p:commandButton style="display: none"/>
+            <p:outputPanel rendered="#{administrarParametrosBean.editarPage}" >
+                <h1><h:outputText  value="#{i18n['adminParametros.label.editarParametro']}"/></h1>
+                <p:separator styleClass="separador"/>
+                    <p:messages id="mensajeParamEdit" 
+                        showSummary="true"
+                        autoUpdate="true"/> 
+                    <p:focus context="mensajeParamEdit" 
+                        rendered="true"/>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{i18n['adminParametros.label.nombre']}:"
+                        style="width: 160px; display: table"/>
+                    <p:inputTextarea value="#{administrarParametrosBean.parametroSelect.descripcion}"
+                        style="width: 442px"
+                        id="idNombreParametro"
+                        readonly="true">
+                    </p:inputTextarea>
+                    <h:outputLabel value="#{i18n['adminParametros.label.valorParametro']}:*"
+                        style="width: 160px; display: table"/>
+                    <p:inputTextarea id="idValorParametro" 
+                        value="#{administrarParametrosBean.parametroSelect.valor}"
+                        required="true"
+                        requiredMessage="#{i18n['adminParametros.msg.faltaDiligenc']} #{i18n['adminParametros.label.valorParametro']}"
+                        style="width: 442px">
+                    </p:inputTextarea>
+                </h:panelGrid>
+                <p:separator styleClass="separador"/>
+                <p:outputPanel>
+                    <h:panelGrid  columns="3"
+                                  styleClass="panelGridCentrado">
+                        <p:row>
+                            <p:commandButton value="#{i18n['adminParametros.boton.actualizar']}"
+                                widgetVar="editarParam"
+                                actionListener="#{administrarParametrosBean.confirmarEdicion()}"
+                                onclick="editarParam.disable();"
+                                oncomplete="editarParam.enable();"
+                                accesskey="a"
+                                update=":editarParametro">
+                            </p:commandButton>
+                            <p:confirmDialog message="#{i18n['adminParametros.msg.cambiosParamentro']}"
+                                header="#{i18n['adminParametros.label.advertencia']}" 
+                                severity="alert"
+                                widgetVar="actualizar"
+                                style="font-size: 12px;">
+                                <div Class="centrar_botones">
+                                    <p:commandButton value="#{i18n['adminParametros.boton.aceptarAnun']}" 
+                                        actionListener="#{administrarParametrosBean.editarParametro()}"
+                                        oncomplete="PF('actualizar').hide();"
+                                        update=":consultarParametros :editarParametro"/>
+                                    <p:commandButton value="#{i18n['adminParametros.boton.cancelarAnun']}" 
+                                        onclick="PF('actualizar').hide();"/>
+                                </div>
+                            </p:confirmDialog>
+                            <p:confirmDialog message="#{i18n['adminParametros.msg.modificExitosa']}"
+                                header="#{i18n['adminParametros.label.advertencia']}" 
+                                severity="alert"
+                                widgetVar="actualizado"
+                                style="font-size: 12px;">
+                                <div Class="centrar_botones">
+                                    <p:commandButton value="#{i18n['adminParametros.boton.aceptarAnun']}" 
+                                        onclick="PF('actualizado').hide()"
+                                        onfocus="PF('parametroEdit').clearFilters()"
+                                        onkeypress="PF('parametroEdit').clearFilters()"
+                                        actionListener="#{administrarParametrosBean.navegar('regresar_a_consultar')}"
+                                        update=":consultarParametros :editarParametro :consultarParametros"/>
+                                </div>
+                            </p:confirmDialog>
+                           <p:commandButton value="#{i18n['adminParametros.boton.regresar']}"                                                                                                 
+                                accesskey="r"
+                                immediate="true"
+                                actionListener="#{administrarParametrosBean.navegar('regresar_a_consultar')}"
+                                style="margin-left:50px"
+                                update=":consultarParametros :editarParametro">
+                                <p:confirm header="#{i18n['adminParametros.label.advertencia']}"
+                                    message="#{i18n['adminParametros.label.confirmarR']}"
+                                    icon="ui-icon-alert"/>
+                            </p:commandButton>
+                            <p:confirmDialog global="true">
+                                <div Class="centrar_botones">
+                                    <p:commandButton value="#{i18n['adminParametros.boton.aceptarAnun']}"
+                                        immediate="true"
+                                        actionListener="#{administrarParametrosBean.navegar('regresar_a_consultar')}"
+                                        styleClass="ui-confirmdialog-yes"/>
+                                    <p:commandButton value="#{i18n['adminParametros.boton.cancelarAnun']}"
+                                        immediate="true"
+                                        styleClass="ui-confirmdialog-no"/>
+                                </div>
+                            </p:confirmDialog>
+                            <p:commandButton id="bonCancelar"
+                                accesskey="c"
+                                value="#{i18n['adminParametros.boton.cancelar']}"                                                                                                 
+                                style="margin-left:50px"
+                                action="#{administrarParametrosBean.navegar('cancelar')}"
+                                immediate="true"/>
+                        </p:row>
+                    </h:panelGrid>
+                </p:outputPanel>
+            </p:outputPanel>
+        </h:form>
+    </ui:composition>
+</html>

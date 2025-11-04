@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://morpho.com/col/rnec/rcx/type/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns2="http://schemas.xmlsoap.org/soap/http" xmlns:ns1="http://www.morpho.com/RNECInterface/" name="cambio_clave_Service" targetNamespace="http://morpho.com/col/rnec/rcx/type/">
+  <wsdl:import location="CAMBIO_CLAVE.wsdl_CambioClavePort.wsdl" namespace="http://www.morpho.com/RNECInterface/">
+    </wsdl:import>
+  <wsdl:binding name="cambio_clave_ServiceSoapBinding" type="ns1:CambioClavePort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="CambioClave">
+      <soap:operation soapAction="http://www.morpho.com/RNECInterface/CAMBIO_CLAVE" style="document"/>
+      <wsdl:input name="CambioClave">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="CambioClaveResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="cambio_clave_Service">
+    <wsdl:port binding="tns:cambio_clave_ServiceSoapBinding" name="CambioClavePortPort">
+      <soap:address location="http://10.120.13.130:7755/RNECInterface/CAMBIO_CLAVE"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

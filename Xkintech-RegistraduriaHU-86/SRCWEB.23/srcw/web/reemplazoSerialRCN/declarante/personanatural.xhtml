@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core" >
+    <!--
+    HU-85
+    Pestaña declarante con estilos como expedir RCN.
+    Autor: David Santana - Nitolo - 2023/10/30
+    -->
+    <p:panelGrid id="idpanelDeclaranteNatural" style="width:100%;" rendered="#{ManageBeanReemplazoRCN.denuncianteNatural}"> 
+        <p:row>
+            <p:column style="width: 275px">
+                <p:outputLabel id="labelClaseDocumentoDenunciante" value="#{i18n['exprcn.label.clasedocIdentidad']}:" for="denuncNat_claseDocIdent"/>
+            </p:column>
+            <p:column style="width: 450px">
+                <p:selectOneMenu id="denuncNat_claseDocIdent" style="width: 100%;"
+                                 widgetVar="denuncNat_claseDocIdent"
+                                 value="#{ManageBeanReemplazoRCN.rcn.claseDocIdentidadDeclarante}"
+                                 valueChangeListener="#{ManageBeanReemplazoRCN.limpiarDatosDeclaranteNatural}"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['exprcn.error.denunciante.clasedoc']}"
+                                 disabled="#{ManageBeanReemplazoRCN.bloquearTipoDocDeclarante}"
+                                 onchange="borrarRequirido('mainForm:labelClaseDocumentoDenunciante');borrarGrupoRequerido({grupoLabel: 'denunciante'});" >
+                    <p:ajax event="change" update="@this denuncNat_docIdentidad 
+                            denuncNat_primerApellido denuncNat_segundoApellido 
+                            denuncNat_primerNombre denuncNat_segundoNombre
+                            denuncNat_particula" 
+                            oncomplete="limpiarDatosDecNat();borrarGrupoRequerido({grupoLabel: 'denunciante'});"/>
+                    <f:converter converterId="claseDocJSFConverter"/>
+                    <f:selectItem itemLabel="#{i18n['cmb.contenidobase']}" itemValue="#{null}" /> 
+                    <f:selectItems value="#{ManageBeanReemplazoRCN.tiposDocumentosDeclarante}" var="tipoDocumentoD" itemValue="#{tipoDocumentoD.tipoDoc}" itemLabel="#{tipoDocumentoD.tipoDoc.descripcion}"/>
+                </p:selectOneMenu>
+            </p:column>
+
+            <p:column style="width: 240px">
+                <p:outputLabel id="labelNumeroDocumentoDenunciante" value="#{i18n['exprcn.label.numerodoc']}:" for="denuncNat_docIdentidad"/>
+            </p:column>
+            <p:column style="width: 350px">
+                <p:inputText id="denuncNat_docIdentidad"
+                             value="#{ManageBeanReemplazoRCN.rcn.numDocIdentidadDeclarante}"
+                             valueChangeListener="#{ManageBeanReemplazoRCN.validarDocumentoDeclarante}"
+                             required="true"
+                             widgetVar="denuncNat_docIdentidad"
+                             requiredMessage="#{i18n['exprcn.error.denunciante.numdoc']}"
+                             type="#{ManageBeanReemplazoRCN.tipoInputNumeroDocDeclarante}"
+                             maxlength="20"
+                             onfocus="componentController.sanitizar(this)"
+                             onkeyup="this.value = this.value.replace(/[^A-Za-z0-9]/g, '');"
+                             onkeypress="borrarRequirido('mainForm:labelNumeroDocumentoDenunciante');
+                                     if (event.keyCode === 13) { event.preventDefault(); } ;"
+                             autocomplete="off" >
+                    <p:ajax event="change" update="@this mainForm:idpanelDeclaranteNatural denuncNat_docIdentidad denuncNat_primerApellido
+                            denuncNat_particula denuncNat_segundoApellido denuncNat_primerNombre denuncNat_segundoNombre"/>
+                    <p:ajax event="blur"
+                            update="labelApellido1Declarante denuncNat_primerApellido denuncNat_particula 
+                            denuncNat_segundoApellidoLabel denuncNat_segundoApellido labelNombre1Declarante
+                            denuncNat_primerNombre labelNombre2Declarante denuncNat_segundoNombre"
+                            process="denuncNat_primerApellido denuncNat_particula denuncNat_segundoApellido 
+                            denuncNat_primerNombre denuncNat_segundoNombre"
+                             />
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelApellido1Declarante" value="#{i18n['label.apellido1']}:" for="denuncNat_primerApellido"/>
+            </p:column> 
+            <p:column style="display: flex;">
+                <p:inputText id="denuncNat_primerApellido" 
+                             value="#{ManageBeanReemplazoRCN.rcn.primerApellidoDeclarante}"
+                             required="true" 
+                             widgetVar="denuncNat_primerApellido"
+                             maxlength="60"
+                             disabled="#{ManageBeanReemplazoRCN.deshabilitaCamposDeclarante}"
+                             autocomplete="off"
+                             style="width: 100% !important;"
+                             onfocus="componentController.sanitizarString(this);"
+                             onkeypress="borrarGrupoRequerido({grupoLabel: 'denunciante'});
+                                     if (event.keyCode === 13) {event.preventDefault();} ;"
+                             requiredMessage="#{i18n['exprcn.val.error.denunciante.apellido1']}">
+                    <p:ajax event="blur" update="@this labelApellido1Declarante"
+                            onstart="controlSiguiente.registrarEvento('denuncNat_primerApellido')"
+                            oncomplete="componentController.onComplete();
+                            controlSiguiente.concluirEvento('denuncNat_primerApellido')"/>
+                </p:inputText>
+                <p:selectOneMenu  id="denuncNat_particula" 
+                                  widgetVar="denuncNat_particula"
+                                  value="#{ManageBeanReemplazoRCN.rcn.particulaDeclarante}"
+                                  disabled="#{ManageBeanReemplazoRCN.deshabilitaCamposDeclarante}"
+                                  style="width: 60% !important; min-width: 0%; top: 1px; left: 2%; margin-right: 6px;">
+                    <f:selectItems value="#{ManageBeanReemplazoRCN.listadoParticulas}"  var="info_particulaInd" itemValue="#{info_particulaInd.PARId}" itemLabel="#{info_particulaInd.PARDescr}"/>
+                    <p:ajax event="change" update="@this"/>
+                </p:selectOneMenu> 
+            </p:column>
+            <p:column>
+                <p:outputLabel id="denuncNat_segundoApellidoLabel" value="#{i18n['label.apellido2']}:" for="denuncNat_segundoApellido"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="denuncNat_segundoApellido" 
+                             value="#{ManageBeanReemplazoRCN.rcn.segundoApellidoDeclarante}"
+                             required="false"
+                             maxlength="60"
+                             disabled="#{ManageBeanReemplazoRCN.deshabilitaCamposDeclarante}"
+                             autocomplete="off"
+                             requiredMessage="#{i18n['exprcn.val.error.denunciante.apellido2']}"
+                             onfocus="componentController.sanitizarString(this);"
+                             onkeypress="borrarRequirido('mainForm:denuncNat_segundoApellidoLabel');
+                                 if (event.keyCode === 13) {event.preventDefault();} ;"
+                             onchange="borrarRequirido('mainForm:denuncNat_segundoApellidoLabel');">
+                    <p:ajax event="change" update="@this denuncNat_segundoApellidoLabel"
+                            oncomplete="borrarRequirido('mainForm:denuncNat_segundoApellidoLabel');"/> 
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelNombre1Declarante" value="#{i18n['label.nombre1']}:" for="denuncNat_primerNombre"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="denuncNat_primerNombre" 
+                             widgetVar="denuncNat_primerNombre"
+                             required="true" 
+                             disabled="#{ManageBeanReemplazoRCN.deshabilitaCamposDeclarante}"
+                             requiredMessage="#{i18n['exprcn.val.error.denunciante.nombre1']}"
+                             value="#{ManageBeanReemplazoRCN.rcn.primerNombreDeclarante}"
+                             maxlength="60"
+                             autocomplete="off"
+                             onfocus="componentController.sanitizarString(this);"
+                             onkeypress="borrarRequirido('mainForm:labelNombre1Declarante');
+                                     if (event.keyCode === 13) { event.preventDefault();} ;" 
+                             onchange="borrarRequirido('mainForm:labelNombre1Declarante');">
+                        <p:ajax event="change" update="@this, labelNombre1Declarante" 
+                                onsuccess="borrarRequirido('mainForm:labelNombre1Declarante');"
+                                oncomplete="borrarRequirido('mainForm:labelNombre1Declarante');
+                                borrarRequeridoInput('denuncNat_primerNombre');"/>
+                </p:inputText>
+            </p:column>
+
+            <p:column>
+                <p:outputLabel id="labelNombre2Declarante" value="#{i18n['label.nombre2']}:" for="denuncNat_segundoNombre"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="denuncNat_segundoNombre" 
+                             value="#{ManageBeanReemplazoRCN.rcn.segundoNombreDeclarante}"
+                             maxlength="60"
+                             disabled="#{ManageBeanReemplazoRCN.deshabilitaCamposDeclarante}"
+                             autocomplete="off"
+                             onfocus="componentController.sanitizarString(this);"
+                             onkeypress="borrarRequirido('mainForm:labelNombre2Declarante');
+                                 if (event.keyCode === 13) { event.preventDefault(); } ;"
+                             onchange="borrarRequirido('mainForm:labelNombre2Declarante');">
+                    <p:ajax event="change" update="@this, labelNombre2Declarante" 
+                            oncomplete="borrarRequirido('mainForm:labelNombre2Declarante');"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

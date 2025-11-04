@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:panel id="panelPresentacioCitacionCampos" header="Presentacion Citacion">
+        <p:panelGrid columns="3" >
+            <h:outputText value="Fecha en la que compareció el padre *"/>
+            <p:calendar id="calFechaComparecio" 
+                        value="#{actaComplementariaBean.fechaComparecioPadre}"
+                        maxlength="10"
+                        navigator="true" pattern="dd/MM/yyyy"
+                        required="true"
+                        requiredMessage="Campo Requerido"
+                        yearRange="1900:2030"
+                        mindate="#{actaComplementariaBean.fechaActual}"
+                        onkeypress="if(event.which &lt; 48 || event.which &gt; 57) return false;"
+                        onkeyup="this.value = agregarSlash(this.value);"/>
+            <p:message for="calFechaComparecio"/>
+            
+            <h:outputText value="Hora en la que compareció el padre *"/>
+            <p:calendar id="calHoraComparecio" value="#{actaComplementariaBean.horaComparecioPadre}"
+                        maxlength="5"
+                        timeOnly="true" pattern="HH:mm"    
+                        required="true"
+                        requiredMessage="Campo Requerido"                        
+                        onkeypress="if(event.which &lt; 48 || event.which &gt; 57) return false;"
+                        onkeyup="this.value = agregarDosPuntos(this.value);"/>
+            <p:message for="calHoraComparecio"/>
+
+            <h:outputText value="Clase Documento *" style="font-weight:bold"/>
+            <p:selectOneMenu id="somClaseDocComparecio" 
+                             value="#{actaComplementariaBean.actacomplementaria.claseDocComparecio}"
+                             required="true" requiredMessage="Campo Requerido">
+                <p:ajax event="change" process="@this"/>
+                <f:selectItem itemLabel="Seleccione" itemValue="#{null}"/>
+                <f:selectItem itemLabel="Cedula de Ciudadania" itemValue="#{actaComplementariaBean.TIPO_DOC_PADRE_CC}"/>
+                <f:selectItem itemLabel="Tarjeta de Identidad" itemValue="#{actaComplementariaBean.TIPO_DOC_PADRE_TI}"/>
+                <f:selectItem itemLabel="Cedula de Extranjeria" itemValue="#{actaComplementariaBean.TIPO_DOC_PADRE_CE}"/>
+                <f:selectItem itemLabel="Documento Extranjero" itemValue="#{actaComplementariaBean.TIPO_DOC_PADRE_DE}"/>
+                <f:selectItem itemLabel="Otro" itemValue="#{actaComplementariaBean.TIPO_DOC_PADRE_OT}"/>
+                <f:selectItem itemLabel="Pasaporte" itemValue="#{actaComplementariaBean.TIPO_DOC_PADRE_PP}"/>
+                <f:selectItem itemLabel="Sin Informacion" itemValue="#{actaComplementariaBean.TIPO_DOC_PADRE_SI}"/>
+            </p:selectOneMenu>
+            <p:message for="somClaseDocComparecio"/>
+
+            <h:outputText value="Número Documento *" style="font-weight:bold"/>
+            <p:inputText id="itNumDocComparecio" 
+                         value="#{actaComplementariaBean.actacomplementaria.numeroDocComparecio}"
+                         required="true" requiredMessage="Campo Requerido">
+                <p:ajax event="blur" process="@this, somClaseDocComparecio, itNumDocComparecio" 
+                        update="itPrimerNombreComparecio, itSegundoNombreComparecio, 
+                        itPrimerApellidoComparecio, itSegundoApellidoComparecio"
+                        listener="#{actaComplementariaBean.listenerBtValidarClaseNumDocPadre()}"/>
+            </p:inputText>
+            <p:message for="itNumDocComparecio"/>
+
+            <h:outputText value="Primer Nombre *" style="font-weight:bold"/>
+            <p:inputText id="itPrimerNombreComparecio"
+                         value="#{actaComplementariaBean.actacomplementaria.primerNombreComparecio}"
+                         required="true" requiredMessage="Campo Requerido"/>
+            <p:message for="itPrimerNombreComparecio"/>
+
+            <h:outputText value="Segundo Nombre" style="font-weight:bold"/>
+            <p:inputText id="itSegundoNombreComparecio" 
+                         value="#{actaComplementariaBean.actacomplementaria.segundoNombreComparecio}"/>
+            <p:message for="itSegundoNombreComparecio"/>
+
+            <h:outputText value="Primer Apellido *" style="font-weight:bold"/>
+            <p:inputText id="itPrimerApellidoComparecio" 
+                         value="#{actaComplementariaBean.actacomplementaria.primerApellidoComparecio}"
+                         required="true" requiredMessage="Campo Requerido"/>
+            <p:message for="itPrimerApellidoComparecio"/>
+
+            <h:outputText value="Segundo Apellido" style="font-weight:bold"/>
+            <p:inputText id="itSegundoApellidoComparecio" 
+                         value="#{actaComplementariaBean.actacomplementaria.segundoApellidoComparecio}"/>
+            <p:message for="itSegundoApellidoComparecio"/>
+
+            <h:outputText value="Declaracion *" style="font-weight:bold"/>
+
+            <p:inputTextarea id="itDeclaracion" value="#{actaComplementariaBean.actacomplementaria.declaracion}"
+                             rows="5" cols="100" required="true" requiredMessage="Campo Requerido"
+                             maxlength="500"/>
+            <p:message for="itDeclaracion"/>
+
+            <h:outputText value="Acepta Paternidad *" style="font-weight:bold"/>
+            <p:selectOneMenu id="somAceptaPaternidad" 
+                             value="#{actaComplementariaBean.actacomplementaria.aceptacionPaternidad}"
+                             required="true" requiredMessage="Campo Requerido">
+                <p:ajax event="change" process="@this"/>
+                <f:selectItem itemLabel="Seleccione" itemValue="#{null}"/>
+                <f:selectItem itemLabel="SI" itemValue="#{actaComplementariaBean.ACEPTACION_PATERNIDAD_SI}"/>
+                <f:selectItem itemLabel="NO" itemValue="#{actaComplementariaBean.ACEPTACION_PATERNIDAD_NO}"/>            
+            </p:selectOneMenu>
+            <p:message for="somAceptaPaternidad"/>
+        </p:panelGrid>
+    </p:panel>
+</html>
+

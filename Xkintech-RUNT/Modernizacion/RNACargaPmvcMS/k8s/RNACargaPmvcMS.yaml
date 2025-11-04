@@ -1,0 +1,254 @@
+# Deployment RNACargaPmvcMS Section
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kubernetes.io/change-cause: "¡Despliegue modulo RNACargaPmvcMS RUNT!"
+  name: rnacargapmvcms-deployment
+  namespace: <<OC_project>>
+  labels:
+    app: rnacargapmvcms
+# Deployment Section
+# ReplicaSet Section
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rnacargapmvcms
+  # ReplicaSet Section
+  # Pod Section
+  template:
+    metadata:
+      labels:
+        app: rnacargapmvcms
+    spec:
+      volumes:
+        - name: pv-rnacargapmvcms
+          persistentVolumeClaim:
+            claimName: <<PVC_Logs>>
+        - name: pv-rnacargainvcms-files
+          persistentVolumeClaim:
+            claimName: <<PVC_Logs>>-files
+      containers:
+        - name: rnacargapmvcms
+          image: <<CONTAINER_IMAGE>>
+          imagePullPolicy: IfNotPresent
+          terminationMessagePolicy: File
+          volumeMounts:
+            - name: pv-rnacargapmvcms
+              mountPath: /logs
+            - name: pv-rnacargainvcms-files
+              mountPath: /oracle
+          env:
+            - name: TZ
+              value: America/Bogota
+            - name: cswprocconexion
+              valueFrom:
+                secretKeyRef:
+                  name: cswprocdb
+                  key: conexion
+            - name: cswprocusername
+              valueFrom:
+                secretKeyRef:
+                  name: cswprocdb
+                  key: username
+            - name: cswprocpassword
+              valueFrom:
+                secretKeyRef:
+                  name: cswprocdb
+                  key: password
+            - name: kakfaurl
+              valueFrom:
+                secretKeyRef:
+                  name: kafka
+                  key: url
+            - name: azureb2cidentityPoolUrl
+              valueFrom:
+                secretKeyRef:
+                  name: azureb2c
+                  key: identityPoolUrl
+            - name: azureb2cjwkUrl
+              valueFrom:
+                secretKeyRef:
+                  name: azureb2c
+                  key: jwkUrl
+            - name: azureb2creadTimeout
+              valueFrom:
+                secretKeyRef:
+                  name: azureb2c
+                  key: readTimeout
+            - name: azureb2cconnectionTimeout
+              valueFrom:
+                secretKeyRef:
+                  name: azureb2c
+                  key: connectionTimeout
+            - name: authenticationrequired
+              valueFrom:
+                secretKeyRef:
+                  name: authentication
+                  key: value
+            - name: kafkaconfluentserver
+              valueFrom:
+                secretKeyRef:
+                  name: kafka
+                  key: confluentserver
+            - name: kafkaapikey
+              valueFrom:
+                secretKeyRef:
+                  name: kafka
+                  key: apikey
+            - name: kafkaapisecret
+              valueFrom:
+                secretKeyRef:
+                  name: kafka
+                  key: apisecret
+            - name: kafkasufijo
+              valueFrom:
+                secretKeyRef:
+                  name: kafka
+                  key: sufijo
+            - name: showDebugSql
+              valueFrom:
+                secretKeyRef:
+                  name: cargainfrastructure
+                  key: showDebugSql
+            - name: formatSql
+              valueFrom:
+                secretKeyRef:
+                  name: cargainfrastructure
+                  key: formatSql
+            - name: maximum-pool-size
+              valueFrom:
+                secretKeyRef:
+                  name: cargainfrastructure
+                  key: maximum-pool-size
+            - name: minimum-idle
+              valueFrom:
+                secretKeyRef:
+                  name: cargainfrastructure
+                  key: minimum-idle
+            - name: idle-timeout
+              valueFrom:
+                secretKeyRef:
+                  name: cargainfrastructure
+                  key: idle-timeout
+            - name: max-lifetime
+              valueFrom:
+                secretKeyRef:
+                  name: cargainfrastructure
+                  key: max-lifetime
+            - name: connection-timeout
+              valueFrom:
+                secretKeyRef:
+                  name: cargainfrastructure
+                  key: connection-timeout
+            - name: isExpiredToken
+              valueFrom:
+                secretKeyRef:
+                  name: authentication
+                  key: isExpiredToken
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 50m
+              memory: 512Mi
+            limits:
+              cpu: 500m
+              memory: 1024Mi
+      imagePullSecrets:
+        - name: <<IMAGE_PULL_SECRET>>
+  ## Pod Section
+---
+# Service Section
+apiVersion: v1
+kind: Service
+metadata:
+  name: rnacargapmvcms-service
+  namespace: <<OC_project>>
+  labels:
+    app: rnacargapmvcms
+spec:
+  type: NodePort
+  selector:
+    app: rnacargapmvcms
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+# Service Section
+---
+# Ingress Section
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  namespace: <<OC_project>>
+  name: rnacargapmvcms-ingress
+  annotations:
+    kubernetes.io/ingress.class: azure/application-gateway
+    appgw.ingress.kubernetes.io/use-private-ip: "false"
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /RNACargaPmvcMS
+            pathType: Prefix
+            backend:
+              service:
+                name: rnacargapmvcms-service
+                port:
+                  number: 8080
+# Ingress Section
+---
+# HPA Section
+apiVersion: autoscaling/v1
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    autoscaling.alpha.kubernetes.io/conditions: '[ { "type": "AbleToScale", "status": "True", "lastTransitionTime": "2021-12-08T17:22:16Z", "reason": "ScaleDownStabilized", "message": "recent recommendations were higher than current one, applying the highest recent recommendation" }, { "type": "ScalingActive", "status": "True", "lastTransitionTime": "2021-12-08T17:22:16Z", "reason": "ValidMetricFound", "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)" }, { "type": "ScalingLimited", "status": "False", "lastTransitionTime": "2021-12-08T17:22:16Z", "reason": "DesiredWithinRange", "message": "the desired count is within the acceptable range" } ]'
+    autoscaling.alpha.kubernetes.io/current-metrics: '[ { "type": "Resource", "resource": { "name": "cpu", "currentAverageUtilization": 1, "currentAverageValue": "2m" } } ]'
+  creationTimestamp: "2021-12-08T17:22:01Z"
+  name: rnacargapmvcms-hpa
+  namespace: <<OC_project>>
+  uid: eaa1276b-1434-4e31-a41e-09e7cbcf1683
+spec:
+  maxReplicas: 1
+  minReplicas: 1
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: rnacargapmvcms-deployment
+  targetCPUUtilizationPercentage: 75
+status:
+  currentCPUUtilizationPercentage: 1
+  currentReplicas: 1
+  desiredReplicas: 1
+# HPA Section
+---
+# Route Section
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: rnacargapmvcms-route
+  namespace: <<OC_project>>
+  labels:
+    app: rnacargapmvcms
+  annotations:
+    openshift.io/host.generated: "true"
+    haproxy.router.openshift.io/timeout: "3000s"
+spec:
+  to:
+    kind: Service
+    name: rnacargapmvcms-service
+    weight: 100
+  port:
+    targetPort: 8080
+  wildcardPolicy: None
+status:
+  ingress:
+    - routerName: default
+      conditions:
+        - type: Admitted
+          status: "True"
+      wildcardPolicy: None
+# Route Section

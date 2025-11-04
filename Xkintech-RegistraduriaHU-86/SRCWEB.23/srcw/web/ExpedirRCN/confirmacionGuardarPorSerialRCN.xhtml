@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+    <div style="font-size: 14px">
+        Se va a efectuar la post grabacion en el Registro Civil de Nacimiento Por Serial.
+        <br></br>
+        <br></br>
+        <strong>Nombres Del Inscrito:</strong>
+        #{PostGrabacionRCNBeans.rcn.primerNombreInscrito} 
+        #{PostGrabacionRCNBeans.rcn.segundoNombreInscrito} 
+        #{PostGrabacionRCNBeans.rcn.primerApellidoInscrito}
+        #{PostGrabacionRCNBeans.rcn.segundoApellidoInscrito}
+        <br></br>
+        <strong>Numero de documento:</strong> 
+        #{PostGrabacionRCNBeans.rcn.numeroDocIdentidadInscrito}
+        <br></br>
+        <strong>Fecha de Nacimiento:</strong> 
+        #{PostGrabacionRCNBeans.fechaNacimiento}
+        <br></br>
+        <strong>Sexo:</strong> 
+        #{PostGrabacionRCNBeans.sexo}
+        <br></br>
+        <strong>Serial:</strong>
+        #{PostGrabacionRCNBeans.rcn.serial}
+        <br></br>
+        <strong>Fecha de inscripcion:</strong> 
+        #{PostGrabacionRCNBeans.fechaInscripcion}.
+        <br></br>
+        <br></br>
+        Esta seguro(a) que desea guardar?
+        <p:commandButton value="Si" process="@this"
+                         actionListener="#{PostGrabacionRCNBeans.insertarPorSerial()}"
+                         resetValues="true"
+                         update="@form"/>
+        <p:commandButton value="No" process="@this"
+                         actionListener="#{PostGrabacionRCNBeans.cancelarGuardarPorSerial()}"
+                         update="@form"/>
+    </div>
+</html>
+

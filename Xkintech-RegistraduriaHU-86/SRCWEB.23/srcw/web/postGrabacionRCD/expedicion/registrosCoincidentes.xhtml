@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <p:outputPanel rendered="#{postGrabacionRCDBean.estaEnExpedicion}">
+        <p:outputPanel rendered="#{postGrabacionRCDBean.estaEnPostGrabacionSerial()}">        
+            <ui:include src="validarPorFechaInsYSerialSinEdicion.xhtml"/>
+            <ui:include src="documentoInscritoSinEdicion.xhtml"/>
+            <ui:include src="oficinaDeRegistroSinEdicion.xhtml"/>
+        </p:outputPanel>
+        <p:outputPanel rendered="#{postGrabacionRCDBean.estaEnPostGrabacionTomoFolio()}">
+            <ui:include src="validarPorNAFSSinEdicion.xhtml"/>            
+            <ui:include src="oficinaDeRegistroSinEdicion.xhtml"/>
+        </p:outputPanel>    
+    </p:outputPanel>
+    <p:outputPanel rendered="#{postGrabacionRCDBean.estaEnReemplazo}">
+        <ui:include src="validarPorFechaInsYSerialSinEdicion.xhtml"/>
+        <ui:include src="documentoInscritoSinEdicion.xhtml"/>
+        <ui:include src="oficinaDeRegistroSinEdicion.xhtml"/>
+    </p:outputPanel>
+
+    <br></br>
+    <p:dataTable id="dtCoincidentes"
+                 value="#{postGrabacionRCDBean.registrosCoincidentes}"
+                 var="rcdCoincidente">
+        <f:facet name="header">
+            Registros Coincidentes
+        </f:facet>
+        <p:column headerText="Fecha Inscripion" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.fechaInscripcion}"/>
+        </p:column>
+        <p:column headerText="Serial" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.serial}"/>
+        </p:column>
+        <p:column headerText="Fecha Defuncion" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.fechaDefuncion}"/>
+        </p:column>
+        <p:column headerText="Lugar Defuncion" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.lugarDefuncion}"/>
+        </p:column>
+        <p:column headerText="Primer Apellido" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.apellido1Fallecido}"/>
+        </p:column>
+        <p:column headerText="Segundo Apellido" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.apellido2Fallecido}"/>
+        </p:column>
+        <p:column headerText="Primer Nombre" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.nombre1Fallecido}"/>
+        </p:column>
+        <p:column headerText="Segundo Nombre" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.nombre2Fallecido}"/>
+        </p:column>
+        <p:column headerText="Sexo" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.sexo}"/>
+        </p:column>
+        <p:column headerText="Clase Documento" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.claseDocumento}"/>
+        </p:column>
+        <p:column headerText="Numero Documento" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.numeroDocumento}"/>
+        </p:column>
+        <p:column headerText="Oficina" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.oficina}"/>
+        </p:column>
+        <p:column headerText="Evento" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.evento}"/>
+        </p:column>
+        <p:column headerText="Tomo" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.tomo}"/>
+        </p:column>
+        <p:column headerText="Folio" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.folio}"/>
+        </p:column>
+        <p:column headerText="Fuente" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.fuente}"/>
+        </p:column>
+    </p:dataTable>
+    <br></br>
+</html>
+

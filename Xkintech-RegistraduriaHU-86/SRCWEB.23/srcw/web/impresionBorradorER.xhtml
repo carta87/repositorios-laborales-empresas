@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- 
+  Formulario de impresión de borrador para una expedición o un reemplazo de serial 
+  en RCD, RCM y RCN.
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h1>
+                    <h:outputText value="#{i18n['impresion.titulo.borrador']}"/>
+                </h1>
+                <h:form id="imprimirBorradorERRCx">
+                    <p:messages id="messages" globalOnly="true"/>
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:outputPanel id="botones">
+                        <p:separator styleClass="separador"/>
+                        <h:panelGrid columns="2">
+                            <p:commandButton id="imprimir" value="#{i18n['boton.imprimir.borrador']}"
+                                             accesskey="B" ajax="false"
+                                             action="#{ctrlImpresionBorradorER.imprimir}"
+                                             rendered="#{ctrlImpresionBorradorER.imprimirRC}"
+                                             update="messages imprimioRadio"
+                                             disabled="#{ctrlImpresionBorradorER.btnImprimirDisabled}"/>
+                            <p:button id="cancelar" value="#{i18n['boton.cancelar']}" 
+                                      accesskey="C" href="index.jsp"
+                                      widgetVar="cancelButton"/>
+                        </h:panelGrid>
+                    </p:outputPanel>
+                    <p:separator styleClass="separador"/>
+                    <h:panelGrid id="tipoRCPanel" columns="1" styleClass="tdBackGround">
+                        <h:outputLabel styleClass="label" value="#{ctrlImpresionBorradorER.tipoRCStr}"/>
+                        <h:outputLabel styleClass="label" value="#{ctrlImpresionBorradorER.fechaInscripcion}"/>
+                        <h:outputLabel styleClass="label" value="#{ctrlImpresionBorradorER.fechaRC}"/>
+                        <h:outputLabel styleClass="label" value="#{ctrlImpresionBorradorER.inscrito1}"/>
+                        <h:outputLabel styleClass="label" value="#{ctrlImpresionBorradorER.inscrito2}"/>
+                    </h:panelGrid>
+                    <p:separator styleClass="separador"/>
+                    <h:panelGrid id="display" columns="1" styleClass="tdBackGround">
+                        <h:outputText styleClass="label" value="#{i18n['impresion.exitosa']}"/>
+                        <p:selectOneRadio id="imprimioRadio" value="#{ctrlImpresionBorradorER.impresionExitoza}">
+                            <f:selectItem itemValue="S" itemLabel="#{i18n['label.si']}"/>
+                            <f:selectItem itemValue="N" itemLabel="#{i18n['label.no']}"/>
+                            <p:ajax listener="#{ctrlImpresionBorradorER.actualizarRegistro}"
+                                    update="messages imprimioRadio imprimirBorradorERRCx:pgFirmaDigital imprimirBorradorERRCx:botones"
+                                    process="@this"/>
+                        </p:selectOneRadio>
+                    </h:panelGrid>
+                    <h:panelGroup id="pgFirmaDigital">
+                        <p:separator styleClass="separador" rendered="#{ctrlImpresionBorradorER.impresionExitoza eq 'S'}"/>
+                        <h:panelGrid columns="3" rendered="#{ctrlImpresionBorradorER.impresionExitoza eq 'S' and ctrlImpresionBorradorER.mostrarFirma}">
+                            <h:outputLabel value="¿El Registro Civil será firmado digitalmente?"/>
+                            <p:selectOneRadio value="#{ctrlImpresionBorradorER.opcionSelecionadaFirmaDigital}">
+                                <f:selectItem itemLabel="#{i18n['label.si']}" itemValue="S" />
+                                <f:selectItem itemLabel="#{i18n['label.no']}" itemValue="N" />
+                                <p:ajax process="@this" update="imprimirBorradorERRCx:pgFirmaDigital imprimirBorradorERRCx:imprimioRadio" 
+                                        listener="#{ctrlImpresionBorradorER.funcionFirmaDigital()}"/>
+                            </p:selectOneRadio>
+                        </h:panelGrid>
+                    </h:panelGroup>
+                    
+                    <p:dialog widgetVar="dlgFirma" modal="true" height="80" closeOnEscape="true" width="580" resizable="false">
+                        <h:panelGroup>
+                            <h:outputText value="¿Le fue presentado el borrador del Registro Civil a quienes van a firmarlo y están de acuerdo con su contenido?" style="font-size: 14px"/>
+                            <br/><br/>
+                            <h:panelGrid columns="2" style="left: 40%;-webkit-transform: translate(-50%);position: absolute;">
+                                <p:commandButton value="Sí"
+                                                 actionListener="#{ctrlImpresionBorradorER.aceptarBotonPopup()}"/>
+                                <p:commandButton value="No" onclick="PF('dlgAdvertenciaFirmaDigital').show();"/>
+                            </h:panelGrid>
+                        </h:panelGroup>
+                    </p:dialog>
+                    <p:dialog widgetVar="dlgAdvertenciaFirmaDigital" modal="true" height="100" width="580" closable="false" resizable="false">
+                        <h:panelGrid columns="1">
+                            <h:outputLabel value="Se debe dar a conocer el borrador del Registro Civil a los implicados, antes de registrar su firma y/o huella"/>
+                            <p:commandButton value="Aceptar" style="left: 40%;-webkit-transform: translate(-50%);position: absolute;"
+                                             update="imprimirBorradorERRCx:pgFirmaDigital imprimirBorradorERRCx:imprimioRadio"
+                                             actionListener="#{ctrlImpresionBorradorER.botonAceptarPresentarBorrador()}"/>
+                        </h:panelGrid>
+                    </p:dialog>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

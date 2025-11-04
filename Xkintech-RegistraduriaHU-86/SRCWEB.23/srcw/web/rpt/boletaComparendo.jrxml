@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="boletaComparendo" pageWidth="612" pageHeight="931" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="62374669-2113-4406-b79d-f1c563941911">
+	<property name="ireport.zoom" value="1.126972201352368"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="idActa" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select
+bc.numeroBoleta as numeroBoleta,
+o.descripcion as descripcionOficina,
+mpioO.descripcion AS mpioOficina,
+deptoO.descripcion AS dptoOficina,
+DAY(bc.fechaBoleta) as diaBoleta,
+CASE WHEN MONTH(bc.fechaBoleta) = 1 THEN "ENERO"
+WHEN MONTH(bc.fechaBoleta) = 2 THEN "FEBRERO"
+WHEN MONTH(bc.fechaBoleta) = 3 THEN "MARZO"
+WHEN MONTH(bc.fechaBoleta) = 4 THEN "ABRIL"
+WHEN MONTH(bc.fechaBoleta) = 5 THEN "MAYO"
+WHEN MONTH(bc.fechaBoleta) = 6 THEN "JUNIO"
+WHEN MONTH(bc.fechaBoleta) = 7 THEN "JULIO"
+WHEN MONTH(bc.fechaBoleta) = 8 THEN "AGOSTO"
+WHEN MONTH(bc.fechaBoleta) = 9 THEN "SEPTIEMBRE"
+WHEN MONTH(bc.fechaBoleta) = 10 THEN "OCTUBRE"
+WHEN MONTH(bc.fechaBoleta) = 11 THEN "NOVIEMBRE"
+WHEN MONTH(bc.fechaBoleta) = 12 THEN "DICIEMBRE"
+ELSE " " END AS mesBoleta,
+YEAR(bc.fechaBoleta) as anioBoleta,
+ac.primerNombrePresunto,
+ac.segundoNombrePresunto,
+ac.primerApellidoPresunto,
+ac.segundoApellidoPresunto,
+DAY(bc.fechaHoraCitacion) as diaCitacion,
+CASE WHEN MONTH(bc.fechaHoraCitacion) = 1 THEN "ENERO"
+WHEN MONTH(bc.fechaHoraCitacion) = 2 THEN "FEBRERO"
+WHEN MONTH(bc.fechaHoraCitacion) = 3 THEN "MARZO"
+WHEN MONTH(bc.fechaHoraCitacion) = 4 THEN "ABRIL"
+WHEN MONTH(bc.fechaHoraCitacion) = 5 THEN "MAYO"
+WHEN MONTH(bc.fechaHoraCitacion) = 6 THEN "JUNIO"
+WHEN MONTH(bc.fechaHoraCitacion) = 7 THEN "JULIO"
+WHEN MONTH(bc.fechaHoraCitacion) = 8 THEN "AGOSTO"
+WHEN MONTH(bc.fechaHoraCitacion) = 9 THEN "SEPTIEMBRE"
+WHEN MONTH(bc.fechaHoraCitacion) = 10 THEN "OCTUBRE"
+WHEN MONTH(bc.fechaHoraCitacion) = 11 THEN "NOVIEMBRE"
+WHEN MONTH(bc.fechaHoraCitacion) = 12 THEN "DICIEMBRE"
+ELSE " " END AS mesCitacion,
+YEAR(bc.fechaHoraCitacion) as anioCitacion,
+HOUR(fechaHoraCitacion) as horaCitacion,
+MINUTE(fechaHoraCitacion) as minutoCitacion
+from
+actaComplementaria ac
+LEFT JOIN boletaCitacion bc ON ac.fechaInsc = bc.fechaInscripcion and ac.serial = bc.serial
+LEFT JOIN oficina o ON o.codOficina = bc.codOficina
+LEFT JOIN depto deptoO ON deptoO.codDepto = o.depto
+LEFT JOIN mpio mpioO ON (mpioO.pais = o.pais AND mpioO.depto = o.depto AND mpioO.mpio = o.mpio)
+WHERE ac.id = $P{idActa}]]>
+	</queryString>
+	<field name="numeroBoleta" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="descripcionOficina" class="java.lang.String"/>
+	<field name="mpioOficina" class="java.lang.String"/>
+	<field name="dptoOficina" class="java.lang.String"/>
+	<field name="diaBoleta" class="java.lang.Long"/>
+	<field name="mesBoleta" class="java.lang.String"/>
+	<field name="anioBoleta" class="java.lang.Long"/>
+	<field name="primerNombrePresunto" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoNombrePresunto" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerApellidoPresunto" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoApellidoPresunto" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="diaCitacion" class="java.lang.Long"/>
+	<field name="mesCitacion" class="java.lang.String"/>
+	<field name="anioCitacion" class="java.lang.Long"/>
+	<field name="horaCitacion" class="java.lang.Long"/>
+	<field name="minutoCitacion" class="java.lang.Long"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<image>
+				<reportElement uuid="c71d520d-caf4-4e95-ac5e-2425a6e25127" x="0" y="0" width="141" height="79"/>
+				<imageExpression><![CDATA["../images/logornecmiddle.jpg"]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement uuid="eab1b22f-9d08-4a70-bb8a-0ba274acf5ac" x="492" y="43" width="80" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numeroBoleta}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="7297fdf4-cbdc-4f07-9fe2-0a3346edbf16" x="141" y="25" width="340" height="33"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="20" isBold="true"/>
+				</textElement>
+				<text><![CDATA[BOLETA COMPARENDO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="abeb05fd-38a7-42e7-a91a-1f8a625d9311" x="492" y="28" width="80" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[No. de Boleta:]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="441" splitType="Stretch">
+			<textField>
+				<reportElement uuid="77f385cd-5766-49d9-95eb-6d4f10066677" x="33" y="20" width="204" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descripcionOficina}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="3fbf0eca-b8c1-41a5-8e06-5824c7603fb8" x="0" y="20" width="33" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Oficina:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="23b576a4-d1a5-4310-a262-b9366ea03573" x="237" y="20" width="23" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[de]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="1caf1666-bec4-4d85-8cff-520066615ffc" x="58" y="40" width="20" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{diaBoleta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="42b26747-bbf2-4e49-a406-f537f0bcab43" x="187" y="40" width="33" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{anioBoleta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="91c154f1-ec0f-4c5d-bb73-ac67df3ab5c3" x="101" y="40" width="63" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mesBoleta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="51fde34a-471a-43b2-ae6f-fbc3dd90b8b5" x="264" y="20" width="96" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mpioOficina}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="118902cb-6427-448e-9aea-aae97ae1094d" x="529" y="80" width="20" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{minutoCitacion} < 10 ? "0" + $F{minutoCitacion} :  "" + $F{minutoCitacion})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="ada232a5-7576-4b2f-93b6-27ac790acea9" x="439" y="80" width="66" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[a la hora de las]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="d7587e49-f274-4472-a659-1a824a9c8fec" x="526" y="80" width="3" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="d8a99181-099f-4517-8489-da364e7f40b2" x="0" y="100" width="561" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[con el fin de practicar la diligencia ordenada por los articulos 57 y 58 del Decreto Ley 1260 de 1970]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="10f8bc5e-8959-4ee5-8905-f2353530d6ac" x="33" y="60" width="347" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+  ($F{primerNombrePresunto} != null ? " " + $F{primerNombrePresunto}.toUpperCase(): "")
+  + ($F{segundoNombrePresunto} != null ? " " + $F{segundoNombrePresunto}.toUpperCase() : "")
+  + ($F{primerApellidoPresunto} != null ? " " + $F{primerApellidoPresunto}.toUpperCase() : "")
+  + ($F{segundoApellidoPresunto} != null ? " " + $F{segundoApellidoPresunto}.toUpperCase() : "")
+)
++
+" "
++
+String.format(
+    "%"+
+    (Math.abs(((
+          ($F{primerNombrePresunto} != null ? " " + $F{primerNombrePresunto}.toUpperCase(): "")
+        + ($F{segundoNombrePresunto} != null ? " " + $F{segundoNombrePresunto}.toUpperCase() : "")
+        + ($F{primerApellidoPresunto} != null ? " " + $F{primerApellidoPresunto}.toUpperCase() : "")
+        + ($F{segundoApellidoPresunto} != null ? " " + $F{segundoApellidoPresunto}.toUpperCase() : "")
+
+    ).length()-68)))
+    + "s","*"
+).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="9136179b-e171-4a60-9f99-2b70b074e74a" x="404" y="171" width="157" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[(FIRMA Y SELLO DEL FUNCIONARIO)]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="230a3e7d-2e96-4fc5-aca7-281a5f1943da" x="363" y="20" width="111" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dptoOficina}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="ed05f6e7-7d4f-4677-a353-a597b42593ac" x="0" y="40" width="58" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Fecha Boleta:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="1e497711-5abc-4ab3-ae10-8cacaa94deb2" x="78" y="40" width="23" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[de]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="380957d8-6b5d-49e9-b0f1-da9b9f419d16" x="164" y="40" width="23" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[de]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="abd7be3d-99cc-4867-a83c-46e4bfd17007" x="0" y="60" width="33" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Señor:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="8c06fbb3-9228-45a9-aefd-087d24e4088c" x="0" y="80" width="187" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[sirvase presentarse a este despacho el dia]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="0a5bbd69-248b-4836-918e-d92cf75dec7c" x="187" y="80" width="30" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{diaCitacion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="fcb5e02c-a1b4-4480-8a2d-a686e1e8f480" x="217" y="80" width="23" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[de]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="18538408-3da1-4f1b-a8ac-193c2cea4436" x="240" y="81" width="92" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mesCitacion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="43f3c67f-bdfb-4be1-8c8a-0e2d97c8202b" x="333" y="80" width="23" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[de]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="2a476056-b7d9-4650-9ea1-6788f3ed4982" x="357" y="80" width="80" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{anioCitacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="4f6bede8-25ff-49f5-90ed-08454856b213" x="506" y="80" width="20" height="15"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{horaCitacion} < 10 ? "0" + $F{horaCitacion} :  "" + $F{horaCitacion})]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement uuid="84a245c6-de79-49c7-8936-09a278747b29" x="33" y="35" width="204" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="a1c11752-8818-4c92-971d-abc2645861e8" x="264" y="35" width="96" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="535e79fe-1483-4747-b59d-5eb1e756fba6" x="365" y="35" width="109" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="1928d923-3576-4673-8c89-02f542e6a08f" x="58" y="54" width="20" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="ee50a4e2-5480-47e1-bac4-247023fc4405" x="101" y="54" width="63" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="aea8e07a-5051-4376-82d4-b055e38e6602" x="187" y="55" width="33" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="d69308de-6593-4dd2-b088-521aea940d18" x="33" y="75" width="100" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="a0712c93-b6bf-4651-96e5-25c68ac63e6c" x="133" y="75" width="100" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="d4b12869-ee9f-4608-9908-b1ca2fb8c318" x="233" y="75" width="100" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="d0746be8-989d-4784-a4c1-91de5d40344f" x="333" y="75" width="47" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="d3cd9aea-c3e7-4590-a8eb-e5f564e62e94" x="188" y="93" width="28" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="dbd388e4-ebf1-4fc0-9d47-3800bf9611d9" x="245" y="93" width="89" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="03ade16a-6e72-4ebf-95ca-a3c5f888eb3c" x="363" y="93" width="77" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="81d18479-7ee7-415b-a232-0f122039888d" x="505" y="93" width="43" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="7190acd0-411a-4c2a-8ac8-a05085daa8f1" x="409" y="170" width="152" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="ec3ad4e0-18c6-4de0-882b-f4d06aa0d5cf" x="2" y="231" width="570" height="1"/>
+			</line>
+			<staticText>
+				<reportElement uuid="9729dbd7-e0d1-40f8-bff0-9f9df2f07681" x="2" y="232" width="570" height="13"/>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA["Las autoridades locales de policía y el defensor de menores prestarán su colaboración a los interesados para que el supuesto padre]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="0fe62ff0-c6b9-411e-8fff-881eee8af089" x="2" y="244" width="570" height="13"/>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[sea citado y comparezca a la oficina encargada del registro civil". (Articulo 57 Decreto Ley 1260 de 1970).]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="81" splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

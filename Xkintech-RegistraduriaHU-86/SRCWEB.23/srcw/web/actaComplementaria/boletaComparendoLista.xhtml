@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:dataTable value="#{actaComplementariaBean.boletacitacionList}" var="bol">
+        <f:facet name="header">
+            Boletas de citacion ya confirmadas
+        </f:facet>
+        <p:column headerText="Serial" >
+            <h:outputText value="#{bol.serial}"/>
+        </p:column>
+        <p:column headerText="Fecha Inscripción" >
+            <h:outputText value="#{actaComplementariaBean.obtenerFechaFormateada(bol.fechaInscripcion)}"/>            
+        </p:column>
+        <p:column headerText="Fecha y Hora Citación" >
+            <h:outputText value="#{actaComplementariaBean.obtenerFechaFormateadaHora(bol.fechaHoraCitacion)}"/>                        
+        </p:column>
+        <p:column headerText="Fecha de Boleta" >
+            <h:outputText value="#{actaComplementariaBean.obtenerFechaFormateada(bol.fechaBoleta)}"/>                        
+        </p:column>
+        <p:column headerText="No. Boleta" >
+            <h:outputText value="#{bol.numeroBoleta}"/>
+        </p:column>
+    </p:dataTable>
+</html>
+

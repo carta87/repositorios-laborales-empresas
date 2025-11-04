@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+    <h:form rendered="#{postGrabarExpedirRCMBean.renderNotaDivorcioElContrayente or postGrabarExpedirRCMBean.renderNotaDivorcioLaContrayente}">
+        <p:growl autoUpdate="true" globalOnly="false" showDetail="true"/>
+        <p:panel visible="#{postGrabarExpedirRCMBean.renderNotaDivorcioElContrayente}"
+                 style="width: 100%">
+            <h:outputText value="#{i18n['postgrabacion.expedir.rcm.primerapartecontenidodialogonotasdivorcioelcontrayente']} 
+                          #{postGrabarExpedirRCMBean.tipoDocEl.claseDoc} 
+                          #{i18n['postgrabacion.expedir.rcm.segundapartecontenidodialogonotasdivorcio']} 
+                          #{postGrabarExpedirRCMBean.numDocEl} 
+                          #{i18n['postgrabacion.expedir.rcm.tercerapartecontenidodialogonotasdivorcio']}"/>
+            <p/>
+            <p:outputLabel for="bbtnNotasElContrayente"
+                           value="#{i18n['postgrabacion.expedir.rcm.confirmanotadivorcio']}"/>
+            <p:spacer width="30"/>
+            <p:selectBooleanButton id="bbtnNotasElContrayente"
+                                   offLabel="#{i18n['label.no']}"
+                                   onLabel="#{i18n['label.si']}"
+                                   value="#{postGrabarExpedirRCMBean.elContrayenteTieneNotasDivorcio}"/>
+            <p:tooltip for="bbtnNotasElContrayente" value="Marque el botón para que cambie a SI o No según lo requiera"/>
+        </p:panel>
+        <p:panel visible="#{postGrabarExpedirRCMBean.renderNotaDivorcioLaContrayente}"
+                 style="width: 100%">
+            <h:outputText value="#{i18n['postgrabacion.expedir.rcm.primerapartecontenidodialogonotasdivorciolacontrayente']} 
+                          #{postGrabarExpedirRCMBean.tipoDocElla.claseDoc} 
+                          #{i18n['postgrabacion.expedir.rcm.segundapartecontenidodialogonotasdivorcio']} 
+                          #{postGrabarExpedirRCMBean.numDocElla} 
+                          #{i18n['postgrabacion.expedir.rcm.tercerapartecontenidodialogonotasdivorcio']}"/>
+            <p/>
+            <p:outputLabel for="bbtnNotasLaContrayente"
+                           value="#{i18n['postgrabacion.expedir.rcm.confirmanotadivorcio']}"/>
+            <p:spacer width="30"/>
+            <p:selectBooleanButton id="bbtnNotasLaContrayente"
+                                   offLabel="#{i18n['label.no']}"
+                                   onLabel="#{i18n['label.si']}"
+                                   value="#{postGrabarExpedirRCMBean.laContrayenteTieneNotasDivorcio}"/>
+            <p:tooltip for="bbtnNotasLaContrayente" value="Marque el botón para que cambie a SI o No según lo requiera"/>
+        </p:panel>
+        <h:panelGrid columns="2">
+            <p:commandButton value="#{i18n['postgrabacion.expedir.rcm.aceptaropcion']}"
+                             actionListener="#{postGrabarExpedirRCMBean.btAceptarValidacionNotasDivorcioListener}"
+                             process="@form" update="@all"/>
+            <p:commandButton value="#{i18n['postgrabacion.expedir.rcm.cancelaropcion']}"
+                             immediate="true" action="postgrabarExpedicionRCM?faces-redirect=true"
+                             onclick="PF('dlgNotasDivorcio').hide()"/>
+        </h:panelGrid>
+    </h:form>
+</html>
+

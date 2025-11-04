@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+        <p:panelGrid styleClass="panelGridPersonalizado">
+            <p:growl autoUpdate="true" globalOnly="false" showDetail="true"/>
+            <p:row>
+                <p:column>
+                    <h:outputText value="#{i18n['comunes.seleccionoficina.titulo']}"/>
+                </p:column>
+                <p:messages for="dtOficinas" autoUpdate="true" showDetail="true"/>
+                <p:column>
+                    <p:dataTable currentPageReportTemplate="{currentPage} de {totalPages}"
+                                 value="#{especificarOficinaBean.oficinaDataModel}"                             
+                                 var="ofi"
+                                 lazy="true"
+                                 selectionMode="single"
+                                 rowKey="#{ofi.codOficina}"
+                                 selection="#{especificarOficinaBean.oficinaDeRegistro}"
+                                 paginator="true"
+                                 rows="10"
+                                 widgetVar="wvDtOficina"
+                                 paginatorTemplate="{RowsPerPageDropdown} {FirstPageLink} {PreviousPageLink} {CurrentPageReport} {NextPageLink} {LastPageLink}"
+                                 rowsPerPageTemplate="5,10,15"
+                                 filteredValue="#{especificarOficinaBean.oficinasFiltradas}">
+                        <p:ajax event="rowSelect" process="@this" listener="#{especificarOficinaBean.listenerSomOficina}"/>
+                        <p:ajax event="filter" process="@this" listener="#{especificarOficinaBean.validarOficinasAntiguas}"/>
+                        <p:column headerText="Código de Oficina" filterBy="codOficina" sortBy="codOficina"
+                                  style="font-size: 11px" filterMatchMode="startsWith">
+                            #{ofi.codOficina}
+                        </p:column>
+                        <p:column headerText="Nombre de Oficina" filterBy="descripcion" sortBy="descripcion"
+                                  style="font-size: 11px" filterMatchMode="startsWith">
+                            #{ofi.descripcion}
+                        </p:column>   }
+                        <p:column headerText="Tipo de Oficina" filterBy="tipoOficina.descripcion" sortBy="tipoOficina"
+                                  style="font-size: 11px" filterMatchMode="startsWith">
+                            #{ofi.tipoOficina.descripcion}
+                        </p:column>
+                    </p:dataTable>                
+                </p:column>
+            </p:row>        
+        </p:panelGrid>    
+</html>
+

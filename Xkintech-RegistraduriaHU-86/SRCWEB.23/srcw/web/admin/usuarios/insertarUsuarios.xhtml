@@ -1,0 +1,524 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <ui:composition>
+        <script>
+            function changeClass() { 
+                cError = "ui-inputfield ui-inputtext ui-widget ui-state-default ui-corner-all ui-state-error";
+                cNormal = "ui-inputfield ui-inputtext ui-widget ui-state-default ui-corner-all";
+                sError = "ui-selectonemenu ui-widget ui-state-default ui-corner-all ui-helper-clearfix ui-state-error";
+                sNormal = "ui-selectonemenu ui-widget ui-state-default ui-corner-all ui-helper-clearfix";
+                
+                documento = document.getElementById('insertarUsuarios:documentoUsrInsert');
+                nombre = document.getElementById('insertarUsuarios:nombreUsrInsert');
+                usuario = document.getElementById('insertarUsuarios:loginUsrInsert');
+                correo = document.getElementById('insertarUsuarios:correoUsrInsert');
+                grupo = document.getElementById('insertarUsuarios:grupoIdSlctAInsertar');
+                oficina = document.getElementById('insertarUsuarios:oficinaSlctAInsertar');
+                fInicio = document.getElementById('insertarUsuarios:fechaInicioUsrInsert_input');
+                fExpira = document.getElementById('insertarUsuarios:fechaExpiraUsrInsert_input');
+                documento.value === "" ? documento.className = cError : documento.className = cNormal;
+                nombre.value === "" ? nombre.className = cError : nombre.className = cNormal;
+                usuario.value === "" ? usuario.className = cError : usuario.className = cNormal;
+                correo.value === "" ? correo.className = cError : correo.className = cNormal;
+                grupo.innerText === "Seleccione..." ? grupo.className = sError : grupo.className = sNormal;
+                oficina.value === "" ? oficina.className = cError : oficina.className = cNormal;
+                fInicio.value === "" ? fInicio.className = cError : fInicio.className = cNormal;
+                fExpira.value === "" ? fExpira.className = cError : fExpira.className = cNormal;
+                
+                ;
+            }
+        </script>
+        <style>
+        .ui-datatable-scrollable table, .ui-datatable-sticky table {
+            position: relative;
+        }
+        </style>
+        <h:form id="insertarUsuarios" >
+            <p:commandButton style="display: none"/>
+            <p:outputPanel rendered="#{administrarUsuariosBean.insertarPage}" >
+                <h1>
+                    <h:outputText  value="#{i18n['adminUsuarios.label.inserarUsuarios']}"/>
+                </h1>
+
+                <p:separator styleClass="separador"/>
+                <p:messages id="mensajeUsrInsert" 
+                            showDetail="false" 
+                            showSummary="true"
+                            globalOnly="true"/>
+                <p:messages id="validacionRoles" 
+                            closable="true"
+                            for="botonSeleccionarRoles"
+                            />
+                <p:focus context="mensajeUsrInsert" 
+                         rendered="true"/>
+                <h:panelGrid columns="4">
+                    <h:outputLabel value="#{i18n['adminUsuarios.label.tipoDocI']}:*" 
+                                   style="width: 160px; display: table"/>
+                    <p:selectOneMenu value="#{administrarUsuariosBean.nuevoUsuario.idTipoDoc}"
+                                     style="width: 230px"
+                                     converter="claseDocJSFConverter">
+                        <f:selectItems value="#{administrarUsuariosBean.tiposDocumentos}"
+                                       var="tipo"
+                                       itemLabel="#{tipo.descripcion}"
+                                       itemValue="#{tipo}"/>
+                        <p:ajax event="change"
+                                update=":insertarUsuarios:documentoUsrInsert 
+                                        :insertarUsuarios:nombreUsrInsert"
+                                listener="#{administrarUsuariosBean.validarDocumentoUsuario()}"/>
+                    </p:selectOneMenu>
+                    <h:outputLabel value="#{i18n['adminUsuarios.label.numeroDocI']}:*"/>
+                    <p:inputText id="documentoUsrInsert" 
+                                 value="#{administrarUsuariosBean.nuevoUsuario.numeroDocumento}" 
+                                 onkeyup="#{administrarUsuariosBean.mask};"
+                                 onblur="#{administrarUsuariosBean.mask};"
+                                 onkeydown="#{administrarUsuariosBean.mask};"
+                                 onchange="#{administrarUsuariosBean.mask};"
+                                 maxlength="10"
+                                 validatorMessage="#{i18n['adminUsuarios.msg.noCumpleReq']} #{i18n['adminUsuarios.label.numeroDocI']}"
+                                 style="width: 130px">
+                        <f:validateRegex pattern="#{administrarUsuariosBean.mask.equals('')  ? '^[^\\s]*$' : '[0-9]+'}"/>
+                        <p:ajax event="blur"
+                                update=":insertarUsuarios:nombreUsrInsert 
+                                        :insertarUsuarios:guardarUsrInsert 
+                                        :insertarUsuarios:existeUsrInsert
+                                        :insertarUsuarios:mensajeUsrInsert
+                                        @this"
+                                listener="#{administrarUsuariosBean.validarDocumentoUsuario()}" />
+                    </p:inputText>
+                </h:panelGrid>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{i18n['adminUsuarios.label.nombreCompI']}:*"
+                                   style="width: 160px; display: table"/>
+                    <p:inputText value="#{administrarUsuariosBean.nuevoUsuario.nombre}"
+                                 style="width: 520px"
+                                 id="nombreUsrInsert"
+                                 onblur="value = value.trim();"
+                                 onchange="value = value.trim();"
+                                 maxlength="200"
+                                 readonly="#{administrarUsuariosBean.campoEditable}">
+                    </p:inputText>
+                    <h:outputLabel value="#{i18n['adminUsuarios.label.usuarioI']}:*"/>
+                    <p:inputText value="#{administrarUsuariosBean.nuevoUsuario.login}"
+                                 id="loginUsrInsert"
+                                 maxlength="20"
+                                 validatorMessage="#{i18n['adminUsuarios.msg.noCumpleReq']} #{i18n['adminUsuarios.label.usuarioI']}"
+                                 onkeyup="value = value.toUpperCase(); value = value.replace(/[^A-Z0-9Ñ]/i, '')"
+                                 onblur="value = value.toUpperCase(); value = value.replace(/[^A-Z0-9Ñ]/i, '')"
+                                 onkeydown="value = value.toUpperCase(); value = value.replace(/[^A-Z0-9Ñ]/i, '')"
+                                 onchange="value = value.toUpperCase(); value = value.replace(/[^A-Z0-9Ñ]/i, '')"
+                                 style="width: 520px">
+                        <f:validateRegex pattern="[A-Z0-9Ñ]+"/>
+                        <p:ajax event="blur" 
+                                listener="#{administrarUsuariosBean.erroresInsercion(false)}"
+                                update="@this
+                                        :insertarUsuarios:mensajeUsrInsert"/>
+                    </p:inputText>
+                    <!--insertar correo -->
+                    <h:outputLabel value="#{i18n['adminUsuarios.label.correoI']}:*"/>
+                    <p:inputText value="#{administrarUsuariosBean.nuevoUsuario.correo}"
+                                 id="correoUsrInsert"
+                                 maxlength="100"
+                                 style="width: 520px">
+                        <p:ajax event="blur" 
+                                listener="#{administrarUsuariosBean.erroresInsercion(false)}"
+                                update="@this
+                                        :insertarUsuarios:mensajeUsrInsert"/>
+                    </p:inputText>
+                    <!--insertar telefono --> 
+                    <h:outputLabel value="#{i18n['adminUsuarios.label.telefonoI']}:"/>
+                    <p:inputText value="#{administrarUsuariosBean.nuevoUsuario.telefono}"
+                                 maxlength="30"
+                                 onkeyup="value = value.replace(/[^0-9]/i, '')"
+                                 onblur="value = value.replace(/[^0-9]/i, '')"
+                                 onkeydown="value = value.replace(/[^0-9]/i, '')"
+                                 onchange="value = value.replace(/[^0-9]/i, '')"
+                                 validatorMessage="#{i18n['adminUsuarios.msg.noCumpleReq']} #{i18n['adminUsuarios.label.telefonoI']}"
+                                 style="width: 55%">
+                        <!--<f:validateRegex pattern="[0-9]+"/>
+                        <p:ajax event="blur" 
+                                update="@this"/>-->
+                    </p:inputText>
+                    <!--insertar extencion --> 
+                    <h:outputLabel value="#{i18n['adminUsuarios.label.extensionI']}:"/>
+                    <p:inputText value="#{administrarUsuariosBean.nuevoUsuario.extension}"
+                                 maxlength="10"
+                                 onkeyup="value = value.replace(/[^0-9]/i, '')"
+                                 onblur="value = value.replace(/[^0-9]/i, '')"
+                                 onkeydown="value = value.replace(/[^0-9]/i, '')"
+                                 onchange="value = value.replace(/[^0-9]/i, '')"
+                                 validatorMessage="#{i18n['adminUsuarios.msg.noCumpleReq']} #{i18n['adminUsuarios.label.extensionI']}"
+                                 style="width: 55%">
+                        <!--<f:validateRegex pattern="[^/s0-9]+"/>
+                        <p:ajax event="blur" 
+                                update="@this"/>-->
+                    </p:inputText>
+                </h:panelGrid>
+                <h:panelGrid columns="3">
+                    <h:outputLabel value="#{i18n['adminUsuarios.label.grupoI']}:*"
+                                   style="width: 160px; display: table"/>
+                    <p:selectOneMenu value="#{administrarUsuariosBean.nuevoUsuario.idGrupo}"
+                                     id="grupoIdSlctAInsertar"
+                                     style="width: 385px">
+                        <f:converter converterId="sgrGrupoJSFConverter"/>    
+                        <f:selectItem itemLabel="#{i18n['adminUsuarios.label.tipoDocSel']}"
+                                      itemValue="#{null}"
+                                      itemDisabled="#{administrarUsuariosBean.nuevoUsuario.idGrupo!=null}"
+                                      noSelectionOption="true"/>
+                        <f:selectItems value="#{administrarUsuariosBean.gruposActivos}"
+                                       var="grupos"
+                                       itemLabel="#{grupos.nombre}"
+                                       itemValue="#{grupos}"/>
+                        <p:ajax event="change"
+                                update=":consultarUsuarios :insertarUsuarios:tablaRoles
+                                        :consultarUsuarios :insertarUsuarios:tablaRolesDisponibles
+                                        :insertarUsuarios:mensajeUsrInsert
+                                        :insertarUsuarios:rolesGrupoInsert
+                                        @this"
+                                listener="#{administrarUsuariosBean.validarSeleccion(false)}"/>
+                    </p:selectOneMenu>
+                    
+                    <p:commandButton value="#{i18n['adminUsuarios.boton.verRolesGru']}"
+                                     disabled="#{administrarUsuariosBean.nuevoUsuario.idGrupo == null}"
+                                     immediate="true"
+                                     accesskey="v"
+                                     oncomplete="PF('rolesDelGrupo').show()"
+                                     process="mensajeRolesGrupo"
+                                     id="rolesGrupoInsert"/>
+                </h:panelGrid>
+                
+                <p:confirmDialog widgetVar="confirm"
+                                 message="#{i18n['adminUsuarios.msg.confirmaCambioRol']}"
+                                 header="#{i18n['aimg.label.advertencia']}"
+                                 severity="alert"
+                                 style="font-size: 12px; white-space: pre-line; text-align:left">
+                    <p:commandButton value="Sí" 
+                                     process="@this"
+                                     action="#{administrarUsuariosBean.validarRoles()}"
+                                     oncomplete="confirm.hide()"
+                                     update=":consultarUsuarios
+                                             :insertarUsuarios:mensajeRolesGruposLista
+                                             :insertarUsuarios:tablaRolesDisponibles
+                                             :insertarUsuarios:tablaRoles"/>
+                    <p:commandButton value="No" type="button" 
+                                     onclick="confirm.hide()" />
+                </p:confirmDialog>
+                
+                <h:panelGrid columns="3">
+                    <h:outputLabel value=""
+                                   style="width: 160px; display: table"/>
+                    <p:column style="padding-left: 0px">
+                        <p:dataTable var="listaRolesDisponibles" 
+                                     id="tablaRolesDisponibles"
+                                     value="#{administrarUsuariosBean.listaRolesDisponibles}"                             
+                                     rowKey="#{listaRolesDisponibles.id}"
+                                     selection="#{administrarUsuariosBean.rolesSeleccionados}"
+                                     sortBy="nombre.toUpperCase()"
+                                     scrollable="true"
+                                     scrollHeight="200"
+                                     rowSelectMode="checkbox" 
+                                     widgetVar="tablaRolesDisp"
+                                     tableStyle="width: 535px"
+                                     emptyMessage="#{i18n['adminUsuarios.msg.tablaRolesDipVacia']}">
+                            <p:ajax event="rowSelectCheckbox" update="tablaRolesDisponibles" listener="#{administrarUsuariosBean.onRowSelect}" />
+                            <p:ajax event="rowSelect" update="tablaRolesDisponibles" listener="#{administrarUsuariosBean.onRowSelect}" />
+                            <p:ajax event='toggleSelect' update="tablaRolesDisponibles" />
+                            <p:ajax event='rowUnselectCheckbox' update='tablaRolesDisponibles' listener='#{administrarUsuariosBean.onRowUnselect}'/>
+
+                            <p:column selectionMode="multiple"   
+                                      style="width:15px;text-align:center">
+                            </p:column>
+                            <p:column headerText="#{i18n['adminUsuarios.label.rolesDisponibles']}" 
+                                      style="width:450px" 
+                                      filterBy="nombre" 
+                                      filterMatchMode="contains"
+                                      filterStyle="width: 100%;">
+                                #{listaRolesDisponibles.nombre}
+                            </p:column>  
+                            <f:facet name="footer">
+                                <p:commandButton id="botonSeleccionarRoles"
+                                                 accesskey="s"
+                                                 value="#{i18n['adminUsuarios.boton.seleccionarRol']}"
+                                                 action="#{administrarUsuariosBean.seleccionarRoles(null)}"
+                                                 disabled="#{administrarUsuariosBean.rolesSeleccionados.size()==0}"
+                                                 update=":consultarUsuarios
+                                                         :insertarUsuarios:validacionRoles 
+                                                         :insertarUsuarios:mensajeUsrInsert"
+                                                 process="@this">
+                                </p:commandButton>
+                            </f:facet>
+                        </p:dataTable>
+                    </p:column>
+                    <p:column width="50%">
+                        <p:dataTable id="tablaRoles"
+                                     value="#{administrarUsuariosBean.listaRoles}"   
+                                     var="listaRoles" 
+                                     rowKey="#{listaRoles.id}"  
+                                     rowSelectMode="checkbox"                     
+                                     selection="#{administrarUsuariosBean.rolesRetirados}"
+                                     sortBy="nombre.toUpperCase()"
+                                     scrollable="true"
+                                     scrollHeight="200"
+                                     widgetVar="tablaRolesLista"
+                                     tableStyle="width: 535px"
+                                     emptyMessage="#{i18n['adminUsuarios.msg.tablaRolesVacia']}">
+                            <p:ajax event="rowSelectCheckbox" update="tablaRoles" listener="#{administrarUsuariosBean.onRowSelect}" />
+                            <p:ajax event="rowSelect" update="tablaRoles" listener="#{administrarUsuariosBean.onRowSelect}" />
+                            <p:ajax event='toggleSelect' update="tablaRoles" />
+                            <p:ajax event='rowUnselectCheckbox' update='tablaRoles' listener='#{administrarUsuariosBean.onRowUnselect}'/>
+       
+                            <p:column selectionMode="multiple"   
+                                      style="width:15px;text-align:center">
+                            </p:column>
+                            <p:column headerText="#{i18n['adminUsuarios.label.rolesAsignar']}" 
+                                      style="width:450px" 
+                                      filterBy="nombre" 
+                                      filterMatchMode="contains"
+                                      filterStyle="width: 100%;">
+                                #{listaRoles.nombre}
+                            </p:column>  
+                            <f:facet name="footer">
+                                <p:commandButton id="botonRetirarRol"
+                                                 accesskey="l"
+                                                 value="#{i18n['adminUsuarios.boton.retirarRol']}"                                           
+                                                 action="#{administrarUsuariosBean.retirarRoles(null)}"
+                                                 disabled="#{administrarUsuariosBean.rolesRetirados.size()==0}"
+                                                 update=":consultarUsuarios"
+                                                 process="@this">
+                                    <p:confirm header="#{i18n['aimg.label.advertencia']}"
+                                               message="#{i18n['adminUsuarios.msg.retirarRol']}"
+                                               icon="ui-icon-alert"
+                                               />
+                                </p:commandButton>
+                            </f:facet>
+                        </p:dataTable>   
+                    </p:column>
+                    
+                </h:panelGrid>
+
+                <h:panelGrid columns="3">
+                    <h:outputLabel value="#{i18n['adminUsuarios.label.oficinaSlctI']}:"
+                                   style="width: 160px; display: table"/>
+                    <p:inputText id="oficinaIdSlctAInsertar"
+                                 value="#{administrarUsuariosBean.nuevoUsuario.idOficina.codOficina}"
+                                 style="width: 65px; text-align: center; margin-right:5px"
+                                 readonly="true"/>
+                    <p:inputText id="oficinaSlctAInsertar"
+                                 value="#{administrarUsuariosBean.nuevoUsuario.idOficina.descripcion} - #{administrarUsuariosBean.nuevoUsuario.idOficina.tipoOficina.descripcion}"
+                                 style="width: 438px; text-align: center"
+                                 readonly="true"/>
+                </h:panelGrid>
+                <h:panelGrid>
+                    <h:outputLabel value="#{i18n['adminUsuarios.label.oficinaAsigI']}:*"/>
+                </h:panelGrid>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value=" "
+                                   style="width: 160px; display: table"/>
+                    <p:dataTable id="usTblGsrupos"
+                                 var="oficinas" 
+                                 value="#{administrarUsuariosBean.oficinas}"
+                                 rows="10" 
+                                 widgetVar="oficinaInsert"
+                                 paginator="true"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="10,25,50,75"
+                                 selectionMode="single"
+                                 resizableColumns="false"
+                                 selection="#{administrarUsuariosBean.nuevoUsuario.idOficina}"
+                                 rowKey="#{oficinas.codOficina}"
+                                 emptyMessage="#{i18n['adminUsuarios.msg.notFoudData']}" 
+                                 filteredValue="#{administrarUsuariosBean.oficinasFiltroEdIn}"
+                                 tableStyle="width: 550px">
+                        <p:ajax event="rowSelect" update=":insertarUsuarios:oficinaSlctAInsertar :insertarUsuarios:oficinaIdSlctAInsertar" />
+                        <p:column headerText="#{i18n['adminUsuarios.table.codigoOficina']}"
+                                  filterBy="#{oficinas.codOficina}"
+                                  sortBy="#{oficinas.codOficina}"
+                                  filterMatchMode="contains"
+                                  width="40px"
+                                  style="align-content: center" >
+                            <h:outputText value="#{oficinas.codOficina}" />
+                        </p:column>
+                        <p:column headerText="#{i18n['adminUsuarios.table.nombreOficina']}"
+                                  filterBy="#{oficinas.descripcion}"
+                                  sortBy="#{oficinas.descripcion}"
+                                  filterMatchMode="contains"
+                                  style="width: 80%; text-align: center">
+                            <h:outputText value="#{oficinas.descripcion}" />
+                        </p:column>
+                        <p:column headerText="#{i18n['adminUsuarios.table.tipoDeOficina']}" 
+                                  filterBy="#{oficinas.tipoOficina.descripcion}" 
+                                  sortBy="#{oficinas.tipoOficina.descripcion}"
+                                  filterMatchMode="contains"
+                                  style="text-align: center">
+                            <h:outputText  value="#{oficinas.tipoOficina.descripcion}" />
+                        </p:column>
+                    </p:dataTable>
+                </h:panelGrid>
+                <p:panelGrid columns="2">
+                    <h:outputLabel value="#{i18n['adminUsuarios.label.fechaInicioI']}:*"
+                                   style="width: 160px; display: table"/>
+                    <p:calendar id="fechaInicioUsrInsert"
+                                value="#{administrarUsuariosBean.nuevoUsuario.fechaInicio}" 
+                                locale="es" 
+                                readonlyInput="true"
+                                maxlength="10"
+                                navigator="true"
+                                mindate="#{administrarUsuariosBean.fechaActual}"
+                                maxdate="#{administrarUsuariosBean.nuevoUsuario.fechaExpiracion}"
+                                pattern="dd/MM/yyyy"
+                                showOn="button">
+                        <p:ajax event="dateSelect" update=":insertarUsuarios:fechaExpiraUsrInsert @this"/>
+                    </p:calendar>
+                    <h:outputLabel value="#{i18n['adminUsuarios.label.fechaExpiraI']}:*"
+                                   style="width: 160px; display: table"/>
+                    <p:calendar id="fechaExpiraUsrInsert"
+                                value="#{administrarUsuariosBean.nuevoUsuario.fechaExpiracion}" 
+                                locale="es" 
+                                readonlyInput="true"
+                                maxlength="10"
+                                mindate="#{administrarUsuariosBean.nuevoUsuario.fechaInicio != null ? administrarUsuariosBean.nuevoUsuario.fechaInicio : administrarUsuariosBean.fechaActual}"
+                                navigator="true" 
+                                pattern="dd/MM/yyyy" 
+                                showOn="button">
+                        <p:ajax event="dateSelect" update=":insertarUsuarios:fechaInicioUsrInsert @this"/>
+                    </p:calendar>
+                    <h:outputLabel value="#{i18n['adminUsuarios.label.estadoI']}:"/>
+                    <p:selectOneRadio value="#{administrarUsuariosBean.estadoUsuarioStr}">
+                        <f:selectItem itemLabel="#{i18n['adminUsuarios.label.activo']}"
+                                      itemValue="A"/>
+                        <f:selectItem itemLabel="#{i18n['adminUsuarios.label.inactivo']}"
+                                      itemValue="I"/>
+                    </p:selectOneRadio>
+                </p:panelGrid>
+
+                <p:separator styleClass="separador"/>
+                <p:outputPanel>
+                    <h:panelGrid  columns="4"
+                                  styleClass="panelGridCentrado">
+                        <p:row>
+                            <p:commandButton style="display: none"/>
+                            <p:commandButton id="guardarUsrInsert"
+                                             value="#{i18n['adminUsuarios.boton.guardar']}"
+                                             accesskey="g"
+                                             widgetVar="guardarUser"
+                                             actionListener="#{administrarUsuariosBean.erroresInsercion(true)}"
+                                             style="margin-left:50px"
+                                             onclick="guardarUser.disable();"
+                                             oncomplete="guardarUser.enable(); changeClass(); goToTop();"
+                                             update=":insertarUsuarios
+                                                     :insertarUsuarios:mensajeUsrInsert ">
+                            </p:commandButton>
+                            <p:confirmDialog id="existeUsrInsert"
+                                             message="#{i18n['adminUsuarios.msg.cedulaExiste1']} #{administrarUsuariosBean.usuarioSelect.numeroDocumento}
+                                             #{i18n['adminUsuarios.msg.cedulaExiste2']} #{administrarUsuariosBean.usuarioSelect.login}
+                                             #{i18n['adminUsuarios.msg.cedulaExiste3']} #{administrarUsuariosBean.usuarioSelect.nombre}
+                                             #{i18n['adminUsuarios.msg.cedulaExiste4']}"
+                                             width="750"
+                                             header="#{i18n['adminUsuarios.label.advertencia']}" 
+                                             widgetVar="existe"
+                                             style="font-size: 12px;">
+                                <p:commandButton value="#{i18n['adminUsuarios.boton.aceptarAnun']}" 
+                                                 actionListener="#{administrarUsuariosBean.guardarUsuario()}"
+                                                 onclick="PF('existe').hide();"/>
+                                <p:commandButton value="#{i18n['adminUsuarios.boton.cancelarAnun']}" 
+                                                 onclick="PF('existe').hide();"/>
+                            </p:confirmDialog>
+
+                            <p:confirmDialog message="#{i18n['adminUsuarios.msg.usuarioCreado1']} #{administrarUsuariosBean.nuevoUsuario.login}#{i18n['adminUsuarios.msg.usuarioCreado2']}"
+                                             header="#{i18n['adminUsuarios.label.advertencia']}" 
+                                             severity="alert"
+                                             closable="false"
+                                             widgetVar="exitoso"
+                                             style="font-size: 12px;">
+                                <p:commandButton value="#{i18n['adminUsuarios.boton.aceptarAnun']}" 
+                                                 oncomplete="PF('exitoso').hide(); PF('otro').show();"/>
+                            </p:confirmDialog>
+
+                            <p:confirmDialog message="#{i18n['adminUsuarios.msg.crearOtroUser']}"
+                                             header="#{i18n['adminUsuarios.label.advertencia']}" 
+                                             severity="alert"
+                                             closable="false"
+                                             widgetVar="otro"
+                                             style="font-size: 12px;">
+                                <p:commandButton value="#{i18n['adminUsuarios.boton.aceptarAnun']}" 
+                                                 resetValues="true"
+                                                 actionListener="#{administrarUsuariosBean.navegar('insertar')}"
+                                                 oncomplete="PF('otro').hide();"
+                                                 update=":consultarUsuarios :insertarUsuarios"/>
+                                <p:commandButton value="#{i18n['adminUsuarios.boton.cancelarAnun']}"
+                                                 actionListener="#{administrarUsuariosBean.navegar('detalle')}"
+                                                 onclick="PF('otro').hide();"
+                                                 update=":consultarUsuarios :insertarUsuarios :detalleUsuario"/>
+                            </p:confirmDialog>
+
+                            <p:commandButton value="#{i18n['adminUsuarios.boton.regresar']}"                                                                                                 
+                                             accesskey="r"
+                                             immediate="true"
+                                             actionListener="#{administrarUsuariosBean.navegar('regresar')}"
+                                             style="margin-left:50px"
+                                             onclick="PF('oficinaInsert').clearFilters();"
+                                             update=":consultarUsuarios :insertarUsuarios">
+                                <p:confirm header="#{i18n['adminUsuarios.label.advertencia']}"
+                                           message="#{i18n['adminUsuarios.label.confirmarR']}"
+                                           icon="ui-icon-alert"/>
+                            </p:commandButton>
+                            <p:confirmDialog global="true"
+                                             style="font-size: 12px;">
+                                <p:commandButton value="#{i18n['adminUsuarios.boton.aceptarAnun']}"
+                                                 immediate="true"
+                                                 styleClass="ui-confirmdialog-yes"/>
+                                <p:commandButton value="#{i18n['adminUsuarios.boton.cancelarAnun']}"
+                                                 immediate="true"
+                                                 styleClass="ui-confirmdialog-no"/>
+                            </p:confirmDialog>
+                            <p:commandButton accesskey="c"
+                                             value="#{i18n['adminUsuarios.boton.cancelar']}"                                                                                                 
+                                             style="margin-left:50px"
+                                             actionListener="#{administrarUsuariosBean.navegar('cancelar')}"
+                                             immediate="true"/>
+                        </p:row>
+                    </h:panelGrid>
+                </p:outputPanel>
+
+                <p:outputPanel id="mensajeRolesGrupo">
+                    <p:dialog widgetVar="rolesDelGrupo" 
+                              modal="true" 
+                              closable="false"
+                              resizable="false" 
+                              style="text-align:center;font-size: 12px;"
+                              width="750"
+                              header="#{i18n['adminUsuarios.label.rolesAscds']} #{administrarUsuariosBean.nuevoUsuario.idGrupo.nombre}">
+                        <p:dataTable var="grupos"
+                                     id="mensajeRolesGruposLista" 
+                                     value="#{administrarUsuariosBean.rolesGrup}"
+                                     scrollable="true"
+                                     scrollHeight="#{administrarUsuariosBean.listaRoles.size() >= 15 ? 300 : ''}"
+                                     scrollWidth="100%"
+                                     sortOrder="ascending"
+                                     style="width:730px; text-align:left; border-top: none; 
+                                            margin-top: -15px; margin-left: -11px;"
+                                     emptyMessage="#{i18n['adminUsuarios.msg.notFoudData']}">
+                            <p:column style="align-content: center; border: none; font-size: 14px">
+                                <h:outputText value="#{grupos.nombre}" />
+                            </p:column>
+                        </p:dataTable>
+                        <p:commandButton style="margin-left:640px "
+                                         value="#{i18n['aimg.btn.aceptar']}"
+                                         process="mensajeRolesGrupo"
+                                         accesskey="a"
+                                         onclick="PF('rolesDelGrupo').hide();"/>
+                    </p:dialog>
+                </p:outputPanel>
+            </p:outputPanel>
+        </h:form>
+    </ui:composition>
+    <script type="text/javascript">
+        function goToTop() {
+            window.scrollTo(0, 0);
+        }
+    </script>
+</html>

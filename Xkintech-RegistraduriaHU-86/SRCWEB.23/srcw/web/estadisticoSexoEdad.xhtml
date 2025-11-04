@@ -1,0 +1,654 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">    
+    
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h1>
+                    <h:outputText value="#{i18n['est.sd.titulo']}"/>
+                </h1>
+                <p:messages id="messages" globalOnly="true"/>
+                <h:form id="estadisticoRCxSEFrm">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    
+                    <p:separator styleClass="separador"/>
+                    
+                    <p:outputPanel id="botones">
+                        <h:panelGrid columns="3">
+                            <p:commandButton id="botonRegresar" 
+                                             value="#{i18n['boton.regresar.r']}" accesskey="R"
+                                             action="#{ctrlEstadisticoRCXSexoEdad.regresar}"
+                                             rendered="#{!ctrlEstadisticoRCXSexoEdad.fase1}"
+                                             update=":messages botones botonContinuar botonRegresar fase1P fase1 fase2 fase2P faseOficinasP oficinasDT faseRegistros estadisticoRCx panelExportar panelExportarP sepExportar faseDetalle detalleEstadisticoRCM detalleEstadisticoRCN"/>
+                            
+                            <p:commandButton id="botonContinuar" 
+                                             value="#{i18n['boton.continuar']}" accesskey="O"
+                                             action="#{ctrlEstadisticoRCXSexoEdad.continuar}"
+                                             rendered="#{!(ctrlEstadisticoRCXSexoEdad.faseDetalle or ctrlEstadisticoRCXSexoEdad.faseEstadistico)}"
+                                             update=":messages botones botonContinuar botonRegresar fase1P fase1 fase2 fase2P faseOficinasP oficinasDT faseRegistros estadisticoRCx panelExportar panelExportarP sepExportar faseDetalle detalleEstadisticoRCM detalleEstadisticoRCN"/>
+                            
+                            <p:button id="cancelar" value="#{i18n['boton.cancelar']}" 
+                                      accesskey="c" href="index.jsp"/>
+                        </h:panelGrid>
+                    </p:outputPanel>
+                    
+                    <p:separator styleClass="separador"/>
+                    
+                    <p:outputPanel id="fase1P">
+                        <p:panel id="fase1" rendered="#{ctrlEstadisticoRCXSexoEdad.fase1}" styleClass="panelSinBorde">
+                            <p><h:outputText value="#{i18n['listado.prod.label.base']}" styleClass="label" /></p>
+                            <p:separator styleClass="separador"/>
+                            <h:panelGrid id="tipoRCPanel" columns="3">
+                                <p:outputLabel value="#{i18n['listado.prod.label.tipo.registro']} *" 
+                                               for="tipoRC" styleClass="label"/>
+                                <p:selectOneMenu id="tipoRC" styleClass="ani-normalgrisdiez tamano-min-200" 
+                                                 value="#{ctrlEstadisticoRCXSexoEdad.tipoRegistro}" >
+                                    <f:selectItem itemLabel="#{i18n['notas.label.seleccione']}" itemValue=""/>
+                                    <f:selectItems value="#{ctrlEstadisticoRCXSexoEdad.tiposRC}" var="tipo" 
+                                                   itemValue="#{tipo.codTipoRC}" itemLabel="#{tipo.nombre}"/>
+                                </p:selectOneMenu>
+                                <p:message for="tipoRC"/>
+                            </h:panelGrid>
+                            <br/>
+                            <h:panelGrid id="rangoEdadPanel" columns="6">
+                                <p:outputLabel value="#{i18n['label.edad.entre']} *" styleClass="label" />
+                                <p:selectOneMenu id="edadInicial" styleClass="ani-normalgrisdiez tamano-min-100" 
+                                                 value="#{ctrlEstadisticoRCXSexoEdad.edadInicial}"
+                                                 filter="true" filterMatchMode="startsWith">
+                                    <f:selectItem itemValue="-1" itemLabel="#{i18n['cmb.contenidobase']}" />
+                                    <f:selectItems value="#{ctrlEstadisticoRCXSexoEdad.listadoEdades}" var="edad" 
+                                                   itemValue="#{edad}" itemLabel="#{edad}"/>
+                                </p:selectOneMenu>
+                                <p:outputLabel value="#{i18n['label.y']}" styleClass="label" />
+                                <p:selectOneMenu id="edadFinal" styleClass="ani-normalgrisdiez tamano-min-100" 
+                                                 value="#{ctrlEstadisticoRCXSexoEdad.edadFinal}"
+                                                 filter="true" filterMatchMode="startsWith">
+                                    <f:selectItem itemValue="-1" itemLabel="#{i18n['cmb.contenidobase']}" />
+                                    <f:selectItems value="#{ctrlEstadisticoRCXSexoEdad.listadoEdades}" var="edad" 
+                                                   itemValue="#{edad}" itemLabel="#{edad}"/>
+                                </p:selectOneMenu>
+                                <p:outputLabel value="#{i18n['label.fecha.anos']}" styleClass="label" />
+                                <p:message for="edadInicial"/>
+                            </h:panelGrid>
+                            <br/>
+                            <p><p:outputLabel value="#{i18n['listado.prod.label.periodo']} *" styleClass="label" /></p>
+                            <h:panelGrid columns="9">
+                                <p:outputLabel value="#{i18n['label.fecha.ano']}" 
+                                               styleClass="label"/>
+                                <p:selectOneMenu id="yearInicial" styleClass="ani-normalgrisdiez tamano-min-100" 
+                                                 value="#{ctrlEstadisticoRCXSexoEdad.yearInicial}" 
+                                                 valueChangeListener="#{ctrlEstadisticoRCXSexoEdad.cambiarYearInicial}">
+                                    <p:ajax event="valueChange" update="mesInicial"/>
+                                    <f:selectItems value="#{ctrlEstadisticoRCXSexoEdad.yearsIniciales}" var="year" 
+                                                   itemValue="#{year}" itemLabel="#{year}"/>
+                                </p:selectOneMenu>
+                                
+                                <p:outputLabel value="#{i18n['label.fecha.mes']}" 
+                                               styleClass="label"/>
+                                <p:selectOneMenu id="mesInicial" styleClass="ani-normalgrisdiez tamano-min-100" 
+                                                 value="#{ctrlEstadisticoRCXSexoEdad.mesInicial}" >
+                                    <f:selectItems value="#{ctrlEstadisticoRCXSexoEdad.mesesIniciales}" var="mes" 
+                                                   itemValue="#{mes.numeroMes}" itemLabel="#{mes.nombreMes}"/>
+                                </p:selectOneMenu> 
+                                
+                                <p:outputLabel value=" #{i18n['reporte.filtro.A']} " 
+                                               styleClass="label"/>
+                                
+                                <p:outputLabel value="#{i18n['label.fecha.ano']}" 
+                                               styleClass="label"/>
+                                <p:selectOneMenu id="yearFinal" styleClass="ani-normalgrisdiez tamano-min-100" 
+                                                 value="#{ctrlEstadisticoRCXSexoEdad.yearFinal}" 
+                                                 valueChangeListener="#{ctrlEstadisticoRCXSexoEdad.cambiarYearFinal}">
+                                    <p:ajax event="valueChange" update="mesFinal"/>
+                                    <f:selectItems value="#{ctrlEstadisticoRCXSexoEdad.yearsFinales}" var="year" 
+                                                   itemValue="#{year}" itemLabel="#{year}"/>
+                                </p:selectOneMenu>
+                                
+                                <p:outputLabel value="#{i18n['label.fecha.mes']}" 
+                                               styleClass="label"/>
+                                <p:selectOneMenu id="mesFinal" styleClass="ani-normalgrisdiez tamano-min-100" 
+                                                 value="#{ctrlEstadisticoRCXSexoEdad.mesFinal}" >
+                                    <f:selectItems value="#{ctrlEstadisticoRCXSexoEdad.mesesFinales}" var="mes" 
+                                                   itemValue="#{mes.numeroMes}" itemLabel="#{mes.nombreMes}"/>
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+                            
+                            <h:panelGrid columns="3"
+                                         rendered="#{ctrlEstadisticoRCXSexoEdad.administradorCentral}">
+                                <p:outputLabel value="#{i18nDefuncion['rd.expedirrd.label.paisentidad']}" 
+                                               styleClass="label"/> 
+                                <p:selectOneMenu id="pais" 
+                                                  value="#{ctrlEstadisticoRCXSexoEdad.paisSeleccionado}" 
+                                                  styleClass="ani-normalgrisdiez tamano-min-450"
+                                                  valueChangeListener="#{ctrlEstadisticoRCXSexoEdad.paisValueChange}"
+                                                  label="#{i18nDefuncion['rd.expedirrd.label.paisentidad']}"
+                                                  filter="true" filterMatchMode="startsWith">
+                                    <p:ajax event="valueChange"
+                                            update="@this departamento municipio :messages"/>
+                                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                    <f:selectItems value="#{ctrlEstadisticoRCXSexoEdad.paises}" 
+                                                   var="p" itemLabel="#{p.descripcion}" 
+                                                   itemValue="#{p}" />
+                                    <f:converter converterId="paisJSFConverter"/>
+                                </p:selectOneMenu>
+                                <p:message for="pais" showDetail="false" showSummary="true"/>
+                                
+                                <p:outputLabel value="#{i18nNacimiento['exprcn.label.oficina.dpto']} " 
+                                               styleClass="label"/>
+                                <p:selectOneMenu id="departamento" 
+                                                 value="#{ctrlEstadisticoRCXSexoEdad.dptoSeleccionado}" 
+                                                 label="#{i18nNacimiento['exprcn.label.oficina.dpto']}"
+                                                 styleClass="ani-normalgrisdiez tamano-min-200"
+                                                 valueChangeListener="#{ctrlEstadisticoRCXSexoEdad.departamentoValueChange}"
+                                                 filter="true" filterMatchMode="startsWith">
+                                    <p:ajax event="valueChange"
+                                            update="@this municipio :messages"/>
+                                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                    <f:selectItems value="#{ctrlEstadisticoRCXSexoEdad.departamentos}" 
+                                                   var="d" itemLabel="#{d.descripcion}" 
+                                                   itemValue="#{d}" />
+                                    <f:converter converterId="deptoJSFConverter"/>
+                                </p:selectOneMenu>
+                                <p:message for="departamento" showDetail="false" showSummary="true"/>
+                                 
+                                <p:outputLabel value="#{i18nNacimiento['exprcn.label.oficina.mpio']}" 
+                                                styleClass="label"/>
+                                <p:selectOneMenu id="municipio" 
+                                                 value="#{ctrlEstadisticoRCXSexoEdad.mpioSeleccionado}" 
+                                                 label="#{i18nNacimiento['exprcn.label.oficina.mpio']}"
+                                                 styleClass="ani-normalgrisdiez tamano-min-300"
+                                                 filter="true" filterMatchMode="startsWith">
+                                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                    <f:selectItems value="#{ctrlEstadisticoRCXSexoEdad.municipios}" 
+                                                   var="m" itemLabel="#{m.descripcion}" 
+                                                   itemValue="#{m}" />
+                                    <f:converter converterId="municipioJSFConverter"/>
+                                </p:selectOneMenu>
+                                <p:message for="municipio" showDetail="false" showSummary="true"/>
+                            </h:panelGrid>
+                        </p:panel>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="panelExportar">
+                        <h:panelGrid columns="1"
+                                     id="panelExportarP" rendered="#{ctrlEstadisticoRCXSexoEdad.faseRegistros}">
+                            <h:outputText value="#{i18n['est.srd.label.totales.info1']}"/>
+                            
+                            <h:panelGrid columns="6">
+                                <p:commandButton value="#{i18n['est.srd.label.pais']}"
+                                                 action="#{ctrlEstadisticoRCXSexoEdad.generarEstadistico('PA')}"
+                                                 update=":messages :estadisticoRCxSEFrm:botones :estadisticoRCxSEFrm:botonContinuar :estadisticoRCxSEFrm:botonRegresar :estadisticoRCxSEFrm:fase1P :estadisticoRCxSEFrm:fase1 :estadisticoRCxSEFrm:fase2 :estadisticoRCxSEFrm:fase2P :estadisticoRCxSEFrm:faseOficinasP :estadisticoRCxSEFrm:oficinasDT :estadisticoRCxSEFrm:panelExportar :estadisticoRCxSEFrm:panelExportarP :estadisticoRCxSEFrm:sepExportar :estadisticoRCxSEFrm:faseRegistros :estadisticoRCxSEFrm:estadisticoRCx :estadisticoRCxSEFrm:faseDetalle :estadisticoRCxSEFrm:detalleEstadisticoRCM :estadisticoRCxSEFrm:detalleEstadisticoRCN" 
+                                                 rendered="#{ctrlEstadisticoRCXSexoEdad.estadisticoPorPais}"/>
+                                
+                                <p:commandButton value="#{i18n['est.srd.label.dpto']}"
+                                                 action="#{ctrlEstadisticoRCXSexoEdad.generarEstadistico('DE')}"
+                                                 update=":messages :estadisticoRCxSEFrm:botones :estadisticoRCxSEFrm:botonContinuar :estadisticoRCxSEFrm:botonRegresar :estadisticoRCxSEFrm:fase1P :estadisticoRCxSEFrm:fase1 :estadisticoRCxSEFrm:fase2 :estadisticoRCxSEFrm:fase2P :estadisticoRCxSEFrm:faseOficinasP :estadisticoRCxSEFrm:oficinasDT :estadisticoRCxSEFrm:panelExportar :estadisticoRCxSEFrm:panelExportarP :estadisticoRCxSEFrm:sepExportar :estadisticoRCxSEFrm:faseRegistros :estadisticoRCxSEFrm:estadisticoRCx :estadisticoRCxSEFrm:faseDetalle :estadisticoRCxSEFrm:detalleEstadisticoRCM :estadisticoRCxSEFrm:detalleEstadisticoRCN" 
+                                                 rendered="#{ctrlEstadisticoRCXSexoEdad.estadisticoPorDpto}"/>
+                                
+                                <p:commandButton value="#{i18n['est.srd.label.mpio']}"
+                                                 action="#{ctrlEstadisticoRCXSexoEdad.generarEstadistico('MU')}"
+                                                 update=":messages :estadisticoRCxSEFrm:botones :estadisticoRCxSEFrm:botonContinuar :estadisticoRCxSEFrm:botonRegresar :estadisticoRCxSEFrm:fase1P :estadisticoRCxSEFrm:fase1 :estadisticoRCxSEFrm:fase2 :estadisticoRCxSEFrm:fase2P :estadisticoRCxSEFrm:faseOficinasP :estadisticoRCxSEFrm:oficinasDT :estadisticoRCxSEFrm:panelExportar :estadisticoRCxSEFrm:panelExportarP :estadisticoRCxSEFrm:sepExportar :estadisticoRCxSEFrm:faseRegistros :estadisticoRCxSEFrm:estadisticoRCx :estadisticoRCxSEFrm:faseDetalle :estadisticoRCxSEFrm:detalleEstadisticoRCM :estadisticoRCxSEFrm:detalleEstadisticoRCN" 
+                                                 rendered="#{ctrlEstadisticoRCXSexoEdad.estadisticoPorMpio}"/>
+                                
+                                <p:commandButton value="#{i18n['est.srd.label.periodo']}"
+                                                 action="#{ctrlEstadisticoRCXSexoEdad.generarEstadistico('PE')}"
+                                                 update=":messages :estadisticoRCxSEFrm:botones :estadisticoRCxSEFrm:botonContinuar :estadisticoRCxSEFrm:botonRegresar :estadisticoRCxSEFrm:fase1P :estadisticoRCxSEFrm:fase1 :estadisticoRCxSEFrm:fase2 :estadisticoRCxSEFrm:fase2P :estadisticoRCxSEFrm:faseOficinasP :estadisticoRCxSEFrm:oficinasDT :estadisticoRCxSEFrm:panelExportar :estadisticoRCxSEFrm:panelExportarP :estadisticoRCxSEFrm:sepExportar :estadisticoRCxSEFrm:faseRegistros :estadisticoRCxSEFrm:estadisticoRCx :estadisticoRCxSEFrm:faseDetalle :estadisticoRCxSEFrm:detalleEstadisticoRCM :estadisticoRCxSEFrm:detalleEstadisticoRCN" />
+                                
+                                <p:commandButton value="#{i18n['est.srd.label.oficina.tipo']}"
+                                                 action="#{ctrlEstadisticoRCXSexoEdad.generarEstadistico('TO')}"
+                                                 update=":messages :estadisticoRCxSEFrm:botones :estadisticoRCxSEFrm:botonContinuar :estadisticoRCxSEFrm:botonRegresar :estadisticoRCxSEFrm:fase1P :estadisticoRCxSEFrm:fase1 :estadisticoRCxSEFrm:fase2 :estadisticoRCxSEFrm:fase2P :estadisticoRCxSEFrm:faseOficinasP :estadisticoRCxSEFrm:oficinasDT :estadisticoRCxSEFrm:panelExportar :estadisticoRCxSEFrm:panelExportarP :estadisticoRCxSEFrm:sepExportar :estadisticoRCxSEFrm:faseRegistros :estadisticoRCxSEFrm:estadisticoRCx :estadisticoRCxSEFrm:faseDetalle :estadisticoRCxSEFrm:detalleEstadisticoRCM :estadisticoRCxSEFrm:detalleEstadisticoRCN" 
+                                                 rendered="#{ctrlEstadisticoRCXSexoEdad.estadisticoPorTipoOficina}"/>
+                                
+                                <p:commandButton value="#{i18n['est.srd.label.oficina']}"
+                                                 action="#{ctrlEstadisticoRCXSexoEdad.generarEstadistico('OF')}"
+                                                 update=":messages :estadisticoRCxSEFrm:botones :estadisticoRCxSEFrm:botonContinuar :estadisticoRCxSEFrm:botonRegresar :estadisticoRCxSEFrm:fase1P :estadisticoRCxSEFrm:fase1 :estadisticoRCxSEFrm:fase2 :estadisticoRCxSEFrm:fase2P :estadisticoRCxSEFrm:faseOficinasP :estadisticoRCxSEFrm:oficinasDT :estadisticoRCxSEFrm:panelExportar :estadisticoRCxSEFrm:panelExportarP :estadisticoRCxSEFrm:sepExportar :estadisticoRCxSEFrm:faseRegistros :estadisticoRCxSEFrm:estadisticoRCx :estadisticoRCxSEFrm:faseDetalle :estadisticoRCxSEFrm:detalleEstadisticoRCM :estadisticoRCxSEFrm:detalleEstadisticoRCN" />
+                            </h:panelGrid>
+                        </h:panelGrid>
+                        
+                        <p:separator id="sepExportar" styleClass="separador" rendered="#{ctrlEstadisticoRCXSexoEdad.faseRegistros}"/>
+                        
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="fase2">
+                        <p:panel id="fase2P" rendered="#{!ctrlEstadisticoRCXSexoEdad.fase1}">
+                            <h:panelGrid columns="2">
+                                <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.tipo.rcx']}:"/>
+                                <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlEstadisticoRCXSexoEdad.tipoRegistroAString()}"/>
+                                
+                                <h:outputText styleClass="ani-normalgrisdiez-negrilla " value="#{i18n['label.edad.rango']}"/>
+                                <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlEstadisticoRCXSexoEdad.edadInicial} - #{ctrlEstadisticoRCXSexoEdad.edadFinal} #{i18n['label.fecha.anos']}"/>
+                                
+                                <h:outputText styleClass="ani-normalgrisdiez-negrilla " value="#{i18n['reporterd.gui.reportecotejo.periodo']}"/>
+                                <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlEstadisticoRCXSexoEdad.periodoConsultaAString()}"/>
+                                
+                                <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                              rendered="#{!ctrlEstadisticoRCXSexoEdad.fase1 and not empty ctrlEstadisticoRCXSexoEdad.paisSeleccionado}"
+                                              value="#{i18n['label.lugar']}:"/>
+                                <h:outputText styleClass="ani-normalgrisdiez" 
+                                              rendered="#{!ctrlEstadisticoRCXSexoEdad.fase1 and not empty ctrlEstadisticoRCXSexoEdad.paisSeleccionado}"
+                                              value="#{ctrlEstadisticoRCXSexoEdad.localidadConsulta()}"/>
+                                
+                                <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                              rendered="#{ctrlEstadisticoRCXSexoEdad.faseDetalle and (ctrlEstadisticoRCXSexoEdad.mostrarRCM or ctrlEstadisticoRCXSexoEdad.mostrarRCN)}"
+                                              value="#{i18n['label.oficina.tipo']}:"/>
+                                <h:outputText styleClass="ani-normalgrisdiez" 
+                                              rendered="#{ctrlEstadisticoRCXSexoEdad.faseDetalle and (ctrlEstadisticoRCXSexoEdad.mostrarRCM or ctrlEstadisticoRCXSexoEdad.mostrarRCN)}"
+                                              value="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.oficina.tipoOficina.descripcion}"/>
+                                
+                                <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                              rendered="#{ctrlEstadisticoRCXSexoEdad.faseDetalle and (ctrlEstadisticoRCXSexoEdad.mostrarRCM or ctrlEstadisticoRCXSexoEdad.mostrarRCN)}"
+                                              value="#{i18n['label.oficina']}:"/>
+                                <h:outputText styleClass="ani-normalgrisdiez" 
+                                              rendered="#{ctrlEstadisticoRCXSexoEdad.faseDetalle and (ctrlEstadisticoRCXSexoEdad.mostrarRCM or ctrlEstadisticoRCXSexoEdad.mostrarRCN)}"
+                                              value="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.oficina.descripcion}"/>
+                                
+                                <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                              rendered="#{ctrlEstadisticoRCXSexoEdad.faseDetalle and (ctrlEstadisticoRCXSexoEdad.mostrarRCM or ctrlEstadisticoRCXSexoEdad.mostrarRCN)}"
+                                              value="#{i18n['label.fecha.mes']}:"/>
+                                <h:outputText styleClass="ani-normalgrisdiez" 
+                                              rendered="#{ctrlEstadisticoRCXSexoEdad.faseDetalle and (ctrlEstadisticoRCXSexoEdad.mostrarRCM or ctrlEstadisticoRCXSexoEdad.mostrarRCN)}"
+                                              value="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.ano} - #{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.mes} "/>
+                                
+                            </h:panelGrid>
+                        </p:panel>
+                    </p:outputPanel>
+                    
+                    <p:separator id="sepDatos" styleClass="separador" rendered="#{!ctrlEstadisticoRCXSexoEdad.fase1}"/>
+                    
+                    <p:outputPanel id="faseOficinasP">
+                        <p:dataTable id="oficinasDT"
+                                     value="#{ctrlEstadisticoRCXSexoEdad.oficinas}"
+                                     selection="#{ctrlEstadisticoRCXSexoEdad.oficinasSeleccionadas}"
+                                     var="o" rowKey="#{o.codOficina}"
+                                     widgetVar="oficina"
+                                     filteredValue="#{ctrlEstadisticoRCXSexoEdad.oficinasFiltradas}"
+                                     paginator="true" 
+                                     rows="#{ctrlEstadisticoRCXSexoEdad.cantidadDeFilasMostrar}"
+                                     rendered="#{ctrlEstadisticoRCXSexoEdad.faseOficina}"
+                                     sortBy="descripcion">
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['oficina.seleccion.una']}"/>
+                            </f:facet>
+                            
+                            <p:column selectionMode="multiple" style="text-align: center; width:2%;" 
+                                      headerText="#{i18n['estrcx.label.seleccione']}"/>  
+                            
+                            <p:column id="a"
+                                      filterBy="descripcion"
+                                      filterMatchMode="contains"
+                                      headerText="#{i18n['estrcx.label.oficina']}"
+                                      >
+                                <h:outputText value="#{o.descripcion}"/>
+                            </p:column>
+                        </p:dataTable>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="faseRegistros">
+                        <p:dataTable id="estadisticoRCx"
+                                     rendered="#{ctrlEstadisticoRCXSexoEdad.faseRegistros}"
+                                     value="#{ctrlEstadisticoRCXSexoEdad.listadoEstadistico}"
+                                     var="estRCD" rowKey="#{estRCD.codigoEstadistico}"
+                                     selection="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado}"
+                                     selectionMode="single"
+                                     paginator="true"
+                                     rows="#{ctrlEstadisticoRCXSexoEdad.cantidadDeFilasMostrar}">
+                            <f:facet name="header">
+                                <p:commandButton value="#{i18n['boton.exportar.excel.e']}" accesskey="E"
+                                                 action="#{ctrlEstadisticoRCXSexoEdad.exportarEstadistico('E')}"
+                                                 ajax="false"/>
+                                
+                                <p:commandButton value="#{i18n['boton.exportar.pdf.p']}" accesskey="P"
+                                                 action="#{ctrlEstadisticoRCXSexoEdad.exportarEstadistico('P')}"
+                                                 ajax="false"/>
+                            </f:facet>
+                            
+                            <p:columnGroup type="header">
+                                <p:row>
+                                    <p:column colspan="7" headerText="#{i18n['label.seleccion.registro.detalle']}"/>
+                                </p:row>
+                                
+                                <p:row>
+                                    <p:column headerText="#{i18n['estrcx.label.pais']}"/>
+                                    <p:column headerText="#{i18n['estrcx.label.departamento']}"/>
+                                    <p:column headerText="#{i18n['estrcx.label.municipio']}"/>
+                                    <p:column headerText="#{i18n['estrcx.label.tipooficina']}"/>
+                                    <p:column headerText="#{i18n['label.oficina']}"/>
+                                    <p:column headerText="#{i18n['label.fecha.ano']}"/>
+                                    <p:column headerText="#{i18n['label.fecha.mes']}"/>
+                                </p:row>
+                            </p:columnGroup>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{estRCD.oficina.pais.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{estRCD.oficina.depto.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{estRCD.oficina.mpioDescripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{estRCD.oficina.tipoOficina.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{estRCD.oficina.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{estRCD.ano}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{estRCD.mes}"/>
+                            </p:column>
+                            
+                            <f:facet name="footer">
+                                <p:commandButton value="#{i18n['boton.exportar.excel.e']}" accesskey="E"
+                                                 action="#{ctrlEstadisticoRCXSexoEdad.exportarEstadistico('E')}"
+                                                 ajax="false"/>
+                                
+                                <p:commandButton value="#{i18n['boton.exportar.pdf.p']}" accesskey="P"
+                                                 action="#{ctrlEstadisticoRCXSexoEdad.exportarEstadistico('P')}"
+                                                 ajax="false"/>
+                            </f:facet>
+                        </p:dataTable>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="faseDetalle">
+                        <p:dataTable id="detalleEstadisticoRCM"
+                                     value="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.registros}"
+                                     rendered="#{(ctrlEstadisticoRCXSexoEdad.faseDetalle or ctrlEstadisticoRCXSexoEdad.faseEstadistico) and ctrlEstadisticoRCXSexoEdad.mostrarRCM}"
+                                     var="detalle"
+                                     sortBy="tipoDocumento"
+                                     >
+                            <p:columnGroup type="header">
+                                <p:row>
+                                    <p:column rowspan="3" headerText="#{ctrlEstadisticoRCXSexoEdad.nombreDetalle}"/>
+                                    <p:column colspan="20" headerText="#{i18n['est.srd.label.estado']}"/>
+                                </p:row>
+                                
+                                <p:row>
+                                    <p:column colspan="5" headerText="#{i18n['est.srd.label.estado.grabado']}"/>
+                                    <p:column colspan="5" headerText="#{i18n['est.srd.label.estado.impreso']}"/>
+                                    <p:column colspan="5" headerText="#{i18n['est.srd.label.estado.otorgado']}"/>
+                                    <p:column colspan="5" headerText="#{i18n['est.srd.label.estado.autorizado']}"/>
+                                </p:row>
+                                
+                                <p:row>
+                                    <p:column headerText="#{i18n['est.srd.label.total.estado']}"/>
+                                    <p:column headerText="#{i18n['label.sexo.femenino']}"/>
+                                    <p:column headerText="%"/>
+                                    <p:column headerText="#{i18n['label.sexo.masculino']}"/>
+                                    <p:column headerText="%"/>
+                                    
+                                    <p:column headerText="#{i18n['est.srd.label.total.estado']}"/>
+                                    <p:column headerText="#{i18n['label.sexo.femenino']}"/>
+                                    <p:column headerText="%"/>
+                                    <p:column headerText="#{i18n['label.sexo.masculino']}"/>
+                                    <p:column headerText="%"/>
+                                    
+                                    <p:column headerText="#{i18n['est.srd.label.total.estado']}"/>
+                                    <p:column headerText="#{i18n['label.sexo.femenino']}"/>
+                                    <p:column headerText="%"/>
+                                    <p:column headerText="#{i18n['label.sexo.masculino']}"/>
+                                    <p:column headerText="%"/>
+                                    
+                                    <p:column headerText="#{i18n['est.srd.label.total.estado']}"/>
+                                    <p:column headerText="#{i18n['label.sexo.femenino']}"/>
+                                    <p:column headerText="%"/>
+                                    <p:column headerText="#{i18n['label.sexo.masculino']}"/>
+                                    <p:column headerText="%"/>
+                                </p:row>
+                            </p:columnGroup>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{detalle.tipoDocumento}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoGrabado.totalEstado}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoGrabado.totalFemenino.get(0)}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoGrabado.totalEstado eq 0 ? '0' : detalle.estadoGrabado.totalFemenino.get(0) * 100.00 div detalle.estadoGrabado.totalEstado }"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoGrabado.totalMasculino.get(0)}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoGrabado.totalEstado eq 0 ? '0' : detalle.estadoGrabado.totalMasculino.get(0) * 100 / detalle.estadoGrabado.totalEstado}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialImpreso.totalEstado}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialImpreso.totalFemenino.get(0)}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialImpreso.totalEstado eq 0 ? '0' : detalle.estadoSerialImpreso.totalFemenino.get(0) * 100 / detalle.estadoSerialImpreso.totalEstado}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialImpreso.totalMasculino.get(0)}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialImpreso.totalEstado eq 0 ? '0' : detalle.estadoSerialImpreso.totalMasculino.get(0) * 100 / detalle.estadoSerialImpreso.totalEstado}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoOtorgado.totalEstado}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoOtorgado.totalFemenino.get(0)}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoOtorgado.totalEstado eq 0 ? '0' : detalle.estadoOtorgado.totalFemenino.get(0) * 100 / detalle.estadoOtorgado.totalEstado}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoOtorgado.totalMasculino.get(0)}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoOtorgado.totalEstado eq 0 ? '0' : detalle.estadoOtorgado.totalMasculino.get(0) * 100 / detalle.estadoOtorgado.totalEstado}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialAutorizado.totalEstado}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialAutorizado.totalFemenino.get(0)}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialAutorizado.totalEstado eq 0 ? '0' : detalle.estadoSerialAutorizado.totalFemenino.get(0) * 100 / detalle.estadoSerialAutorizado.totalEstado}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialAutorizado.totalMasculino.get(0)}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialAutorizado.totalEstado eq 0 ? '0' : detalle.estadoSerialAutorizado.totalMasculino.get(0) * 100 / detalle.estadoSerialAutorizado.totalEstado}"/>
+                            </p:column>
+                            
+                            <p:columnGroup type="footer">
+                                <p:row>
+                                    <p:column footerText="#{i18n['certificaciones.total']}"/>
+                                    
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoGrabado.totalEstado}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoGrabado.totalFemenino.get(0)}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoGrabado.totalEstado eq 0 ? '0' : ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoGrabado.totalFemenino.get(0) * 100 / ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoGrabado.totalEstado}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoGrabado.totalMasculino.get(0)}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoGrabado.totalEstado eq 0 ? '0' : ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoGrabado.totalMasculino.get(0) * 100 / ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoGrabado.totalEstado}"/>
+                                    
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialImpreso.totalEstado}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialImpreso.totalFemenino.get(0)}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialImpreso.totalEstado eq 0 ? '0' : ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialImpreso.totalFemenino.get(0) * 100 / ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialImpreso.totalEstado}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialImpreso.totalMasculino.get(0)}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialImpreso.totalEstado eq 0 ? '0' : ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialImpreso.totalMasculino.get(0) * 100 / ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialImpreso.totalEstado}"/>
+                                    
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoOtorgado.totalEstado}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoOtorgado.totalFemenino.get(0)}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoOtorgado.totalEstado eq 0 ? '0' : ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoOtorgado.totalFemenino.get(0) * 100 / ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoOtorgado.totalEstado}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoOtorgado.totalMasculino.get(0)}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoOtorgado.totalEstado eq 0 ? '0' : ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoOtorgado.totalMasculino.get(0) * 100 / ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoOtorgado.totalEstado}"/>
+                                    
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialAutorizado.totalEstado}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialAutorizado.totalFemenino.get(0)}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialAutorizado.totalEstado eq 0 ? '0' : ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialAutorizado.totalFemenino.get(0) * 100 / ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialAutorizado.totalEstado}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialAutorizado.totalMasculino.get(0)}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialAutorizado.totalEstado eq 0 ? '0' : ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialAutorizado.totalMasculino.get(0) * 100 / ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialAutorizado.totalEstado}"/>
+                                </p:row>
+                            </p:columnGroup>
+                        </p:dataTable>
+                        
+                        <p:dataTable id="detalleEstadisticoRCN"
+                                     value="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.registros}"
+                                     rendered="#{(ctrlEstadisticoRCXSexoEdad.faseDetalle or ctrlEstadisticoRCXSexoEdad.faseEstadistico) and ctrlEstadisticoRCXSexoEdad.mostrarRCN}"
+                                     var="detalle"
+                                     sortBy="tipoDocumento"
+                                     >
+                            <p:columnGroup type="header">
+                                <p:row>
+                                    <p:column rowspan="3" headerText="#{ctrlEstadisticoRCXSexoEdad.nombreDetalle}"/>
+                                    <p:column colspan="12" headerText="#{i18n['est.srd.label.estado']}"/>
+                                </p:row>
+                                
+                                <p:row>
+                                    <p:column colspan="3" headerText="#{i18n['est.srd.label.estado.grabado']}"/>
+                                    <p:column colspan="3" headerText="#{i18n['est.srd.label.estado.impreso']}"/>
+                                    <p:column colspan="3" headerText="#{i18n['est.srd.label.estado.otorgado']}"/>
+                                    <p:column colspan="3" headerText="#{i18n['est.srd.label.estado.autorizado']}"/>
+                                </p:row>
+                                
+                                <p:row>
+                                    <p:column headerText="#{i18n['est.srd.label.total.estado']}"/>
+                                    <p:column headerText="#{i18n['label.sexo.femenino']}"/>
+                                    <p:column headerText="#{i18n['label.sexo.masculino']}"/>
+                                    
+                                    <p:column headerText="#{i18n['est.srd.label.total.estado']}"/>
+                                    <p:column headerText="#{i18n['label.sexo.femenino']}"/>
+                                    <p:column headerText="#{i18n['label.sexo.masculino']}"/>
+                                    
+                                    <p:column headerText="#{i18n['est.srd.label.total.estado']}"/>
+                                    <p:column headerText="#{i18n['label.sexo.femenino']}"/>
+                                    <p:column headerText="#{i18n['label.sexo.masculino']}"/>
+                                    
+                                    <p:column headerText="#{i18n['est.srd.label.total.estado']}"/>
+                                    <p:column headerText="#{i18n['label.sexo.femenino']}"/>
+                                    <p:column headerText="#{i18n['label.sexo.masculino']}"/>
+                                </p:row>
+                            </p:columnGroup>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{detalle.tipoDocumento}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoGrabado.totalEstado}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoGrabado.totalFemenino.get(0)}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoGrabado.totalMasculino.get(0)}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialImpreso.totalEstado}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialImpreso.totalFemenino.get(0)}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialImpreso.totalMasculino.get(0)}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoOtorgado.totalEstado}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoOtorgado.totalFemenino.get(0)}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoOtorgado.totalMasculino.get(0)}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialAutorizado.totalEstado}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialAutorizado.totalFemenino.get(0)}"/>
+                            </p:column>
+                            <p:column style="text-align: right;">
+                                <h:outputText styleClass="label" value="#{detalle.estadoSerialAutorizado.totalMasculino.get(0)}"/>
+                            </p:column>
+                            
+                            <p:columnGroup type="footer">
+                                <p:row>
+                                    <p:column footerText="#{i18n['certificaciones.total']}"/>
+                                    
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoGrabado.totalEstado}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoGrabado.totalFemenino.get(0)}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoGrabado.totalMasculino.get(0)}"/>
+                                    
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialImpreso.totalEstado}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialImpreso.totalFemenino.get(0)}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialImpreso.totalMasculino.get(0)}"/>
+                                    
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoOtorgado.totalEstado}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoOtorgado.totalFemenino.get(0)}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoOtorgado.totalMasculino.get(0)}"/>
+                                    
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialAutorizado.totalEstado}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialAutorizado.totalFemenino.get(0)}"/>
+                                    <p:column style="text-align: right"
+                                              footerText="#{ctrlEstadisticoRCXSexoEdad.estadisticoSeleccionado.totalEstadistico.estadoSerialAutorizado.totalMasculino.get(0)}"/>
+                                </p:row>
+                            </p:columnGroup>
+                        </p:dataTable>
+                    </p:outputPanel>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

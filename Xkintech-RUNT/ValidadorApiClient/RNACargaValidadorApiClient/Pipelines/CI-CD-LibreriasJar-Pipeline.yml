@@ -1,0 +1,29 @@
+###################################################################
+# CONCESION RUNT2
+# Tool: Azure DevOps Services
+# Description: Build by Maven
+# Component:
+# Pipeline para compilar y cargar librerías hacia Azure Artifacts
+###################################################################
+  
+# Build name format
+name: 1.0.$(Date:yyyyMMdd)$(Rev:.rr)
+
+# Agent pool configuration
+pool: 'Azure Pipelines'
+
+resources:
+  repositories:
+  - repository: templates
+    type: git
+    name: ConcesionRUNT/Templates
+    ref: master
+variables:
+- group: var.ads.Library
+  
+# Pipeline stages configuration
+stages:
+- template: ci.JarToArtifacts.ads.pipeline.yml@templates
+  parameters:
+    ADS_PATH_POM: $(ADS_PATH_POM)
+    ADS_MAVEN_GOALS_JAR: $(ADS_MAVEN_GOALS_JAR)

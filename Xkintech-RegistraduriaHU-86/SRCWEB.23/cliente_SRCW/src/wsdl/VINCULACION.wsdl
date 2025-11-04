@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" 
+			xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" 
+			xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" 
+			xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+			xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" 
+			xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" 
+			xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+			xmlns:tns="http://www.morpho.com/RNECInterface/" 
+			xmlns:ns="http://morpho.com/col/rnec/rcx/type/" 
+			targetNamespace="http://www.morpho.com/RNECInterface/">
+	<!-- version xsd: 1.0.1 - Fecha: 9.mar.2020 -->
+	<!-- Import types -->
+	<types>
+		<xs:schema>
+			<xs:import namespace="http://morpho.com/col/rnec/rcx/type/" schemaLocation="../xsd/VINCULACION_TYPES.xsd"/>
+		</xs:schema>
+	</types>
+	<!-- Messages -->
+	<message name="VinculacionRequestMessage">
+		<part name="input" element="ns:vinculacionRequest"/>
+	</message>
+	<message name="VinculacionResponseMessage">
+		<part name="input" element="ns:vinculacionResponse"/>
+	</message>
+	
+	<!-- PortTypes -->
+	<portType name="VinculacionPort">
+		<operation name="Vinculacion">
+			<input message="tns:VinculacionRequestMessage"/>
+			<output message="tns:VinculacionResponseMessage"/>
+		</operation>
+	</portType>
+	
+	<binding name="VinculacionBinding" type="tns:VinculacionPort">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<operation name="Vinculacion">
+			<soap:operation soapAction="http://www.morpho.com/RNECInterface/VINCULACION"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+	</binding>
+	
+	<service name="vinculacion_service">
+		<port name="vinculacion_port" binding="tns:VinculacionBinding">
+			<soap:address location="http://localhost:7756/RNECInterface/VINCULACION"/>
+		</port>
+	</service>
+</definitions>

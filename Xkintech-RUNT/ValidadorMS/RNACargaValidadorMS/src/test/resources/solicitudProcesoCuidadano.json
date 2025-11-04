@@ -1,0 +1,12 @@
+[
+  {
+    "smodercargId" : 6474,
+    "solicitudProcesoCiudadano": {
+      "id" : 1
+    },
+    "estadoModernizacion": {
+      "estadoNombre": "ACTIVO"
+    }
+  }
+
+]

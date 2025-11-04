@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- 
+  Formulario de impresión de borrador para una expedición o un reemplazo de serial 
+  en RCD, RCM y RCN.
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:messages id="messages" globalOnly="true"/>
+    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+    <input type="hidden" name="item" id="item" value="${param.item}"/>
+    <p:outputPanel id="botones" style="font-size: 11px">
+        <p:separator styleClass="separador"/>
+        <h:panelGrid columns="2">
+           <p:commandButton id="borrador" value="Borrador"
+                             accesskey="B" ajax="false"
+                             action="#{ctrlImpresionBorradorER.inicializarParaImprimir()}"                             
+                             update="messages"
+                             process="@this"/>
+            <p:commandButton value="Finalizar" process="@this"
+                             actionListener="#{PostGrabacionRCNBeans.ocultarDialogoImprimirBorrardor()}"
+                             update="@form"/>
+        </h:panelGrid>
+    </p:outputPanel>
+    <p:separator styleClass="separador"/>
+    <h:panelGrid id="tipoRCPanel" columns="1" styleClass="tdBackGround">
+        <h:outputLabel styleClass="label" value="#{ctrlImpresionBorradorER.tipoRCStr}"/>
+        <h:outputLabel styleClass="label" value="#{ctrlImpresionBorradorER.fechaInscripcion}"/>
+        <h:outputLabel styleClass="label" value="#{ctrlImpresionBorradorER.fechaRC}"/>
+        <h:outputLabel styleClass="label" value="#{ctrlImpresionBorradorER.inscrito1}"/>
+        <h:outputLabel styleClass="label" value="#{ctrlImpresionBorradorER.inscrito2}"/>
+    </h:panelGrid>                    
+</html>

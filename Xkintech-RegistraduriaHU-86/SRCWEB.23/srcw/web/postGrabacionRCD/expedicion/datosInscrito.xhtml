@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel value="Datos Basicos Inscrito"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid id="pg_datosInscrito" columns="4" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+
+        <h:outputText value="Primer Apellido*"/>
+        <p:inputText id="itApellido1Inscrito"
+                     value="#{postGrabacionRCDBean.rcd.apellido1Fallecido}"
+                     maxlength="60"
+                     required="true"
+                     requiredMessage="Campo Requerido"/>        
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_APELLIDO1_INSCRITO)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_APELLIDO1_INSCRITO)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_APELLIDO1_INSCRITO)}"/>
+        <p:message id="itApellido1InscritoMsg" for="itApellido1Inscrito"/>
+
+        <h:outputText value="Segundo Apellido"/>
+        <p:inputText id="itApellido2Inscrito"
+                     maxlength="60"
+                     value="#{postGrabacionRCDBean.rcd.apellido2Fallecido}"/>        
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_APELLIDO2_FALLECIDO)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_APELLIDO2_FALLECIDO)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_APELLIDO2_FALLECIDO)}"/>
+        <p:message id="itApellido2InscritoMsg" for="itApellido2Inscrito"/>
+
+        <h:outputText value="Primer Nombre*"/>
+        <p:inputText id="itNombre1Inscrito"
+                     value="#{postGrabacionRCDBean.rcd.nombre1Fallecido}"
+                     required="true"
+                     maxlength="60"
+                     requiredMessage="Campo Requerido"/>        
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRE1_FALLECIDO)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_NOMBRE1_FALLECIDO)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRE1_FALLECIDO)}"/>
+        <p:message id="itNombre1InscritoMsg" for="itNombre1Inscrito"/>
+
+
+        <h:outputText value="Segundo Nombre"/>
+        <p:inputText id="itNombre2Inscrito"
+                     maxlength="60"
+                     value="#{postGrabacionRCDBean.rcd.nombre2Fallecido}"/>        
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRE2_FALLECIDO)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_NOMBRE2_FALLECIDO)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRE2_FALLECIDO)}"/>
+        <p:message id="itNombre2InscritoMsg" for="itNombre2Inscrito"/>
+
+        <h:outputText value="Sexo*"/>
+        <p:selectOneMenu id="sorSexo"
+                         value="#{postGrabacionRCDBean.rcd.sexo}"
+                         converter="sexoConverter"
+                         required="true"
+                         requiredMessage="Campo Requerido">
+            <p:ajax event="change" process="@this" 
+                    listener="#{postGrabacionRCDBean.listenerRCDSexo()}" 
+                    update="btObservSexo"/>
+            <f:selectItem itemLabel="-Seleccione-" itemValue="#{null}"/>
+            <f:selectItems value="#{postGrabacionRCDBean.sexoList}"
+                           var="sex"
+                           itemLabel="#{sex.codSexo} --- #{sex.descripcion}"/>
+        </p:selectOneMenu>
+        <p:commandButton id="btObservSexo" process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_SEXO)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_SEXO)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_SEXO)}"/>
+        <p:message id="sorSexoMsg" for="sorSexo"/>
+
+        <p:outputPanel style="height: 100px"/>
+    </p:panelGrid>
+</html>
+

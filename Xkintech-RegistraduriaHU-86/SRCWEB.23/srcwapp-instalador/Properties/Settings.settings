@@ -1,0 +1,75 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="InstaladorSRCW.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="RUTA_LOCAL" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\srcw\</Value>
+    </Setting>
+    <Setting Name="URL_FTP" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">172.20.60.144</Value>
+    </Setting>
+    <Setting Name="RUTA_LOCAL_INSTALADORES" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">instaladores\</Value>
+    </Setting>
+    <Setting Name="DLL_X64" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">DLLx64.zip</Value>
+    </Setting>
+    <Setting Name="DLL_X86" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">DLLx86.zip</Value>
+    </Setting>
+    <Setting Name="WGSS_STU_JAR_X64" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">wgssSTUx64.zip</Value>
+    </Setting>
+    <Setting Name="WGSS_STU_JAR_X86" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">wgssSTUx86.zip</Value>
+    </Setting>
+    <Setting Name="SRCW_APP" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Srcwapp.exe</Value>
+    </Setting>
+    <Setting Name="SRCW_APP_ACCESO_DIRECTO" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">SrcwApp.lnk</Value>
+    </Setting>
+    <Setting Name="LIBRERIAS_ZIP" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">lib.zip</Value>
+    </Setting>
+    <Setting Name="TITULO_INSTALADOR" Type="System.String" Scope="Application">
+      <Value Profile="(Default)"> Instalador del Aplicativo Cliente SRCW</Value>
+    </Setting>
+    <Setting Name="VERSION_INSTALADOR" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Versión R2.0.0.0</Value>
+    </Setting>
+    <Setting Name="SRCW_APP_ANTERIOR" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">SrcwApp.jar</Value>
+    </Setting>
+    <Setting Name="SRCW_APP_CONFIG" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Srcwapp.exe.config</Value>
+    </Setting>
+    <Setting Name="SRCW_APP_JNLP" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">SrcwApp.jnlp</Value>
+    </Setting>
+    <Setting Name="IMAGE_ZIP" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">image.zip</Value>
+    </Setting>
+    <Setting Name="ICEDTEA_CONFIG" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">icedtea-web.zip</Value>
+    </Setting>
+    <Setting Name="RUTA_LOCAL_ICEDTEA_CONFIG" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">.config</Value>
+    </Setting>
+    <Setting Name="SECURITY_JAVA" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">security.zip</Value>
+    </Setting>
+    <Setting Name="RUTA_LOCAL_SECURITY" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">LocalLow\Sun\Java\Deployment\</Value>
+    </Setting>
+    <Setting Name="RUTA_REMOTA" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">/srcw/srcwApp/</Value>
+    </Setting>
+    <Setting Name="RUTA_1" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">waHzP4YoK72M5NarTDZ9eA==</Value>
+    </Setting>
+    <Setting Name="RUTA_2" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">mS4QNQINJ+gXpSQ+plcw6Q==</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

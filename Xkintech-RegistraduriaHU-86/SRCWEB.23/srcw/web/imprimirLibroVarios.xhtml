@@ -1,0 +1,413 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <style type="text/css">
+        .column1{width: 80px;height:auto}
+        .column2{width: 500px;height:auto}
+    </style>
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+         
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['libvar.label.tituloimp']}"/>
+                    </h1>
+                </p:outputPanel>
+
+                <h:form id="form">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>             
+                    <p:messages id="messages"  autoUpdate="true"  />
+       
+                    <!-- Seleccionar tipo de consulta --> 
+                    <p:outputPanel id="panelTipoProceso" rendered="#{ctrlImprimirLibroVarios.proceso=='VL-1'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['libvar.label.tippro']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:outputPanel  >  
+                            <p:selectOneRadio id="tipoproceso" value="#{ctrlImprimirLibroVarios.tipoProceso}" layout="custom">  
+                                <f:selectItem itemLabel="#{i18n['libvar.label.rcd']}" itemValue="0" />  
+                                <f:selectItem itemLabel="#{i18n['libvar.label.rcm']}" itemValue="1" />  
+                            </p:selectOneRadio>  
+
+                            <br/>
+                            <h:panelGrid columns="2">  
+
+                                <p:radioButton id="optipoproceso1" for="tipoproceso" itemIndex="0"  />  
+                                <h:outputLabel for="optipoproceso1" value="#{i18n['libvar.label.pend']}" />  
+
+                                <p:radioButton id="optipoproceso2" for="tipoproceso" itemIndex="1"/>  
+                                <h:outputLabel for="optipoproceso2" value="#{i18n['libvar.label.cons']}" />  
+
+
+                            </h:panelGrid>  
+                        </p:outputPanel>
+                                                  
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['libvar.label.continuar']}"  
+                                             action="#{ctrlImprimirLibroVarios.validarTipoProceso}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button  value="#{i18n['libvar.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+                    <p:outputPanel  id="panelBuscar" rendered="#{ctrlImprimirLibroVarios.proceso=='VL-2'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['libvar.label.tipoimpresion']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+                        
+                        <!--HU-80 Modificación:  Selección de estado de impresion
+                              Autor:  Carlos Tafur. Fecha:   21-11-2023. -->
+                        <p:selectOneRadio id="tipoImpresion" 
+                                          value="#{ctrlImprimirLibroVarios.estadoImpresion}"
+                                          columns="1"
+                                          layout="grid">  
+                            <f:selectItem itemLabel="#{i18n['label.pendiente.imprimir']}"
+                                          itemValue="false" />  
+                            <f:selectItem itemLabel="#{i18n['label.impreso']}" 
+                                          itemValue="true" />  
+                        </p:selectOneRadio>
+
+                        <p:separator  styleClass="separador"/><br/>
+                        <p:commandButton value="#{i18n['libvar.label.continuar']}"  
+                                         action="#{ctrlImprimirLibroVarios.presentarAreaConsulta}" 
+                                         accesskey="o"
+                                         update="form:filtros"
+                                         ajax="false" 
+                                         style="margin-right:20px"/>  
+                        <p:button  value="#{i18n['libvar.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                    </p:outputPanel>
+
+                   <!--HU-80 Creación:  Formulario de consulta.
+                         Autor:  Carlos Tafur. Fecha:   21-11-2023. -->
+                  <p:outputPanel id="consultaRegistro" rendered="#{ctrlImprimirLibroVarios.renderAreaFiltro}">
+                       <p:separator styleClass="separador"/>
+                        <h:panelGrid columns="3">
+                            <p:outputLabel styleClass="label" value="* #{i18n['libvar.label.tipreg']}"
+                                       for="tipoRC"/>
+                            <p:selectOneMenu id="tipoRC" value="#{ctrlImprimirLibroVarios.tipoRegistro}" 
+                                            style="width: 200px">
+                               <f:selectItem itemLabel="#{i18n['cmb.contenidobase']}" itemValue=""/>
+                               <f:selectItems value="#{ctrlImprimirLibroVarios.tiposRC}" var="tipo"
+                                              itemValue="#{tipo.codTipoRC}" itemLabel="#{tipo.nombre}"/>
+                            </p:selectOneMenu>
+                        </h:panelGrid>&nbsp;
+                        <p:separator  styleClass="separador" />&nbsp;
+                        
+                        <h:panelGrid columns="2">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.serial']}"
+                                           for="serial"/>
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.fecha.inscripcion']}"
+                                           for="fechaInscripcion"/>
+                            <p:inputText id="serial" maxlength="10"
+                                         styleClass="ani-normalgrisdiez numbersOnly"
+                                         value="#{ctrlImprimirLibroVarios.serial}"
+                                         label="#{i18n['label.serial']}">
+                                <f:convertNumber />
+                            </p:inputText>
+                            
+                            <p:calendar id="fechaInscripcion"
+                                        label="#{i18n['label.fecha.inscripcion']}"
+                                        value="#{ctrlImprimirLibroVarios.fechaInscripcion}"
+                                        pattern="dd/MM/yyyy"
+                                        styleClass="ani-normalgrisdiez"
+                                        locale="es" lang="es"
+                                        timeZone="GTM-5"
+                                        navigator="true"
+                                        yearRange="c-60:c+10"
+                                        maxdate="#{ctrlImprimirLibroVarios.today}"
+                                        onkeyup="this.value = formateafecha(this.value);">
+                                <f:converter converterId="dateJSFConverter"/>
+                                <f:validator validatorId="maxTodayJSFValidator" />
+                            </p:calendar>
+                        </h:panelGrid>&nbsp;
+                  
+                        <h:panelGrid>
+                            <h:outputText value="#{i18n['label.nombres.apellidos.inscrito.constrayentes']}"
+                                          styleClass="ani-normal"/>
+                        </h:panelGrid>
+                        <h:panelGrid columns="6">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.apellido1']}"
+                                           for="apellido1"/>
+                            <p:outputLabel styleClass="label" value="#{i18n['label.apellido2']}"
+                                           for="apellido2"/>
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.nombre1']}"
+                                           for="nombre1"/>
+                            <p:outputLabel styleClass="label" value="#{i18n['label.nombre2']}"
+                                           for="nombre2"/>
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.fecha.acto.hecho']}"
+                                           for="fechaActo"/>
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.sexo']}"
+                                           for="sexo"/>
+                            
+                            <p:inputText id="apellido1" maxlength="60"
+                                         styleClass="ani-normalgrisdiez"
+                                         value="#{ctrlImprimirLibroVarios.apellido1}"
+                                         label="#{i18n['label.apellido1']}">
+                            </p:inputText>
+                            <p:inputText id="apellido2" maxlength="60"
+                                         styleClass="ani-normalgrisdiez"
+                                         value="#{ctrlImprimirLibroVarios.apellido2}"
+                                         label="#{i18n['label.apellido2']}">
+                            </p:inputText>
+                            <p:inputText id="nombre1" maxlength="60"
+                                         styleClass="ani-normalgrisdiez"
+                                         value="#{ctrlImprimirLibroVarios.nombre1}"
+                                         label="#{i18n['label.nombre1']}">
+                            </p:inputText>
+                            <p:inputText id="nombre2" maxlength="60"
+                                         styleClass="ani-normalgrisdiez"
+                                         value="#{ctrlImprimirLibroVarios.nombre2}"
+                                         label="#{i18n['label.nombre2']}">
+                            </p:inputText>
+                            <p:calendar id="fechaActo"
+                                        styleClass="ani-normalgrisdiez"
+                                        label="#{i18n['label.fecha.acto.hecho']}"
+                                        value="#{ctrlImprimirLibroVarios.fechaActo}"
+                                        pattern="dd/MM/yyyy" locale="es" lang="es"
+                                        timeZone="GTM-5" navigator="true"
+                                        yearRange="c-100:c+10"
+                                        maxdate="#{ctrlImprimirLibroVarios.today}"
+                                        onkeyup="this.value = formateafecha(this.value);">
+                                <f:converter converterId="dateJSFConverter"/>
+                                <f:validator validatorId="maxTodayJSFValidator" />
+                            </p:calendar>
+                            <p:selectOneMenu 
+                                id="sexo"
+                                value="#{ctrlImprimirLibroVarios.sexo}" 
+                                style="width: 120px">
+                                <f:converter converterId="sexoJSFConverter"/>    
+                                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                <f:selectItems value="#{ctrlImprimirLibroVarios.listaSexo}" var="sexo"
+                                     itemLabel="#{sexo.descripcion}" itemValue="#{sexo}"  />
+                        </p:selectOneMenu>
+                        </h:panelGrid>&nbsp;
+                        
+                        <p:panel>
+                            <p:outputPanel style=" text-align: left; font-size: 1em" autoUpdate="true"
+                                           rendered="#{ctrlImprimirLibroVarios.perfilAdministradorCentral}">
+                                 <h:outputText value="* #{i18n['libvar.label.porinfo.oficina']}" />
+                            </p:outputPanel>&nbsp;
+                            <p:dataTable   style="width:35%;" 
+                                           id="oficinasFiltro"
+                                           var="oficinas" 
+                                           widgetVar="oficinas"
+                                           value="#{ctrlImprimirLibroVarios.listaOficinas}"
+                                           rows="10" 
+                                           rendered="#{ctrlImprimirLibroVarios.perfilAdministradorCentral}"
+                                           paginator="true"
+                                           paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                           rowsPerPageTemplate="5,10,15"
+                                           selectionMode="single" 
+                                           selection="#{ctrlImprimirLibroVarios.oficinaSeleciona}"
+                                           rowKey="#{oficinas.codOficina}">
+                                <p:column headerText="#{i18n['label.oficina.codigo']}"
+                                          filterBy="#{oficinas.codOficina}"
+                                          sortBy="#{oficinas.codOficina}"
+                                          filterMatchMode="contains"
+                                          style="text-align: center">
+                                    <h:outputText value="#{oficinas.codOficina}" />
+                                </p:column>
+                                <p:column headerText="#{i18n['adminUsuarios.table.nombreOficina']}"
+                                          filterBy="#{oficinas.descripcion}"
+                                          sortBy="#{oficinas.descripcion}"
+                                          filterMatchMode="contains"
+                                          style="text-align: center">
+                                    <h:outputText value="#{oficinas.descripcion}" />
+                                </p:column>
+                                <p:column headerText="#{i18n['label.oficina.tipo']}" 
+                                          filterBy="#{oficinas.tipoOficina.descripcion}" 
+                                          sortBy="#{oficinas.tipoOficina.descripcion}" 
+                                          filterMatchMode="contains"
+                                          style="text-align: center">
+                                    <h:outputText value="#{oficinas.tipoOficina.descripcion}" />
+                                </p:column>
+                                <f:facet name="footer">
+                                    <p:commandButton value="#{i18n['adminUsuarios.msg.unslctTable']}"
+                                                     onclick="oficinas.unselectAllRows()"/>
+                                </f:facet>
+                            </p:dataTable>
+                        </p:panel>
+                        <p:separator  styleClass="separador" />
+                        <p:commandButton value="#{i18n['boton.consultar']}" 
+                                    action="#{ctrlImprimirLibroVarios.consultarLibroVarios()}"
+                                    accesskey="C"
+                                    ajax="false"
+                                    update="tablarcd"
+                                    styleClass="button_enabled"/>  
+                        
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="panelRegistro" rendered="#{ctrlImprimirLibroVarios.renderTablaResultado}" >                      
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['libvar.label.selreg']}"/><br/><br/>
+                        </p:outputPanel>
+
+                         <!--HU-80 Modificación: Evento habilitar botón continuar cuando se seleccione un ítem. Además, se cambia la
+                           forma de filtrado de las columnas y se retiran algunas columnas para su mejor presentación con los campos de filtro.
+                           Autor:  Carlos Tafur. Fecha:   21-11-2023. -->
+                         <p:dataTable id="tablarcd" 
+                                      var="registro" 
+                                      value="#{ctrlImprimirLibroVarios.listaRcx}"  
+                                      selection="#{ctrlImprimirLibroVarios.rcxSeleccionado}"
+                                      rowKey="#{registro.id}"  
+                                      paginator="true" 
+                                      rows="20" 
+                                      sortBy="#{registro.tabla}"
+                                      widgetVar="tablarcd"
+                                      sortMode="multiple"  
+                                      paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                      rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100">  
+
+                             <p:ajax event="rowSelectRadio" process="@this" update=":form:botonContinuar"
+                                     listener="#{ctrlImprimirLibroVarios.sorSeleccionOpcionListener}"/>
+
+                             <p:column id="listaResultados1" selectionMode="single" style="width:5%; text-align:center"  
+                                       headerText="#{i18n['libvar.label.seleccione']}" />
+
+                             <p:column id="listaResultados2" headerText="#{i18n['conimg.label.tiporegistro']}"            
+                                       filterBy="#{registro.tabla}" style="width:10%;text-align:center"
+                                       filterMatchMode="contains" >  
+                                 <h:outputText value="#{registro.libro.tipoRcx}"/>  
+                             </p:column> 
+                             
+                               <p:column  id="listaResultados3" headerText="#{i18n['libvar.label.serial']}"   
+                                        filterBy="#{registro.serial}" style="width:10%"
+                                        filterMatchMode="contains" > 
+                                 <h:outputText value="#{registro.serial}"/>  
+                             </p:column>  
+
+                             <p:column  id="listaResultados4" headerText="#{i18n['libvar.label.oficina']}"
+                                        filterBy="#{registro.oficina.codOficina}" style="width:10%;text-align:center"
+                                        filterMatchMode="contains" > 
+                                 <h:outputText value="#{registro.oficina.codOficina}"/>  
+                             </p:column>  
+
+                             <p:column  id="listaResultados5" headerText="#{i18n['libvar.label.oficina']}" 
+                                        filterBy="#{registro.oficina.descripcion}" style="width:10%"
+                                        filterMatchMode="contains" > 
+                                 <h:outputText value="#{registro.oficina.descripcion}"/>  
+                             </p:column>                         
+
+                             <p:column  id="listaResultados6" headerText="#{i18n['label.fecha.inscripcion']} (aaaa-mm-dd)" 
+                                        filterBy="#{registro.fechaInscripcion}" style="width:10%;"
+                                        filterMatchMode="contains" >
+                                 <h:outputText value="#{registro.fechaInscripcion}" >
+                                     <f:convertDateTime pattern="yyyy-MM-dd" />
+                                 </h:outputText>
+                             </p:column>
+
+                             <p:column  id="listaResultados7" headerText="#{i18n['label.fecha.acto.hecho']} (aaaa-mm-dd)" 
+                                        filterBy="#{registro.fechaActo}"  style="width:10%"
+                                        filterMatchMode="contains" >
+                                 <h:outputText value="#{registro.fechaActo}" >
+                                     <f:convertDateTime pattern="yyyy-MM-dd" />
+                                 </h:outputText>
+                             </p:column>
+
+                             <p:column  id="listaResultados8" headerText="#{i18n['libvar.label.nomins']}" 
+                                        filterBy="#{registro.inscrito}"  style="width:30%" 
+                                        filterMatchMode="contains" >  
+                                 <h:outputText value=" #{registro.inscrito}"/>   
+                             </p:column> 
+                             
+                         </p:dataTable>
+
+                         <p:separator></p:separator>
+                         <p:outputPanel >
+
+                             <p:commandButton id="botonContinuar" value="#{i18n['libvar.label.continuar']}"   
+                                              disabled="#{ctrlImprimirLibroVarios.deshabilitarBotonContinuar}"
+                                              action="#{ctrlImprimirLibroVarios.validarSeleccion()}"  
+                                              process="@this" 
+                                              update=":form:panelRegistro :form:imprimioRadio :form:display :form:imprimioRadio imprimirRCDialog confirmacionReimpresion "
+                                              onclick="imprimirRCDialog.show();"
+                                              ajax="false"
+                                              accesskey="o"
+                                              style="margin-right:20px"
+                                              />  
+                             <p:button  value="#{i18n['libvar.label.cancelar']}" accesskey="p"   href="index.jsp"/>
+                         </p:outputPanel>
+                    </p:outputPanel>
+  
+                   <!--HU-80 Creación:  Dialogo para confirmar la impresión del libro varios.
+                         Autor:  Carlos Tafur. Fecha:   21-11-2023. -->
+                    <p:dialog id="imprimirRCDialog" widgetVar="imprimirRCDialog"         
+                              visible="#{ctrlImprimirLibroVarios.rcxSeleccionado != null}" 
+                              header="#{i18n['confirmacion']}  #{i18n['libvar.label.tituloimp']}" 
+                              resizable="false" closable="true" showEffect="fade" modal="true">
+                        <h:outputText value="#{i18n['impresion.exitosa']}"/>
+
+                        <h:panelGrid id="display" >
+                            <p:selectOneRadio id="imprimioRadio"
+                                             value="#{ctrlImprimirLibroVarios.impresionExitosa}" 
+                                             disabled="#{ctrlImprimirLibroVarios.rendeRadioImpresion}">
+                                <f:selectItem itemValue="S" itemLabel="#{i18n['label.si']}"  />
+                                <f:selectItem itemValue="N" itemLabel="#{i18n['label.no']}" />
+                                <p:ajax update=":form:imprimirRCDialog form:pgBotonImprimir imprimioRadio form:imprimioRadio pgBotonImprimir form:pgBotonImprimir" 
+                                             listener="#{ctrlImprimirLibroVarios.radioConfirmarImpresion()}"
+                                              onstart="PF('imprimirRCDialog').hide();"
+                                             process="@this" />
+                            </p:selectOneRadio>
+                        </h:panelGrid> 
+                        <p:separator styleClass="separador" />
+                        <h:panelGrid columns="1"    id="pgBotonImprimir">
+                            <p:commandButton value="#{i18n['libvar.label.imprimir']}"
+                                             id="btnImprimir"  
+                                             rendered="#{ctrlImprimirLibroVarios.renderBotonReimprimir}"
+                                             accesskey="I"  process="@this"   actionListener="#{ctrlImprimirLibroVarios.reImpresionLibro()}"  
+                                             update="form:imprimirBtonRadio imprimirBtonRadio  form:pgBotonImprimir   form:imprimirRCDialog
+                                               :form:imprimioRadio :form:reImprimioRadio  form:confirmacionReimpresion form:display " 
+                                             onclick="imprimirRCDialog.hide(); confirmacionReimpresion.show()"
+                                             ajax="false" />
+                        </h:panelGrid>
+                    </p:dialog>
+                    
+                   <!--HU-80 Creación:  Dialogo para confirma la reimpresión del libro varios.
+                         Autor:  Carlos Tafur. Fecha:   21-11-2023. -->
+                     <p:dialog id="confirmacionReimpresion" widgetVar="confirmacionReimpresion"         
+                              header="#{i18n['confirmacion']}  #{i18n['libvar.label.tituloimp']}" 
+                              resizable="false" closable="true" showEffect="fade" modal="true">
+                      <h:panelGrid id="imprimirBtonRadio" columns="1" >
+                           <h:outputLabel  value="#{i18n['impresion.exitosa']}"  /> 
+                            <p:selectOneRadio  id="reImprimioRadio"
+                                                value="#{ctrlImprimirLibroVarios.impresionExitosa}"  >
+                                <f:selectItem itemLabel="#{i18n['label.si']}" itemValue="S" />
+                                <f:selectItem itemLabel="#{i18n['label.no']}" itemValue="N" />
+                                <p:ajax update=" :form:confirmacionReimpresion  form:pgBotonImprimir form:display reImprimioRadio" process="@this" 
+                                        listener="#{ctrlImprimirLibroVarios.radioConfirmarReImpresion()}"
+                                        onstart="PF('confirmacionReimpresion').hide();"/> 
+                            </p:selectOneRadio>
+                        </h:panelGrid>
+                     </p:dialog>
+                    
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>   
+</html>

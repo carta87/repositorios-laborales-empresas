@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='iso-8859-1' ?> 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <f:loadBundle var="i18n" basename="co.gov.rnec.srcw.languages.Mensajes"/>
+    <f:loadBundle var="i18nDefuncion" basename="co.gov.rnec.srcw.languages.MensajesDefuncion"/>
+    <f:loadBundle var="i18nMatrimonio" basename="co.gov.rnec.srcw.languages.MensajesMatrimonio"/>
+    <f:loadBundle var="i18nNacimiento" basename="co.gov.rnec.srcw.languages.MensajesNacimiento"/>
+    <h:head>       
+        <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+        <link href="/srcw/styles/styles_ani.css" rel="stylesheet" type="text/css"/>
+        <link href="/srcw/styles/form_styles.css" rel="stylesheet" type="text/css"/>
+        <link href="/srcw/styles/menu.css" rel="stylesheet" type="text/css"/>
+        
+        <link href="https://fonts.googleapis.com/css?family=Raleway" rel="stylesheet"/>
+        <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+        <link href="https://fonts.googleapis.com/css?family=Roboto:300,400" rel="stylesheet"/>
+        
+        <title>#{i18n['srcw.titulo']}</title>
+        <script type="text/javascript" src="/srcw/js/jquery-1.8.3.min.js"></script>
+        <script type="text/javascript" src="/srcw/js/jquery-ui-1.9.2.custom.min.js"></script>
+        <script type="text/javascript" src="/srcw/js/general/general.js"></script>
+        <script type="text/javascript" src="/srcw/js/general/fechas.js"></script>
+        <script type="text/javascript" src="/srcw/js/general/frmvalidaciones.js"/>
+        <script>
+            function agregarSlash(fecha) {
+                var longitud = fecha.length;
+                if (longitud === 2 || longitud === 5) {
+                    fecha = fecha + "/";
+                }
+                return fecha;
+            }
+        </script>
+        <h:outputScript library="js" name="calendar_es.js" />
+
+        <style>        
+            .companyHeaderGrid.ui-panelgrid>*>tr,
+            .companyHeaderGrid.ui-panelgrid .ui-panelgrid-cell {
+                border: none;
+            }
+            .ui-widget-content {
+                border: 1px solid #fff;
+            }
+            .ui-panelgrid td {
+                border-width: 0px;
+            }            
+        </style>
+    </h:head>
+
+    <h:body onload="getHora();" >
+
+        <div class="container">
+            <div class="header">
+                <div class="floatleft">
+                    <a href="#"><img src="../images/logorneclittle.jpg" alt="Registraduria Nacional del Estado Civil" name="Logo" width="145" height="90" id="Insert_logo" style="background-color: #8090AB; display:block;" /></a> 
+                </div>
+                <div class="floatleft">
+                    <h2><h:outputText class="titulo-Registraduria" value="#{i18n['main.titulo.titulo']}" escape="false"/></h2>
+                    <br></br>
+                    <div><p><a href="../cambiaclave.jsf">#{i18n["main.titulo.cambiarclave"]}</a></p></div>
+                </div>
+                <div class="floatright ani-normalgrisdieztitulo">
+                    <div class="salir"><p><a href="../logout.jsp"><img src="../images/log-out.png" name="log-out" class="log-out-ico" align="right" style="width: 20px;"/></a></p></div>
+                    <br></br>
+                    <table>
+                        <tr>
+                            <td style="padding-top: 7.5px">
+                                <img src="../images/user.png" name="user" class="user-ico"/>
+                            </td>
+                            <td style="padding-top: 7.5px">
+                                <p class="size30"><h:outputText value="#{i18n['main.label.version']}: #{i18n['srcw.version']}" escape="false"/></p>
+                                <p class="size30">#{i18n["main.label.usuario"]}: <h:outputText value="#{sessionScope.nombrecompleto} - #{sessionScope.login}" /></p>
+                                <p class="size30">#{i18n["main.label.grupo"]}: <h:outputText value="#{sessionScope.grupo}" styleClass="capitalized" /></p>
+                            </td>
+                        </tr>
+                    </table>
+                    <div><p class="size30" id="reloj" align="right" style="padding-top: 15px"></p></div>
+                </div>
+                <br class="clearfloat"/>
+                <div id="menu" class="menu">
+                    <h:form rendered="#{!cambiaclave}">
+                    <div class="scroll-btnLeft scrollRight"><i class="fa fa-angle-left" aria-hidden="true"></i></div>
+                    <div class="scroll-btnRight scrollLeft"><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+                    </h:form>
+                    <h:outputText escape="false" value="#{sessionScope.menuAplicacion}" rendered="#{!cambiaclave}"/>
+                    
+               </div>
+                <!-- end .header -->
+            </div>
+            <div id="formulario" class="content">
+                <!--                <p:ajaxStatus onstart="statusDialog.show();" onsuccess="statusDialog.hide();" />  
+                                <p:dialog modal="true"
+                                          widgetVar="statusDialog"
+                                          header="Status"
+                                          draggable="false"
+                                          closable="false"
+                                          showHeader="false"
+                                          dynamic="true"
+                                          resizable="false"
+                                          style="background: transparent"
+                                          position="center">
+                                    <p:graphicImage value="./images/ajax_loader_green_128.gif"/>
+                                </p:dialog> -->
+                <ui:insert name="content">Content</ui:insert>
+            </div>
+        </div>
+
+    </h:body>
+
+</html>

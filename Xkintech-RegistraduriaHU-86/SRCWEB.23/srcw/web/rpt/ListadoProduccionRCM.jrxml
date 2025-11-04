@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ListadoProduccionRCM" pageWidth="612" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="6de030d8-8b74-4ea8-8b49-c47764cc1f72">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="98"/>
+	<parameter name="oficinaDesc" class="java.lang.String"/>
+	<parameter name="periodo" class="java.lang.String"/>
+	<parameter name="oficinaCod" class="java.lang.String"/>
+	<parameter name="fechaInicial" class="java.lang.String"/>
+	<parameter name="fechaFinal" class="java.lang.String"/>
+	<parameter name="estados" class="java.util.List" isForPrompting="false">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT DATE_FORMAT(r.fechaInscripcion, '%d/%m/%Y') AS fechaInscripcion,
+       r.serial,
+       tE.descripcion AS evento,
+       c.descripcion AS claseMatrimonio,
+       r.claseDocContrayente,
+       r.numDocContrayente,
+       r.claseDocDeLaContrayente,
+       r.numDocDeLaContrayente,
+       e.descripcion AS estado,
+       DATE_FORMAT(r.fechaYHoraGrabacion, '%d/%m/%Y') fechaGrabacion
+FROM RCM r
+LEFT JOIN tipoEventoRCx tE ON tE.codTipoEventoRCx = r.tipoEventoRCx
+LEFT JOIN estados e ON e.codEstados = r.estadoProceso
+LEFT JOIN claseMatrimonio c ON c.codClaseMatrimonio = r.claseMatrimonio
+WHERE $X{IN, r.estadoProceso, estados}
+  AND r.codOficinaRCM = $P{oficinaCod}
+  AND r.fechaYHoraGrabacion BETWEEN $P{fechaInicial} AND $P{fechaFinal}
+ORDER BY r.fechaInscripcion, r.tipoEventoRCx, r.claseMatrimonio]]>
+	</queryString>
+	<field name="fechaInscripcion" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="serial" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="evento" class="java.lang.String"/>
+	<field name="claseMatrimonio" class="java.lang.String"/>
+	<field name="claseDocContrayente" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="numDocContrayente" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="claseDocDeLaContrayente" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="numDocDeLaContrayente" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="estado" class="java.lang.String"/>
+	<field name="fechaGrabacion" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="138" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="8204a9ff-1e1b-4d36-8180-708fddbf59cd" x="0" y="65" width="270" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif"/>
+				</textElement>
+				<text><![CDATA[Listado de registros civiles producidos en la oficina:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="8df1ec55-57b0-4305-bd38-09cd0c233a7c" x="0" y="105" width="64" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif"/>
+				</textElement>
+				<text><![CDATA[Periodo: ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="654e7881-4ec0-4f24-b906-88b50178916d" x="0" y="85" width="270" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REGISTRO CIVIL DE MATRIMONIO]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="b10a885c-16ac-4bfa-ad69-c33b71ad13ec" x="270" y="65" width="297" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{oficinaDesc}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="3fa807ca-1878-4aba-93b7-dae565c503d9" x="64" y="105" width="306" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{periodo}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement uuid="1102a0c2-0ab2-40e6-b727-2f8a5ecebc3f" x="28" y="0" width="66" height="47"/>
+				<imageExpression><![CDATA["../images/logorneclittle.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement uuid="421852fc-079b-4321-8614-a95210513586" x="94" y="0" width="384" height="47"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="14" isBold="false"/>
+				</textElement>
+				<text><![CDATA[LISTADO PRODUCCIÓN]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="42" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="2b0b4ce3-03dc-4505-8701-c7c5a993a68a" mode="Opaque" x="86" y="0" width="81" height="42" backcolor="#99FFFF"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha de Inscripción]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="01a4e42a-4952-439f-9136-0aef3e9e6d47" mode="Opaque" x="167" y="0" width="81" height="42" backcolor="#99FFFF"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Evento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="8a4dce0f-2188-44e8-94eb-e259f19f339a" mode="Opaque" x="248" y="0" width="81" height="42" backcolor="#99FFFF"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Clase Matrimonio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="e8eef4d3-4c7d-4d39-b0c8-5a72c17b021d" mode="Opaque" x="329" y="0" width="81" height="42" backcolor="#99FFFF"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Clase Documento del Contrayente]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="ff310cf9-7779-484d-ac4e-e4a9b38c20bc" mode="Opaque" x="410" y="0" width="81" height="42" backcolor="#99FFFF"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Clase Documento de la Contrayente]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="dc57712a-2e4a-419a-a721-e32c35279e3d" mode="Opaque" x="491" y="0" width="81" height="42" backcolor="#99FFFF"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Estado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="223d837b-e4f9-447c-aa09-7783a677b437" mode="Opaque" x="5" y="0" width="81" height="42" backcolor="#99FFFF"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Serial]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="26" splitType="Stretch">
+			<textField>
+				<reportElement uuid="d07e3b78-520b-422f-8656-e5e9ac94259d" stretchType="RelativeToTallestObject" x="86" y="0" width="81" height="26"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fechaInscripcion}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="19d18408-8416-41cc-9eac-36643b65cf33" stretchType="RelativeToTallestObject" x="167" y="0" width="81" height="26"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{evento} != null ? $F{evento}.trim() : ""]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="f9b77694-5e3f-47a5-9f20-1732db310db3" stretchType="RelativeToTallestObject" x="248" y="0" width="81" height="26"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{claseMatrimonio} != null ? $F{claseMatrimonio}.trim() : ""]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="3b2c3355-8ab9-4edd-a286-04e614d4244b" stretchType="RelativeToTallestObject" x="329" y="0" width="81" height="26"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{claseDocContrayente} != null ? $F{claseDocContrayente}.trim() : ""]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="c303dd93-453b-4036-abf9-986ba92cbb96" stretchType="RelativeToTallestObject" x="410" y="0" width="81" height="26"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{claseDocDeLaContrayente} != null ? $F{claseDocDeLaContrayente}.trim() : ""]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="0dea4128-ef20-4a4c-a91f-fd2e1d184bfd" stretchType="RelativeToTallestObject" x="491" y="0" width="81" height="26"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estado} != null ? $F{estado}.trim() : ""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="27a8d65c-3626-4e4e-b677-08990ff629ad" stretchType="RelativeToTallestObject" x="5" y="0" width="81" height="26"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{serial} == null ? "" : $F{serial}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="15" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="15" splitType="Stretch">
+			<textField>
+				<reportElement uuid="47e9b320-1056-4f84-8d0b-11d0067727a3" x="175" y="0" width="397" height="15" backcolor="#0099FF"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,350 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:panelGrid columns="2" >
+        <!-- Tipo Denunciante -->
+        <p:outputLabel value="#{i18n['exprcd.label.declarante.tipo']}:*" 
+                       styleClass="ani-normal"/>
+
+        <h:panelGrid columns="2">
+            <p:selectOneMenu value="#{postGrabarExpedirRCMBean.rcmNuevo.tipoDeclarante}" 
+                             required="true" 
+                             requiredMessage="#{i18n['reemplazo.serial.rcm.tipoDeclarante.requerido']}"
+                             id="tipoDenuncianteRCMNuevo"
+                             styleClass="ani-normalgrisdiez"
+                             disabled="false">
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{postGrabarExpedirRCMBean.tipoDenunciantes}"
+                               var="sidenuncianteNuevo"
+                               itemValue="#{sidenuncianteNuevo}"
+                               itemLabel="#{sidenuncianteNuevo.description}"/>
+                <p:ajax event="change"
+                        process="@this"
+                        update="@form:tabView:datosDenuncianteOutputPanel"
+                        listener="#{postGrabarExpedirRCMBean.somTipoDeclaranteListener}"/>
+            </p:selectOneMenu>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_DECLARANTE)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_DECLARANTE)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_TIPO_DECLARANTE)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+            <p:message for="tipoDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+    </h:panelGrid>
+
+    <p:outputPanel
+        id="datosDenuncianteOutputPanel">
+        <h:panelGrid id="pgDeclaranteJuridico" columns="1"
+                     rendered="#{postGrabarExpedirRCMBean.renderTipoDocumentoDeclaranteJuridico}">
+            <h:panelGrid columns="2">
+                <p:outputLabel value="#{i18n['reemplazo.serial.rcm.tipoDeclaranteJuridico']}:*" 
+                               styleClass="ani-normal"
+                               />
+
+                <h:panelGrid columns="1"
+                             >
+                    <h:panelGrid columns="2">
+                        <p:selectOneMenu value="#{postGrabarExpedirRCMBean.rcmNuevo.tipoDeclaranteJuridico}" 
+                                         required="true" 
+                                         label="#{i18n['expedir.rcm.pestaña.datosDeclarante']}: #{i18n['reemplazo.serial.rcm.tipoDeclaranteJuridico']}"
+                                         id="tipoDocDenuncianteJuridicoRCMNuevo"
+                                         styleClass="ani-normalgrisdiez"
+                                         disabled="#{postGrabarExpedirRCMBean.saveOk}"
+                                         rendered="#{postGrabarExpedirRCMBean.renderTipoDocumentoDeclaranteJuridico}">
+                            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                            <f:selectItems value="#{postGrabarExpedirRCMBean.claseDocumentoDenuncianteJuridico}"
+                                           var="claseDocumentoDenuncianteJuridico"
+                                           itemValue="#{claseDocumentoDenuncianteJuridico.tipoDeclaranteJuridico}"
+                                           itemLabel="#{claseDocumentoDenuncianteJuridico.tipoDeclaranteJuridico.descripcion}"/>
+                            <f:converter converterId="tipoDeclaranteJuridicoJSFConverter"/>
+                            <p:ajax process="@this"
+                                    event="change"
+                                    update="itDatoAdicionalDeclaranteJuridico"/>
+                            <!--<p:ajax process="@this" event="change"
+                                    listener="{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener(postGrabarExpedirRCMBean.rcmAntiguo.tipoDeclaranteJuridico.descripcion,postGrabarExpedirRCMBean.rcmNuevo.tipoDeclaranteJuridico.descripcion,observacionesBean.CAMPO_RCM_TIPO_DECLARANTE_JURIDICO)}"/>-->
+                        </p:selectOneMenu>
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_DECLARANTE_JURIDICO)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_DECLARANTE_JURIDICO)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_TIPO_DECLARANTE_JURIDICO)}"
+                                         update="@widgetVar(dlgObservaciones)"/>
+                        <p:message for="tipoDocDenuncianteJuridicoRCMNuevo" showDetail="false" showSummary="true"/>
+                    </h:panelGrid>
+                    <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.notaotradenunciante']}"/>
+                </h:panelGrid>
+            </h:panelGrid>
+            <h:panelGrid columns="3">
+                <p:outputLabel value="#{i18n['notas.label.descripcion']}:"
+                               styleClass="ani-normal"
+                               for="itDatoAdicionalDeclaranteJuridico"/>
+                <p:inputText id="itDatoAdicionalDeclaranteJuridico" 
+                             size="60"
+                             maxlength="100"
+                             value="#{postGrabarExpedirRCMBean.descripcionAdicionalDeclarante}">
+                    <p:ajax process="@this"
+                            event="change"
+                            update="@widgetVar(fechaGrowl) itDatoAdicionalDeclaranteJuridico"/>
+                </p:inputText>
+                <p:commandButton process="@this"  
+                                 icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_DECLARANTE_JURIDICO)}"
+                                 style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_DECLARANTE_JURIDICO)}"
+                                 actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_TIPO_DECLARANTE_JURIDICO)}"
+                                 update="@widgetVar(dlgObservaciones)"/>
+                <p:message for="tipoDocDenuncianteJuridicoRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+        </h:panelGrid>
+        <h:panelGrid columns="2" width="70%" 
+                     id="datosDenunciantePanelGrid"
+
+                     rendered="#{postGrabarExpedirRCMBean.rcmNuevo.tipoDeclarante!=null and !postGrabarExpedirRCMBean.renderTipoDocumentoDeclaranteJuridico}">
+            <!--Clase Documento Denunciante-->
+            <h:panelGrid columns="1">
+                <h:panelGrid columns="2">
+                    <p:outputLabel value="#{i18n['label.clasedoc']}:*" 
+                                   styleClass="ani-normal"
+                                   />
+
+                    <h:panelGrid columns="2"
+                                 >
+                        <p:selectOneMenu value="#{postGrabarExpedirRCMBean.rcmNuevo.claseDocDeclarante}"
+                                         required="true" 
+                                         requiredMessage="#{i18n['label.clasedoc']} #{i18n['requerido']}"
+                                         id="tipoDocDenuncianteRCMNuevo"
+                                         styleClass="ani-normalgrisdiez"
+                                         disabled="false">
+                            <p:ajax process="@this"
+                                    update="datosDenunciantePanelGrid" 
+                                    event="change"
+                                    listener="#{postGrabarExpedirRCMBean.somtipoDocumentoDenuncianteSerialListener}"/>
+                            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                            <f:selectItems value="#{postGrabarExpedirRCMBean.claseDocumentosDenunciante}"
+                                           var="claseDocumentoDenunciante"
+                                           itemValue="#{claseDocumentoDenunciante.tipoDoc}"
+                                           itemLabel="#{claseDocumentoDenunciante.tipoDoc.descripcion}"/>
+                            <f:converter converterId="claseDocJSFConverter"/>
+                        </p:selectOneMenu>
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CLASE_DOC_DECLARANTE)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CLASE_DOC_DECLARANTE)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_CLASE_DOC_DECLARANTE)}"
+                                         update="@widgetVar(dlgObservaciones)"/>
+                        <p:message for="tipoDocDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+                    </h:panelGrid>
+                </h:panelGrid>
+                <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.notaotracontrayentes']}"/>
+            </h:panelGrid>
+            <h:panelGrid columns="1">
+                <!--Numero Documento Denunciante-->
+                <p:outputLabel value="#{i18n['label.numdoc']}:" 
+                               styleClass="ani-normal"
+                               for="numeroDocDenuncianteRCMNuevo"
+                               />
+                <h:panelGrid columns="2" id="pgNumDocDenunciante"
+                             >
+                    <p:inputText  value="#{postGrabarExpedirRCMBean.rcmNuevo.numDocDeclarante}"
+                                  required="#{postGrabarExpedirRCMBean.numeroDocumentoDenuncianteObligatorio}" 
+                                  requiredMessage="#{i18n['label.numdoc']} #{i18n['requerido']}"
+                                  id="numeroDocDenuncianteRCMNuevo"
+                                  styleClass="ani-normalgrisdiez numbersOnly"
+                                  readonly="false"
+                                  rendered="#{!postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioDenunciante}"
+                                  >
+                        <p:ajax process="@this" event="change" update="datosDenuncianteOutputPanel primerApellidoDenuncianteRCMNuevo segundoApellidoDenuncianteRCMNuevo primerNombreDenuncianteRCMNuevo segundoNombreDenuncianteRCMNuevo"
+                                listener="#{postGrabarExpedirRCMBean.itNumeroDocumentoDeclaranteListener}"/>
+                    </p:inputText>
+                    <p:commandButton process="@this"  
+                                     icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUM_DOC_DECLARANTE)}"
+                                     style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUM_DOC_DECLARANTE)}"
+                                     actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_NUM_DOC_DECLARANTE)}"
+                                     update="@widgetVar(dlgObservaciones)"
+                                     rendered="#{!postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioDenunciante}"/>
+                    <p:message for="numeroDocDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+                    <h:panelGrid columns="4" rendered="#{postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioDenunciante}">
+                        <p:outputLabel id="otDatosTomoDenunciante" for="itDatosTomoDenunciante" 
+                                       value="#{i18n['postgrabacion.expedir.rcm.numerodocumentotomo']}"/>
+                        <p:outputLabel id="otDatosFolioDenunciante" for="itDatosFolioDenunciante"
+                                       value="#{i18n['postgrabacion.expedir.rcm.numerodocumentofolio']}"/>
+                        <p:outputLabel id="otDatosCodOficinaDenunciante" for="itCodOficinaDenunciante" 
+                                       value="#{i18n['postgrabacion.expedir.rcm.codigooficina']}"/>
+                        <p:outputLabel id="otDatosTipoRegistroDenunciante" for="itTipoRegistroDenunciante"
+                                       value="#{i18n['postgrabacion.expedir.rcm.tiporegistro']}"/>
+                        <h:panelGrid columns="2">
+                            <p:inputText id="itDatosTomoDenunciante" 
+                                         value="#{postGrabarExpedirRCMBean.numeroTomoDocumentoDenunciante}"
+                                         required="#{postGrabarExpedirRCMBean.numeroDocumentoDenuncianteObligatorio}"  
+                                         maxlength="3"
+                                         size="15"
+                                         requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}">
+                                <f:validateDoubleRange maximum="999"/>
+                            </p:inputText>
+                            <p:commandButton process="@this"  
+                                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TOMO)}"
+                                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TOMO)}"
+                                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_TOMO)}"
+                                             update="@widgetVar(dlgObservaciones)"/>
+                        </h:panelGrid>
+                        <h:panelGrid columns="2">
+                            <p:inputText id="itDatosFolioDenunciante" 
+                                         value="#{postGrabarExpedirRCMBean.numeroFolioDocumentoDenunciante}"
+                                         required="#{postGrabarExpedirRCMBean.numeroDocumentoDenuncianteObligatorio}"  
+                                         maxlength="3"
+                                         size="15"
+                                         requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}">
+                                <f:validateDoubleRange maximum="999"/>
+                            </p:inputText>
+                            <p:commandButton process="@this"  
+                                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FOLIO)}"
+                                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FOLIO)}"
+                                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_FOLIO)}"
+                                             update="@widgetVar(dlgObservaciones)"/>
+                        </h:panelGrid>
+                        <h:panelGrid columns="2">
+                            <p:inputText id="itCodOficinaDenunciante" 
+                                         value="#{postGrabarExpedirRCMBean.codigoOficinaElDenunciante}"
+                                         required="#{postGrabarExpedirRCMBean.numeroDocumentoDenuncianteObligatorio}"  
+                                         maxlength="3"
+                                         size="15"
+                                         requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}"/>
+                            <p:commandButton process="@this"  
+                                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CODIGO_OFICINA_EL_DEMANDANTE)}"
+                                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CODIGO_OFICINA_EL_DEMANDANTE)}"
+                                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_CODIGO_OFICINA_EL_DEMANDANTE)}"
+                                             update="@widgetVar(dlgObservaciones)"/>
+                        </h:panelGrid>
+                        <h:panelGrid columns="2">
+                            <p:inputText id="itTipoRegistroDenunciante" 
+                                         value="#{postGrabarExpedirRCMBean.tipoRegistroElDenunciante}"
+                                         required="#{postGrabarExpedirRCMBean.numeroDocumentoDenuncianteObligatorio}"  
+                                         maxlength="3"
+                                         size="15"
+                                         requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}"/>
+                            <p:commandButton process="@this"  
+                                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_REGISTRO_EL_DEMANDANTE)}"
+                                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_REGISTRO_EL_DEMANDANTE)}"
+                                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_TIPO_REGISTRO_EL_DEMANDANTE)}"
+                                             update="@widgetVar(dlgObservaciones)"/>
+                        </h:panelGrid> 
+                        <p:message for="itDatosTomoDenunciante" id="itDatosTomoDenuncianteMsg"/>
+                        <p:message for="itDatosFolioDenunciante" id="itDatosFolioDenuncianteMsg"/>                    
+                        <p:message for="itCodOficinaDenunciante" id="itCodOficinaDenuncianteMsg"/>
+                        <p:message for="itTipoRegistroDenunciante" id="itTipoRegistroDenuncianteMsg"/>
+                    </h:panelGrid>
+                </h:panelGrid>
+            </h:panelGrid>
+            <!--Primer Apellido Contrayente-->
+            <h:panelGrid columns="4">
+                <p:outputLabel value="#{i18n['label.apellido1']}:*" 
+                               styleClass="ani-normal"
+                               />
+
+                <h:panelGrid columns="2"
+                             >
+                    <p:inputText  value="#{postGrabarExpedirRCMBean.rcmNuevo.primerApellidoDenunciante}"
+                                  required="true"  
+                                  label="#{i18n['expedir.rcm.pestaña.datosDeclarante']}: #{i18n['label.apellido1']}"
+                                  id="primerApellidoDenuncianteRCMNuevo"
+                                  styleClass="ani-normalgrisdiez"
+                                  >
+                        <p:ajax process="@this" event="change"
+                                listener="#{postGrabarExpedirRCMBean.cambiosEnDenunciante()}"/>
+                        <!--<p:ajax process="@this" event="change"
+                                        listener="{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener(postGrabarExpedirRCMBean.rcmAntiguo.primerApellidoDenunciante,postGrabarExpedirRCMBean.rcmNuevo.primerApellidoDenunciante,observacionesBean.CAMPO_RCM_PRIMER_APELLIDO_DENUNCIANTE)}"/>-->
+
+                    </p:inputText>
+                    <p:commandButton process="@this"  
+                                     icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_PRIMER_APELLIDO_DENUNCIANTE)}"
+                                     style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_PRIMER_APELLIDO_DENUNCIANTE)}"
+                                     actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_PRIMER_APELLIDO_DENUNCIANTE)}"
+                                     update="@widgetVar(dlgObservaciones)"/>
+                    <p:message for="primerApellidoDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+                </h:panelGrid>
+            </h:panelGrid>
+            <h:panelGrid columns="2">
+                <!--Segundo Apellido Contrayente-->
+                <p:outputLabel value="#{i18n['label.apellido2']}:" 
+                               styleClass="ani-normal"
+                               />
+
+                <h:panelGrid columns="2"
+                             >
+                    <p:inputText  value="#{postGrabarExpedirRCMBean.rcmNuevo.segundoApellidoDenunciante}"
+                                  required="false" 
+                                  requiredMessage="#{i18n['label.apellido2']} #{i18n['requerido']}"
+                                  id="segundoApellidoDenuncianteRCMNuevo"
+                                  styleClass="ani-normalgrisdiez"
+                                  >
+                        <p:ajax process="@this" event="change"
+                                listener="#{postGrabarExpedirRCMBean.cambiosEnDenunciante()}"/>
+                        <!--<p:ajax process="@this" event="change"
+                                        listener="{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener(postGrabarExpedirRCMBean.rcmAntiguo.segundoApellidoDenunciante,postGrabarExpedirRCMBean.rcmNuevo.segundoApellidoDenunciante,observacionesBean.CAMPO_RCM_SEGUNDO_APELLIDO_DENUNCIANTE)}"/>-->
+                    </p:inputText>
+                    <p:commandButton process="@this"  
+                                     icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_SEGUNDO_APELLIDO_DENUNCIANTE)}"
+                                     style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_SEGUNDO_APELLIDO_DENUNCIANTE)}"
+                                     actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_SEGUNDO_APELLIDO_DENUNCIANTE)}"
+                                     update="@widgetVar(dlgObservaciones)"/>
+                    <p:message for="segundoApellidoDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+                </h:panelGrid>
+            </h:panelGrid>
+            <!--Primer Nombre Denunciante-->
+            <h:panelGrid columns="2">
+                <p:outputLabel value="#{i18n['label.nombre1']}:*" 
+                               styleClass="ani-normal"
+                               />
+
+                <h:panelGrid columns="2"
+                             >
+                    <p:inputText value="#{postGrabarExpedirRCMBean.rcmNuevo.primerNombreDenunciante}"  
+                                 required="true"  
+                                 label="#{i18n['expedir.rcm.pestaña.datosDeclarante']}: #{i18n['label.nombre1']}"
+                                 id="primerNombreDenuncianteRCMNuevo"
+                                 styleClass="ani-normalgrisdiez"
+                                 >
+                        <p:ajax process="@this" event="change"
+                                listener="#{postGrabarExpedirRCMBean.cambiosEnDenunciante()}"/>
+                        <!--<p:ajax process="@this" event="change"
+                                        listener="{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener(postGrabarExpedirRCMBean.rcmAntiguo.primerNombreDenunciante,postGrabarExpedirRCMBean.rcmNuevo.primerNombreDenunciante,observacionesBean.CAMPO_RCM_PRIMER_NOMBRE_DENUNCIANTE)}"/>-->
+                    </p:inputText>
+                    <p:commandButton process="@this"  
+                                     icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_PRIMER_NOMBRE_DENUNCIANTE)}"
+                                     style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_PRIMER_NOMBRE_DENUNCIANTE)}"
+                                     actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_PRIMER_NOMBRE_DENUNCIANTE)}"
+                                     update="@widgetVar(dlgObservaciones)"/>
+                    <p:message for="primerNombreDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+                </h:panelGrid>
+            </h:panelGrid>
+            <!-- Segundo Nombre Denunciante -->
+            <h:panelGrid columns="2">
+                <p:outputLabel value="#{i18n['label.nombre2']}:" 
+                               styleClass="ani-normal"
+                               />
+
+                <h:panelGrid columns="2"
+                             >
+                    <p:inputText  value="#{postGrabarExpedirRCMBean.rcmNuevo.segundoNombreDenunciante}"
+                                  required="false" 
+                                  requiredMessage="#{i18n['valorRequerido']}"
+                                  id="segundoNombreDenuncianteRCMNuevo"
+                                  styleClass="ani-normalgrisdiez"
+                                  >
+                        <p:ajax process="@this" event="change"
+                                listener="#{postGrabarExpedirRCMBean.cambiosEnDenunciante()}"/>
+                        <!--<p:ajax process="@this" event="change"
+                                        listener="{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener(postGrabarExpedirRCMBean.rcmAntiguo.segundoNombreDenunciante,postGrabarExpedirRCMBean.rcmNuevo.segundoNombreDenunciante,observacionesBean.CAMPO_RCM_SEGUNDO_NOMBRE_DENUNCIANTE)}"/>-->
+                    </p:inputText>
+                    <p:commandButton process="@this"  
+                                     icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_SEGUNDO_NOMBRE_DENUNCIANTE)}"
+                                     style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_SEGUNDO_NOMBRE_DENUNCIANTE)}"
+                                     actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_SEGUNDO_NOMBRE_DENUNCIANTE)}"
+                                     update="@widgetVar(dlgObservaciones)"/>
+                    <p:message for="segundoNombreDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+                </h:panelGrid>
+            </h:panelGrid>
+        </h:panelGrid>
+    </p:outputPanel>
+</html>
+

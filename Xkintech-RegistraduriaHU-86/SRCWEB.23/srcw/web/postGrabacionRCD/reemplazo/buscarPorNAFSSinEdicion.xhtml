@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel  value="Datos del Inscrito"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid columns="2" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+
+        <h:outputText value="Fecha Defuncion"/>
+        <p:calendar value="#{postGrabacionRCDBean.fechaDefuncionBusq}"
+                    converter="fechaInvalidaConverter"
+                    disabled="true"
+                    navigator="true"
+                    pattern="dd/MM/yyyy"
+                    readonlyInput="false"
+                    yearRange="1900:2030">
+        </p:calendar>        
+
+        <h:outputText value="Primer Apellido"/>
+        <p:inputText value="#{postGrabacionRCDBean.primerApellidoInscritoBusq}"
+                     disabled="true">                        
+        </p:inputText>
+
+        <h:outputText value="Segundo Apellido"/>
+        <p:inputText value="#{postGrabacionRCDBean.segundoApellidoInscritoBusq}"
+                     disabled="true">                        
+        </p:inputText>
+
+        <h:outputText value="Primer Nombre"/>
+        <p:inputText value="#{postGrabacionRCDBean.primerNombreInscritoBusq}"
+                     disabled="true">                        
+        </p:inputText>
+
+        <h:outputText value="Segundo Nombre"/>
+        <p:inputText value="#{postGrabacionRCDBean.segundoNombreInscritoBusq}"
+                     disabled="true">                        
+        </p:inputText>
+
+
+        <h:outputText value="Sexo"/>
+        <p:selectOneMenu value="#{postGrabacionRCDBean.sexoInscritoBusq}"
+                         converter="sexoConverter"
+                         disabled="true">
+            <p:ajax event="change" process="@this"/>
+            <f:selectItem itemLabel="-Seleccione-" itemValue="#{null}"/>
+            <f:selectItems value="#{postGrabacionRCDBean.sexoList}"
+                           var="sex"
+                           itemLabel="#{sex.codSexo} --- #{sex.descripcion}"/>
+        </p:selectOneMenu>
+    </p:panelGrid>
+
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel value="Oficina de Registro"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid columns="2" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+        <h:outputText value="Oficina de Registro"/>
+        <p:inputText value="#{postGrabacionRCDBean.especificarOficinaBean.oficinaDeRegistro.descripcion}"
+                     disabled="true">                        
+        </p:inputText>
+    </p:panelGrid>
+
+</html>
+

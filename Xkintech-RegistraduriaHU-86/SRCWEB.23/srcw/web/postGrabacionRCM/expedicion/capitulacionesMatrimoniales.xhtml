@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <h:panelGrid columns="6" width="100%"
+                 id="capitulacionesMatrimonialesPanelGrid">
+        <!-- Entidad Capitulaciones -->
+        <p:outputLabel value="#{i18n['entidadNotarioConsulado']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="3">
+            <p:commandButton value="Seleccionar Entidad" type="button" id="btnSeleccionOficinaCapitulaciones"/>
+            <p:overlayPanel for="btnSeleccionOficinaCapitulaciones" widgetVar="wvOpSelOfiCap">            
+                <ui:include src="../../cuComunes/oficina.xhtml"/>
+                <p:commandButton process="@this" oncomplete="PF('wvOpSelOfiCap').hide()"
+                                 value="Aceptar" actionListener="#{postGrabarExpedirRCMBean.btAceptarSeleccionEntidadCapitulacionesListener}"
+                                 update="capitulacionesMatrimonialesPanelGrid"/>
+            </p:overlayPanel>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_ENTIDAD_CAPITULACIONES)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_ENTIDAD_CAPITULACIONES)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_ENTIDAD_CAPITULACIONES)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.clasenetidadmatrimonio']}:"
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <p:inputText id="itEntidadDatosCapitulaciones"
+                         value="#{postGrabarExpedirRCMBean.rcmNuevo.entidadCapitulaciones.tipoOficina.descripcion}"
+                         readonly="true"/>
+        </h:panelGrid>
+        <!-- Lugar Capitulaciones País -->
+        <p:outputLabel value="#{i18n['exprcn.label.oficina.pais']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <p:inputText id="paisCapitulacionesRCMNuevo"
+                         value="#{postGrabarExpedirRCMBean.rcmNuevo.entidadCapitulaciones.pais.descripcion}"                         
+                         readonly="true"/>
+        </h:panelGrid>
+        <!-- Lugar Capitulaciones Ciudad -->
+        <p:outputLabel value="#{i18n['exprcn.label.oficina.dpto']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <p:inputText value="#{postGrabarExpedirRCMBean.rcmNuevo.entidadCapitulaciones.depto.descripcion}"
+                         id="departamentoCapitulacionesRCMNuevo"
+                         styleClass="ani-normalgrisdiez"
+                         readonly="true"/>
+            <p:message for="departamentoCapitulacionesRCMNuevo" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+        <!-- Lugar Capitulaciones Municipio -->
+        <p:outputLabel value="#{i18n['exprcn.label.oficina.mpio']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <p:inputText value="#{especificarOficinaBean.getMunicipioOficinaSeleccionada(postGrabarExpedirRCMBean.rcmNuevo.entidadCapitulaciones).descripcion}"
+                         id="municipioCapitulacionesRCMViejo"
+                         styleClass="ani-normalgrisdiez"
+                         readonly="true"/>
+            <p:message for="municipioCapitulacionesRCMViejo" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+        <!-- Numero Notaria Capitulaciones -->
+        <p:outputLabel value="#{i18n['numeroNotaria']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="3">
+            <p:inputText  value="#{postGrabarExpedirRCMBean.rcmNuevo.numNotaria}"
+                          label="#{i18n['expedir.rcm.pestaña.capitulacionesMatrimoniales']}: #{i18n['numeroNotaria']}"
+                          id="notariaCapitulacionesRCMNuevo"
+                          styleClass="ani-normalgrisdiez"
+                          maxlength="3"
+                          readonly="">
+            </p:inputText>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUM_NOTARIA)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUM_NOTARIA)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_NUM_NOTARIA)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+            <p:message for="notariaCapitulacionesRCMNuevo" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+        <!-- Numero Escritura Capitulaciones -->
+        <p:outputLabel value="#{i18n['numeroEscritura']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="3">
+            <p:inputText  value="#{postGrabarExpedirRCMBean.rcmNuevo.numEscritura}"
+                          label="#{i18n['expedir.rcm.pestaña.capitulacionesMatrimoniales']}: #{i18n['numeroEscritura']}"
+                          id="numeroEscrituraCapitulacionesRCMNuevo"
+                          styleClass="ani-normalgrisdiez"
+                          maxlength="10">
+            </p:inputText>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUM_ESCRITURA)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUM_ESCRITURA)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_NUM_ESCRITURA)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+            <p:message for="numeroEscrituraCapitulacionesRCMNuevo" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+        <!-- Fecha Otorgamiento Escritura Capitulaciones -->
+        <p:outputLabel value="#{i18n['fechaOtorgamientoEscritura']} #{i18n['formatofecha']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="3">
+            <p:calendar value="#{postGrabarExpedirRCMBean.fechaCapitulaciones}" 
+                        id="fechaOtorgamientoEscrituraCapitulacionesRCMNuevo"
+                        pattern="dd/MM/yyyy"
+                        styleClass="ani-normalgrisdiez"
+                        maxlength="10"
+                        onkeyup="this.value = agregarSlash(this.value);"
+                        converter="fechaInvalidaConverter"
+                        timeZone="GTM-5"
+                        yearRange="1900:2050"
+                        navigator="true"
+                        lang="es">
+                <p:ajax process="@this" 
+                        update="fechaOtorgamientoEscrituraCapitulacionesRCMNuevoMsg @widgetVar(fechaGrowl)" 
+                        event="change"
+                        listener="#{postGrabarExpedirRCMBean.fechaInscripcionMenosFechaCapitulaciones()}"/>
+                <p:ajax process="@this" 
+                        update="fechaOtorgamientoEscrituraCapitulacionesRCMNuevoMsg @widgetVar(fechaGrowl)" 
+                        event="dateSelect"
+                        listener="#{postGrabarExpedirRCMBean.fechaInscripcionMenosFechaCapitulaciones()}"/>
+            </p:calendar>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FECHA_OTROGAMIENTO_ESCRITURA)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FECHA_OTROGAMIENTO_ESCRITURA)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_FECHA_OTROGAMIENTO_ESCRITURA)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+            <p:message for="fechaOtorgamientoEscrituraCapitulacionesRCMNuevo" showDetail="false" showSummary="true"
+                       id="fechaOtorgamientoEscrituraCapitulacionesRCMNuevoMsg"/>
+        </h:panelGrid>
+    </h:panelGrid>
+</html>
+

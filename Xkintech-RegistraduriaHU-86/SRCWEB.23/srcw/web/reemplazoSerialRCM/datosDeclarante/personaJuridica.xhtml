@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Pestaña declarante natural con estilos como expedir RCN.
+    Autor: Carlos Tafur - Nitolo - 2023/10/30.
+    -->
+    <p:panelGrid style="width:100%;"  id="datosDeclaranteJuridico" 
+                 rendered="#{reemplazoSerialRCMCtrl.declaranteJuridico}">
+
+        <p:row>
+            <!--Tipo de Declarante Juridico-->
+            <p:column>
+                <p:outputLabel value="#{i18n['label.tipo.declarante.juridico']}:  *" 
+                               styleClass="ani-normal" id="labeltipoDocDeclaranteJuridicoRCMNuevo"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="tipoDocDelaranteJuridicoRCMNuevo"
+                                 value="#{reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclaranteJuridico}" 
+                                 widgetVar="tipoDocDelaranteJuridicoRCMNuevo"
+                                 required="true" style="width: 200%;"
+                                 requiredMessage="#{i18n['alert.error.declarante.juridico.tipo']} "
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk}">
+                    <p:ajax process="@this"   
+                            event="valueChange" 
+                            update="@this" />
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.claseDocumentoDenuncianteJuridico}"
+                                   var="claseDocumentoDenuncianteJuridico"
+                                   itemValue="#{claseDocumentoDenuncianteJuridico.tipoDeclaranteJuridico}"
+                                   itemLabel="#{claseDocumentoDenuncianteJuridico.tipoDeclaranteJuridico.descripcion}"/>
+                    <f:converter converterId="tipoDeclaranteJuridicoJSFConverter"/>
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!--Descripcion Declarante Juridico-->
+            <p:column>
+                <p:outputLabel for="descripcionDeclarante" value="#{i18n['label.descripcion.delarante.juridico']}:"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="descripcionDeclarante"  
+                             style="width: 200%;"
+                             value="#{reemplazoSerialRCMCtrl.descripcionDeclarante}" 
+                             disabled="#{reemplazoSerialRCMCtrl.contiuarGrabar}"
+                             widgetVar="descripcionDeclarante"                             
+                             maxlength="100"
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk}">
+                </p:inputText>
+                <p:message for="descripcionDeclarante" />
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

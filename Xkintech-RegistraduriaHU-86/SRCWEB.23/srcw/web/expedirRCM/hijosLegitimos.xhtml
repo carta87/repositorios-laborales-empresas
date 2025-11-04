@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    Formulario para la presentación de los datos de los hijos que se registren como
+    legítimos
+    
+    Modificado: Las fechas se presenten con un calendario que permita 
+         seleccionar un rango amplio de años.
+    Auto:       Leonardo Herrera Rojas
+    Fecha:      21/04/2015
+    
+    HU-85
+    Modificado: Se incluye botón para realizar el llamado al diálogo
+         el id  hijosDlg y se encuentra en el archivo dialogosHijos.
+    Autor: Carlos Tafur - Nitolo - 2023/10/30.
+    -->
+    <script type="text/javascript">controlSiguiente.onUpdateWizard();</script>
+    <p:panelGrid style="width:100%;"  id="datosHijos">
+        <p:row>
+            <!--Tipo de Declarante Juridico-->
+            <p:column>
+                <p:dataTable id="hijosTable" 
+                             var="hijo" 
+                             value="#{expedirRCMController.rcmNuevo.hijosLegitimos}"
+                             style="width: 100%"
+                             emptyMessage="#{i18n['datatable.empty']}">
+
+                    <p:column headerText="#{i18n['tiporc.label.rcn']}"
+                              width="10px">
+                        <h:outputText value="#{hijo.serial}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.fecha.inscripcion']}">
+                        <h:outputText value="#{hijo.fechaInscripcion}">
+                            <f:convertDateTime pattern="dd/MM/yyyy"
+                                               locale="es"
+                                               timeZone="GTM-5" />
+                        </h:outputText>                
+                    </p:column>
+                    <p:column headerText="#{i18n['label.clasedoc']}">
+                        <h:outputText value="#{hijo.claseDocIdentidadInscrito.descripcion}"/>                
+                    </p:column>
+                    <p:column headerText="#{i18n['label.numdoc']}">
+                        <h:outputText value="#{expedirRCMController.restoreNumDoc(hijo.claseDocIdentidadInscrito.claseDoc, hijo.numeroDocIdentidadInscrito)}"/>                
+                    </p:column>
+                    <p:column headerText="#{i18n['label.apellido1']}">
+                        <h:outputText value="#{hijo.primerApellido}"/>                
+                    </p:column>
+                    <p:column headerText="#{i18n['label.apellido2']}">
+                        <h:outputText value="#{hijo.segundoApellido}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.nombre1']}">
+                        <h:outputText value="#{hijo.primerNombre}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.nombre2']}">
+                        <h:outputText value="#{hijo.segundoNombre}"/>
+                    </p:column>
+                    <p:column>
+                        <p:commandButton update="hijosTable"
+                                         value="#{i18n['eliminar']}"                                         
+                                         action="#{expedirRCMController.deleteSon(hijo)}"
+                                         process="hijosTable">
+                            <f:setPropertyActionListener target="#{hijo.selected}"
+                                                         value="#{true}"/>
+                        </p:commandButton>
+                    </p:column>
+
+                </p:dataTable>
+                <p:commandButton value="#{i18n['adicionHijoLegitimo']}"
+                                 update="mainForm:idHijosDlg"
+                                 action="#{expedirRCMController.addEmptySon}"
+                                 disabled="#{expedirRCMController.contiuarGrabar}" >
+                </p:commandButton>
+            </p:column>
+        </p:row>
+   
+    </p:panelGrid> 
+</html>

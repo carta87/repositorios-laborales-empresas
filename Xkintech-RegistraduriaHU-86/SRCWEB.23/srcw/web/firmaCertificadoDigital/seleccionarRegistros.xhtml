@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:panel id="opSeleccionarRegistros" 
+             rendered="#{firmaCertificadoDigitalBean.renderedPanelSeleccionarRegistros}"
+             header="Seleccionar Registros Para Firmar Digitalmente">
+        <p:dataTable id="dtRegistrosRCX" value="#{firmaCertificadoDigitalBean.rcxList}"
+                     var="rcxItem" selection="#{firmaCertificadoDigitalBean.rcxSeleccionadosList}"
+                     rowKey="#{rcxItem.tipoRegistro}#{rcxItem.id}">
+            <p:column headerText="Seleccionar Para Firma" selectionMode="multiple" 
+                      style="width:16px;text-align:center"/>
+            <p:column headerText="Tipo Registro">
+                #{rcxItem.tipoRegistro}
+            </p:column>
+            <p:column headerText="Fecha Inscripcion">
+                #{rcxItem.fechaInscripcionINV}
+            </p:column>
+            <p:column headerText="Inscrito o Contrayentes">
+                #{rcxItem.inscritoOContrayentes}
+            </p:column>
+            <p:column headerText="Descripcion">
+                #{rcxItem.tipoEventoRCx.descripcion}
+            </p:column>
+            <p:column headerText="Verificacion Firmas Biograficas">
+                #{rcxItem.verificacionFirmasBiograficas}
+            </p:column>
+            <p:column headerText="Visualizar Registro" style="text-align: center">
+                <p:commandButton icon="ui-icon-search" process="@this" update="@form"
+                                 actionListener="#{firmaCertificadoDigitalBean.listenerBtVisualizarPDF(rcxItem)}"/>
+            </p:column>
+            <p:column headerText="Visualizar Antecedente" style="text-align: center">
+                <p:commandButton icon="ui-icon-search" process="@this" update="@form"
+                                 actionListener="#{firmaCertificadoDigitalBean.listenerBtVisualizarAntecedenteRcx(rcxItem)}"/>
+            </p:column>
+        </p:dataTable>
+        <p:commandButton value="Continuar" 
+                         process="@this, dtRegistrosRCX"
+                         update="@form" 
+                         actionListener="#{firmaCertificadoDigitalBean.listenerBtContinuarRegistrosSeleccionados()}"/>
+        <p:commandButton value="Verificar Firma Activa Oficina" 
+                         disabled="#{!firmaCertificadoDigitalBean.existenRegListosParaFirmar}"
+                         process="@this"
+                         update="@form" 
+                         actionListener="#{firmaCertificadoDigitalBean.listenerBtVerificarFirmaActivaOficina()}"/>
+    </p:panel>
+</html>
+

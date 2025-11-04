@@ -1,0 +1,307 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Contiene la gestión para imprimir el borrador con los estilos de expedir RCN.
+    Autor: Carlos Tafur - Nitolo - 2023/10/30.
+    -->
+    <p:messages id="imprimirBorradorMessages"
+                autoUpdate="true"
+                showDetail="false"
+                closable="true"/>
+    <script type="text/javascript">
+        componentUtils.setMensaje("imprimirBorradorMessages");
+        setTimeout(()=>{habilitarFinalizar({enable: !(PF('creacionLB').cfg.visible)});},1000);
+    </script>
+
+    <p:panelGrid style="width: 100%" rendered="#{expedirRCMController.mostrarConfirmacionImprimirBorradorEdicion}">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="4">
+                    <h:outputText value="#{i18n['label.detalles.impresion']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+
+        <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+        <input type="hidden" name="item" id="item" value="${param.item}"/>
+        
+        <p:row>
+            <p:column>
+                <p:outputLabel value="#{i18n['label.seImprimira.rcx']}"/>
+            </p:column>
+            <p:column>
+                <p:inputText 
+                    autocomplete="off"
+                    value="#{i18n['tiporc.label.rcm']}:" readonly="true"
+                    onkeypress="if(event.keyCode === 13) {event.preventDefault();};" />
+            </p:column>
+            <p:column>
+                <p:outputLabel value="#{i18n['label.fecha.inscripcion']} (dd/mm/aaaa):"/>
+            </p:column>
+            <p:column>
+                <p:inputText  autocomplete="off" value="#{expedirRCMController.rcmNuevo.fechaInscripcion}" readonly="true"
+                              onkeypress="if(event.keyCode === 13) {event.preventDefault();};">
+                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel value="#{i18n['label.contrayentes.el']}:" />
+            </p:column>
+            <p:column>
+                <p:inputText autocomplete="off" value="#{expedirRCMController.rcmNuevo.primerNombreContrayente} #{expedirRCMController.rcmNuevo.segundoNombreContrayente} #{expedirRCMController.rcmNuevo.primerApellidoContrayente} #{expedirRCMController.rcmNuevo.segundoApellidoContrayente}" 
+                             readonly="true" 
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};"/>
+            </p:column>
+            <p:column>
+                <p:outputLabel value="#{i18n['label.contrayentes.la']}:" />
+            </p:column>
+            <p:column>
+                <p:inputText autocomplete="off"  readonly="true" 
+                             value="#{expedirRCMController.rcmNuevo.primerNombreDeLaContrayente} #{expedirRCMController.rcmNuevo.segundoNombreDeLaContrayente} #{expedirRCMController.rcmNuevo.primerApellidoDeLaContrayente}  #{expedirRCMController.rcmNuevo.segundoApellidoDeLaContrayente}"
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};"/>
+            </p:column>
+
+        </p:row>
+        <p:row>
+            <p:column>
+                <p:outputLabel value="#{i18n['fechaCelebracion']}:"/>
+            </p:column>
+            <p:column>
+                <p:inputText autocomplete="off" value="#{expedirRCMController.rcmNuevo.fechaCelebracionMatrimonio}" readonly="true"
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};">
+                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column colspan="4">
+                <p:commandButton 
+                    value="#{i18n['boton.imprimir.borrador']}"  
+                    id="impBorrador"
+                    styleClass="button_enabled"
+                    accesskey="B"
+                    ajax="false"
+                    disabled="false" 
+                    onclick="PrimeFaces.monitorDownload(null, updateOptions)"
+                    onsuccess="habilitarFinalizar({enable : false, final: true})">                  
+                    <p:fileDownload value="#{expedirRCMController.mostrarBorrador(true)}"/>
+                </p:commandButton>
+                <p:remoteCommand
+                    id="updateOptions" 
+                    action="#{expedirRCMController.setMostrarConfirmacionImprimirBorrador(true)}" 
+                    name="updateOptions"
+                    process="@form"
+                    update="confirmacionImprimirBorrador, impBorrador"
+                    oncomplete="mostrarBtn(); componentUtils.scrollToElement('confitmarImpresion');"/>
+            </p:column>
+
+        </p:row>
+    </p:panelGrid>
+    <h:panelGroup id="confirmacionImprimirBorrador">
+        <p:panelGrid style="width:100%;" id="confirmar" rendered="#{expedirRCMController.mostrarConfirmacionImprimirBorrador}">
+            <f:facet name="header">
+                <p:row>
+                    <p:column>
+                        <h:outputText value="#{i18n['label.impimir.confimar']}"/>
+                    </p:column>
+                </p:row>
+            </f:facet>
+
+            <p:row>
+                <p:column style="text-align: center">
+                    <p:outputLabel id="labelconfImprecion" for="confitmarImpresion" value="#{i18n['impresion.exitosa']}" />
+                </p:column>
+            </p:row>
+
+            <p:row>
+                <p:column  style="text-align: center">
+                    <p:selectOneRadio 
+                        id="confitmarImpresion" widgetVar="confitmarImpresion"
+                        style="margin-left: 45%" 
+                        value="#{expedirRCMController.impresionExitosa}" 
+                        disabled="false"                        
+                        requiredMessage="#{i18n['impresion.exitosa']}"
+                        onchange="habilitarFinalizar({final: true}); borrarRequirido('mainForm:labelconfImprecion');">
+                        <f:selectItem itemValue="S" itemLabel="#{i18n['label.si']}" />
+                        <f:selectItem itemValue="N" itemLabel="#{i18n['label.no']}" itemDisabled="#{expedirRCMController.impresionExitosa == 'S'}"/>
+                        <p:ajax 
+                            event="change" 
+                            process="@this" 
+                            update="@this, confirmacionImprimirBorrador"
+                            oncomplete="componentUtils.scrollToElement('registroConFiwqwqrmaDigital')"
+                            listener="#{expedirRCMController.validacionImpresion()}"/>
+                    </p:selectOneRadio>
+                </p:column>
+            </p:row>
+        </p:panelGrid>
+
+        <p:panelGrid style="width: 100%;" id="firmaDigital" rendered="#{expedirRCMController.mostrarConfirmacionImprimirBorrador and expedirRCMController.impresionExitosa eq 'S'}">
+            <f:facet name="header">
+                <p:row>
+                    <p:column style="text-align: center">
+                        <h:outputText value="#{i18n['label.detalle.Firma.digital']}"/>
+                    </p:column>
+                </p:row>
+            </f:facet>
+
+            <p:row>
+                <p:column style="text-align: center">
+                    <h:outputText style="text-align: center" value="#{i18n['label.registro.firma.digital']}"/>
+                </p:column>
+            </p:row>
+
+            <p:row>
+                <p:column style="text-align: center">
+                    <p:selectOneRadio 
+                        id="registroConFiwqwqrmaDigital"
+                        style="margin-left: 45%" 
+                        disabled="false" 
+                        required="true" 
+                        requiredMessage="#{i18n['label.impresion.firma.confirma']}"
+                        value="#{expedirRCMController.opcionSelecionadaFirmaDigital}">
+                        <p:ajax event="change" process="@this" update="@this" listener="#{expedirRCMController.funcionFirmaDigital()}"/>
+                        <f:selectItem itemLabel="#{i18n['label.si']}" itemValue="S"/>
+                        <f:selectItem itemLabel="#{i18n['label.no']}" itemValue="N"/>
+                    </p:selectOneRadio>
+                </p:column>
+            </p:row>
+        </p:panelGrid>
+    </h:panelGroup>
+    
+    <!--Imprimir Borrador para Edición Seriales-->      
+    <p:panelGrid style="width: 100%" rendered="#{!expedirRCMController.mostrarConfirmacionImprimirBorradorEdicion}">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="4">
+                    <h:outputText value="#{i18n['label.detalles.impresion']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+
+        <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+        <input type="hidden" name="item" id="item" value="${param.item}"/>
+        <p:row>
+            <p:column>
+                <p:outputLabel value="#{i18n['label.seImprimira.rcx']}"/>
+            </p:column>
+            <p:column>
+                <p:inputText 
+                    autocomplete="off"
+                    value="#{i18n['tiporc.label.rcm']}:" readonly="true"
+                    onkeypress="if (event.keyCode === 13) {event.preventDefault(); } ;"/>
+            </p:column>
+            <p:column>
+                <p:outputLabel value="#{i18n['label.fecha.inscripcion']} (dd/mm/aaaa):"/>
+            </p:column>
+            <p:column>
+                <p:inputText  autocomplete="off" 
+                              value="#{expedirRCMController.rcmNuevo.fechaInscripcion}"
+                              readonly="true"
+                              onkeypress="if (event.keyCode === 13) {
+                                          event.preventDefault();};">
+                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel value="#{i18n['label.contrayentes.el']}:" />
+            </p:column>
+            <p:column>
+                <p:inputText autocomplete="off" value="#{expedirRCMController.rcmNuevo.primerNombreContrayente} #{expedirRCMController.rcmNuevo.segundoNombreContrayente} #{expedirRCMController.rcmNuevo.primerApellidoContrayente} #{expedirRCMController.rcmNuevo.segundoApellidoContrayente}" 
+                             readonly="true" 
+                             onkeypress="if (event.keyCode === 13) { event.preventDefault(); };"/>
+            </p:column>
+            <p:column>
+                <p:outputLabel value="#{i18n['label.contrayentes.la']}:" />
+            </p:column>
+            <p:column>
+                <p:inputText autocomplete="off"  readonly="true" 
+                             value="#{expedirRCMController.rcmNuevo.primerNombreDeLaContrayente} #{expedirRCMController.rcmNuevo.segundoNombreDeLaContrayente} #{expedirRCMController.rcmNuevo.primerApellidoDeLaContrayente}  #{expedirRCMController.rcmNuevo.segundoApellidoDeLaContrayente}"
+                             onkeypress="if (event.keyCode === 13) {event.preventDefault(); } ;"/>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel value="#{i18n['fechaCelebracion']}:"/>
+            </p:column>
+            <p:column>
+                <p:inputText autocomplete="off" value="#{expedirRCMController.rcmNuevo.fechaCelebracionMatrimonio}" readonly="true"
+                             onkeypress="if (event.keyCode === 13) { event.preventDefault(); } ;">
+                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                </p:inputText>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+    
+    <p:panelGrid style="width: 100%" rendered="#{!expedirRCMController.mostrarConfirmacionImprimirBorradorEdicion}">
+        <p:row>
+            <p:column colspan="4">
+                <p:commandButton 
+                    value="#{i18n['boton.imprimir.borrador']}"  
+                    id="impBorradorEdicion"
+                    styleClass="button_enabled"
+                    accesskey="B"
+                    ajax="false"
+                    disabled="false"
+                    onclick="PrimeFaces.monitorDownload(null, updateOptions2); mostrarBtnEdicion()"
+                    onsuccess="mostrarBtnEdicion()">
+                    <p:fileDownload value="#{expedirRCMController.mostrarBorrador(true)}"/>
+                </p:commandButton>
+                <p:remoteCommand
+                    id="updateOptions2" 
+                    action="#{expedirRCMController.setMostrarConfirmacionImprimirBorrador(true)}" 
+                    name="updateOptions2"
+                    process="@form"
+                    update="impBorradorEdicion"
+                    oncomplete="mostrarBtnEdicion()"/>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+
+    <p:panelGrid style="width:100%;" id="confirmarEdicion" rendered="#{!expedirRCMController.mostrarConfirmacionImprimirBorradorEdicion}">
+        <f:facet name="header">
+            <p:row>
+                <p:column>
+                    <h:outputText value="#{i18['label.impimir.confimar']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+            <p:column style="text-align: center">
+                <p:outputLabel id="labelconfImpresionEdicion" for="confirmarImpresionEdicion" value="#{i18n['impresion.exitosa']}" />
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column  style="text-align: center">
+                <p:selectOneRadio 
+                    id="confirmarImpresionEdicion" 
+                    style="margin-left: 45%" 
+                    value="#{expedirRCMController.impresionExitosa}" 
+                    disabled="false"
+                    onchange="habilitarFinalizar({final: true}); borrarRequirido('mainForm:labelconfImpresionEdicion'); ">
+                    <f:selectItem itemValue="S" itemLabel="#{i18n['label.si']}" />
+                    <f:selectItem itemValue="N" itemLabel="#{i18n['label.no']}" itemDisabled="#{expedirRCMController.impresionExitosa == 'S'}"/>
+                    <p:ajax 
+                        event="change" 
+                        process="@this" 
+                        update="@this"
+                        listener="#{expedirRCMController.validacionImpresion()}"/>
+                </p:selectOneRadio>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

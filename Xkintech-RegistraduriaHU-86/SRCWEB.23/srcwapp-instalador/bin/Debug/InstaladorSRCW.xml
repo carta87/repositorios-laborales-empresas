@@ -1,0 +1,382 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>InstaladorSRCW</name>
+    </assembly>
+    <members>
+        <member name="T:InstaladorSRCW.Control.Descompresor">
+            <summary>
+            Clase encargada de descomprimir los archivos zip.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Descompresor.Unzip(System.String,System.String)">
+            <summary>
+            Metodo que descomprime un archivo zip.
+            </summary>
+            <param name="zipFile">File to unzip</param>
+            <param name="folderPath">Folder to put the unzipped files</param>
+        </member>
+        <member name="T:InstaladorSRCW.Control.Utilidades">
+            <summary>
+            Clase utilitaria de la aplicación.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Utilidades.CrearFolder(System.String)">
+            <summary>
+            Crea una carpeta.
+            </summary>
+            <param name="rutaFolder">La ruta completa de la carpeta a crear</param>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Utilidades.GetNombreInstalador(System.String)">
+            <summary>
+            Obtiene el nombre del instalador.
+            </summary>
+            <param name="nombrePrograma">El nombre del programa.</param>
+            <returns>El nombre del instalador.</returns>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Utilidades.GetNombreProgramaInstalado(System.String)">
+            <summary>
+            Obtiene el nombre con el que se instala el programa en Windows.
+            </summary>
+            <param name="nombrePrograma">El nombre del programa a consultar.</param>
+            <returns>El nombre con el que se instala el programa en Windows.</returns>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Utilidades.EsAdministrador">
+            <summary>
+            Verifica si el usuario que lanza la aplicación tiene permisos de administrador.
+            </summary>
+            <returns>Un booleano inicando si el usuario es administrador o no.</returns>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Utilidades.GetAppFolders">
+            <summary>
+            Obtiene la lista de las rutas a las carpetas appdata de todos los usuarios del sistema
+            </summary>
+            <returns>La lista de las rutas a las carpetas appdata de todos los usuarios del sistema</returns>
+            <exception cref="T:System.Security.SecurityException"/>
+            <exception cref="T:System.UnauthorizedAccessException"/>
+        </member>
+        <member name="T:InstaladorSRCW.Control.Descargas">
+            <summary>
+            Clase encargada de realizar las descargas de los arcivos desde el ftp.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Descargas.DownloadSFTPFile(System.String,System.String)">
+            <summary>
+            Metodo que realiza la descarga de un archivo desde el ftp.
+            </summary>
+            <param name="rutaLocal">La ruta donde se guardara el archivo descargado, si no existe se crea.</param>
+            <param name="nombreArchivoRemoto">El nombre del archivo a descargar.</param>
+        </member>
+        <member name="T:InstaladorSRCW.Control.Instalacion">
+            <summary>
+            Clase que contiene los métodos relacionados con la instalación de los programas, drivers y
+            librerias usadas por el aplicativo.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Instalacion.VerificarVisualC">
+            <summary>
+            Verifica si Visual C++ 2005 ya esta instalado, en caso contrario muestra 
+            un mensaje al usuario e inicia el proceso de instalación del mismo.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Instalacion.CheckProgramaInstalado(System.String,System.Windows.Forms.ProgressBar)">
+            <summary>
+            Verifica si un programa esta instalado y muestra la barra de carga.
+            </summary>
+            <param name="nombrePrograma">El nombre, o fragmento del nombre, del programa.</param>
+            <param name="barraProgreso">Una instancia de System.Windows.Forms.ProgressBar.</param>
+            <returns>Un booleano indicando si el programa esta instalado o no.</returns>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Instalacion.CheckProgramaInstalado(System.String)">
+            <summary>
+            Verifica si un programa esta instalado.
+            </summary>
+            <param name="nombrePrograma">El nombre, o fragmento del nombre, del programa.</param>
+            <returns>Un booleano indicando si el programa esta instalado o no.</returns>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Instalacion.InstalarPrograma(System.String)">
+            <summary>
+            Ejecuta un programa.
+            </summary>
+            <param name="nombrePrograma">El nombre del programa a ejecutar.</param>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Instalacion.DescargarInstalar(System.String)">
+            <summary>
+            Realiza la descarga e instalación de un programa.
+            </summary>
+            <param name="nombrePrograma">El nombre del programa a instalar.</param>
+            See <see cref="M:InstaladorSRCW.Control.Utilidades.GetNombreInstalador(System.String)"/>.
+            <returns>Un booleano indicando si se instalo o no el programa.</returns>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Instalacion.CrearAccesoDirectoEscritorio(System.String,System.String,System.String)">
+            <summary>
+            Crea un acceso directo en el escritorio.
+            </summary>
+            <param name="nombreAccesoDirecto">El nombre que tendra el acceso directo.</param>
+            <param name="rutaArchivoDestino">La ruta al archivo al que se le hara el acceso directo.</param>
+            <param name="descripcion">La descripción del acceso directo.</param>
+            <returns>Un booleano indicando si se creo o no el acceso directo.</returns>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Instalacion.ExisteApp">
+            <summary>
+            Verifica si la aplicación ya esta instalada.
+            </summary>
+            <returns>Un booleano indicando si la aplicación ya esta instalada o no.</returns>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Instalacion.PuedeInstalarApp">
+            <summary>
+            Verifica si se cumplen los requisitos necesarios para instalar la app.
+            </summary>
+            <returns>Un booleano indicando si se puede o no instalar la app.</returns>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Instalacion.BorrarApp">
+            <summary>
+            Si ya existe la apppregunta al usuario si desea
+            eliminarla y en caso afirmativo la borra.
+            </summary>
+            <returns>Un boleano indicando si se ha borrado o no la app.</returns>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Instalacion.BorrarAppAnterior">
+            <summary>
+            Elimina la app anterior.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Instalacion.ExisteAccesoDirecto">
+            <summary>
+            Verifica si ya existe el acceso directo a la app.
+            </summary>
+            <returns>Un booleano indicando si exsite o no el acceso directo.</returns>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Instalacion.InstalarApp">
+            <summary>
+            Instala la app y los archivos necesarios para su funcionamiento.
+            </summary>
+            <returns>Un booleano indicando si el proceso fue o no exitoso.</returns>
+        </member>
+        <member name="M:InstaladorSRCW.Control.Instalacion.CrearVariableEntornoJRE">
+            <summary>
+            Crea la variable de entorno JRE_HOME
+            </summary>
+        </member>
+        <member name="T:InstaladorSRCW.Vista.FrmEspera">
+            <summary>
+            Formulario que muestra una animación mientras se realiza un proceso.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.Vista.FrmEspera.#ctor">
+            <summary>
+            Constructor que inicializa el formulario.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.Vista.FrmEspera.SetLblTitulo(System.String)">
+            <summary>
+            Cambia el mensaje que se muestra.
+            </summary>
+            <param name="mensaje">El mensaje ha mostrar.</param>
+        </member>
+        <member name="M:InstaladorSRCW.Vista.FrmEspera.SetTitulo(System.String)">
+            <summary>
+            Cambia el título del formulario.
+            </summary>
+            <param name="titulo">El titulo a mostrar.</param>
+        </member>
+        <member name="F:InstaladorSRCW.Vista.FrmEspera.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.Vista.FrmEspera.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:InstaladorSRCW.Vista.FrmEspera.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:InstaladorSRCW.Vista.FrmBienvenida">
+            <summary>
+            Formulario inicial de la aplicación.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.Vista.FrmBienvenida.#ctor">
+            <summary>
+            Constructor que inicializa el formulario.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.Vista.FrmBienvenida.BtnSiguiente_Click(System.Object,System.EventArgs)">
+            <summary>
+            Llama al método que verifica si ya esta instaldo visual c++ y muestra el formulario
+            de instalación.
+            </summary>
+            <param name="sender"></param>
+            <param name="e"></param>
+        </member>
+        <member name="F:InstaladorSRCW.Vista.FrmBienvenida.components">
+            <summary>
+            Variable del diseñador necesaria.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.Vista.FrmBienvenida.Dispose(System.Boolean)">
+            <summary>
+            Limpiar los recursos que se estén usando.
+            </summary>
+            <param name="disposing">true si los recursos administrados se deben desechar; false en caso contrario.</param>
+        </member>
+        <member name="M:InstaladorSRCW.Vista.FrmBienvenida.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="T:InstaladorSRCW.FrmInstalacion">
+            <summary>
+            Formulario utilizado para instalar los programas.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.FrmInstalacion.#ctor">
+            <summary>
+            Constructor que incializa el formulario.
+            Se verifica el tipo de sistema operativo y se coloca el título correspondiente.
+            Llama a los métodos VerificarProgramasInstalados(), UsuarioDesinstalaApp() y PuedeInstalarApp().
+            </summary>
+            <see cref="M:InstaladorSRCW.FrmInstalacion.VerificarProgramasInstalados"/>
+            <see cref="M:InstaladorSRCW.FrmInstalacion.VerificarAppInstalada"/>
+            <see cref="M:InstaladorSRCW.Control.Instalacion.PuedeInstalarApp"/>
+        </member>
+        <member name="M:InstaladorSRCW.FrmInstalacion.VerificarProgramasInstalados">
+            <summary>
+            Verifica que programas estan instalados e inhabilita los campos de aquellos que ya lo estan.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.FrmInstalacion.VerificarAppInstalada">
+            <summary>
+            Verifica si la app ya se encuentra instalada
+            y si el usuario desea borrarla.
+            </summary>
+            <see cref="M:InstaladorSRCW.Control.Instalacion.ExisteApp"/>
+            <see cref="M:InstaladorSRCW.Control.Instalacion.BorrarApp"/>
+            <see cref="M:InstaladorSRCW.Control.Instalacion.ExisteAccesoDirecto"/>
+            <see cref="M:InstaladorSRCW.Control.Instalacion.PuedeInstalarApp"/>
+        </member>
+        <member name="M:InstaladorSRCW.FrmInstalacion.MarcarCamposYaInstalados(System.Windows.Forms.Button,System.Windows.Forms.Label)">
+            <summary>
+            Deshabilita el botón de instalación.
+            Cambia el color del label y el texto a instalado.
+            </summary>
+            <param name="boton">El botón a deshabilitar.</param>
+            <param name="label">El label a modificar.</param>
+        </member>
+        <member name="M:InstaladorSRCW.FrmInstalacion.VerificarProgramaInstalado(System.String,InstaladorSRCW.FrmProgreso,System.Int32,System.Windows.Forms.Button,System.Windows.Forms.Label)">
+            <summary>
+            Verifica que un programas este instalado y en caso de estarlo inhabilita el boton y modifica el label correspondiente.
+            Actualiza la barra de progreso.
+            </summary>
+            <param name="programa">El nombre del programa.</param>
+            <param name="frmProgreso">Una referencia a la clase FrmProgreso</param>
+            <param name="progreso">Un entero con el valor que se le asignara a la barra de progreso.</param>
+            <param name="boton">El boton a deshabilitar.</param>
+            <param name="label">El label a modificar.</param>
+        </member>
+        <member name="M:InstaladorSRCW.FrmInstalacion.CambiarEstadoBotonInstalarApp">
+            <summary>
+            Cambia el estado del botón instalar app.
+            </summary>
+        </member>
+        <member name="F:InstaladorSRCW.FrmInstalacion.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.FrmInstalacion.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:InstaladorSRCW.FrmInstalacion.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:InstaladorSRCW.FrmProgreso">
+            <summary>
+            Formulario que muestra la barra de progreso de detección de programas instalados.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.FrmProgreso.#ctor">
+            <summary>
+            Constructor que inicializa el formulario.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.FrmProgreso.GetBarraProgreso">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:InstaladorSRCW.FrmProgreso.SetBarraProgresoValue(System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="valor"></param>
+        </member>
+        <member name="F:InstaladorSRCW.FrmProgreso.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.FrmProgreso.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:InstaladorSRCW.FrmProgreso.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:InstaladorSRCW.FrmProgreso.lblMsg">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:InstaladorSRCW.FrmProgreso.progressBar1">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:InstaladorSRCW.Program.Main">
+            <summary>
+            Punto de entrada principal para la aplicación.
+            </summary>
+        </member>
+        <member name="T:InstaladorSRCW.Properties.Resources">
+            <summary>
+              Clase de recurso fuertemente tipado, para buscar cadenas traducidas, etc.
+            </summary>
+        </member>
+        <member name="P:InstaladorSRCW.Properties.Resources.ResourceManager">
+            <summary>
+              Devuelve la instancia de ResourceManager almacenada en caché utilizada por esta clase.
+            </summary>
+        </member>
+        <member name="P:InstaladorSRCW.Properties.Resources.Culture">
+            <summary>
+              Reemplaza la propiedad CurrentUICulture del subproceso actual para todas las
+              búsquedas de recursos mediante esta clase de recurso fuertemente tipado.
+            </summary>
+        </member>
+        <member name="P:InstaladorSRCW.Properties.Resources.loading">
+            <summary>
+              Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">    
+    
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">               
+                
+                <h1>
+                    <h:outputText value="#{i18n['descargar.resultados.consultas.titulo']}"/>
+                </h1>
+                
+                <h:form>
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:messages id="messages" globalOnly="true"/>
+                    <p:dialog modal="true" widgetVar="statusDialog" header="Descargando" draggable="false" closable="false" resizable="false">  
+                        <p:graphicImage value="/images/show_loader.gif" />  
+                    </p:dialog>
+                    <p:separator styleClass="separador"/>
+                    <p:dataTable var="item" value="#{ctrlDescargarResultadosConsultas.listaArchivosConvenio}" 
+                                 emptyMessage="#{i18n['descargar.resultados.consultas.mensaje.archivos']}">
+                        <p:column>  
+                            <h:outputText value="#{item}"/>  
+                        </p:column>
+                    </p:dataTable>
+                    <p:separator styleClass="separador"/>
+                    <h:panelGrid columns="2">
+                        <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O" ajax="false" 
+                                         actionListener="#{ctrlDescargarResultadosConsultas.descargarArchivo()}"
+                                         disabled="#{!ctrlDescargarResultadosConsultas.activarBotonos}"
+                                         update="messages" onclick="PrimeFaces.monitorDownload(star,stop);" >
+                            <p:fileDownload value="#{ctrlDescargarResultadosConsultas.file}" />
+                        </p:commandButton>
+                        <p:button id="cancelar" value="#{i18n['boton.cancelar']}" accesskey="c" href="index.jsp"/>
+                    </h:panelGrid>                    
+                    <p:separator styleClass="separador"/>
+                    
+                    <p:remoteCommand name="borrarArchivoTempDescarga" action="#{ctrlDescargarResultadosConsultas.borrarArchivoTempDescarga()}"/>
+                </h:form>  
+            </ui:define>
+        </ui:composition>
+        
+        <script type="text/javascript">
+            function star() {
+                statusDialog.show();
+            }
+            
+            function stop() {                
+                borrarArchivoTempDescarga();
+                statusDialog.hide();
+                location.href='index.jsp';
+            }
+        </script> 
+    </body>
+</html>

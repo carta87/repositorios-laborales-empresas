@@ -1,0 +1,1452 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">    
+    
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h1>
+                    <h:outputText value="#{i18n['listado.prod.titulo']}"/>
+                </h1>
+                <p:messages id="messages" globalOnly="true"/>
+                <h:form id="listadoRCxFrm">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    
+                    <p:separator styleClass="separador"/>
+                    
+                    <p:outputPanel id="botones">
+                        <h:panelGrid columns="3">
+                            <p:commandButton id="botonRegresar" 
+                                             value="#{i18n['boton.regresar.r']}" accesskey="R"
+                                             action="#{ctrlListadoProduccionRCX.regresar}"
+                                             rendered="#{!ctrlListadoProduccionRCX.fase1}"
+                                             update=":messages botones botonContinuar fase1P fase1 fase2 fase2P sepDatos faseOficinasOP faseOficinasP oficinasDT faseRegistros listadoRCD listadoRCM listadoRCN"/>
+                            
+                            <p:commandButton id="botonContinuar" 
+                                             value="#{i18n['boton.continuar']}" accesskey="O"
+                                             action="#{ctrlListadoProduccionRCX.continuar}"
+                                             rendered="#{!ctrlListadoProduccionRCX.faseRegistros}"
+                                             update=":messages botones botonContinuar fase1P fase1 fase2 fase2P sepDatos faseOficinasOP faseOficinasP oficinasDT faseRegistros listadoRCD listadoRCM listadoRCN"/>
+                            
+                            <p:button id="cancelar" value="#{i18n['boton.cancelar']}" 
+                                      accesskey="c" href="index.jsp"/>
+                        </h:panelGrid>
+                    </p:outputPanel>
+                    
+                    <p:separator styleClass="separador"/>
+                    
+                    <p:outputPanel id="fase1P">
+                        <p:panel id="fase1" rendered="#{ctrlListadoProduccionRCX.fase1}" styleClass="panelSinBorde">
+                            <p><h:outputText value="#{i18n['listado.prod.label.base']}" styleClass="label" /></p>
+                            <p:separator styleClass="separador"/>
+                            <h:panelGrid id="tipoRCPanel" columns="3">
+                                <p:outputLabel value="#{i18n['listado.prod.label.tipo.registro']}" 
+                                               for="tipoRC" styleClass="label"/>
+                                <p:selectOneMenu id="tipoRC" styleClass="ani-normalgrisdiez tamano-min-200" 
+                                                 value="#{ctrlListadoProduccionRCX.tipoRegistro}" 
+                                                 required="true"
+                                                 requiredMessage="#{i18n['listado.prod.error.tipo.registro']}">
+                                    <f:selectItem itemLabel="#{i18n['notas.label.seleccione']}" itemValue=""/>
+                                    <f:selectItems value="#{ctrlListadoProduccionRCX.tiposRC}" var="tipo" 
+                                                   itemValue="#{tipo.codTipoRC}" itemLabel="#{tipo.nombre}"/>
+                                </p:selectOneMenu>
+                                <p:message for="tipoRC"/>
+                            </h:panelGrid>
+                            
+                            <h:panelGrid id="estadoPanel" columns="3">
+                                <p:outputLabel value="#{i18n['listado.prod.label.estados']}" 
+                                               for="estados" styleClass="label"/>
+                                
+                                <p:selectManyMenu id="estados" showCheckbox="true"
+                                                  required="true"
+                                                  requiredMessage="#{i18n['listado.prod.error.estados']}" 
+                                                  value="#{ctrlListadoProduccionRCX.estadosSeleccionado}">
+                                    <f:selectItems value="#{ctrlListadoProduccionRCX.estados}" var="estado" 
+                                                   itemValue="#{estado.codEstados}" itemLabel="#{estado.descripcion}"/>
+                                </p:selectManyMenu>
+                                
+                                <p:message for="estados"/>
+                            </h:panelGrid>
+                            
+                            <p><p:outputLabel value="#{i18n['listado.prod.label.periodo']} *" styleClass="label" /></p>
+                            <h:panelGrid columns="9">
+                                <p:outputLabel value="#{i18n['reporte.ano']}" 
+                                               styleClass="label"/>
+                                <p:selectOneMenu id="yearInicial" styleClass="ani-normalgrisdiez tamano-min-100" 
+                                                 value="#{ctrlListadoProduccionRCX.yearInicial}" 
+                                                 valueChangeListener="#{ctrlListadoProduccionRCX.cambiarYearInicial}">
+                                    <p:ajax event="valueChange" update="mesInicial"/>
+                                    <f:selectItems value="#{ctrlListadoProduccionRCX.yearsIniciales}" var="year" 
+                                                   itemValue="#{year}" itemLabel="#{year}"/>
+                                </p:selectOneMenu>
+                                
+                                <p:outputLabel value="#{i18n['reporte.mes']}" 
+                                               styleClass="label"/>
+                                <p:selectOneMenu id="mesInicial" styleClass="ani-normalgrisdiez tamano-min-100" 
+                                                 value="#{ctrlListadoProduccionRCX.mesInicial}" >
+                                    <f:selectItems value="#{ctrlListadoProduccionRCX.mesesIniciales}" var="mes" 
+                                                   itemValue="#{mes.numeroMes}" itemLabel="#{mes.nombreMes}"/>
+                                </p:selectOneMenu> 
+                                
+                                <p:outputLabel value=" #{i18n['reporte.filtro.A']} " 
+                                               styleClass="label"/>
+                                
+                                <p:outputLabel value="#{i18n['reporte.ano']}" 
+                                               styleClass="label"/>
+                                <p:selectOneMenu id="yearFinal" styleClass="ani-normalgrisdiez tamano-min-100" 
+                                                 value="#{ctrlListadoProduccionRCX.yearFinal}" 
+                                                 valueChangeListener="#{ctrlListadoProduccionRCX.cambiarYearFinal}">
+                                    <p:ajax event="valueChange" update="mesFinal"/>
+                                    <f:selectItems value="#{ctrlListadoProduccionRCX.yearsFinales}" var="year" 
+                                                   itemValue="#{year}" itemLabel="#{year}"/>
+                                </p:selectOneMenu>
+                                
+                                <p:outputLabel value="#{i18n['reporte.mes']}" 
+                                               styleClass="label"/>
+                                <p:selectOneMenu id="mesFinal" styleClass="ani-normalgrisdiez tamano-min-100" 
+                                                 value="#{ctrlListadoProduccionRCX.mesFinal}" >
+                                    <f:selectItems value="#{ctrlListadoProduccionRCX.mesesFinales}" var="mes" 
+                                                   itemValue="#{mes.numeroMes}" itemLabel="#{mes.nombreMes}"/>
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+                        </p:panel>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="fase2">
+                        <p:panel id="fase2P" rendered="#{!ctrlListadoProduccionRCX.fase1}">
+                            <h:panelGrid columns="2">
+                                <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.tipo.rcx']}:"/>
+                                <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.tipoRegistroAString()}"/>
+                                
+                                <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.estado.lista']}:"/>
+                                <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.estadosAString()}"/>
+                                
+                                <h:outputText styleClass="ani-normalgrisdiez-negrilla " value="#{i18n['reporterd.gui.reportecotejo.periodo']}"/>
+                                <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.periodoConsultaAString()}"/>
+                                
+                                <!--<h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                              rendered="#{ctrlListadoProduccionRCX.faseRegistros}"
+                                              value="#{i18n['listado.prod.label.oficina']}"/>
+                                <h:outputText styleClass="ani-normalgrisdiez" 
+                                              rendered="#{ctrlListadoProduccionRCX.faseRegistros}"
+                                              value="#{ctrlListadoProduccionRCX.oficinaSeleccionada.descripcion}"/> -->
+                            </h:panelGrid>
+                        </p:panel>
+                        
+                        <p:panel id="panelFiltro" rendered="#{!ctrlListadoProduccionRCX.fase1 and ctrlListadoProduccionRCX.mostrarFiltro}">
+                            <h:panelGrid columns="1">
+                                <p:outputLabel value="#{i18n['listado.prod.label.filtro.oficina']}" 
+                                                   for="oficinaFilLP" styleClass="label"/>
+                                <p:selectManyMenu id="oficinaFilLP" showCheckbox="true"
+                                                  value="#{ctrlListadoProduccionRCX.selectedOficinas}">
+                                    <f:selectItems value="#{ctrlListadoProduccionRCX.listadoOficina}" var="oficina" 
+                                                   itemValue="#{oficina.codOficina}" itemLabel="#{oficina.descripcion}"/>
+                                </p:selectManyMenu>
+                                 <p:commandButton value="#{i18n['listado.prod.label.boton.filtrar']}"  id="filtrarLP"  
+                                                  action="#{ctrlListadoProduccionRCX.filtrar()}" 
+                                             accesskey="o"
+                                             update="faseRegistros"
+                                             ajax="true" 
+                                             style="margin-right:20px"
+                                             />  
+                            </h:panelGrid>
+                        </p:panel>
+                    </p:outputPanel>
+                    
+                    <p:separator id="sepDatos" styleClass="separador" rendered="#{!ctrlListadoProduccionRCX.fase1}"/>
+                    
+                    <p:outputPanel id="faseOficinasOP">
+                        <p:panel id="faseOficinasP" 
+                                 rendered="#{ctrlListadoProduccionRCX.faseOficina}">
+                            <p:dataTable id="oficinasDT"
+                                         rendered="#{ctrlListadoProduccionRCX.faseOficina}"
+                                         value="#{ctrlListadoProduccionRCX.oficinas}"
+                                         var="o" rowKey="#{o.codOficina}"
+                                         selection="#{ctrlListadoProduccionRCX.oficinaSeleccionada}"
+                                         paginator="true" 
+                                         rows="#{ctrlListadoProduccionRCX.cantidadDeFilasMostrar}">
+                                <f:facet name="header">
+                                    <h:outputText styleClass="label" value="#{i18n['oficina.seleccion.una']}"/>
+                                </f:facet>
+                                
+                                <p:column selectionMode="single" style="width:2%" />  
+                                
+                                <p:column id="a"
+                                          filterBy="descripcion"
+                                          filterMatchMode="contains"
+                                          >
+                                    <h:outputText value="#{o.descripcion}"/>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="faseRegistros">
+                        <p:dataTable id="listadoRCD" rendered="#{ctrlListadoProduccionRCX.mostrarRCD and ctrlListadoProduccionRCX.faseRegistros and ctrlListadoProduccionRCX.mostrarTabla}" 
+                                     value="#{ctrlListadoProduccionRCX.lisFiltroRcd}" 
+                                     var="rcd" rowKey="#{rcd.idRCD}" 
+                                     selection="#{ctrlListadoProduccionRCX.rcdSeleccionado}" 
+                                     selectionMode="single" paginator="true" 
+                                     rows="#{ctrlListadoProduccionRCX.cantidadDeFilasMostrar}">
+                            <p:ajax event="rowSelect" update=":listadoRCxFrm:displayRCD :listadoRCxFrm:displayRCD:rcdNotas" 
+                                    listener="#{ctrlListadoProduccionRCX.onRowSelect}"
+                                    oncomplete="impRCD.show()" />
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['listado.prod.label.registro.consulta']}"/>
+                            </f:facet>
+                            
+                            <p:columnGroup type="header">
+                                <p:row>
+                                    <p:column rowspan="2" headerText="#{i18n['label.oficina']}"/>
+                                    <p:column colspan="6" headerText="#{i18n['label.inscrito']}" />
+                                    <p:column rowspan="2" headerText="#{i18n['label.cer.defuncion']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.serial']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.fecha.inscripcion']} #{i18nMatrimonio['formatofecha']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.estado']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.evento']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.fecha.grabacion']} #{i18nMatrimonio['formatofecha']}"/>
+                                </p:row>
+                                
+                                <p:row>
+                                    <p:column headerText="#{i18n['label.clasedoc']}"/>
+                                    <p:column headerText="#{i18n['label.numdoc']}"/>
+                                    <p:column headerText="#{i18n['label.nombre1']}"
+                                              filterBy="nombre1Fallecido" filterMatchMode="contains"/>
+                                    <p:column headerText="#{i18n['label.nombre2']}"
+                                              filterBy="nombre2Fallecido" filterMatchMode="contains"/>
+                                    <p:column headerText="#{i18n['label.apellido1']}"
+                                              filterBy="apellido1Fallecido" filterMatchMode="contains"/>
+                                    <p:column headerText="#{i18n['label.apellido2']}"
+                                              filterBy="apellido2Fallecido" filterMatchMode="contains"/>
+                                </p:row>
+                            </p:columnGroup>
+                            
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcd.codOficinaRCD.codOficina}"/>-
+                                <h:outputText styleClass="label" value="#{rcd.codOficinaRCD.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcd.claseDocIdentidadFallecido.claseDoc}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcd.numDocIdentidadFallecido}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcd.nombre1Fallecido}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcd.nombre2Fallecido}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcd.apellido1Fallecido}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcd.apellido2Fallecido}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcd.numCertificadoDefuncion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcd.serial}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcd.fechaInscripcion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcd.estadoProceso.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcd.tipoEventoRCx.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcd.fechaYHoraGrabacion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            
+                            <f:facet name="footer">
+                                <p:commandButton id="botonExportarDExcel" 
+                                                value="#{i18n['boton.exportar.excel.e']}" accesskey="E"
+                                                action="#{ctrlListadoProduccionRCX.exportarListado('E')}"
+                                                ajax="false"/>
+                                
+                               <p:commandButton id="botonExportarDPDF" 
+                                                value="#{i18n['boton.exportar.pdf.p']}" accesskey="P"
+                                                action="#{ctrlListadoProduccionRCX.exportarListado('P')}"
+                                                ajax="false"/>
+                            </f:facet>
+                        </p:dataTable>
+                        
+                        <p:dialog id="imprimirRCDDialog" widgetVar="impRCD" 
+                                  header="#{i18n['tiporc.label.rcd']}" 
+                                  resizable="false"
+                                  showEffect="fade" modal="true">
+                            <p:tabView id="displayRCD">
+                                <p:tab id="tab1" title="#{i18n['label.registro.civil.datos']}">
+                                    <h:panelGrid columns="2">
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.subtitulo.oficina']}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.codOficinaRCD.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.serial']}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.serial}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.fecha.inscripcion']} #{i18nMatrimonio['formatofecha']}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.fechaInscripcion}">
+                                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                        </h:outputText>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.autoriza.funcionario']}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.nombresFuncionarioAutoriza}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab2" title="#{i18n['label.inscrito']}">
+                                    <h:panelGrid columns="2">
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.clasedoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.claseDocIdentidadFallecido.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.numdoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.numDocIdentidadFallecido}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.apellido1Fallecido}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.apellido2Fallecido}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.nombre1Fallecido}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.nombre2Fallecido}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.sexo']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.sexo.descripcion}"/>
+                                        
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab3" title="#{i18nDefuncion['exprcd.tabs.defuncion']}">
+                                    <h:panelGrid columns="2">
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nDefuncion['exprcd.label.defuncion.fecha']} #{i18nMatrimonio['formatofecha']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.fechaDefuncion}">
+                                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                        </h:outputText>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nDefuncion['exprcd.label.defuncion.hora']} #{i18n['fecha.formato.hora']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.horaRC}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nDefuncion['exprcd.label.defuncion.doc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.docAntecedente.descripcion}"/>
+                                        
+                                        <p:separator styleClass="separador" />
+                                        <p:separator styleClass="separador" />
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nDefuncion['exprcd.subtitulo.lugdefuncion']}"/>
+                                        <h:outputText value=""/>
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.pais']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.paisDefuncion.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.dpto']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.deptoDefuncion.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.mpio']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.mpioDefuncion.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nNacimiento['exprcn.label.nacimiento.correg']}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.corregDefuncion}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.corregDefuncion.descripcion}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.corregDefuncion}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab4" title="#{i18n['label.declarante']}">
+                                    <h:panelGrid columns="2">
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.tipo.denunciante']}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{i18n['cmb.declarante.label.natural']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{i18n['cmb.declarante.label.juridico']}"
+                                                      rendered="#{ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nDefuncion['exprcd.label.declarante.tipojuridio']}"
+                                                      rendered="#{ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.getTipoDeclaranteJuridico().descripcion}"
+                                                      rendered="#{ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.clasedoc']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.claseDocIdentidadDenunciante.descripcion}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.numdoc']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.numDocIdentidadDenunciante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.apellido1']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.apellido1Denunciante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.apellido2']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.apellido2Denunciante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.nombre1']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.nombre1Denunciante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.nombre2']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.nombre2Denunciante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab5" title="#{i18nDefuncion['exprcd.tabs.documento']}"
+                                       rendered="#{empty ctrlListadoProduccionRCX.rcdSeleccionado.apellido1Testigo1 and empty ctrlListadoProduccionRCX.rcdSeleccionado.apellido1Testigo2}">
+                                    <h:panelGrid columns="2">
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nDefuncion['exprcd.label.inspector.nombre']}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.nombresInspector}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.nombresInspector}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.nombresInspector}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nDefuncion['exprcd.label.inspector.cargo']}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.nombresInspector}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.cargoInspector}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.nombresInspector}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nDefuncion['exprcd.label.sentencia.juzgado']}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.juzgado}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.juzgado}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.juzgado}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nDefuncion['exprcd.label.sentencia.fecha']} #{i18nMatrimonio['formatofecha']}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.juzgado}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.fechaSentencia}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.juzgado}">
+                                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                        </h:outputText>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nDefuncion['exprcd.label.certificado.numero']}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.numCertificadoDefuncion}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.numCertificadoDefuncion}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.numCertificadoDefuncion}"/>
+                                        
+                                        <p:separator styleClass="separador" />
+                                        <p:separator styleClass="separador" />
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nDefuncion['exprcd.label.funcionario.nombre']}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.nombresFuncionario}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.nombresFuncionario}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.nombresFuncionario}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nDefuncion['exprcd.label.funcionario.cargo']}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.nombresFuncionario}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcdSeleccionado.cargoFuncionario}" 
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.nombresFuncionario}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab6" title="#{i18n['label.testigos']}"
+                                       rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.apellido1Testigo1 and not empty ctrlListadoProduccionRCX.rcdSeleccionado.apellido1Testigo2}">
+                                    
+                                    <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.subtitulo.testigouno']}"/>
+                                    
+                                    <h:panelGrid columns="2">
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.clasedoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.claseDocIdentidadTestigo1.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.numdoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.numDocIdentidadTestigo1}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.apellido1Testigo1}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.apellido2Testigo1}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.nombre1Testigo1}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.nombre2Testigo1}"/>
+                                    </h:panelGrid>
+                                    
+                                    <br/>
+                                    
+                                    <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.subtitulo.testigodos']}"/>
+                                    
+                                    <h:panelGrid columns="2">
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.clasedoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.claseDocIdentidadTestigo2.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.numdoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.numDocIdentidadTestigo2}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.apellido1Testigo2}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.apellido2Testigo2}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.nombre1Testigo2}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcdSeleccionado.nombre2Testigo2}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab7" title="#{i18n['notas.label.notas']}"
+                                       rendered="#{not empty ctrlListadoProduccionRCX.rcdSeleccionado.notas}">
+                                    <p:dataTable id="rcdNotas" var="nota"
+                                                 style="width: 600px;"
+                                                 value="#{ctrlListadoProduccionRCX.notasRegistroCivil}"
+                                                 paginator="true"
+                                                 rows="5">
+                                        <p:column headerText="#{i18n['label.fecha.asignacion']}">
+                                            <h:outputText styleClass="label" value="#{nota.fechaDeRegistro}"/>
+                                        </p:column>
+                                        
+                                        <p:column headerText="#{i18n['notas.label.nota']}">
+                                            <h:outputText styleClass="label" value="#{nota.descripcionNota}"/>
+                                        </p:column>
+                                        
+                                        <p:column headerText="#{i18n['notas.label.descripcion']}">
+                                            <h:outputText styleClass="label" value="#{nota.descripcionUsuario}"/>
+                                        </p:column>
+                                    </p:dataTable>
+                                </p:tab>
+                            </p:tabView>
+                        </p:dialog>
+                        
+                        <p:dataTable id="listadoRCM" rendered="#{ctrlListadoProduccionRCX.mostrarRCM and ctrlListadoProduccionRCX.mostrarTabla}" 
+                                     value="#{ctrlListadoProduccionRCX.lisFiltroRCM}" 
+                                     var="rcm" rowKey="#{rcm.idRCM}" 
+                                     selection="#{ctrlListadoProduccionRCX.rcmSeleccionado}" 
+                                     selectionMode="single" paginator="true" 
+                                     rows="#{ctrlListadoProduccionRCX.cantidadDeFilasMostrar}">
+                            <p:ajax event="rowSelect" update=":listadoRCxFrm:displayRCM :listadoRCxFrm:displayRCM:rcmHijos :listadoRCxFrm:displayRCM:rcmNotas" 
+                                    listener="#{ctrlListadoProduccionRCX.onRowSelect}"
+                                    oncomplete="impRCM.show()" />
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['listado.prod.label.registro.consulta']}"/>
+                            </f:facet>
+                            
+                            <p:columnGroup type="header">
+                                <p:row>
+                                    <p:column rowspan="2" headerText="#{i18n['label.oficina']}"/>
+                                    <p:column colspan="6" headerText="#{i18n['label.contrayentes.el']}" />
+                                    <p:column colspan="6" headerText="#{i18n['label.contrayentes.la']}" />
+                                    <p:column rowspan="2" headerText="#{i18n['label.serial']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.fecha.inscripcion']} #{i18nMatrimonio['formatofecha']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.estado']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.evento']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.fecha.grabacion']} #{i18nMatrimonio['formatofecha']}"/>
+                                </p:row>
+                                
+                                <p:row>
+                                    <p:column headerText="#{i18n['label.clasedoc']}"/>
+                                    <p:column headerText="#{i18n['label.numdoc']}"/>
+                                    <p:column headerText="#{i18n['label.nombre1']}"/>
+                                    <p:column headerText="#{i18n['label.nombre2']}"/>
+                                    <p:column headerText="#{i18n['label.apellido1']}"/>
+                                    <p:column headerText="#{i18n['label.apellido2']}"/>
+                                    <p:column headerText="#{i18n['label.clasedoc']}"/>
+                                    <p:column headerText="#{i18n['label.numdoc']}"/>
+                                    <p:column headerText="#{i18n['label.nombre1']}"/>
+                                    <p:column headerText="#{i18n['label.nombre2']}"/>
+                                    <p:column headerText="#{i18n['label.apellido1']}"/>
+                                    <p:column headerText="#{i18n['label.apellido2']}"/>
+                                </p:row>
+                            </p:columnGroup>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.codOficinaRCM.codOficina}"/>-
+                                <h:outputText styleClass="label" value="#{rcm.codOficinaRCM.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.claseDocContrayente.claseDoc}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.numDocContrayente}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.primerNombreContrayente}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.segundoNombreContrayente}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.primerApellidoContrayente}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.segundoApellidoContrayente}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.claseDocDeLaContrayente.claseDoc}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.numDocDeLaContrayente}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.primerNombreDeLaContrayente}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.segundoNombreDeLaContrayente}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.primerApellidoDeLaContrayente}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.segundoApellidoDeLaContrayente}"/>
+                            </p:column>
+                            
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.serial}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.fechaInscripcion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.estadoProceso.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.tipoEventoRCx.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcm.fechaYHoraGrabacion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            
+                            <f:facet name="footer">
+                                <p:commandButton id="botonExportarDExcel" 
+                                                value="#{i18n['boton.exportar.excel.e']}" accesskey="E"
+                                                action="#{ctrlListadoProduccionRCX.exportarListado('E')}"
+                                                ajax="false"/>
+                                
+                               <p:commandButton id="botonExportarDPDF" 
+                                                value="#{i18n['boton.exportar.pdf.p']}" accesskey="P"
+                                                action="#{ctrlListadoProduccionRCX.exportarListado('P')}"
+                                                ajax="false"/>
+                            </f:facet>
+                        </p:dataTable>
+                        
+                        <p:dialog id="imprimirRCMDialog" widgetVar="impRCM" 
+                                  header="#{i18n['tiporc.label.rcm']}" 
+                                  resizable="false"
+                                  showEffect="fade" modal="true">
+                            <p:tabView id="displayRCM">
+                                <p:tab id="tab1" title="#{i18n['label.registro.civil.datos']}">
+                                    <h:panelGrid columns="2">
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.subtitulo.oficina']}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.codOficinaRCM.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.serial']}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.serial}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.fecha.inscripcion']} #{i18nMatrimonio['formatofecha']}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.fechaInscripcion}">
+                                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                        </h:outputText>
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.autoriza.funcionario']}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.funcionarioQueAutoriza}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab2" title="#{i18nMatrimonio['datosMatrimonio']}">
+                                    <h:panelGrid columns="2">
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nMatrimonio['claseMatrimonio']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.claseMatrimonio.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nMatrimonio['fechaCelebracion']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.fechaCelebracionMatrimonio}">
+                                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                        </h:outputText>
+                                        
+                                        <p:separator styleClass="separador" />
+                                        <p:separator styleClass="separador" />
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nMatrimonio['lugarDeCelebracion']}"/>
+                                        <h:outputText value=""/>
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.pais']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.paisCelebracion.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.dpto']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.deptoCelebracion.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.mpio']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.mpioCelebracion.descripcion}"/>
+                                        
+                                        <p:separator styleClass="separador" />
+                                        <p:separator styleClass="separador" />
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nMatrimonio['documentoAcreditaMatrimonio']}"/>
+                                        <h:outputText value=""/>
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nMatrimonio['tipoDocumento']}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcmSeleccionado.tipoDocAntecedente.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nDefuncion['rd.expedirrd.label.numdocidentidadfallecido']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.numeDocAntecedente}"/>
+                                        
+                                        <p:separator styleClass="separador" />
+                                        <p:separator styleClass="separador" />
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nDefuncion['rd.expedirrd.label.entidadreporta']}"/>
+                                        <h:outputText value=""/>
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nDefuncion['exprcd.label.oficina.clase']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.claseEntidadQueAcreditaMatrimonio.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nMatrimonio['nombre']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.oficina.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nMatrimonio['otra']}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.otra}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcmSeleccionado.otra}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.otra}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab3" title="#{i18nMatrimonio['datosContrayentes']}"
+                                       rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.claseDocContrayente and not empty ctrlListadoProduccionRCX.rcmSeleccionado.claseDocDeLaContrayente}">
+                                    
+                                    <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nMatrimonio['datosLaContrayente']}"/>
+                                    
+                                    <h:panelGrid columns="2"
+                                                 rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.claseDocDeLaContrayente}">
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.clasedoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.claseDocDeLaContrayente.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.numdoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.numDocDeLaContrayente}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.primerApellidoDeLaContrayente}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.segundoApellidoDeLaContrayente}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.primerNombreDeLaContrayente}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.segundoNombreDeLaContrayente}"/>
+                                    </h:panelGrid>
+                                    
+                                    <br/>
+                                    
+                                    <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nMatrimonio['datosContrayente']}"/>
+                                    
+                                    <h:panelGrid columns="2"
+                                                 rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.claseDocContrayente}">
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.clasedoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.claseDocContrayente.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.numdoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.numDocContrayente}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.primerApellidoContrayente}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.segundoApellidoContrayente}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.primerNombreContrayente}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.segundoNombreContrayente}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab4" title="#{i18nMatrimonio['datosDeclarante']}">
+                                    <h:panelGrid columns="2">
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.tipo.denunciante']}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{i18n['cmb.declarante.label.natural']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{i18n['cmb.declarante.label.juridico']}"
+                                                      rendered="#{ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nDefuncion['exprcd.label.declarante.tipojuridio']}"
+                                                      rendered="#{ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcmSeleccionado.tipoDeclaranteJuridico.descripcion}"
+                                                      rendered="#{ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.clasedoc']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcmSeleccionado.claseDocDeclarante.descripcion}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.numdoc']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcmSeleccionado.numDocDeclarante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.apellido1']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcmSeleccionado.primerApellidoDenunciante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.apellido2']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcmSeleccionado.segundoApellidoDenunciante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.nombre1']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcmSeleccionado.primerNombreDenunciante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.nombre2']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcmSeleccionado.segundoNombreDenunciante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab5" title="#{i18nMatrimonio['capitulacionesMatrimoniales']}"
+                                       rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.entidadCapitulaciones}">
+                                    <h:panelGrid columns="2">
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nMatrimonio['entidadNotarioConsulado']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.entidadCapitulaciones.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.pais']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.entidadCapitulaciones.pais.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.dpto']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcmSeleccionado.entidadCapitulaciones.depto.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.mpio']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.mpio.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nMatrimonio['numeroNotaria']}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.numNotaria}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcmSeleccionado.numNotaria}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.numNotaria}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nMatrimonio['numeroEscritura']}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.numEscritura}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcmSeleccionado.numEscritura}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.numEscritura}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nMatrimonio['fechaOtorgamientoEscritura']} #{i18nMatrimonio['formatofecha']}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.fechaOtorgamientoEscritura}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcmSeleccionado.fechaOtorgamientoEscritura}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.fechaOtorgamientoEscritura}">
+                                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                        </h:outputText>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab6" title="#{i18nMatrimonio['hijosLegitimados']}"
+                                       rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.hijosLegitimos}">
+                                    <p:dataTable id="rcmHijos" var="hijo"
+                                                 value="#{ctrlListadoProduccionRCX.rcmSeleccionado.hijosLegitimos}"
+                                                 style="width: 800px;"
+                                                 paginator="true"
+                                                 rows="5">
+                                        <p:column headerText="#{i18n['label.serial']}">
+                                            <h:outputText styleClass="label" value="#{hijo.serial}"/>
+                                        </p:column>
+                                        
+                                        <p:column headerText="#{i18nDefuncion['exprcd.label.fechainscripcion']}">
+                                            <h:outputText styleClass="label" value="#{hijo.fechaInscripcion}">
+                                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                            </h:outputText>                
+                                        </p:column>
+                                        
+                                        <p:column headerText="#{i18n['label.clasedoc']}">
+                                            <h:outputText styleClass="label" value="#{hijo.claseDocIdentidadInscrito.descripcion}"/>                
+                                        </p:column>
+                                        
+                                        <p:column headerText="#{i18n['label.numdoc']}">
+                                            <h:outputText styleClass="label" value="#{hijo.numeroDocIdentidadInscrito}"/>                
+                                        </p:column>
+                                        
+                                        <p:column headerText="#{i18n['label.apellido1']}">
+                                            <h:outputText styleClass="label" value="#{hijo.primerApellido}"/>                
+                                        </p:column>
+                                        
+                                        <p:column headerText="#{i18n['label.apellido2']}">
+                                            <h:outputText styleClass="label" value="#{hijo.segundoApellido}"/>
+                                        </p:column>
+                                        
+                                        <p:column headerText="#{i18n['label.nombre1']}">
+                                            <h:outputText styleClass="label" value="#{hijo.primerNombre}"/>
+                                        </p:column>
+                                        
+                                        <p:column headerText="#{i18n['label.nombre2']}">
+                                            <h:outputText styleClass="label" value="#{hijo.segundoNombre}"/>
+                                        </p:column>
+                                    </p:dataTable>
+                                </p:tab>
+                                <p:tab id="tab7" title="#{i18n['notas.label.notas']}"
+                                       rendered="#{not empty ctrlListadoProduccionRCX.rcmSeleccionado.notas}">
+                                    <p:dataTable id="rcmNotas" var="nota"
+                                                 value="#{ctrlListadoProduccionRCX.notasRegistroCivil}"
+                                                 style="width: 800px;"
+                                                 paginator="true"
+                                                 rows="5">
+                                        <p:columnGroup type="header">
+                                            <p:row>
+                                                <p:column headerText="#{i18n['label.fecha.asignacion']}" />
+                                                <p:column headerText="#{i18n['notas.label.nota']}" />
+                                                <p:column headerText="#{i18n['notas.label.descripcion']}" />
+                                            </p:row>
+                                        </p:columnGroup>
+                                        
+                                        <p:column>
+                                            <h:outputText styleClass="label" value="#{nota.fechaDeRegistro}"/>
+                                        </p:column>
+                                        
+                                        <p:column>
+                                            <h:outputText styleClass="label" value="#{nota.descripcionNota}"/>
+                                        </p:column>
+                                        
+                                        <p:column>
+                                            <h:outputText styleClass="label" value="#{nota.descripcionUsuario}"/>
+                                        </p:column>
+                                    </p:dataTable>
+                                </p:tab>
+                            </p:tabView>
+                        </p:dialog>
+                        
+                        <p:dataTable id="listadoRCN" rendered="#{ctrlListadoProduccionRCX.mostrarRCN and ctrlListadoProduccionRCX.mostrarTabla}" 
+                                     value="#{ctrlListadoProduccionRCX.lisFiltroRCN}" 
+                                     var="rcn" rowKey="#{rcn.idRCN}" 
+                                     selection="#{ctrlListadoProduccionRCX.rcnSeleccionado}" 
+                                     selectionMode="single" paginator="true" 
+                                     rows="#{ctrlListadoProduccionRCX.cantidadDeFilasMostrar}">
+                            <p:ajax event="rowSelect" update=":listadoRCxFrm:displayRCN :listadoRCxFrm:displayRCN:rcnNotas" 
+                                    listener="#{ctrlListadoProduccionRCX.onRowSelect}"
+                                    oncomplete="impRCN.show()" />
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['listado.prod.label.registro.consulta']}"/>
+                            </f:facet>
+                            
+                            <p:columnGroup type="header">
+                                <p:row>
+                                    <p:column rowspan="2" headerText="#{i18n['label.oficina']}"/>
+                                    <p:column colspan="6" headerText="#{i18n['label.inscrito']}" />
+                                    <p:column rowspan="2" headerText="#{i18n['label.cer.nacido.vido']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.serial']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.fecha.inscripcion']} #{i18nMatrimonio['formatofecha']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.estado']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.evento']}"/>
+                                    <p:column rowspan="2" headerText="#{i18n['label.fecha.grabacion']} #{i18nMatrimonio['formatofecha']}"/>
+                                </p:row>
+                                
+                                <p:row>
+                                    <p:column headerText="#{i18n['label.clasedoc']}"/>
+                                    <p:column headerText="#{i18n['label.numdoc']}"/>
+                                    <p:column headerText="#{i18n['label.nombre1']}"
+                                              filterBy="primerNombreInscrito" filterMatchMode="contains"/>
+                                    <p:column headerText="#{i18n['label.nombre2']}"
+                                              filterBy="segundoNombreInscrito" filterMatchMode="contains"/>
+                                    <p:column headerText="#{i18n['label.apellido1']}"
+                                              filterBy="primerApellidoInscrito" filterMatchMode="contains"/>
+                                    <p:column headerText="#{i18n['label.apellido2']}"
+                                              filterBy="segundoApellidoInscrito" filterMatchMode="contains"/>
+                                </p:row>
+                            </p:columnGroup>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcn.codOficina.codOficina}"/>-
+                                <h:outputText styleClass="label" value="#{rcn.codOficina.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcn.claseDocIdentidadInscrito.claseDoc}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcn.numeroDocIdentidadInscrito}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcn.primerNombreInscrito}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcn.segundoNombreInscrito}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcn.primerApellidoInscrito}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcn.segundoApellidoInscrito}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcn.numCertificadoNacidoVivo}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcn.serial}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcn.fechaInscripcion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcn.estadoProceso.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcn.tipoEventoRCx.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column>
+                                <h:outputText styleClass="label" value="#{rcn.fechaYHoraGrabacion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            
+                            <f:facet name="footer">
+                                <p:commandButton id="botonExportarDExcel" 
+                                                value="#{i18n['boton.exportar.excel.e']}" accesskey="E"
+                                                action="#{ctrlListadoProduccionRCX.exportarListado('E')}"
+                                                ajax="false"/>
+                                
+                               <p:commandButton id="botonExportarDPDF" 
+                                                value="#{i18n['boton.exportar.pdf.p']}" accesskey="P"
+                                                action="#{ctrlListadoProduccionRCX.exportarListado('P')}"
+                                                ajax="false"/>
+                            </f:facet>
+                        </p:dataTable>
+                        
+                        <p:dialog id="imprimirRCNDialog" widgetVar="impRCN" 
+                                  header="#{i18n['tiporc.label.rcn']}" 
+                                  resizable="false"
+                                  showEffect="fade" modal="true">
+                            
+                            <p:tabView id="displayRCN">
+                                <p:tab id="tab1" title="#{i18n['label.registro.civil.datos']}">
+                                    <h:panelGrid columns="2">
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.subtitulo.oficina']}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.codOficina.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.serial']}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.serial}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.fecha.inscripcion']} #{i18nMatrimonio['formatofecha']}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.fechaInscripcion}">
+                                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                        </h:outputText>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.reconocimiento']}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" 
+                                                      value="#{i18n['label.no']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.rcnSeleccionado.tieneReconocimientoPaterno()}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" 
+                                                      value="#{i18n['label.si']}"
+                                                      rendered="#{ctrlListadoProduccionRCX.rcnSeleccionado.tieneReconocimientoPaterno()}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nNacimiento['exprcn.label.reconocimiento.funcionario']}"
+                                                      rendered="#{ctrlListadoProduccionRCX.rcnSeleccionado.tieneReconocimientoPaterno()}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" 
+                                                      value="#{ctrlListadoProduccionRCX.rcnSeleccionado.funcionarioReconocimiento}"
+                                                      rendered="#{ctrlListadoProduccionRCX.rcnSeleccionado.tieneReconocimientoPaterno()}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.autoriza.funcionario']}"/>
+                                        <h:outputText styleClass="ani-normalgrisdiez" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.nombreFuncionarioAutoriza}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab2" title="#{i18n['label.inscrito']}">
+                                    <h:panelGrid columns="2">
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.inscrito']}"/>
+                                        <h:outputText value=""/>
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.clasedoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.claseDocIdentidadInscrito.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.numdoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.numeroDocIdentidadInscrito}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.primerApellidoInscrito}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.segundoApellidoInscrito}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.primerNombreInscrito}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.segundoNombreInscrito}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.sexo']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.sexo.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.fecha.nacimiento']} #{i18nMatrimonio['formatofecha']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.fechaNacimientoInscrito}">
+                                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                        </h:outputText>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.hora']} #{i18n['fecha.formato.hora']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.horaRC}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.gruposanguineo']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.grupoSang.grupoSangPK.grupoSang}#{ctrlListadoProduccionRCX.rcnSeleccionado.grupoSang.grupoSangPK.factorRh}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nNacimiento['exprcn.label.nacimiento.tipofiliacion']}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcnSeleccionado.tipoFiliacion.descripcion}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.nacionalidad.primera']}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado.primeraNacionalidadInscrito}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcnSeleccionado.primeraNacionalidadInscrito.descripcion}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado.primeraNacionalidadInscrito}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.nacionalidad.segunda']}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado.segundaNacionalidadInscrito}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcnSeleccionado.segundaNacionalidadInscrito.descripcion}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado.segundaNacionalidadInscrito}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nNacimiento['exprcn.label.nacimiento.numcertificado.nacidovivo']}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado.numCertificadoNacidoVivo}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcnSeleccionado.numCertificadoNacidoVivo}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado.numCertificadoNacidoVivo}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.docantecedente']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.tipoDocAntecedente.descripcion}"/>
+                                        
+                                        <p:separator styleClass="separador" />
+                                        <p:separator styleClass="separador" />
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.subtitulo.lugarnacimiento']}"/>
+                                        <h:outputText value=""/>
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.pais']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.paisNacimientoInscrito.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.dpto']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.deptoNacimientoInscrito.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.label.nacimiento.mpio']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.mpioNacimientoInscrito.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nNacimiento['exprcn.label.nacimiento.correg']}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado.corregNacimientoInscrito}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcnSeleccionado.corregNacimientoInscrito.descripcion}"
+                                                      rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado.corregNacimientoInscrito}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab3" title="#{i18nNacimiento['exprcn.subtitulo.padres']}"
+                                       rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado.claseDocIdentidadMadre and not empty ctrlListadoProduccionRCX.rcnSeleccionado.claseDocIdentidadPadre}">
+                                    
+                                    <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.subtitulo.madre']}"/>
+                                    
+                                    <h:panelGrid columns="2"
+                                                 rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado.claseDocIdentidadMadre}">
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.clasedoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.claseDocIdentidadMadre.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.numdoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.numDocIdentidadMadre}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.primerApellidoMadre}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.segundoApellidoMadre}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.primerNombreMadre}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.segundoNombreMadre}"/>
+                                    </h:panelGrid>
+                                    
+                                    <br/>
+                                    
+                                    <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.subtitulo.padre']}"/>
+                                    
+                                    <h:panelGrid columns="2"
+                                                 rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado.claseDocIdentidadPadre}">
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.clasedoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.claseDocIdentidadPadre.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.numdoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.numeroDocIdentidadPadre}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.primerApellidoPadre}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.segundoApellidoPadre}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.primerNombrePadre}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.segundoNombrePadre}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab4" title="#{i18n['label.declarante']}">
+                                    <h:panelGrid columns="2">
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.tipo.denunciante']}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{i18n['cmb.declarante.label.natural']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{i18n['cmb.declarante.label.juridico']}"
+                                                      rendered="#{ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18nDefuncion['exprcd.label.declarante.tipojuridio']}"
+                                                      rendered="#{ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcnSeleccionado.getTipoDeclaranteJuridico().descripcion}"
+                                                      rendered="#{ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.clasedoc']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcnSeleccionado.claseDocIdentidadDeclarante.descripcion}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.numdoc']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcnSeleccionado.numDocIdentidadDeclarante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.apellido1']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcnSeleccionado.primerApellidoDeclarante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.apellido2']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcnSeleccionado.segundoApellidoDeclarante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.nombre1']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcnSeleccionado.primerNombreDeclarante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" 
+                                                      value="#{i18n['label.nombre2']}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                        <h:outputText styleClass="label" 
+                                                      value="#{ctrlListadoProduccionRCX.rcnSeleccionado.segundoNombreDeclarante}"
+                                                      rendered="#{!ctrlListadoProduccionRCX.declaranteJuridico}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab5" title="#{i18n['label.testigos']}"
+                                       rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado.primerApellidoTestigo1 and not empty ctrlListadoProduccionRCX.rcnSeleccionado.primerApellidoTestigo2}">
+                                    
+                                    <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.subtitulo.testigouno']}"/>
+                                    
+                                    <h:panelGrid columns="2">
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.clasedoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.claseDocIdentidadTestigo1.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.numdoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.numDocIdentidadTestigo1}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.primerApellidoTestigo1}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.segundoApellidoTestigo1}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.primerNombreTestigo1}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.segundoNombreTestigo1}"/>
+                                    </h:panelGrid>
+                                    
+                                    <br/>
+                                    
+                                    <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18nNacimiento['exprcn.subtitulo.testigodos']}"/>
+                                    
+                                    <h:panelGrid columns="2">
+                                        <p:separator styleClass="separador" />
+                                        <h:outputText value=""/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.clasedoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.claseDocIdentidadTestigo2.descripcion}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.numdoc']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.numDocIdentidadTestigo2}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.primerApellidoTestigo2}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.apellido2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.segundoApellidoTestigo2}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre1']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.primerNombreTestigo2}"/>
+                                        
+                                        <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.nombre2']}"/>
+                                        <h:outputText styleClass="label" value="#{ctrlListadoProduccionRCX.rcnSeleccionado.segundoNombreTestigo2}"/>
+                                    </h:panelGrid>
+                                </p:tab>
+                                <p:tab id="tab6" title="#{i18n['notas.label.notas']}"
+                                       rendered="#{not empty ctrlListadoProduccionRCX.rcnSeleccionado.notas}">
+                                    <p:dataTable id="rcnNotas" var="nota"
+                                                 value="#{ctrlListadoProduccionRCX.notasRegistroCivil}"
+                                                 style="width: 600px;"
+                                                 paginator="true"
+                                                 rows="5">
+                                        <p:column headerText="#{i18n['label.fecha.asignacion']}">
+                                            <h:outputText styleClass="label" value="#{nota.fechaDeRegistro}"/>
+                                        </p:column>
+                                        
+                                        <p:column headerText="#{i18n['notas.label.nota']}">
+                                            <h:outputText styleClass="label" value="#{nota.descripcionNota}"/>
+                                        </p:column>
+                                        
+                                        <p:column headerText="#{i18n['notas.label.descripcion']}">
+                                            <h:outputText styleClass="label" value="#{nota.descripcionUsuario}"/>
+                                        </p:column>
+                                    </p:dataTable>
+                                </p:tab>
+                            </p:tabView>
+                        </p:dialog>
+                    </p:outputPanel>
+                    <p:separator styleClass="separador"/>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+
+    <style> 
+        .panelGridCSS tr, .panelGridCSS td{
+            border: none;
+        }
+        .ui-selectonemenu-panel{
+            width:250px;            
+        }
+        .ui-selectonemenu-list{
+            width: 250px;
+            height: 150px;
+        }
+        .ui-selectonemenu-label{
+            width:200px !important;
+        }
+        .ui-selectonemenu{
+            width:200px !important;
+        }
+        .ui-widget,.ui-widget .ui-widget {
+            font-size: 110% !important;
+        }
+        .companyHeaderGrid.ui-panelgrid>*>tr,
+        .companyHeaderGrid.ui-panelgrid .ui-panelgrid-cell {
+            border: none;
+        }
+        .ui-widget-content {
+            border: 1px solid #fff;
+        }
+        .ui-panelgrid td {
+            border-width: 0px;
+        }
+        .column1{width: 100px;height:auto}
+        .column2{width: 400px;height:auto}  
+        .column3{width: 100px;height:auto}
+        .column4{width: 400px;height:auto}  
+
+
+    </style>
+
+    <ui:composition template="mainTemplate.xhtml">
+        <ui:define name="content">
+            <p:outputPanel autoUpdate="true">
+                <h1>
+                    <h:outputText  value="Cargar Documento Antecedente"/>
+                </h1>
+            </p:outputPanel>
+            <h:form id="vincular">
+                <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                <input type="hidden" name="item" id="item" value="${param.item}"/>
+
+
+                <ui:include src="vinculacionImagenRegistroRCX/seleccionaRegistro_RCX.xhtml"/>
+                <ui:include src="vinculacionImagenRegistroRCX/consultarPdf.xhtml"/>
+
+                <p:dialog widgetVar="dlgVincularAntecedente" 
+                          width="600px" resizable="false"
+                          modal="true" closable="false">
+                    <p:separator></p:separator>
+                    <h:outputText value="El archivo ya existe. ¿Desea reemplazarlo?" />
+                    <p:separator></p:separator>
+                    <p:commandButton value="Reemplazar Archivo" 
+                                     process="@this"
+                                     update="@form" 
+                                     style="margin-right:20px"
+                                     actionListener="#{vincularImagenRegistroRCXBean.guardarArchivoPDFYAsociarloARcx()}"/>
+                    <p:commandButton value="Cancelar" 
+                                     process="@this"
+                                     update="@form" 
+                                     actionListener="#{vincularImagenRegistroRCXBean.cerrarDialogoVincularAntecedente()}"/>
+                </p:dialog>
+
+                <p:dialog widgetVar="dlgActualizarAntecedente" 
+                          modal="true" closable="false"
+                          width="600px" resizable="false"
+                          visible="#{vincularImagenRegistroRCXBean.existeAntecedenteApp}" >
+                    <p:separator></p:separator>
+                    <h:outputText value="Ya se vinculó un documento antecedente mediante el aplicativo SRCW App cliente ¿Desea vincular un nuevo documento antecedente?" />
+                    <p:separator></p:separator>
+                    <p:commandButton value="Si" 
+                                     process="@this"
+                                     update="@form" 
+                                     style="margin-right:20px"
+                                       oncomplete="document.getElementById('vincular:volver').focus()"
+
+                                     actionListener="#{vincularImagenRegistroRCXBean.cerrarDialogoActualizarAntecedente(true)}"/>
+
+                    <p:commandButton value="No" 
+                                     process="@this"
+                                     update="@form" 
+                                       oncomplete="document.getElementById('vincular:volver').focus()"
+
+                                     actionListener="#{vincularImagenRegistroRCXBean.cerrarDialogoActualizarAntecedente(false)}"/>
+                </p:dialog>
+
+            </h:form> 
+        </ui:define>
+    </ui:composition>
+
+
+</html>
+

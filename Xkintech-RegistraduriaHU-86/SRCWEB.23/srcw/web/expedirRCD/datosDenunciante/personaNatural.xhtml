@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!--
+    Pestaña deniunciante natural con estilos como expedir RCN.
+    Creado por la HU 85.
+    Autor: Daniel Salguero - 2023/10/30.
+    -->
+
+    <p:panelGrid style="width:100%;"  id="datosDenuncianteNatural"
+                 rendered="#{expedirRCDController.denuncianteNatural}">
+        <p:row>
+            <!--Clase Documento Denunciante-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.clasedoc']}:" for="tipoDocDeclaranteRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="tipoDocDeclaranteRCDNuevo"
+                                 value="#{expedirRCDController.rcdNuevo.claseDocIdentidadDenunciante}" 
+                                 valueChangeListener="#{expedirRCDController.cargarTipoDocumentoDeclarante}"  
+                                 requiredMessage="#{i18n['exprcd.error.denunciante.clasedoc']}"
+                                 widgetVar="tipoDocDeclaranteRCDNuevo" 
+                                 required="true" 
+                                 filter="true"
+                                 filterMatchMode="contains">
+                    <p:ajax event="valueChange" process="@this"
+                            update="@this datosDenuncianteNatural" />
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{expedirRCDController.claseDocumentosDenunciante}"
+                                   var="claseDocumentoDenunciante"
+                                   itemValue="#{claseDocumentoDenunciante.tipoDoc}"
+                                   itemLabel="#{claseDocumentoDenunciante.tipoDoc.descripcion}"/>
+                    <f:converter converterId="claseDocJSFConverter"/>
+                </p:selectOneMenu>
+            </p:column>
+            <!--Numero Documento Denunciante-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.numdoc']}:"  for="numeroDocDenuncianteRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="numeroDocDenuncianteRCDNuevo"
+                             value="#{expedirRCDController.rcdNuevo.numDocIdentidadDenunciante}" 
+                             valueChangeListener="#{expedirRCDController.numeroDocDenuncianteValueChange}"  
+                             requiredMessage="#{i18n['exprcd.error.denunciante.numdoc']}"
+                             widgetVar="numeroDocDenuncianteRCDNuevo" 
+                             required="true"
+                             onkeypress="#{expedirRCDController.soloNumeroDocumentoIdentidad ? 'return isNumberKey(event)' : ''}"
+                             onkeydown="if (event.keyCode === 13) {event.preventDefault();}"
+                             maxlength="20">
+                    <p:ajax event="blur" listener="#{expedirRCDController.validarNumDocDen}" update="datosDenuncianteNatural"/>
+                    <p:ajax event="blur"
+                            update="formularioRCX:datosDenuncianteNatural"
+                            process="@this primerApellidoDenuncianteRCDNuevo primerNombreDenuncianteRCDNuevo segundoApellidoDenuncianteRCDNuevo 
+                                    segundoNombreDenuncianteRCDNuevo datosDef_particulaDeclarante"                   
+                            />                       
+                </p:inputText>
+            </p:column>
+        </p:row>
+        <p:row>
+            <!--Primer Apellido Denunciante-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.apellido1']}:" for="primerApellidoDenuncianteRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <h:panelGroup id="datosDef_datosApellido_Den" style="display: flex;">
+                    <p:inputText  id="primerApellidoDenuncianteRCDNuevo"
+                                  value="#{expedirRCDController.rcdNuevo.apellido1Denunciante}"
+                                  widgetVar="primerApellidoDenuncianteRCDNuevo"
+                                  required="true"                                                                                       
+                                  onkeypress="return !isNumberKey(event);"
+                                  requiredMessage="#{i18n['exprcd.val.error.denunciante.apellido1']}"
+                                  disabled=""/>
+                    <p:selectOneMenu id="datosDef_particulaDeclarante" 
+                                     value="#{expedirRCDController.rcdNuevo.particulaDenunciante}"
+                                     filter="true"
+                                     widgetVar="datosDef_particulaDeclarante"
+                                     filterMatchMode="contains"
+                                     rendered="#{expedirRCDController.grabarParticula}"
+                                     style="width: 60% !important; min-width: 0%; top: 1px; left: 2%; margin-right: 6px;"
+                                     disabled="">
+                        <p:ajax event="change" update="@this"/>
+                        <f:selectItems value="#{expedirRCDController.listadoParticulasDef}" var="particula" itemLabel="#{particula.PARDescr}" itemValue="#{particula.PARId}"/>
+                    </p:selectOneMenu>
+                </h:panelGroup>
+            </p:column>
+            <!--Segundo Apellido Denunciante-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelApellido2Denunciante" value="#{i18n['label.apellido2']}:" for="segundoApellidoDenuncianteRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText value="#{expedirRCDController.rcdNuevo.apellido2Denunciante}"                             
+                             id="segundoApellidoDenuncianteRCDNuevo"
+                             onkeypress="return !isNumberKey(event);"
+                             disabled=""/>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!--Primer Nombre Denunciante-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.nombre1']}:"   for="primerNombreDenuncianteRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="primerNombreDenuncianteRCDNuevo"
+                              value="#{expedirRCDController.rcdNuevo.nombre1Denunciante}" 
+                              required="true"
+                              requiredMessage="#{i18n['exprcd.val.error.denunciante.nombre1']}"
+                              widgetVar="primerNombreDenuncianteRCDNuevo"
+                              onkeypress="return !isNumberKey(event);"
+                              disabled=""/>
+            </p:column>
+            <!-- Segundo Nombre Denunciante -->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.nombre2']}:"  for="segundoNombreDenuncianteRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="segundoNombreDenuncianteRCDNuevo"
+                             value="#{expedirRCDController.rcdNuevo.nombre2Denunciante}" 
+                             required="false"                              
+                             widgetVar="segundoNombreDenuncianteRCDNuevo"
+                             onkeypress="return !isNumberKey(event);"
+                             disabled=""/>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:ns="http://morpho.com/col/rnec/rcx/type/" targetNamespace="http://morpho.com/col/rnec/rcx/type/"
+	version="0.2">
+	<!-- Import basics (or common) -->
+	<!-- Versión: 0.0.2 - Fecha: 26.Abr.2021 -->
+	<xs:include schemaLocation="BaseElements.xsd" />
+
+	<!-- Elements -->
+	<xs:element name="consultaEstadoRequest" type="ns:consultaEstadoRequest" />
+	<xs:element name="consultaEstadoResponse" type="ns:consultaEstadoResponse" />
+
+	<!-- Complex types -->
+	<xs:complexType name="consultaEstadoRequest">
+		<xs:sequence>
+			<xs:element name="consultaEstado" type="ns:consultaEstado" />
+			<!-- validar para clientes _internos_ -->
+			<xs:element name="cliente" type="ns:cliente" />
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="consultaEstado">
+		<xs:sequence>
+			<xs:element name="NUT" type="ns:NUT" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="consultaEstadoResponse">
+		<xs:sequence>
+			<xs:element name="NUT" type="ns:NUT" />
+			<xs:element name="IRGEstado" type="xs:string" />
+			<xs:element name="IRGResultado" type="ns:descripcion" />
+			<xs:element name="IRGCodError" type="xs:integer" />
+			<xs:element name="IRGDescError" type="ns:descripcion" />
+			<xs:element name="IRGCodAnom" type="ns:arrayIrgCodAnom" minOccurs="0"/>
+			<xs:element name="IRGDescAnom" type="ns:arrayIrgDescAnom" minOccurs="0"/>
+			<xs:element name="codigoRespuesta" type="ns:codigoRespuesta" />
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

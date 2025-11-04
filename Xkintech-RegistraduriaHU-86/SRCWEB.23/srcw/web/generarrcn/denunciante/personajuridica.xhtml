@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+   
+    <p:panelGrid id="personaJuridica" style="width:100%;" rendered="#{ManageBeanRCN.denuncianteJuridico}">
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelTipoJuridico" value="#{i18nNacimiento['exprcn.label.declarante.tipojuridio']}:" for="denuncJur_tipoDeclarante"/>
+            </p:column>
+            <p:column colspan="2">
+                <p:selectOneMenu id="denuncJur_tipoDeclarante" 
+                                 widgetVar="denuncJur_tipoDeclarante"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 value="#{ManageBeanRCN.registroRCN.tipoDeclaranteJuridico}"
+                                 requiredMessage="#{i18nNacimiento['exprcn.val.error.denunciante.juridicoTipo']} "
+                                 onchange="borrarRequirido(this);borrarRequeridoInput('denuncJur_tipoDeclarante');">
+                    <f:converter converterId="tipoDeclaranteJuridicoJSFConverter"/>
+                    <f:selectItem itemLabel="#{i18n['cmb.contenidobase']}" itemValue="" /> 
+                    <f:selectItems value="#{ManageBeanRCN.listadoDeclarantesJuridicos}" var="juridico" itemValue="#{juridico.tipoDeclaranteJuridico}"  itemLabel="#{juridico.tipoDeclaranteJuridico.descripcion}"/>
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+        
+         <p:row>            
+            <p:column>
+                <p:outputLabel value="#{i18nNacimiento['exprcn.label.declarante.descripcion']}:" for="denuncJur_despDeclarante"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="denuncJur_despDeclarante" 
+                             maxlength="100" 
+                             autocomplete="off"
+                             onfocus="componentController.sanitizarString(this, componentController.PIPE_EQ_REGEX);"
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};"
+                             value="#{ManageBeanRCN.desJuridico}"
+                             />
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>
+

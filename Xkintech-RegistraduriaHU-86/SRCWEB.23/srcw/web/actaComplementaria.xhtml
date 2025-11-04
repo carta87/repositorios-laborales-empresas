@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+
+    <!--
+        Modificado: Incluir los campos correspondientes a la búsqueda por NAFS
+        Leonardo Herrera Rojas   24-01-2017
+    
+        Modificado: incluir los campos de la firma y huella del declarante y 
+        firma del funcionario que autoriza
+        Leonardo Herrera Rojas   01-09-2019
+    
+    -->
+
+
+    <style>        
+        .column1{width: 300px;height:auto}
+        .column2{width: 700px;height:auto}        
+    </style>
+    <script>
+        function agregarSlash(fecha) {
+            var longitud = fecha.length;
+            if (longitud === 2 || longitud === 5) {
+                fecha = fecha + "/";
+            }
+            return fecha;
+        }
+        function agregarDosPuntos(fecha) {
+            var longitud = fecha.length;
+            if (longitud === 2) {
+                fecha = fecha + ":";
+            }
+            return fecha;
+        }
+    </script>
+
+    <ui:composition template="./mainTemplate.xhtml">
+        <ui:define name="content">
+
+            <p:outputPanel autoUpdate="true">
+                <h1>
+                    <h:outputText  value="Acta Complementaria"/>
+                </h1>
+            </p:outputPanel>
+
+            <h:form>
+                <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                <input type="hidden" name="item" id="item" value="${param.item}"/>
+                <!-- <p:growl autoUpdate="true" showSummary="true" showDetail="true" globalOnly="true"/>  -->
+                <p:messages id="messages"  showSummary="true" showDetail="true" globalOnly="true" autoUpdate="true"  />  
+                <ui:include src="actaComplementaria/actaComplementariaBuscar.xhtml"/>
+                <ui:include src="actaComplementaria/actaComplementaria.xhtml"/>
+                <ui:include src="actaComplementaria/boletaComparendo.xhtml"/>
+                <ui:include src="actaComplementaria/presentacionCitacion.xhtml"/>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" />
+                </p:confirmDialog>
+            </h:form> 
+        </ui:define>
+    </ui:composition>
+</html>

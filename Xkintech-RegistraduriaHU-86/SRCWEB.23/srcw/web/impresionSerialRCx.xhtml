@@ -1,0 +1,305 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+ <script type="text/javascript">
+        function hide() {
+           document.getElementById('over').style.display='none';
+           
+        }
+        
+    </script> 
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h1>
+                    <h:outputText value="#{i18n['impresion.titulo.serial']}"/>
+                </h1>
+                <p:messages id="messages" globalOnly="true"/>
+                <h:form id="imprimirSerialRCx">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:outputPanel id="botones">
+                        <p:separator styleClass="separador"
+                                     rendered="#{!ctrlImpresionRCx.fase2}"/>
+                        <h:panelGrid columns="3">
+                            <p:commandButton id="botonConsultar"
+                                             value="#{i18n['boton.consultar']}" accesskey="C"
+                                             action="#{ctrlImpresionRCx.buscarRegistrosRCx()}"
+                                             disabled="#{ctrlImpresionRCx.fase3}"
+                                             update="tipoRCPanel filtroPanel :messages registros listadoRCD listadoRCM listadoRCN botonContinuar"/>
+                            <p:commandButton id="botonContinuar"
+                                             value="#{i18n['boton.continuar']}" accesskey="O"
+                                             action="#{ctrlImpresionRCx.validarPeticion()}"
+                                             disabled="#{!ctrlImpresionRCx.fase2}"
+                                             update="tipoRCPanel filtroPanel :messages registros listadoRCD listadoRCM listadoRCN asignarSerial displayImp botonConsultar botonContinuar"/>
+                            <p:commandButton id="cancelar" value="#{i18n['boton.cancelar2']}" accesskey="A"
+                                             action="#{ctrlImpresionRCx.cancelarOperacion()}"
+                                             immediate="true"
+                                             update=":messages asignarSerial displayImp tipoRCPanel filtroPanel registros listadoRCD listadoRCM listadoRCN botonConsultar botonContinuar"/>
+                        </h:panelGrid>
+                    </p:outputPanel>
+
+                    <p:separator styleClass="separador"/>
+                    <h:panelGrid id="tipoRCPanel" columns="1">
+                        <p:outputLabel styleClass="label" value="* #{i18n['impresion.label.tipoRC']}"
+                                       for="tipoRC"/>
+                        <h:panelGrid columns="2">
+                            <p:selectOneMenu id="tipoRC" value="#{ctrlImpresionRCx.tipoRC}" 
+                                             styleClass="ani-normalgrisdiez tdBackGround" 
+                                             disabled="#{ctrlImpresionRCx.fase3}"
+                                             required="true" requiredMessage="#{i18n['impresion.requerido.tipoRC']}">
+                                <f:selectItem itemLabel="#{i18n['notas.label.seleccione']}" itemValue=""/>
+                                <f:selectItems value="#{ctrlImpresionRCx.tiposRC}" var="tipo"
+                                               itemValue="#{tipo.codTipoRC}" itemLabel="#{tipo.nombre}"/>
+                            </p:selectOneMenu>
+                            <p:message for="tipoRC"/>
+                        </h:panelGrid>
+                    </h:panelGrid>
+                    <h:panelGrid id="filtroPanel" columns="1">
+                        <p:outputLabel styleClass="label" value="* #{i18n['impresion.filtro.titulo']}"
+                                       for="filtro"/>
+                        <h:panelGrid columns="2">
+                            <p:selectOneRadio id="filtro" value="#{ctrlImpresionRCx.filtro}"
+                                              required="true" requiredMessage="#{i18n['impresion.requerido.filtro']}"
+                                              styleClass="tdBackGround" disabled="#{ctrlImpresionRCx.fase3}">
+                                <f:selectItem itemValue="U" itemLabel="#{i18n['impresion.filtro.porUsuario']}" />
+                                <f:selectItem itemValue="O" itemLabel="#{i18n['impresion.filtro.oficina']}"/>
+                            </p:selectOneRadio>
+                            <p:message for="filtro"/>
+                        </h:panelGrid>
+                    </h:panelGrid>
+                    <p:separator styleClass="separador"/>
+
+                    <p:outputPanel id="registros">
+                        <p:dataTable id="listadoRCD" rendered="#{ctrlImpresionRCx.mostrarRCD and ctrlImpresionRCx.fase2}" 
+                                     value="#{ctrlImpresionRCx.listadoRcd}" 
+                                     var="rcd" rowKey="#{rcd.idRCD}" 
+                                     selection="#{ctrlImpresionRCx.rcdSeleccionado}" 
+                                     selectionMode="single" paginator="true" 
+                                     rows="#{ctrlImpresionRCx.cantidadDeFilasMostrar}">
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['impresion.label.registros.serial']}"/>
+                            </f:facet>
+                            <p:column headerText="#{i18n['label.fecha.inscripcion']}">
+                                <h:outputText styleClass="label" value="#{rcd.fechaInscripcion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.inscrito']}">
+                                <h:outputText styleClass="label" value="#{rcd.nombre1Fallecido} #{rcd.nombre2Fallecido} #{rcd.apellido1Fallecido} #{rcd.apellido2Fallecido}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.evento']}">
+                                <h:outputText styleClass="label" value="#{rcd.tipoEventoRCx.descripcion}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.estado']}">
+                                <h:outputText styleClass="label" value="#{rcd.estadoProceso.descripcion}"/>
+                            </p:column>
+                        </p:dataTable>
+
+                        <p:dataTable id="listadoRCM" rendered="#{ctrlImpresionRCx.mostrarRCM}" 
+                                     value="#{ctrlImpresionRCx.listadoRcm}" 
+                                     var="rcm" rowKey="#{rcm.idRCM}" 
+                                     selection="#{ctrlImpresionRCx.rcmSeleccionado}" 
+                                     selectionMode="single" paginator="true" 
+                                     rows="#{ctrlImpresionRCx.cantidadDeFilasMostrar}">
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['impresion.label.registros.serial']}"/>
+                            </f:facet>
+                            <p:column headerText="#{i18n['label.fecha.inscripcion']}">
+                                <h:outputText styleClass="label" value="#{rcm.fechaInscripcion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.contrayentes.el']}">
+                                <h:outputText styleClass="label" value="#{rcm.primerNombreContrayente} #{rcm.segundoNombreContrayente} #{rcm.primerApellidoContrayente} #{rcm.segundoApellidoContrayente}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.contrayentes.la']}">
+                                <h:outputText styleClass="label" value="#{rcm.primerNombreDeLaContrayente} #{rcm.segundoNombreDeLaContrayente} #{rcm.primerApellidoDeLaContrayente} #{rcm.segundoApellidoDeLaContrayente}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.evento']}">
+                                <h:outputText styleClass="label" value="#{rcm.tipoEventoRCx.descripcion}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.estado']}">
+                                <h:outputText styleClass="label" value="#{rcm.estadoProceso.descripcion}"/>
+                            </p:column>
+                        </p:dataTable>
+
+                        <p:dataTable id="listadoRCN" rendered="#{ctrlImpresionRCx.mostrarRCN}" 
+                                     value="#{ctrlImpresionRCx.listadoRcn}" 
+                                     var="rcn" rowKey="#{rcn.idRCN}" 
+                                     selection="#{ctrlImpresionRCx.rcnSeleccionado}" 
+                                     selectionMode="single" paginator="true" 
+                                     rows="#{ctrlImpresionRCx.cantidadDeFilasMostrar}">
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['impresion.label.registros.serial']}"/>
+                            </f:facet>
+                            <p:column headerText="#{i18n['label.fecha.inscripcion']}">
+                                <h:outputText styleClass="label" value="#{rcn.fechaInscripcion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.inscrito']}">
+                                <h:outputText styleClass="label" value="#{rcn.primerNombreInscrito} #{rcn.segundoNombreInscrito} #{rcn.primerApellidoInscrito} #{rcn.segundoApellidoInscrito}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.evento']}">
+                                <h:outputText styleClass="label" value="#{rcn.tipoEventoRCx.descripcion}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.estado']}">
+                                <h:outputText styleClass="label" value="#{rcn.estadoProceso.descripcion}"/>
+                            </p:column>
+                        </p:dataTable>
+                    </p:outputPanel>
+
+                    <p:outputPanel id="asignarSerial" styleClass="tdBackGround">
+                        <p:panel id="displayImp" rendered="#{ctrlImpresionRCx.fase3}">
+                            <h:panelGrid columns="1">
+                                <h:outputLabel styleClass="label" value="#{ctrlImpresionRCx.fechaInscripcion}"/>
+                                <h:outputLabel styleClass="label" value="#{ctrlImpresionRCx.fechaRC}"/>
+                                <h:outputLabel styleClass="label" value="#{ctrlImpresionRCx.inscrito1}"/>
+                                <h:outputLabel styleClass="label" value="#{ctrlImpresionRCx.inscrito2}"/>
+                            </h:panelGrid>
+                            <p:separator/>
+                            <h:outputLabel styleClass="label" value="#{i18n['impresion.label.definitivo']}"/>
+                            <h:panelGrid columns="1">
+                                <p:selectOneRadio id="seleccionArgollado"
+                                                  value="#{ctrlImpresionRCx.argollado}">
+                                    <f:selectItem itemValue="M" itemLabel="#{i18n['label.impresora.puntos']}"/>
+                                    <f:selectItem itemValue="O" itemLabel="#{i18n['label.impresora.laser']}"/>
+                                    <p:ajax listener="#{ctrlImpresionRCx.validacionImpresora()}"
+                                            update=":messages"/>
+                                </p:selectOneRadio>
+                            </h:panelGrid>
+                            <p:separator/>
+                            <h:panelGrid columns="1" id="panelSelConArgollado">
+                                <h:outputLabel styleClass="label" value="#{i18n['impresion.confirmacion.argollado']}"/>
+                                <p:selectOneRadio id="seleccionConArgollado"
+                                                  value="#{ctrlImpresionRCx.conArgollado}">
+                                    <f:selectItem itemValue="S" itemLabel="#{i18n['label.si']}"/>
+                                    <f:selectItem itemValue="N" itemLabel="#{i18n['label.no']}"/>
+                                    <p:ajax listener="#{ctrlImpresionRCx.validacionImpresora()}"
+                                            update=":messages"/>
+                                </p:selectOneRadio>
+                            </h:panelGrid>
+                            <p:separator/>
+                            <h:panelGrid columns="3">
+                                <h:outputLabel styleClass="label" value="#{i18n['label.serial.asignar']}"/>
+                                <p:inputText id="serialAsignar" maxlength="10"
+                                             required="true" requiredMessage="#{i18n['impresion.error.serial']}"
+                                             styleClass="ani-normalgrisdiez numbersOnly"
+                                             disabled="#{ctrlImpresionRCx.registroImpreso or ctrlImpresionRCx.reimprimirSerial == 'S'}"
+                                             value="#{ctrlImpresionRCx.serialAsignar}"
+                                             label="#{i18n['label.serial.asignar']}">
+                                    <f:convertNumber />
+                                </p:inputText>
+                                <p:message for="serialAsignar"/>
+                            </h:panelGrid>
+
+                            <p:commandButton id="imprimirBoton" ajax="false"
+                                             value="#{i18n['boton.imprimir']}"
+                                             accesskey="I"
+                                             onclick="document.getElementById('over').style.display='block'"
+                                             disabled="#{ctrlImpresionRCx.registroImpreso}"
+                                             action="#{ctrlImpresionRCx.imprimir()}">
+                               <p:ajax event="click" listener="#{ctrlImpresionRCx.check}"> </p:ajax>
+
+                            </p:commandButton>
+<div id="over" style="display: none; width: 100%; height:100%;
+                                  position: fixed; z-index: 1; left: 0; top:0; overflow: auto;
+                                  background-color: rgb(0,0,0); 
+                                  background-color: rgba(0,0,0,0.4);
+                                  "><center>
+                                   <div id="modal" style="background-color: #fefefe;
+                                                    margin: 15% auto; 
+                                                   width: 20px;
+                                                   
+                                                    border: 1px solid #888;
+                                                   "
+                                        >
+                                
+                                       <img src="./images/ajax-loader.gif"/>
+                               
+                            </div> </center>
+                            </div>
+
+
+                            <p:separator styleClass="separador"/>
+                            <h:panelGrid columns="1">
+                                <h:outputText styleClass="label" value="#{i18n['impresion.serial.exitosa']}"/>
+                                <p:selectOneRadio id="imprimioRadio"
+                                                  value="#{ctrlImpresionRCx.impresionExitoza}"
+                                                  disabled="#{ctrlImpresionRCx.registroImpreso and ctrlImpresionRCx.impresionExitoza == 'N'}">
+                                    <f:selectItem itemValue="S" itemLabel="#{i18n['label.si']}"/>
+                                    <f:selectItem itemValue="N" itemLabel="#{i18n['label.no']}"/>
+                                    <p:ajax listener="#{ctrlImpresionRCx.actualizarRegistro()}"
+                                            update=":messages displayImp asignarSerial imprimioRadio serialAsignar imprimirBoton reImpresionRcx reimprimirRadio tipoRCPanel filtroPanel registros listadoRCD listadoRCM listadoRCN botonConsultar botonContinuar"/>
+                                </p:selectOneRadio>
+                            </h:panelGrid>
+                            <p:separator styleClass="separador" rendered="#{ctrlImpresionRCx.registroImpreso and ctrlImpresionRCx.impresionExitoza == 'N'}"/>
+                            <h:panelGrid id="reImpresionRcx" columns="1"
+                                         rendered="#{ctrlImpresionRCx.registroImpreso and ctrlImpresionRCx.impresionExitoza == 'N'}">
+                                <h:outputText styleClass="label" value="#{i18n['impresion.serial.reimprimir']}"/>
+                                <p:selectOneRadio id="reimprimirRadio" value="#{ctrlImpresionRCx.repetirImpresion}"
+                                                  disabled="#{ctrlImpresionRCx.registroImpreso and ctrlImpresionRCx.repetirImpresion == 'S'}">
+                                    <f:selectItem itemValue="S" itemLabel="#{i18n['label.si']}"/>
+                                    <f:selectItem itemValue="N" itemLabel="#{i18n['label.no']}"/>
+                                    <p:ajax listener="#{ctrlImpresionRCx.repetirImpresionRCx}"
+                                            update=":messages asignarSerial displayImp imprimioRadio imprimirBoton reimprimirRadio reImpresionSerialRcx reimprimirSerial tipoRCPanel filtroPanel registros listadoRCD listadoRCM listadoRCN botonConsultar botonContinuar"/>
+                                </p:selectOneRadio>
+                            </h:panelGrid>
+
+                            <p:separator styleClass="separador" rendered="#{ctrlImpresionRCx.repetirImpresion == 'S'}"/>
+                            <h:panelGrid id="reImpresionSerialRcx" columns="1"
+                                         rendered="#{ctrlImpresionRCx.repetirImpresion == 'S'}">
+                                <h:outputText styleClass="label" value="#{i18n['impresion.serial.reimprimir.serial']}"/>
+                                <p:selectOneRadio id="reimprimirSerial" value="#{ctrlImpresionRCx.reimprimirSerial}"
+                                                  disabled="#{ctrlImpresionRCx.registroImpreso and ctrlImpresionRCx.reimprimirSerial == 'N'}">
+                                    <f:selectItem itemValue="S" itemLabel="#{i18n['label.si']}"/>
+                                    <f:selectItem itemValue="N" itemLabel="#{i18n['label.no']}"/>
+                                    <p:ajax listener="#{ctrlImpresionRCx.reimpresionSerial}"
+                                            update=":messages displayImp imprimioRadio imprimirBoton reImpresionRcx reimprimirRadio reimprimirSerial anulacionSerialRcx anularSerial displayImp tipoRCPanel filtroPanel registros listadoRCD listadoRCM listadoRCN asignarSerial displayImp botonConsultar botonContinuar"/>
+                                </p:selectOneRadio>
+                            </h:panelGrid>
+
+                            <p:separator styleClass="separador" rendered="#{ctrlImpresionRCx.reimprimirSerial == 'N'}"/>
+                            <h:panelGrid id="anulacionSerialRcx" columns="1"
+                                         rendered="#{ctrlImpresionRCx.reimprimirSerial == 'N'}">
+                                <h:outputText styleClass="label" value="#{i18n['impresion.serial.anulacion']}"/>
+                                <p:selectOneRadio id="anularSerial" value="#{ctrlImpresionRCx.anularSerial}">
+                                    <f:selectItem itemValue="A" itemLabel="#{i18n['label.continuar']}"/>
+                                    <f:selectItem itemValue="C" itemLabel="#{i18n['label.corregir']}"/>
+                                    <f:selectItem itemValue="F" itemLabel="#{i18n['label.cancelar']}"/>
+                                    <p:ajax listener="#{ctrlImpresionRCx.anulacionDeSerial}"
+                                            update=":messages displayImp imprimioRadio imprimirBoton reImpresionRcx reimprimirRadio reimprimirSerial anulacionSerialRcx anularSerial displayImp tipoRCPanel filtroPanel registros listadoRCD listadoRCM listadoRCN asignarSerial displayImp botonConsultar botonContinuar"/>
+                                </p:selectOneRadio>
+                            </h:panelGrid>
+                        </p:panel>
+                    </p:outputPanel>
+                    <p:separator styleClass="separador" rendered="#{!ctrlImpresionRCx.fase1}"/>
+                    <p:dialog header="Acta Complementaria" widgetVar="dlgActaComp" 
+                              minHeight="400" minWidth="600" modal="true" closable="false" resizable="false">
+
+                        <h:outputText value="Se requiere registrar Acta Complementaria para este registro."/>
+                        <br></br>
+                        <br></br>
+                        <h:outputText value="Seleccione la opci&oacute;n 'Acta Complementaria' si desea ingresar los datos ahora "/>
+                        <br></br>
+                        <h:outputText value="o la opci&oacute;n 'Finalizar' para retornar al menu de impresi&oacute;n"/>
+                        <br></br>
+                        <br></br>
+                        <p:commandButton process="@this" value="Acta Complementaria"
+                                         actionListener="#{ctrlImpresionRCx.redirigirAActaComplementaria()}"
+                                         onsuccess="PF('dlgActaComp').hide();" update="@form"/>
+                        <p:commandButton process="@this" value="Finalizar"
+                                         actionListener="#{ctrlImpresionRCx.volverAImpresionRCX()}"
+                                         onsuccess="PF('dlgActaComp').hide();" update="@form"/>
+                    </p:dialog>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

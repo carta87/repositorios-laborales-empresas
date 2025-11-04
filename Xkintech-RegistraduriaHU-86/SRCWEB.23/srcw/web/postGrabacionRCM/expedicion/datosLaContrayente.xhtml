@@ -1,0 +1,263 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:fieldset legend="#{i18n['datosLaContrayente']}" id="fsDatosLaContrayente"
+                toggleable="true">
+        <h:panelGrid columns="4" width="100%" 
+                     id="datosLaContrayentePanelGrid">
+            <!--Clase Documento La Contrayente-->
+            <h:panelGrid columns="1">
+                <h:panelGrid columns="2">
+                    <p:outputLabel value="#{i18n['label.clasedoc']}:" 
+                                   styleClass="ani-normal"
+                                   for="numeroDocLaContrayenteRCMNuevo"/>
+                    <h:panelGrid columns="2">
+                        <p:selectOneMenu value="#{postGrabarExpedirRCMBean.rcmNuevo.claseDocDeLaContrayente}" 
+                                         required="false"
+                                         disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial or postGrabarExpedirRCMBean.deshabilitarCamposTomoFolio}"
+                                         label="#{i18n['expedir.rcm.pestaña.datosContrayentes']}*:"
+                                         id="tipoDocLaContrayenteRCMNuevo"
+                                         styleClass="ani-normalgrisdiez"
+                                         valueChangeListener="#{expedirRCMController.claseDocLaContrayenteValueChange}"
+                                         >
+                            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                            <f:selectItems value="#{postGrabarExpedirRCMBean.claseDocumentosLaContrayente}"
+                                           var="claseDocumentoLaContrayentec"
+                                           itemValue="#{claseDocumentoLaContrayentec.tipoDoc}"
+                                           itemLabel="#{claseDocumentoLaContrayentec.tipoDoc.descripcion}"/>
+                            <p:ajax process="@this"
+                                    update="numeroDocLaContrayenteRCMNuevo" 
+                                    event="change"
+                                    listener="#{postGrabarExpedirRCMBean.somtipoDocumentoLaContrayenteSerialListener}"/>
+                            <f:converter converterId="claseDocJSFConverter"/>
+                        </p:selectOneMenu>
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CLASE_DOC_DE_LA_CONTRAYENTE)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CLASE_DOC_DE_LA_CONTRAYENTE)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_CLASE_DOC_DE_LA_CONTRAYENTE)}"
+                                         update="@widgetVar(dlgObservaciones)"/>
+                        <p:message for="tipoDocLaContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+                    </h:panelGrid>
+                </h:panelGrid>
+                <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.notaotracontrayentes']}"/>
+            </h:panelGrid>
+
+            <!--Numero Documento La Contrayente-->
+            <p:outputLabel value="#{i18n['label.numdoc']}:" 
+                           styleClass="ani-normal"/>
+
+            <h:panelGrid columns="2">
+                <p:inputText  value="#{postGrabarExpedirRCMBean.rcmNuevo.numDocDeLaContrayente}"
+                              disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial or postGrabarExpedirRCMBean.deshabilitarCamposTomoFolio}"
+                              required="false" 
+                              label="#{i18n['expedir.rcm.pestaña.datosContrayentes']}: #{i18n['label.numdoc']}"
+                              id="numeroDocLaContrayenteRCMNuevo"
+                              styleClass="ani-normalgrisdiez"
+
+                              rendered="#{!postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioLaContrayente}"
+                              >
+                    <p:ajax process="@this" 
+                            update="primerApellidoLaContrayenteRCMNuevo segundoApellidoLaContrayenteRCMNuevo primerNombreLaContrayenteRCMNuevo segundoNombreLaContrayenteRCMNuevo fechaLaContrayenteRCMNuevo" 
+                            event="blur"
+                            listener="#{postGrabarExpedirRCMBean.validarExistenciasNumerosDocumentoAni}"/>
+                </p:inputText>
+                <p:commandButton process="@this"  
+                                 icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUM_DOC_DE_LA_CONTRAYENTE)}"
+                                 style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUM_DOC_DE_LA_CONTRAYENTE)}"
+                                 actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_NUM_DOC_DE_LA_CONTRAYENTE)}"
+                                 update="@widgetVar(dlgObservaciones)"
+                                 rendered="#{!postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioLaContrayente}"/>
+                <p:message for="numeroDocLaContrayenteRCMNuevo" showDetail="false" showSummary="true"
+                           rendered="#{!postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioLaContrayente}"/>
+                <h:panelGrid columns="4" rendered="#{postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioLaContrayente}">
+                    <p:outputLabel id="otDatosTomoLaContrayente" for="itDatosTomoLaContrayente" 
+                                   value="#{i18n['postgrabacion.expedir.rcm.numerodocumentotomo']}"/>
+                    <p:outputLabel id="otDatsoFolioLaContrayente" for="itDatosFolioLaContrayente"
+                                   value="#{i18n['postgrabacion.expedir.rcm.numerodocumentofolio']}"/>
+                    <p:outputLabel id="otDatosCodOficinaLaContrayente" for="itDatosCodOficinaLaContrayente" 
+                                   value="#{i18n['postgrabacion.expedir.rcm.codigooficina']}"/>
+                    <p:outputLabel id="otDatsoTipoRegistroLaContrayente" for="itDatosTipoRegistroLaContrayente"
+                                   value="#{i18n['postgrabacion.expedir.rcm.tiporegistro']}"/>
+                    <h:panelGrid columns="2">
+                        <p:inputText id="itDatosTomoLaContrayente" 
+                                     value="#{postGrabarExpedirRCMBean.numeroTomoDocumentoLaContrayente}"
+                                     required="true"
+                                     readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial or postGrabarExpedirRCMBean.deshabilitarCamposTomoFolio}"
+                                     requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}"/>
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TOMO)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TOMO)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_TOMO)}"
+                                         update="@widgetVar(dlgObservaciones)"/>
+                    </h:panelGrid>
+                    <h:panelGrid columns="2">
+                        <p:inputText id="itDatosFolioLaContrayente" 
+                                     value="#{postGrabarExpedirRCMBean.numeroFolioDocumentoLaContrayente}"
+                                     required="true"
+                                     readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial or postGrabarExpedirRCMBean.deshabilitarCamposTomoFolio}"
+                                     requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}"/>
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FOLIO)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FOLIO)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_FOLIO)}"
+                                         update="@widgetVar(dlgObservaciones)"/>
+                    </h:panelGrid>
+                    <h:panelGrid columns="2">
+                        <p:inputText id="itDatosCodOficinaLaContrayente" 
+                                     value="#{postGrabarExpedirRCMBean.codigoOficinaLaContrayente}"
+                                     required="true"
+                                     readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial or postGrabarExpedirRCMBean.deshabilitarCamposTomoFolio}"
+                                     requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}"/>
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CODIGO_OFICINA_LA_CONTRAYENTE)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CODIGO_OFICINA_LA_CONTRAYENTE)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_CODIGO_OFICINA_LA_CONTRAYENTE)}"
+                                         update="@widgetVar(dlgObservaciones)"/>
+                    </h:panelGrid>
+                    <h:panelGrid columns="2">
+                        <p:inputText id="itDatosTipoRegistroLaContrayente" 
+                                     value="#{postGrabarExpedirRCMBean.tipoRegistroLaContrayente}"
+                                     required="true"
+                                     readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial or postGrabarExpedirRCMBean.deshabilitarCamposTomoFolio}"
+                                     requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}"/>
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_REGISTRO_LA_CONTRAYENTE)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_REGISTRO_LA_CONTRAYENTE)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_TIPO_REGISTRO_LA_CONTRAYENTE)}"
+                                         update="@widgetVar(dlgObservaciones)"/>
+                    </h:panelGrid>
+                    <p:message for="itDatosFolioLaContrayente" id="itDatosFolioLaContrayenteMsg"/>
+                    <p:message for="itDatosTomoLaContrayente" id="itDatosTomoLaContrayenteMsg"/>
+                    <p:message for="itDatosCodOficinaLaContrayente" id="itDatosCodOficinaLaContrayenteMsg"/>
+                    <p:message for="itDatosTipoRegistroLaContrayente" id="itDatosTipoRegistroLaContrayenteMsg"/>
+                </h:panelGrid>
+            </h:panelGrid>
+        </h:panelGrid>
+        <h:panelGrid columns="4" width="100%">
+            <!--Primer Apellido de La Contrayente-->
+            <p:outputLabel value="#{i18n['label.apellido1']}:*" 
+                           styleClass="ani-normal"/>
+
+            <h:panelGrid columns="2">
+                <p:inputText  value="#{postGrabarExpedirRCMBean.rcmNuevo.primerApellidoDeLaContrayente}"
+                              required="true" 
+                              readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposTomoFolio}"
+                              label="#{i18n['expedir.rcm.pestaña.datosContrayentes']}: #{i18n['label.apellido1']}"
+                              id="primerApellidoLaContrayenteRCMNuevo"
+                              maxlength="60"
+                              styleClass="ani-normalgrisdiez">
+                    <p:ajax process="@this" event="change"
+                            listener="#{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener()}"/>
+                </p:inputText>
+                <p:commandButton process="@this"  
+                                 icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_PRIMER_APELLIDO_DE_LA_CONTRAYENTE)}"
+                                 style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_PRIMER_APELLIDO_DE_LA_CONTRAYENTE)}"
+                                 actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_PRIMER_APELLIDO_DE_LA_CONTRAYENTE)}"
+                                 update="@widgetVar(dlgObservaciones)"/>
+                <p:message for="primerApellidoLaContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!--Segundo Apellido de La Contrayente-->
+            <p:outputLabel value="#{i18n['label.apellido2']}:" 
+                           styleClass="ani-normal"/>
+
+            <h:panelGrid columns="2">
+                <p:inputText  value="#{postGrabarExpedirRCMBean.rcmNuevo.segundoApellidoDeLaContrayente}"
+                              label="#{i18n['expedir.rcm.pestaña.datosContrayentes']}: #{i18n['label.apellido2']}"
+                              readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposTomoFolio}"
+                              id="segundoApellidoLaContrayenteRCMNuevo"
+                              styleClass="ani-normalgrisdiez"
+                              maxlength="60"
+                              >
+                    <p:ajax process="@this" event="change"
+                            listener="#{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener()}"/>
+                </p:inputText>
+                <p:commandButton process="@this"  
+                                 icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_SEGUNDO_APELLIDO_DE_LA_CONTRAYENTE)}"
+                                 style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_SEGUNDO_APELLIDO_DE_LA_CONTRAYENTE)}"
+                                 actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_SEGUNDO_APELLIDO_DE_LA_CONTRAYENTE)}"
+                                 update="@widgetVar(dlgObservaciones)"/>
+                <p:message for="segundoApellidoLaContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+        </h:panelGrid>
+        <!--Primer Nombre de La Contrayente-->
+        <h:panelGrid columns="4" width="100%">
+            <p:outputLabel value="#{i18n['label.nombre1']}:*" 
+                           styleClass="ani-normal"/>
+
+            <h:panelGrid columns="2">
+                <p:inputText  value="#{postGrabarExpedirRCMBean.rcmNuevo.primerNombreDeLaContrayente}"
+                              required="true" 
+                              maxlength="60"
+                              readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposTomoFolio}"
+                              label="#{i18n['expedir.rcm.pestaña.datosContrayentes']}: #{i18n['label.nombre1']}"
+                              id="primerNombreLaContrayenteRCMNuevo"
+                              styleClass="ani-normalgrisdiez"
+                              >
+                    <p:ajax process="@this" event="change"
+                            listener="#{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener()}"/>
+                </p:inputText>
+                <p:commandButton process="@this"  
+                                 icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_PRIMER_NOMBRE_DE_LA_CONTRAYENTE)}"
+                                 style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_PRIMER_NOMBRE_DE_LA_CONTRAYENTE)}"
+                                 actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_PRIMER_NOMBRE_DE_LA_CONTRAYENTE)}"
+                                 update="@widgetVar(dlgObservaciones)"/>
+                <p:message for="primerNombreLaContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!--Segundo Nombre de La Contrayente-->
+            <p:outputLabel value="#{i18n['label.nombre2']}:" 
+                           styleClass="ani-normal"/>
+
+            <h:panelGrid columns="2">
+                <p:inputText  value="#{postGrabarExpedirRCMBean.rcmNuevo.segundoNombreDeLaContrayente}"
+                              label="#{i18n['expedir.rcm.pestaña.datosContrayentes']}: #{i18n['label.nombre2']}"
+                              id="segundoNombreLaContrayenteRCMNuevo"
+                              maxlength="60"
+                              readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposTomoFolio}"
+                              styleClass="ani-normalgrisdiez"
+                              >
+                    <p:ajax process="@this" event="change"
+                            listener="#{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener()}"/>
+                </p:inputText>
+                <p:commandButton process="@this"  
+                                 icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_SEGUNDO_NOMBRE_DE_LA_CONTRAYENTE)}"
+                                 style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_SEGUNDO_NOMBRE_DE_LA_CONTRAYENTE)}"
+                                 actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_SEGUNDO_NOMBRE_DE_LA_CONTRAYENTE)}"
+                                 update="@widgetVar(dlgObservaciones)"/>
+                <p:message for="segundoNombreLaContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+        </h:panelGrid>
+        <!--Fecha  de La Contrayente-->
+        <h:panelGrid columns="2">
+            <p:outputLabel value="#{i18n['exprcn.label.fchnacimiento']}  #{i18n['formatofecha']}:" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="3">
+                <p:calendar id="fechaLaContrayenteRCMNuevo"
+                            value="#{postGrabarExpedirRCMBean.fechaNacimientoLaContrayente}"
+                            pattern="dd/MM/yyyy"
+                            navigator="true"
+                            maxlength="10"
+                            onkeyup="this.value = agregarSlash(this.value);"
+                            yearRange="1900:2050"
+                            converter="fechaInvalidaConverter">
+                    <p:ajax process="@this" event="dateSelect"
+                            listener="#{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener()}"/>
+                    <!--<p:ajax process="@this" update="calFechaDatosDelMatrimonioMsg @widgetVar(fechaGrowl)" event="dateSelect"
+                            listener="#{postGrabarExpedirRCMBean.seleccionFechaListener}"/>
+                    <p:ajax process="@this" update="calFechaDatosDelMatrimonioMsg @widgetVar(fechaGrowl)" event="change"
+                            listener="#{postGrabarExpedirRCMBean.changeFechaListener}"/>-->
+                </p:calendar>
+                <p:commandButton process="@this"  
+                                 icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FECHA_NAC_LA_CONTRAYENTE)}"
+                                 style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FECHA_NAC_LA_CONTRAYENTE)}"
+                                 actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_FECHA_NAC_LA_CONTRAYENTE)}"
+                                 update="@widgetVar(dlgObservaciones)"/>
+                <p:message for="fechaLaContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+        </h:panelGrid>
+    </p:fieldset>
+</html>
+

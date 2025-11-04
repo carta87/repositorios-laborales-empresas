@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <ui:composition template="./mainTemplate.xhtml">
+        <ui:define name="content">
+            <h:form id="consultarParametros"
+                    style="width: 100%">
+                <p:outputPanel rendered="#{administrarParametrosBean.principalPage}" >
+                    <h1>
+                        <h:outputText  value="#{i18n['adminParametros.label.consultarParametros']}"/>
+                    </h1>
+                    <h:panelGrid columns="1">
+                        <p:commandButton id="usaBtnConsultar" 
+                            actionListener="#{administrarParametrosBean.consultarParametrosFiltro()}"
+                            value="#{i18n['adminParametros.boton.consultar']}" 
+                            accesskey="c"
+                            update=":consultarParametros :consultarParametros:parametrosEncontrados"
+                            widgetVar="consultar"
+                            onclick="consultar.disable();"
+                            oncomplete="consultar.enable();"/>
+                    </h:panelGrid>
+                    <p:separator styleClass="separador"/>
+                    <p:growl id="mensajeParametroConsult" 
+                        sticky="true" 
+                        showSummary="true"
+                        autoUpdate="true"/>
+                    <h:panelGrid columns="2" >
+                        <h:outputLabel value="#{i18n['adminParametros.label.nombre']}:"
+                                       style="width: 160px; display: table"/>
+                        <p:inputText id="nombreParam"
+                            value="#{administrarParametrosBean.nombre}"
+                            style="width: 442px"/>
+                        <h:outputLabel value="#{i18n['adminParametros.label.valorParametro']}:"/>
+                        <p:inputText id="idValorParametro"
+                            value="#{administrarParametrosBean.valor}"
+                            style="width: 442px"/>
+                    </h:panelGrid>
+                    <p:separator rendered="#{administrarParametrosBean.parametros.size()>=1 ? administrarParametrosBean.principalPage : false}"
+                        styleClass="separador"/>
+                    <h1>
+                        <h:outputText  rendered="#{administrarParametrosBean.parametros.size()>=1 ? administrarParametrosBean.principalPage : false}"
+                            value="#{i18n['adminParametros.label.parametrosConsultadas']}"/>
+                    </h1>
+                    <h:panelGrid columns="2" >
+                        <p:dataTable id="parametrosEncontrados" style="width: 100%"
+                            rendered="#{administrarParametrosBean.parametros.size()>=1 ? administrarParametrosBean.principalPage : false}"
+                            value="#{administrarParametrosBean.parametros}"
+                            var="parametrosConsultados" 
+                            rows="15" 
+                            widgetVar="parametroConsultado"
+                            paginator="true"
+                            paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                            rowsPerPageTemplate="5,10,15,20"
+                            rowKey="#{parametrosConsultados.id}"
+                            emptyMessage="#{i18n['adminParametros.msg.notFoudData']}" 
+                            filteredValue="#{administrarParametrosBean.parametrosFiltroConsulta}">
+                           
+                            <p:column headerText="#{i18n['adminParametros.label.codigoParametro']}"
+                                      filterBy="#{parametrosConsultados.id}"
+                                sortBy="#{parametrosConsultados.id}"
+                                filterMatchMode="contains"
+                                style="text-align: left">
+                                <div align="center">
+                                    <p:commandLink id="linkEditarParametros"
+                                        actionListener="#{administrarParametrosBean.navegar('editar')}"
+                                        update=":consultarParametros :editarParametro :consultarParametros:parametrosEncontrados"
+                                        style="text-decoration: underline; color: #4688f1;">
+                                        <h:outputText value="#{parametrosConsultados.id}"/>
+                                        <f:setPropertyActionListener value="#{parametrosConsultados}" target="#{administrarParametrosBean.parametroSelect}" />
+                                    </p:commandLink>
+                                </div>  
+                            </p:column>
+                            <p:column headerText="#{i18n['adminParametros.label.nombre']}"
+                                filterBy="#{parametrosConsultados.descripcion}"
+                                sortBy="#{parametrosConsultados.descripcion}"
+                                filterMatchMode="contains"
+                                style="text-align: left">
+                                <h:outputText value="#{parametrosConsultados.descripcion}" />
+                            </p:column>
+                            <p:column headerText="#{i18n['adminParametros.label.valorParametro']}"
+                                filterBy="#{parametrosConsultados.valor}"
+                                sortBy="#{parametrosConsultados.valor}"
+                                filterMatchMode="contains"
+                                style="text-align: left">
+                                <h:outputText value="#{parametrosConsultados.valor}" />
+                            </p:column>
+                        </p:dataTable>
+                    </h:panelGrid>
+                </p:outputPanel>
+            </h:form>
+            <ui:include src="admin/parametros/editarParametro.xhtml" />
+        </ui:define>
+    </ui:composition>
+</html>

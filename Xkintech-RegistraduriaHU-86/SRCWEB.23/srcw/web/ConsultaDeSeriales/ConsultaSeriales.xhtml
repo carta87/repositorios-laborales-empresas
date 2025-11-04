@@ -1,0 +1,2236 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <style>
+        .ui-datatable-scrollable table, .ui-datatable-sticky table {
+            position: relative;
+        }
+    </style>
+<ui:composition template="/WEB-INF/templates/template.xhtml">
+    <ui:define name="content">
+        <f:view>
+            <p:ajaxStatus onstart="PF('statusDialog').show()" onsuccess="PF('statusDialog').hide()" />
+            <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+                <p:graphicImage value="../images/ajax-loader.gif" />
+            </p:dialog>
+
+            <h:form id="frmOpciones" style="width: auto; margin-left: 50px; ">                
+                <p:growl id="growlOpciones" showDetail="true" sticky="true"
+                         autoUpdate="true" widgetVar="true" globalOnly="true" />
+                <p:panel header="Consulta Registro Civil"
+                         style="margin-bottom:10px;">
+                    <p:tabView id="tvPestanas" >
+                        <p:tab id="idIdentificacion" title="Datos de Identificacion">
+                            <h:panelGroup id="panelGPIdentificacion">
+                                <h:panelGrid id="idPanelGridOpciones"
+                                             rendered="#{!consultaSerialesBeans.renderedOpciones}"
+                                             columns="1" cellpadding="6" style="width: 500px">
+                                    <h:outputText value="Seleccione la opcion para la Consulta:" />
+
+                                    <p:selectOneRadio id="tipo"
+                                                      value="#{consultaSerialesBeans.opciones}">
+                                        <f:selectItem id="idTipoRegistro"
+                                                      itemLabel="Consulta en un tipo de registro civil"
+                                                      itemValue="tipoRegistro" />
+                                        <f:selectItem id="idHistorialRegistro"
+                                                      itemLabel="Consultar historial de registro civil "
+                                                      itemValue="historialRegistro" />
+                                    </p:selectOneRadio>
+                                </h:panelGrid>
+                                <br/>
+
+                                <h:panelGroup id="tipoRegistro" >
+                                    <p:panel id="datosRequeridos"
+                                             rendered="#{consultaSerialesBeans.opciones eq 'tipoRegistro'}"
+                                             header="Seleccione el tipo de registro sobre el cual desea realizar la consulta">
+                                        <h:panelGrid id="panelGridDatosRequeridos" columns="2"
+                                                     cellpadding="5">
+                                            <p:column>
+                                                <h:outputLabel value="Tipo de Registro:" />
+                                                <br />
+                                                <p:selectOneMenu id="idTipodeRegistro" 
+                                                                 value="#{consultaSerialesBeans.opciones}"
+                                                                 style="width:200px;" >
+                                                    <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                                    <f:selectItem itemLabel="RCD" itemValue="rcd" />
+                                                    <f:selectItem itemLabel="RCM" itemValue="rcm" />
+                                                    <f:selectItem itemLabel="RCN" itemValue="rcn" />
+                                                    <p:ajax process="@this" update="@parent:@parent:@parent:@parent:@parent" listener="#{consultaSerialesBeans.inicializar()}"/>
+                                                </p:selectOneMenu>
+                                            </p:column>
+                                        </h:panelGrid>
+                                    </p:panel>
+                                    <p:commandButton value="&nbsp; Regresar"
+                                                     rendered="#{consultaSerialesBeans.opciones eq 'tipoRegistro'}"
+                                                     actionListener="#{consultaSerialesBeans.regresar2()}"
+                                                     update="@form" title="Regresar">
+                                    </p:commandButton>
+
+                                    <p:panel id="datosRequeridosRCD"
+                                             rendered="#{consultaSerialesBeans.opciones eq 'rcd'}"
+                                             header="Registre los datos requeridos para la consulta">
+                                        <h:panelGrid id="panelDatosRequeridosRCD" columns="1"
+                                                     cellpadding="5">
+                                            <p:column>
+                                                <h:outputLabel value="Tipo de Registro RCD:" />
+                                                <br />
+                                                <p:selectOneMenu id="idTipodeRegistroRCD" style="width:200px;">
+                                                    <f:selectItem itemLabel="RCD" itemValue="" />
+                                                </p:selectOneMenu>
+                                            </p:column>
+                                            <p:column>
+                                                <h:outputLabel value="Inscrito" />
+                                            </p:column>
+                                            <h:panelGrid columns="2"
+                                                         cellpadding="5">
+                                                <p:column rendered="#{consultaSerialesBeans.renderClaseDoc}">
+                                                    <h:outputLabel value="#{i18n['prercn.label.clasedoc']}:*" />
+                                                    <p:selectOneMenu 
+                                                        id="claseDocRcd" 
+                                                        value="#{consultaSerialesBeans.claseDoc}" 
+                                                        style="width: 150px"
+                                                        >
+                                                        <f:converter converterId="claseDocJSFConverter"/>    
+                                                        <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                                        <f:selectItems value="#{consultaSerialesBeans.listaClaseDocPost}" var="clasedoc" itemLabel="#{clasedoc.descripcion}" itemValue="#{clasedoc}"  />
+                                                        <p:ajax listener="#{consultaSerialesBeans.setClaseDocRcx}" />
+                                                    </p:selectOneMenu>
+                                                </p:column>
+                                                <p:column>
+                                                    <h:outputLabel id="NumeroDocumentRCD"
+                                                                   value="Numero Documento de Identificacion" />
+                                                    <p:inputText id="idDocumentRCD"
+                                                                 value="#{consultaSerialesBeans.rcd.numDocIdentidadFallecido}"
+                                                                 style="width: 200px">
+                                                    </p:inputText>
+                                                </p:column>
+                                            </h:panelGrid>
+                                        </h:panelGrid>
+                                    </p:panel>
+                                    <h:panelGroup id="idDatosPersonalesRcd"
+                                                  rendered="#{consultaSerialesBeans.renderNumeroDocumentoInscritoPorRcd}">
+                                        <p:panel id="listaDatosPersonalesRcd">
+                                            <p:dataTable id="idListaDatosPersonalesRcd"
+                                                         style="width:100%;" var="listaImplicadoRCD"
+                                                         value="#{consultaSerialesBeans.listImplicadoRCD}"
+                                                         emptyMessage="No Existe inscrito por busqueda de criterio "
+                                                         paginator="true" rows="10" paginatorPosition="bottom"
+                                                         paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                         rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                         scrollWidth="98%" scrollable="true"
+                                                         rowKey="#{listaImplicadoRCD.idRCD}" selection="#{consultaSerialesBeans.rcdSelected}">
+
+                                                <p:column headerText="Identificador" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.idRCD le 0 ? '' : listaImplicadoRCD.idRCD}" />
+                                                </p:column>
+
+                                                <p:column headerText="Serial" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.serial}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha Inscripcion" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.fechaInscripcion}" >
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Oficina" style="width:200px">
+                                                    <h:outputText value="#{listaImplicadoRCD.descripcionOficina}" />
+                                                </p:column>
+
+                                                <p:column headerText="Nombres y Apellidos" style="width:400px">
+                                                    <h:outputText value="#{listaImplicadoRCD.nombresYApellidos}" />
+                                                </p:column>
+
+                                                <p:column headerText="Sexo" style="width:50px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRCD.sexo}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha de defuncion" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.fechaDefuncion}" >
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Clase de Documento" style="width:150px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRCD.claseDoc}"/>
+                                                </p:column>
+
+                                                <p:column headerText="Documento" style="width:100px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRCD.numeroDocIdentidadFallecido}" />
+                                                </p:column>
+
+                                                <p:column headerText="Lugar de Defuncion" style="width:200px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRCD.lugarDeDefuncion}" />
+                                                </p:column>
+
+                                                <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.tipoEventoRCX}" />
+                                                </p:column>
+
+                                                <p:column headerText="Tomo" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.tomo}" />
+                                                </p:column>
+
+                                                <p:column headerText="Folio" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.folio}" />
+                                                </p:column>
+
+                                                <p:column headerText="Estado" style="width:150px">
+                                                    <h:outputText value="#{listaImplicadoRCD.estado}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.fuente}" />
+                                                </p:column>
+
+                                                <p:column headerText="Observaciones" style="width:80px" >  
+                                                    <p:commandButton  update=":frmObservacionesRCD"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCD(listaImplicadoRCD.idRCD)}"  oncomplete="dlgObservacionesRCD.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>                                                   
+                                                </p:column>  
+
+                                                <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                                                <f:facet name="footer">                                                    
+                                                    <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRC', not empty consultaSerialesBeans.rcdSelected ? consultaSerialesBeans.rcdSelected.idRCD : '', not empty consultaSerialesBeans.rcdSelected ? consultaSerialesBeans.rcdSelected.fuente : '')}" ajax="false"/>
+                                                </f:facet>
+                                            </p:dataTable>
+
+                                        </p:panel>
+
+                                    </h:panelGroup>
+                                    <p:commandButton value="&nbsp; Regresar"
+                                                     rendered="#{consultaSerialesBeans.opciones eq 'rcd'
+                                                                 or consultaSerialesBeans.renderNumeroDocumentoInscritoPorRcd}"
+                                                     actionListener="#{consultaSerialesBeans.regresar('tipoRegistro')}"
+                                                     update="panelGPIdentificacion" title="Regresar">
+                                    </p:commandButton>
+
+                                    <p:panel id="datosRequeridosRCM"
+                                             rendered="#{consultaSerialesBeans.opciones eq 'rcm' or consultaSerialesBeans.opciones eq 'contrayente' or consultaSerialesBeans.opciones eq 'laContrayente'}"
+                                             header="Registre los datos requeridos para la consulta">
+                                        <h:panelGrid id="panelDatosRequeridosRCM" columns="1"
+                                                     cellpadding="5">
+                                            <p:column>
+                                                <h:outputLabel value="Tipo de Registro RCM:" />
+                                                <br />
+                                                <p:selectOneMenu id="idTipodeRegistroRCM" style="width:200px;">
+
+                                                    <f:selectItem itemLabel="RCM" itemValue="" />
+                                                </p:selectOneMenu>
+                                            </p:column>
+                                            <h:panelGroup id="pgIdsorRcmContrayente">
+                                                <p:selectOneRadio 
+                                                    id="sorRcmContrayente"
+                                                    value="#{consultaSerialesBeans.opciones}" required="true" requiredMessage="Campo requerido">
+                                                    <f:selectItem id="Contrayente"
+                                                                  itemLabel="Identificacion del Contrayente" itemValue="contrayente" />
+                                                    <f:selectItem id="laContrayente"
+                                                                  itemLabel="Identificacion de la Contrayente " itemValue="laContrayente" />
+
+                                                    <p:ajax process="@this"
+                                                            listener="#{consultaSerialesBeans.redireccion()}"
+                                                            update="@form" />
+
+                                                </p:selectOneRadio>
+                                                <p:message for="sorRcmContrayente"/>
+                                            </h:panelGroup>
+                                            <h:panelGrid id="panelDocumentoRCM" columns="2"
+                                                         cellpadding="5">
+                                                <p:column rendered="#{consultaSerialesBeans.renderClaseDoc}">
+                                                    <h:outputLabel id="claseDocLabelRcm" value="#{i18n['prercn.label.clasedoc']}:*" />
+                                                    <p:selectOneMenu 
+                                                        id="claseDocRcm" 
+                                                        value="#{consultaSerialesBeans.claseDoc}" 
+                                                        style="width: 150px"
+                                                        required="true" 
+                                                        requiredMessage="Campo requerido"
+                                                        >
+                                                        <f:converter converterId="claseDocJSFConverter"/>    
+                                                        <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                                        <f:selectItems value="#{consultaSerialesBeans.listaClaseDocPost}" var="clasedoc" itemLabel="#{clasedoc.descripcion}" itemValue="#{clasedoc}"  />
+                                                        <p:ajax process="@this"
+                                                                listener="#{consultaSerialesBeans.setClaseDocRcx}" 
+                                                                update="@form" />
+                                                    </p:selectOneMenu>
+                                                </p:column>	 
+
+                                                <p:column>
+                                                    <h:outputLabel id="NumeroDocumentRCM"
+                                                                   value="Numero Documento de Identificacion" />
+                                                    <h:panelGroup id="pgIdDocumentRCM">
+                                                        <p:inputText id="idDocumentRCM"
+                                                                     value="#{consultaSerialesBeans.rcm.numDocContrayente}"
+                                                                     style="width: 200px"
+                                                                     required="true" 
+                                                                     requiredMessage="Campo requerido">
+                                                        </p:inputText>
+                                                        <p:message for="idDocumentRCM"/>
+                                                    </h:panelGroup>
+                                                </p:column>
+                                            </h:panelGrid>
+                                        </h:panelGrid>
+                                    </p:panel>
+                                    <h:panelGroup id="idDatosPersonalesRcmContrayente" >
+
+                                        <p:panel id="listaDatosPersonalesRcmContrayente" rendered="#{consultaSerialesBeans.renderlistaDatosPersonalesRcmContrayente}">
+                                            <p:dataTable id="idListaDatosPersonalesRcmContrayente"
+                                                         style="width:100%;" var="listaImplicadoRcmContrayente"
+                                                         value="#{consultaSerialesBeans.listImplicadoRCM}"
+                                                         emptyMessage="No Existe inscrito por busqueda de criterio"
+                                                         selection="#{consultaSerialesBeans.rcmSelected}"
+                                                         paginator="true" rows="10" paginatorPosition="bottom"
+                                                         paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                         rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                         scrollWidth="98%" scrollable="true"
+                                                         rowKey="#{listaImplicadoRcmContrayente.idRCM}" >
+
+                                                <p:column headerText="Identificador" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.idRCM le 0 ? '' :listaImplicadoRcmContrayente.idRCM}" />
+                                                </p:column>
+
+                                                <p:column headerText="Serial" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.serial}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha Inscripcion" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.fechaInscripcion}" >
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Oficina" style="width:200px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.descripcionOficina}" />
+                                                </p:column>
+
+                                                <p:column headerText="Nombres y Apellidos Primer Contrayente" style="width: 400px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.nombresYApellidosContrayente}" />
+                                                </p:column>
+                                                
+                                                <p:column headerText="Documento Primer Contrayente" style="width:100px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRcmContrayente.numDocContrayente}" />
+                                                </p:column>
+                                                
+                                                <p:column headerText="Nombres y Apellidos Segundo Contrayente" style="width:400px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.nombresYApellidosDeLaContrayente}" />
+                                                </p:column>
+                                                
+                                                <p:column headerText="Documento Segundo Contrayente" style="width:100px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRcmContrayente.numDocDeLaContrayente}" />
+                                                </p:column>
+                                                
+                                                <p:column headerText="Fecha de Celebracion" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.fechaCelebracionMatrimonio}">
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Lugar de Celebracion" style="width:200px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRcmContrayente.lugarDeCelebracion}" />
+                                                </p:column>
+
+
+                                                <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.tipoEventoRCX}" />
+                                                </p:column>
+
+                                                <p:column headerText="Tomo" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.tomo}" />
+                                                </p:column>
+
+                                                <p:column headerText="Folio" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.folio}" />
+                                                </p:column>
+
+                                                <p:column headerText="Estado" style="width:150px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.estado}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.fuente}" />
+                                                </p:column>
+
+                                                <p:column headerText="Observaciones" style="width:80px" >  
+                                                    <p:commandButton  update=":frmObservacionesRCM"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCM(listaImplicadoRcmContrayente.idRCM)}"  oncomplete="dlgObservacionesRCM.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>                                                   
+                                                </p:column>
+
+                                                <p:column selectionMode="single" style="width:16px ;text-align:center"/>
+
+                                                <f:facet name="footer">
+                                                    <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRCM', not empty consultaSerialesBeans.rcmSelected ? consultaSerialesBeans.rcmSelected.idRCM : '', not empty consultaSerialesBeans.rcmSelected ? consultaSerialesBeans.rcmSelected.fuente : '')}" ajax="false"/>
+                                                </f:facet>
+                                            </p:dataTable>
+                                        </p:panel>
+                                    </h:panelGroup>
+
+                                    <p:commandButton value="&nbsp; Regresar"
+                                                     rendered="#{consultaSerialesBeans.opciones eq 'rcm' or consultaSerialesBeans.opciones eq 'contrayente' or consultaSerialesBeans.opciones eq 'laContrayente'}"
+                                                     actionListener="#{consultaSerialesBeans.regresar('tipoRegistro')}"
+                                                     immediate="true"
+                                                     update="panelGPIdentificacion" title="Regresar">
+                                    </p:commandButton>
+
+                                    <p:panel id="datosRequeridosRCN"
+                                             rendered="#{consultaSerialesBeans.opciones eq 'rcn'}"
+                                             header="Registre los datos requeridos para la consulta">
+
+                                        <h:panelGrid id="panelDatosRequeridosRCN" columns="1"
+                                                     cellpadding="5">
+                                            <p:column>
+                                                <h:outputLabel value="Tipo de Registro RCN:" />
+                                                <br />
+
+                                                <p:selectOneMenu id="idTipodeRegistroRCN" style="width:200px;">
+                                                    <f:selectItem itemLabel="RCN" itemValue="" />
+                                                </p:selectOneMenu>
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel value="Inscrito" />
+                                            </p:column>
+                                            <p:column>
+                                                <h:outputLabel id="NumeroDocumentRCN"
+                                                               value="Numero Documento de Identificacion" />
+                                                <p:inputText id="idDocumentRCN"
+                                                             value="#{consultaSerialesBeans.rcn.numeroDocIdentidadInscrito}"
+                                                             style="width: 200px">
+                                                </p:inputText>
+                                            </p:column>
+                                        </h:panelGrid>
+                                    </p:panel>
+                                    <h:panelGroup id="idDatosPersonalesRcn"
+                                                  rendered="#{consultaSerialesBeans.opciones eq 'rcn' and consultaSerialesBeans.renderNumeroDocumentoInscritoPorRcn}">
+
+                                        <p:panel id="listaDatosPersonalesRcn">
+                                            
+                                            <p:dataTable id="idListaDatosPersonalesRcn"
+                                                         style="width:100%;" var="listaImplicado"
+                                                         value="#{consultaSerialesBeans.listImplicado}"
+                                                         emptyMessage="No Existe inscrito por busqueda de criterio "
+                                                         selection="#{consultaSerialesBeans.rcnSelected}"
+                                                         paginator="true" rows="10" paginatorPosition="bottom"
+                                                         paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                         rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                         scrollWidth="98%" scrollable="true"
+                                                         rowKey="#{listaImplicado.idRCN}">
+
+                                                <p:column headerText="Identificador" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado.idRCN le 0 ? '' : listaImplicado.idRCN}" />
+                                                </p:column>
+
+                                                <p:column headerText="Serial" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado.serial}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha Inscripcion" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado.fechaInscripcion}">
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Oficina" style="width:200px">
+                                                    <h:outputText value="#{listaImplicado.descripcionOficina}" />
+                                                </p:column>
+
+                                                <p:column headerText="Nombres y Apellidos" style="width:400px">
+                                                    <h:outputText value="#{listaImplicado.nombresYApellidos}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha de nacimiento" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado.fechaNacimientoInscrito}">
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Sexo" style="width:50px">
+                                                    <h:outputText
+                                                        value="#{listaImplicado.sexo}" />
+                                                </p:column>
+
+                                                <p:column headerText="Lugar de nacimiento" style="width:200px">
+                                                    <h:outputText
+                                                        value="#{listaImplicado.lugarDeNacimiento}" />
+                                                </p:column>
+
+                                                <p:column headerText="Documento" style="width:100px">
+                                                    <h:outputText
+                                                        value="#{listaImplicado.numeroDocIdentidadInscrito}" />
+                                                </p:column>
+
+                                                <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado.tipoEventoRCX}" />
+                                                </p:column>
+
+                                                <p:column headerText="Tomo" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado.tomo}" />
+                                                </p:column>
+
+                                                <p:column headerText="Folio">
+                                                    <h:outputText value="#{listaImplicado.folio}" />
+                                                </p:column>
+
+                                                <p:column headerText="Estado" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado.estado}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado.fuente}" />
+                                                </p:column>
+
+                                                <p:column headerText="Observaciones" style="width:80px" >  
+                                                    <p:commandButton  update=":frmObservacionesRCN"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCN(listaImplicado.idRCN)}"  oncomplete="dlgObservacionesRCN.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>                                                   
+                                                </p:column>                                                                                                                                                  
+
+                                                <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                                                <f:facet name="footer">
+                                                    <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRCN', not empty consultaSerialesBeans.rcnSelected ? consultaSerialesBeans.rcnSelected.idRCN : '', not empty consultaSerialesBeans.rcnSelected ? consultaSerialesBeans.rcnSelected.fuente : '')}" ajax="false"/>
+                                                </f:facet>
+                                            </p:dataTable>
+                                        </p:panel>
+                                    </h:panelGroup>
+                                    <p:commandButton value="&nbsp; Regresar"
+                                                     rendered="#{consultaSerialesBeans.opciones eq 'rcn'}"
+                                                     actionListener="#{consultaSerialesBeans.regresar('tipoRegistro')}"
+                                                     update="@form" title="Regresar">
+                                    </p:commandButton>
+                                </h:panelGroup>     
+
+                                <h:panelGroup id="historialDeRegistro" rendered="#{consultaSerialesBeans.opciones eq 'historialRegistro'}">
+                                    <p:panel id="idHistorialDeRegistro"
+                                             rendered="#{consultaSerialesBeans.opciones eq 'historialRegistro'}"
+                                             header="Historial de registro">
+                                        <h:panelGrid id="panelHistorialDeRegistroRCX" columns="2"
+                                                     cellpadding="5">
+
+                                            <p:column rendered="#{consultaSerialesBeans.renderClaseDoc}">
+                                                <h:outputLabel id="claseDocHis" value="#{i18n['prercn.label.clasedoc']}:*" />
+                                                <p:selectOneMenu 
+                                                    id="claseDocHistorial" 
+                                                    value="#{consultaSerialesBeans.claseDoc}" 
+                                                    style="width: 150px"
+                                                    >
+                                                    <f:converter converterId="claseDocJSFConverter"/>    
+                                                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                                    <f:selectItems value="#{consultaSerialesBeans.listaClaseDocPost}" var="clasedoc" itemLabel="#{clasedoc.descripcion}" itemValue="#{clasedoc}"  />
+                                                    <p:ajax listener="#{consultaSerialesBeans.setClaseDocRcx}" />
+                                                </p:selectOneMenu>
+                                            </p:column>
+                                            <p:column>
+                                                <h:outputLabel id="NumeroDocumentRCX"
+                                                               value="#{i18n['label.numdoc']}:*" />
+                                                <h:panelGroup>
+                                                    <p:inputText id="idDocumentRCX"
+                                                                 value="#{consultaSerialesBeans.rcn.numeroDocIdentidadInscrito}"
+                                                                 style="width: 200px">
+                                                    </p:inputText>
+                                                    <p:message for="idDocumentRCX"/>
+                                                </h:panelGroup>
+                                            </p:column>
+                                        </h:panelGrid>
+                                    </p:panel>
+
+                                    <h:panelGroup id="idDatosPersonalesRCX"
+                                                  rendered="#{consultaSerialesBeans.opciones eq 'historialRegistro'}">
+                                        <p:panel id="datosPersonalesRCX"
+                                                 header="Información del Documento en el Archivo Nacional de Identificacion - ANI" 
+                                                 rendered="#{consultaSerialesBeans.renderedAni}">
+                                            <h:panelGrid id="panelGridDatosDelInscritoRCX" columns="2"
+                                                         cellpadding="10">
+                                                <p:column width="50%">
+                                                    <h:outputLabel value="Primer Apellido:" />
+                                                    <br />
+                                                    <p:inputText
+                                                        value="#{consultaSerialesBeans.aniDTO.aNIApellido1}"
+                                                        disabled="TRUE" size="30" />
+                                                </p:column>
+
+                                                <p:column>
+                                                    <h:outputLabel value="Segundo Apellido:" />
+                                                    <br />
+                                                    <p:inputText
+                                                        value="#{consultaSerialesBeans.aniDTO.aNIApellido2}"
+                                                        disabled="TRUE" size="30" />
+                                                </p:column>
+
+                                                <p:column>
+                                                    <h:outputLabel value="Primer Nombre:" />
+                                                    <br />
+                                                    <p:inputText
+                                                        value="#{consultaSerialesBeans.aniDTO.aNINombre1}"
+                                                        disabled="TRUE" size="30" />
+                                                </p:column>
+
+                                                <p:column>
+                                                    <h:outputLabel value="Segundo Nombre:" />
+                                                    <br />
+                                                    <p:inputText
+                                                        value="#{consultaSerialesBeans.aniDTO.aNINombre2}"
+                                                        disabled="TRUE" size="30" />
+                                                </p:column>
+
+                                                <p:column>
+                                                    <h:outputLabel value="Sexo:" />
+                                                    <br />
+                                                    <p:inputText disabled="TRUE"
+                                                                 value="#{consultaSerialesBeans.aniDTO.aNISexo}" />
+                                                </p:column>
+
+                                                <p:column>
+                                                    <h:outputLabel value="Fecha de Nacimiento:" />
+                                                    <br />
+                                                    <p:calendar disabled="TRUE"
+                                                                value="#{consultaSerialesBeans.aniDTO.aNIFchNacimiento}"
+                                                                pattern="dd/MM/yyyy" navigator="true" size="20"
+                                                                readonlyInput="false" yearRange="1900:2030" onkeyup="this.value = formateafecha(this.value);">
+                                                    </p:calendar>
+                                                </p:column>
+
+                                                <p:column>
+                                                    <h:outputLabel value="Grupo Sanguineo:" />
+                                                    <br />
+                                                    <p:inputText
+                                                        value="#{consultaSerialesBeans.aniDTO.grupoSang}"
+                                                        disabled="TRUE" />
+                                                </p:column>
+
+                                                <p:column>
+                                                    <h:outputLabel value="Factor RH:" />
+                                                    <br />
+                                                    <p:inputText
+                                                        value="#{consultaSerialesBeans.aniDTO.factorRh}"
+                                                        disabled="TRUE" />
+                                                </p:column>
+                                            </h:panelGrid>
+                                        </p:panel>
+
+                                        <p:panel id="lugarNacimientoRcn" header="Lugar de Nacimiento" rendered="#{consultaSerialesBeans.renderedAni}">
+                                            <h:panelGrid columns="3">
+                                                <p:column>
+                                                    <p:outputLabel value="Pais " />
+                                                    <br></br>
+                                                    <p:inputText
+                                                        value="#{consultaSerialesBeans.aniDTO.descPais}"
+                                                        disabled="TRUE" />
+                                                </p:column>
+
+                                                <p:column>
+                                                    <p:outputLabel value="Departamento " />
+                                                    <br></br>
+                                                    <p:inputText
+                                                        value="#{consultaSerialesBeans.aniDTO.descDepto}"
+                                                        disabled="TRUE" style="width:220px" />
+                                                </p:column>
+
+                                                <p:column>
+                                                    <p:outputLabel value="Ciudad " />
+                                                    <br></br>
+                                                    <p:inputText
+                                                        value="#{consultaSerialesBeans.aniDTO.descMpio}"
+                                                        disabled="TRUE" />
+                                                </p:column>
+                                            </h:panelGrid>
+
+                                            <p:column>
+                                                <h:outputLabel value="Fecha de Expedicion:" />
+                                                <br />
+                                                <p:calendar disabled="TRUE"
+                                                            value="#{consultaSerialesBeans.aniDTO.aNIFchExpedicion}"
+                                                            pattern="dd/MM/yyyy" navigator="true" size="20"
+                                                            readonlyInput="false" yearRange="1900:2030" onkeyup="this.value = formateafecha(this.value);">
+                                                </p:calendar>
+                                            </p:column>
+                                        </p:panel>
+
+                                        <p:panel id="listaDatosRCNPorHistorialDeRegistrosPorPadres" 
+                                                 header="El Documento consultado figura como madre o padre en los siguientes registros de Nacimiento"
+                                                 rendered="#{consultaSerialesBeans.renderedPorHistorialDeRegistroPadres}">
+                                            <p:dataTable id="idListaDatosPersonalesRCXPorPadreOMadre"
+                                                         style="width:100%;" var="listaImplicado2"
+                                                         value="#{consultaSerialesBeans.listImplicadoRcnPorHistorialDeRegistroPadres}"
+                                                         emptyMessage="No Existe inscrito por busqueda de criterio "
+                                                         selection="#{consultaSerialesBeans.rcnSelected}"
+                                                         paginator="true" rows="10" paginatorPosition="bottom"
+                                                         paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                         rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                         scrollWidth="98%" scrollable="true"
+                                                         rowKey="#{listaImplicado2.idRCN}">
+
+                                                <p:column headerText="Identificador" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado2.idRCN le 0?'':listaImplicado2.idRCN}" />
+                                                </p:column>
+
+                                                <p:column headerText="Serial" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado2.serial}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha Inscripcion" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado2.fechaInscripcion}">
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Oficina" style="width:200px">
+                                                    <h:outputText value="#{listaImplicado2.descripcionOficina}" />
+                                                </p:column>
+
+                                                <p:column headerText="Nombres y Apellidos" style="width:400px">
+                                                    <h:outputText value="#{listaImplicado2.nombresYApellidos}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha de nacimiento" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado2.fechaNacimientoInscrito}">
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Sexo" style="width:50px">
+                                                    <h:outputText
+                                                        value="#{listaImplicado2.sexo}" />
+                                                </p:column>
+
+                                                <p:column headerText="Lugar de nacimiento" style="width:200px">
+                                                    <h:outputText
+                                                        value="#{listaImplicado2.lugarDeNacimiento}" />
+                                                </p:column>
+
+                                                <p:column headerText="Documento" style="width:100px">
+                                                    <h:outputText
+                                                        value="#{listaImplicado2.numeroDocIdentidadInscrito}" />
+                                                </p:column>
+
+                                                <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado2.tipoEventoRCX}" />
+                                                </p:column>
+
+                                                <p:column headerText="Tomo" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado2.tomo}" />
+                                                </p:column>
+
+                                                <p:column headerText="Folio" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado2.folio}" />
+                                                </p:column>
+
+                                                <p:column headerText="Estado" style="width:150px">
+                                                    <h:outputText value="#{listaImplicado2.estado}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado2.fuente}" />
+                                                </p:column>
+
+                                                <p:column headerText="Observaciones" style="width:80px" >  
+                                                    <p:commandButton  update=":frmObservacionesRCN"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCN(listaImplicado2.idRCN)}"  oncomplete="dlgObservacionesRCN.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>                                                   
+                                                </p:column>
+
+                                                <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                                                <f:facet name="footer">
+                                                    <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRCN', not empty consultaSerialesBeans.rcnSelected ? consultaSerialesBeans.rcnSelected.idRCN : '', not empty consultaSerialesBeans.rcnSelected ? consultaSerialesBeans.rcnSelected.fuente : '')}" ajax="false"/>
+                                                </f:facet>
+                                            </p:dataTable>
+                                        </p:panel>
+
+                                        <p:panel id="listaDatosRCNPorHistorialDeRegistros" 
+                                                 header="Resultado de la Busqueda en el Registro Civil de Nacimiento"
+                                                 rendered="#{consultaSerialesBeans.renderedPorHistorialDeRegistroRCN}">
+                                            <p:dataTable id="idListaDatosRCNPorHistorialDeRegistros"
+                                                         style="width:100%;" var="listaImplicado3"
+                                                         value="#{consultaSerialesBeans.listImplicadoRcnPorHistorialDeRegistro}"
+                                                         emptyMessage="No Existe inscrito por busqueda de criterio "
+                                                         selection="#{consultaSerialesBeans.rcnSelected}"
+                                                         paginator="true" rows="10" paginatorPosition="bottom"
+                                                         paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                         rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                         scrollWidth="98%" scrollable="true"
+                                                         rowKey="#{listaImplicado3.idRCN}">
+
+                                                <p:column headerText="Identificador" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado3.idRCN le 0 ?'':listaImplicado3.idRCN}" />
+                                                </p:column>
+
+                                                <p:column headerText="Serial" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado3.serial}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha Inscripcion" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado3.fechaInscripcion}">
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Oficina" style="width:200px">
+                                                    <h:outputText value="#{listaImplicado3.descripcionOficina}" />
+                                                </p:column>
+
+                                                <p:column headerText="Nombres y Apellidos" style="width:400px">
+                                                    <h:outputText value="#{listaImplicado3.nombresYApellidos}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha de nacimiento" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado3.fechaNacimientoInscrito}">
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Sexo" style="width:50px">
+                                                    <h:outputText
+                                                        value="#{listaImplicado3.sexo}" />
+                                                </p:column>
+
+                                                <p:column headerText="Lugar de nacimiento" style="width:200px">
+                                                    <h:outputText
+                                                        value="#{listaImplicado3.lugarDeNacimiento}" />
+                                                </p:column>
+
+                                                <p:column headerText="Documento" style="width:100px">
+                                                    <h:outputText
+                                                        value="#{listaImplicado3.numeroDocIdentidadInscrito}" />
+                                                </p:column>
+
+                                                <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado3.tipoEventoRCX}" />
+                                                </p:column>
+
+                                                <p:column headerText="Tomo" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado3.tomo}" />
+                                                </p:column>
+
+                                                <p:column headerText="Folio" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado3.folio}" />
+                                                </p:column>
+
+                                                <p:column headerText="Estado" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado3.estado}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                    <h:outputText value="#{listaImplicado3.fuente}" />
+                                                </p:column>
+
+                                                <p:column headerText="Observaciones" style="width:80px" >  
+                                                    <p:commandButton  update=":frmObservacionesRCN"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCN(listaImplicado3.idRCN)}"  oncomplete="dlgObservacionesRCN.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>                                                   
+                                                </p:column>
+
+                                                <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                                                <f:facet name="footer">
+                                                    <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRCN', not empty consultaSerialesBeans.rcnSelected ? consultaSerialesBeans.rcnSelected.idRCN : '', not empty consultaSerialesBeans.rcnSelected ? consultaSerialesBeans.rcnSelected.fuente : '')}" ajax="false"/>
+                                                </f:facet>
+                                            </p:dataTable>
+                                        </p:panel>
+
+                                        <p:panel id="listaDatosRCDPorHistorialDeRegistros"
+                                                 header="Resultado de la Busqueda en el Registro Civil de Defuncion"
+                                                 rendered="#{consultaSerialesBeans.renderedPorHistorialDeRegistroRCD}">
+                                            <p:dataTable id="idListaDatosRCDPorHistorialDeRegistros"
+                                                         style="width:100%;" var="listaImplicadoRCD"
+                                                         value="#{consultaSerialesBeans.listImplicadoRcdPorHistorialDeRegistro}"
+                                                         emptyMessage="No Existe inscrito por busqueda de criterio "
+                                                         paginator="true" rows="10" paginatorPosition="bottom"
+                                                         paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                         rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                         scrollWidth="98%" scrollable="true"
+                                                         rowKey="#{listaImplicadoRCD.idRCD}" selection="#{consultaSerialesBeans.rcdSelected}">
+                                                <p:column headerText="Identificador" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.idRCD le 0 ?'':listaImplicadoRCD.idRCD}" />
+                                                </p:column>
+
+                                                <p:column headerText="Serial" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.serial}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha Inscripcion" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.fechaInscripcion}">
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Oficina" style="width:200px">
+                                                    <h:outputText value="#{listaImplicadoRCD.descripcionOficina}" />
+                                                </p:column>
+
+                                                <p:column headerText="Nombres y Apellidos" style="width:400px">
+                                                    <h:outputText value="#{listaImplicadoRCD.nombresYApellidos}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha de defuncion" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.fechaDefuncion}">
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Sexo" style="width:50px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRCD.sexo}" />
+                                                </p:column>
+
+                                                <p:column headerText="Lugar de Defuncion" style="width:400px">
+                                                    <h:outputText value="#{listaImplicadoRCD.lugarDeDefuncion}" />
+                                                </p:column>
+
+                                                <p:column headerText="Clase de Documento" style="width:100px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRCD.claseDoc}" />
+                                                </p:column>
+
+                                                <p:column headerText="Documento" style="width:100px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRCD.numeroDocIdentidadFallecido}" />
+                                                </p:column>
+
+                                                <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.tipoEventoRCX}" />
+                                                </p:column>
+
+                                                <p:column headerText="Tomo" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.tomo}" />
+                                                </p:column>
+
+                                                <p:column headerText="Folio" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.folio}" />
+                                                </p:column>
+
+                                                <p:column headerText="Estado" style="width:150px">
+                                                    <h:outputText value="#{listaImplicadoRCD.estado}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRCD.fuente}" />
+                                                </p:column>
+
+                                                <p:column headerText="Observaciones" style="width:80px" >  
+                                                    <p:commandButton  update=":frmObservacionesRCD"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCD(listaImplicadoRCD.idRCD)}"  oncomplete="dlgObservacionesRCD.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>                                                   
+                                                </p:column> 
+
+                                                <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                                                <f:facet name="footer">
+                                                    <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRC', not empty consultaSerialesBeans.rcdSelected ? consultaSerialesBeans.rcdSelected.idRCD : '', not empty consultaSerialesBeans.rcdSelected ? consultaSerialesBeans.rcdSelected.fuente : '')}" ajax="false"/>
+                                                </f:facet>
+                                            </p:dataTable>
+                                        </p:panel>
+
+                                        <p:panel id="listaDatosRCMPorHistorialDeRegistrosDelContrayente"
+                                                 header="Resultado de la Busqueda en el Registro Civil de Matrimonio del Contrayente"
+                                                 rendered="#{consultaSerialesBeans.renderedPorHistorialDeRegistroRCMDelContrayente}">
+                                            <p:dataTable id="idListaDatosRCMPorHistorialDeRegistrosDelContrayente"
+                                                         style="width:100%;" var="listaImplicadoRcmContrayente"
+                                                         value="#{consultaSerialesBeans.listImplicadoRcmPorHistorialDeRegistroDelContrayente}"
+                                                         selection="#{consultaSerialesBeans.rcmSelected2}"
+                                                         emptyMessage="No Existe inscrito por busqueda de criterio "
+                                                         paginator="true" rows="10" paginatorPosition="bottom"
+                                                         paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                         rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                         scrollWidth="98%" scrollable="true"
+                                                         rowKey="#{listaImplicadoRcmContrayente.idRCM}">
+
+                                                <p:column headerText="Identificador" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.idRCM le 0 ?'':listaImplicadoRcmContrayente.idRCM}" />
+                                                </p:column>
+
+                                                <p:column headerText="Serial" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.serial}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha Inscripcion" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.fechaInscripcion}">
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Oficina" style="width:200px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.descripcionOficina}" />
+                                                </p:column>
+
+                                                <p:column headerText="Nombres y Apellidos" style="width:400px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.nombresYApellidosContrayente}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha de Celebracion" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.fechaCelebracionMatrimonio}">
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Lugar de Celebracion" style="width:100px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRcmContrayente.lugarDeCelebracion}" />
+                                                </p:column>
+
+                                                <p:column headerText="Documento" style="width:100px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRcmContrayente.numDocContrayente}" />
+                                                </p:column>
+
+                                                <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.tipoEventoRCX}" />
+                                                </p:column>
+
+                                                <p:column headerText="Tomo" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.tomo}" />
+                                                </p:column>
+
+                                                <p:column headerText="Folio" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.folio}" />
+                                                </p:column>
+
+                                                <p:column headerText="Estado" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.estado}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmContrayente.fuente}" />
+                                                </p:column>
+
+                                                <p:column headerText="Observaciones" style="width:80px" >  
+                                                    <p:commandButton  update=":frmObservacionesRCM"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCM(listaImplicadoRcmContrayente.idRCM)}"  oncomplete="dlgObservacionesRCM.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>                                                   
+                                                </p:column>
+
+                                                <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                                                <f:facet name="footer">
+                                                    <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRCM', not empty consultaSerialesBeans.rcmSelected2 ? consultaSerialesBeans.rcmSelected2.idRCM : '', not empty consultaSerialesBeans.rcmSelected2 ? consultaSerialesBeans.rcmSelected2.fuente : '')}" ajax="false"/>
+                                                </f:facet>
+                                            </p:dataTable>
+                                        </p:panel>
+
+                                        <p:panel id="listaDatosRCMPorHistorialDeRegistrosDeLaContrayente"
+                                                 header="Resultado de la Busqueda en el Registro Civil de Matrimonio de la Contrayente"
+                                                 rendered="#{consultaSerialesBeans.renderedPorHistorialDeRegistroRCMDeLaContrayente}">
+                                            <p:dataTable id="idListaDatosRCMPorHistorialDeRegistrosDeLaContrayente"
+                                                         style="width:100%;" var="listaImplicadoRcmDeLaContrayente"
+                                                         value="#{consultaSerialesBeans.listImplicadoRcmPorHistorialDeRegistroDeLaContrayente}"
+                                                         selection="#{consultaSerialesBeans.rcmSelected}"
+                                                         emptyMessage="No Existe inscrito por busqueda de criterio "
+                                                         paginator="true" rows="10" paginatorPosition="bottom"
+                                                         paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                         rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                         scrollWidth="98%" scrollable="true"
+                                                         rowKey="#{listaImplicadoRcmDeLaContrayente.idRCM}">
+
+                                                <p:column headerText="Identificador" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmDeLaContrayente.idRCM le 0?'':listaImplicadoRcmDeLaContrayente.idRCM}" />
+                                                </p:column>
+
+                                                <p:column headerText="Serial" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmDeLaContrayente.serial}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha Inscripcion" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmDeLaContrayente.fechaInscripcion}">
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Oficina" style="width:200px">
+                                                    <h:outputText value="#{listaImplicadoRcmDeLaContrayente.descripcionOficina}" />
+                                                </p:column>
+
+                                                <p:column headerText="Nombres y Apellidos" style="width:400px">
+                                                    <h:outputText value="#{listaImplicadoRcmDeLaContrayente.nombresYApellidosDeLaContrayente}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fecha de Celebracion" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmDeLaContrayente.fechaCelebracionMatrimonio}">
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Lugar de Celebracion" style="width:200px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRcmDeLaContrayente.lugarDeCelebracion}" />
+                                                </p:column>
+
+                                                <p:column headerText="Documento" style="width:100px">
+                                                    <h:outputText
+                                                        value="#{listaImplicadoRcmDeLaContrayente.numDocContrayente}" />
+                                                </p:column>
+
+                                                <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmDeLaContrayente.tipoEventoRCX}" />
+                                                </p:column>
+
+                                                <p:column headerText="Tomo" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmDeLaContrayente.tomo}" />
+                                                </p:column>
+
+                                                <p:column headerText="Folio" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmDeLaContrayente.folio}" />
+                                                </p:column>
+
+                                                <p:column headerText="Estado" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmDeLaContrayente.estado}" />
+                                                </p:column>
+
+                                                <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                    <h:outputText value="#{listaImplicadoRcmDeLaContrayente.fuente}" />
+                                                </p:column>
+
+                                                <p:column headerText="Observaciones" style="width:80px" >  
+                                                    <p:commandButton  update=":frmObservacionesRCM"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCM(listaImplicadoRcmDeLaContrayente.idRCM)}"  oncomplete="dlgObservacionesRCM.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>                                                   
+                                                </p:column>
+
+                                                <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                                                <f:facet name="footer">
+                                                    <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRCM', not empty consultaSerialesBeans.rcmSelected ? consultaSerialesBeans.rcmSelected.idRCM : '', not empty consultaSerialesBeans.rcmSelected ? consultaSerialesBeans.rcmSelected.fuente : '')}" ajax="false"/>
+                                                </f:facet>
+                                            </p:dataTable>
+                                        </p:panel>
+                                    </h:panelGroup>
+                                </h:panelGroup> 
+
+                                <p:commandButton value="Cancelar"
+                                                 action="/ConsultaDeSeriales/ConsultaSeriales" 
+                                                 update="panelGPIdentificacion" title="Cancelar" />
+
+                                <p:commandButton id="idContinuarRCD"  value="&nbsp; Continuar"
+                                                 rendered="#{consultaSerialesBeans.opciones eq 'rcd'
+                                                             or consultaSerialesBeans.renderNumeroDocumentoInscritoPorRcd}"
+                                                 actionListener="#{consultaSerialesBeans.validarExistenciaDeUnInscritoPorRcd()}"
+                                                 process="panelGPIdentificacion" 
+                                                 update="panelGPIdentificacion" 
+                                                 title="Aceptar" /> 
+
+                                <p:commandButton id="idContinuarRCM"  value="&nbsp; Continuar"
+                                                 rendered="#{consultaSerialesBeans.opciones eq 'rcm'
+                                                             or consultaSerialesBeans.renderNumeroDocumentoInscritoPorRcmContrayente
+                                                             or consultaSerialesBeans.renderNumeroDocumentoInscritoPorRcmDeLaContrayente
+                                                             or consultaSerialesBeans.opciones eq 'contrayente' 
+                                                             or consultaSerialesBeans.opciones eq 'laContrayente'}"
+                                                 actionListener="#{consultaSerialesBeans.validarExistenciaDeUnInscritoPorRcm()}"
+                                                 process="@this panelGPIdentificacion" 
+                                                 update="pgIdsorRcmContrayente pgIdDocumentRCM 
+                                                 :frmOpciones:tvPestanas:idDatosPersonalesRcmContrayente"
+                                                 title="Aceptar" />                  
+
+                                <p:commandButton id="idContinuarRCN"  value="&nbsp; Continuar"
+                                                 rendered="#{consultaSerialesBeans.opciones eq 'rcn'
+                                                             or consultaSerialesBeans.renderNumeroDocumentoInscritoPorRcn}"
+                                                 actionListener="#{consultaSerialesBeans.validarExistenciaDeUnInscritoPorRcn()}"
+                                                 process="panelGPIdentificacion" 
+                                                 update="panelGPIdentificacion" 
+                                                 title="Aceptar" />  
+
+                                <p:commandButton id="idContinuarHistorialRegistro"  value="&nbsp; Continuar"
+                                                 rendered="#{consultaSerialesBeans.opciones eq 'historialRegistro'}"
+                                                 actionListener="#{consultaSerialesBeans.consultarHistorialDeRegistroCivil()}"
+                                                 process="@this :frmOpciones:tvPestanas:idDocumentRCX" 
+                                                 update="panelGPIdentificacion
+                                                 :frmOpciones:growlOpciones" 
+                                                 title="Aceptar" /> 
+
+                                <p:commandButton id="idContinuar"  value="&nbsp; Continuar"
+                                                 rendered="#{(consultaSerialesBeans.opciones  ne 'rcd')and
+                                                             (consultaSerialesBeans.opciones ne 'rcm')and
+                                                             (consultaSerialesBeans.opciones ne 'rcn')and
+                                                             (consultaSerialesBeans.opciones ne 'contrayente')and
+                                                             (consultaSerialesBeans.opciones ne 'laContrayente')and 
+                                                             (consultaSerialesBeans.opciones ne 'historialRegistro')
+                                                             and !consultaSerialesBeans.renderNumeroDocumentoInscritoPorRcd
+                                                             and !consultaSerialesBeans.renderNumeroDocumentoInscritoPorRcmContrayente
+                                                             and !consultaSerialesBeans.renderNumeroDocumentoInscritoPorRcmDeLaContrayente
+                                                             and !consultaSerialesBeans.renderNumeroDocumentoInscritoPorRcn}"
+                                                 actionListener="#{consultaSerialesBeans.redireccion()}"
+                                                 process="panelGPIdentificacion" 
+                                                 update="panelGPIdentificacion" 
+                                                 title="Aceptar" />             
+                            </h:panelGroup>
+                        </p:tab>
+
+                        <p:tab id="idNAFS" title="NAFS">
+                            <h:panelGroup id="panelGPNAFSRcx">
+                                <p:panel id="NAFSRcx" header="Datos Personales">
+                                    <h:panelGrid id="panelGridNAFSRcx" columns="2" cellpadding="10">
+                                        <p:column>
+                                            <h:outputLabel value="Tipo de Registro:" />
+                                            <br />
+                                            <h:selectOneMenu id="idTipodeRegistroPorNAFS"  
+                                                             value="#{consultaSerialesBeans.opcionesNAFS}"
+                                                             style="width:100px;">
+                                                <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                                <f:selectItem itemLabel="RCD" itemValue="rcdNAFS" />
+                                                <f:selectItem itemLabel="RCM" itemValue="rcmNAFS" />
+                                                <f:selectItem itemLabel="RCN" itemValue="rcnNAFS" />
+
+                                                <p:ajax process="@this"
+                                                        listener="#{consultaSerialesBeans.redireccionNAFS()}"
+                                                        update="@parent:@parent:@parent:@parent" /> 
+                                            </h:selectOneMenu>
+                                        </p:column>
+                                    </h:panelGrid>
+                                </p:panel>
+
+                                <h:panelGroup id="panelGPNAFSRCD"  rendered="#{consultaSerialesBeans.opcionesNAFS eq 'rcdNAFS'}">
+                                    <p:panel id="NAFSRCD" header="Datos Personales">
+                                        <h:panelGrid id="panelGridNAFSRCD" columns="2" cellpadding="10">
+                                            <p:column width="50%">
+                                                <h:outputLabel value="Primer Apellido*:" />
+                                                <br />
+                                                <p:inputText id="idApellido1Fallecido"
+                                                             value="#{consultaSerialesBeans.rcd.apellido1Fallecido}"
+                                                             size="30" />
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel value="Segundo Apellido:" />
+                                                <br />
+                                                <p:inputText
+                                                    value="#{consultaSerialesBeans.rcd.apellido2Fallecido}"
+                                                    size="30" />
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel id="idnombre1Fallecido" value="Primer Nombre*:" />
+                                                <br />
+                                                <p:inputText
+                                                    value="#{consultaSerialesBeans.rcd.nombre1Fallecido}"
+                                                    size="30" />
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel value="Segundo Nombre:" />
+                                                <br />
+                                                <p:inputText
+                                                    value="#{consultaSerialesBeans.rcd.nombre2Fallecido}"
+                                                    size="30" />
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel value="Fecha de defuncion:" />
+                                                <br />
+                                                <p:calendar
+                                                    value="#{consultaSerialesBeans.rcd.fechaDefuncion}"
+                                                    pattern="dd/MM/yyyy" navigator="true" size="20"
+                                                    readonlyInput="false" yearRange="1900:2030" onkeyup="this.value = formateafecha(this.value);">
+                                                </p:calendar>
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel value="Sexo:" /><br/>
+                                                <h:selectOneMenu id="idSexoRCD" 
+                                                                 value="#{consultaSerialesBeans.sexo}">                                                    
+                                                    <f:selectItems value="#{SexoBeans.listSexo}" var="sexo"
+                                                                   itemValue="#{sexo.codSexo}" itemLabel="#{sexo.descripcion}" />
+                                                </h:selectOneMenu>
+                                            </p:column> 
+                                        </h:panelGrid>
+                                    </p:panel>
+
+                                    <p:panel id="panelNAFSRCD" rendered="#{consultaSerialesBeans.renderedNAFSRCD}">
+                                        <p:dataTable id="listNAFSRCD" style="width:100%;" var="listaNAFS1"
+                                                     value="#{consultaSerialesBeans.listNAFSRCD}"
+                                                     emptyMessage="No Existe informacion por criterio de busqueda  "
+                                                     paginator="true" rows="10" paginatorPosition="bottom"
+                                                     paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                     rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                     scrollWidth="98%" scrollable="true"
+                                                     rowKey="#{listaNAFS1.idRCD}" selection="#{consultaSerialesBeans.rcdSelected}">
+
+                                            <p:column headerText="Fecha de Inscripcion" style="width:100px">
+                                                <h:outputText value="#{listaNAFS1.fechaInscripcion}">
+                                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                </h:outputText>
+                                            </p:column>
+
+                                            <p:column headerText="Serial" style="width:100px">
+                                                <h:outputText value="#{listaNAFS1.serial}" />
+                                            </p:column>
+
+                                            <p:column headerText="Nombres y Apellidos" style="width:400px">
+                                                <h:outputText value="#{listaNAFS1.nombresYApellidos}" />
+                                            </p:column>
+
+                                            <p:column headerText="Fecha de Defuncion" style="width:100px">
+                                                <h:outputText value="#{listaNAFS1.fechaDefuncion}">
+                                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                </h:outputText>
+                                            </p:column>
+
+                                            <p:column headerText="Sexo" style="width:50px">
+                                                <h:outputText value="#{listaNAFS1.sexo}" />
+                                            </p:column>
+
+                                            <p:column headerText="Lugar de Defuncion" style="width:100px">
+                                                <h:outputText value="#{listaNAFS1.lugarDeDefuncion}" />
+                                            </p:column>
+
+                                            <p:column headerText="Documento" style="width:100px">
+                                                <h:outputText
+                                                    value="#{listaNAFS1.numeroDocIdentidadFallecido}" />
+                                            </p:column>
+
+                                            <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                <h:outputText value="#{listaNAFS1.tipoEventoRCX}" />
+                                            </p:column>
+
+                                            <p:column headerText="Tomo" style="width:100px">
+                                                <h:outputText value="#{listaNAFS1.tomo}" />
+                                            </p:column>
+
+                                            <p:column headerText="Folio" style="width:100px">
+                                                <h:outputText value="#{listaNAFS1.folio}" />
+                                            </p:column>
+
+                                            <p:column headerText="Estado" style="width:100px">
+                                                <h:outputText value="#{listaNAFS1.estado}" />
+                                            </p:column>
+
+                                            <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                <h:outputText value="#{listaNAFS1.fuente}" />
+                                            </p:column>
+
+                                            <p:column headerText="Observaciones" style="width:80px" >  
+                                                <p:commandButton  update=":frmObservacionesRCD"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCD(listaNAFS1.idRCD)}"  oncomplete="dlgObservacionesRCD.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>
+                                            </p:column> 
+
+                                            <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                                            <f:facet name="footer">                                                
+                                                <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRC', not empty consultaSerialesBeans.rcdSelected ? consultaSerialesBeans.rcdSelected.idRCD : '', not empty consultaSerialesBeans.rcdSelected ? consultaSerialesBeans.rcdSelected.fuente : '')}" ajax="false"/>                                                
+                                            </f:facet>
+                                        </p:dataTable>
+                                        <p:separator />
+                                    </p:panel>
+
+                                    <p:commandButton value="Regresar"
+                                                     action="/ConsultaDeSeriales/ConsultaSeriales" 
+                                                     process="panelGPNAFSRcx" update="panelGPNAFSRcx" title="Cancelar" />
+
+                                    <p:commandButton value="Cancelar"
+                                                     action="/ConsultaDeSeriales/ConsultaSeriales" 
+                                                     update="@form" title="Cancelar" />
+
+                                    <p:commandButton value="&nbsp; Aceptar" id="cbAceptarNafsRcd"
+                                                     actionListener="#{consultaSerialesBeans.consultarNAFSRCD()}"
+                                                     process=":frmOpciones:tvPestanas:panelGPNAFSRCD" 
+                                                     update="panelGPNAFSRcx, panelGPNAFSRCD :frmOpciones:growlOpciones" 
+                                                     title="Aceptar" />
+                                </h:panelGroup> 
+
+                                <h:panelGroup id="panelGPNAFSRCM"  rendered="#{consultaSerialesBeans.opcionesNAFS eq 'rcmNAFS'}"> 
+                                    <p:panel id="NAFSRCM" header="Datos Personales">
+                                        <h:panelGrid id="panelGridNAFSRCM" columns="2" cellpadding="10">
+                                            <p:column width="50%">
+                                                <h:outputLabel value="Primer Apellido*:" />
+                                                <br />
+                                                <h:panelGroup>
+                                                    <p:inputText id="idPrimerApellidoContrayente" 
+                                                                 value="#{consultaSerialesBeans.rcm.primerApellidoContrayente}"
+                                                                 size="30" />
+                                                    <p:message for="idPrimerApellidoContrayente"/>
+                                                </h:panelGroup>
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel value="Segundo Apellido:" />
+                                                <br />
+                                                <p:inputText
+                                                    value="#{consultaSerialesBeans.rcm.segundoApellidoContrayente}"
+                                                    size="30" />
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel value="Primer Nombre*:" />
+                                                <br />
+                                                <h:panelGroup>
+                                                    <p:inputText id="idPrimerNombreContrayente" 
+                                                                 value="#{consultaSerialesBeans.rcm.primerNombreContrayente}"
+                                                                 size="30" />
+                                                    <p:message for="idPrimerNombreContrayente"/>
+                                                </h:panelGroup>
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel value="Segundo Nombre:" />
+                                                <br />
+                                                <p:inputText
+                                                    value="#{consultaSerialesBeans.rcm.segundoNombreContrayente}"
+                                                    size="30" />
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel value="Fecha de Celebracion:" />
+                                                <br />
+                                                <p:calendar
+                                                    value="#{consultaSerialesBeans.rcm.fechaCelebracionMatrimonio}"
+                                                    pattern="dd/MM/yyyy" navigator="true" size="20"
+                                                    readonlyInput="false" yearRange="1900:2030" onkeyup="this.value = formateafecha(this.value);">
+                                                </p:calendar>
+                                            </p:column>
+
+                                        </h:panelGrid>
+                                    </p:panel>
+
+
+                                    <p:panel id="panelNAFSRCM" rendered="#{consultaSerialesBeans.listNAFSRCM.size()>0}">
+                                        <p:dataTable id="listNAFSRCM" style="width:100%;" var="listaNAFS2"
+                                                     value="#{consultaSerialesBeans.listNAFSRCM}"
+                                                     emptyMessage="No Existe contrayentes por criterio de busqueda  "
+                                                     selection="#{consultaSerialesBeans.rcmSelected}"
+                                                     paginator="true" rows="10" paginatorPosition="bottom"
+                                                     paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                     rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                     scrollWidth="98%" scrollable="true"
+                                                     rowKey="#{listaNAFS2.idRCM}"
+                                                     >
+
+                                            <p:column headerText="Fecha de Inscripcion" style="width:100px">
+                                                <h:outputText value="#{listaNAFS2.fechaInscripcion}">
+                                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                </h:outputText>
+                                            </p:column>
+
+                                            <p:column headerText="Serial" style="width:100px">
+                                                <h:outputText value="#{listaNAFS2.serial}" />
+                                            </p:column>
+
+                                            <p:column headerText="Nombres y Apellidos Primer Contrayente" style="width:400px">
+                                                <h:outputText value="#{listaNAFS2.nombresYApellidosContrayente}" />
+                                            </p:column>
+
+                                            <p:column headerText="Documento Segundo Contrayente" style="width:100px">
+                                                <h:outputText
+                                                    value="#{listaNAFS2.numDocContrayente}" />
+                                            </p:column>
+                                            
+                                            <p:column headerText="Nombres y Apellidos Primer Contrayente" style="width:400px">
+                                                <h:outputText value="#{listaNAFS2.nombresYApellidosDeLaContrayente}" />
+                                            </p:column>
+
+                                            <p:column headerText="Documento Segundo Contrayente" style="width:100px">
+                                                <h:outputText
+                                                    value="#{listaNAFS2.numDocDeLaContrayente}" />
+                                            </p:column>
+                                            
+                                            <p:column headerText="Fecha de Celebracion" style="width:100px">
+                                                <h:outputText value="#{listaNAFS2.fechaCelebracionMatrimonio}">
+                                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                </h:outputText>h
+                                            </p:column>
+
+                                            <p:column headerText="Lugar de Celebracion" style="width:200px">
+                                                <h:outputText value="#{listaNAFS2.lugarDeCelebracion}" />
+                                            </p:column>
+
+                                            <p:column headerText="Documento" style="width:100px">
+                                                <h:outputText
+                                                    value="#{listaNAFS2.numDocContrayente}" />
+                                            </p:column>
+
+                                            <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                <h:outputText value="#{listaNAFS2.tipoEventoRCX}" />
+                                            </p:column>
+
+                                            <p:column headerText="Tomo" style="width:100px">
+                                                <h:outputText value="#{listaNAFS2.tomo}" />
+                                            </p:column>
+
+                                            <p:column headerText="Folio">
+                                                <h:outputText value="#{listaNAFS2.folio}" />
+                                            </p:column>
+
+                                            <p:column headerText="Estado" style="width:100px">
+                                                <h:outputText value="#{listaNAFS2.estado}" />
+                                            </p:column>
+
+                                            <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                <h:outputText value="#{listaNAFS2.fuente}" />
+                                            </p:column>
+
+                                            <p:column headerText="Observaciones" style="width:80px" >  
+                                                <p:commandButton  update=":frmObservacionesRCM"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCM(listaNAFS2.idRCM)}"  oncomplete="dlgObservacionesRCM.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>                                                   
+                                            </p:column>
+
+                                            <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                                            <f:facet name="footer">
+                                                <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRCM', not empty consultaSerialesBeans.rcmSelected ? consultaSerialesBeans.rcmSelected.idRCM : '', not empty consultaSerialesBeans.rcmSelected ? consultaSerialesBeans.rcmSelected.fuente : '')}" ajax="false"/>
+                                            </f:facet>
+                                        </p:dataTable>
+                                        <p:separator />
+                                    </p:panel>
+
+                                    <p:commandButton value="Regresar"
+                                                     action="/ConsultaDeSeriales/ConsultaSeriales" 
+                                                     process="panelGPNAFSRcx" update="panelGPNAFSRcx" title="Cancelar" />
+
+                                    <p:commandButton value="Cancelar"
+                                                     action="/ConsultaDeSeriales/ConsultaSeriales" 
+                                                     process="@form" update="@form" title="Cancelar" />
+
+                                    <p:commandButton value="&nbsp; Aceptar"
+                                                     actionListener="#{consultaSerialesBeans.consultarNAFSRCM()}"
+                                                     process="@parent :frmOpciones:tvPestanas:panelGPNAFSRCM" 
+                                                     update="panelGPNAFSRcx, panelNAFSRCM :frmOpciones:growlOpciones" 
+                                                     title="Aceptar" ignoreAutoUpdate="true"/>
+                                </h:panelGroup> 
+
+                                <h:panelGroup id="panelGPNAFSRCN"  rendered="#{consultaSerialesBeans.opcionesNAFS eq 'rcnNAFS'}"> 
+                                    <p:panel id="NAFSRCN" header="Datos Personales del Inscrito">
+                                        <h:panelGrid id="panelGridNAFSRCN" columns="2" cellpadding="10">
+                                            <p:column width="50%">
+                                                <h:outputLabel value="Primer Apellido*:" />
+                                                <br />
+                                                <p:inputText id="idPrimerApellidoI"
+                                                             value="#{consultaSerialesBeans.rcn.primerApellidoInscrito}"
+                                                             size="30" />
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel value="Segundo Apellido:" />
+                                                <br />
+                                                <p:inputText
+                                                    value="#{consultaSerialesBeans.rcn.segundoApellidoInscrito}"
+                                                    size="30" />
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel id="idPrimerNombreI" value="Primer Nombre*:" />
+                                                <br />
+                                                <p:inputText
+                                                    value="#{consultaSerialesBeans.rcn.primerNombreInscrito}"
+                                                    size="30" />
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel value="Segundo Nombre:" />
+                                                <br />
+                                                <p:inputText
+                                                    value="#{consultaSerialesBeans.rcn.segundoNombreInscrito}"
+                                                    size="30" />
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel value="Fecha de Nacimiento:" />
+                                                <br />
+                                                <p:calendar
+                                                    value="#{consultaSerialesBeans.rcn.fechaNacimientoInscrito}"
+                                                    pattern="dd/MM/yyyy" navigator="true" size="20"
+                                                    readonlyInput="false" yearRange="1900:2030" onkeyup="this.value = formateafecha(this.value);">
+                                                </p:calendar>
+                                            </p:column>
+
+                                            <p:column>
+                                                <h:outputLabel value="Sexo:" /><br/>
+
+                                                <h:selectOneMenu id="idSexoRCN" 
+                                                                 value="#{consultaSerialesBeans.sexo}">
+                                                    <f:selectItems value="#{SexoBeans.listSexo}" var="sexo"
+                                                                   itemValue="#{sexo.codSexo}" itemLabel="#{sexo.descripcion}" />
+                                                </h:selectOneMenu>
+                                            </p:column> 
+
+
+                                        </h:panelGrid>
+                                    </p:panel>
+
+
+                                    <p:panel id="panelNAFSRCN" rendered="#{consultaSerialesBeans.renderedNAFSRCN}">
+                                        <p:dataTable id="listNAFS" style="width:100%;" var="listaNAFS3"
+                                                     value="#{consultaSerialesBeans.listNAFSRCN}"
+                                                     emptyMessage="No Existe inscrito por busqueda de criterio "
+                                                     selection="#{consultaSerialesBeans.rcnSelected}"
+                                                     paginator="true" rows="10" paginatorPosition="bottom"
+                                                     paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                     rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                     scrollWidth="98%" scrollable="true"
+                                                     rowKey="#{listaNAFS3.idRCN}">
+                                            <p:column headerText="Fecha de inscripcion" style="width:100px">
+                                                <h:outputText value="#{listaNAFS3.fechaInscripcion}">
+                                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                </h:outputText>
+                                            </p:column>
+
+                                            <p:column headerText="Serial" style="width:100px">
+                                                <h:outputText value="#{listaNAFS3.serial}" />
+                                            </p:column>
+
+                                            <p:column headerText="Nombres y Apellidos" style="width:400px">
+                                                <h:outputText value="#{listaNAFS3.nombresYApellidos}" />
+                                            </p:column>
+
+                                            <p:column headerText="Fecha de Nacimiento" style="width:100px">
+                                                <h:outputText value="#{listaNAFS3.fechaNacimientoInscrito}">
+                                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                </h:outputText>
+                                            </p:column>
+
+                                            <p:column headerText="Sexo" style="width:50px">
+                                                <h:outputText
+                                                    value="#{listaNAFS3.sexo}" />
+                                            </p:column>
+
+                                            <p:column headerText="Documento" style="width:100px">
+                                                <h:outputText
+                                                    value="#{listaNAFS3.numeroDocIdentidadInscrito}" />
+                                            </p:column>
+
+                                            <p:column headerText="Lugar de Nacimiento" style="width:200px">
+                                                <h:outputText value="#{listaNAFS3.lugarDeNacimiento}" />
+                                            </p:column>
+
+                                            <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                <h:outputText value="#{listaNAFS3.tipoEventoRCX}" />
+                                            </p:column>
+
+                                            <p:column headerText="Tomo" style="width:100px">
+                                                <h:outputText value="#{listaNAFS3.tomo}" />
+                                            </p:column>
+
+                                            <p:column headerText="Folio" style="width:100px">
+                                                <h:outputText value="#{listaNAFS3.folio}" />
+                                            </p:column>
+
+                                            <p:column headerText="Estado" style="width:100px">
+                                                <h:outputText value="#{listaNAFS3.estado}" />
+                                            </p:column>
+
+                                            <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                <h:outputText value="#{listaNAFS3.fuente}" />
+                                            </p:column>
+
+                                            <p:column headerText="Observaciones" style="width:80px" >  
+                                                <p:commandButton  update=":frmObservacionesRCN"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCN(listaNAFS3.idRCN)}"  oncomplete="dlgObservacionesRCN.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>                                                   
+                                            </p:column>
+
+                                            <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                                            <f:facet name="footer">
+                                                <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRCN', not empty consultaSerialesBeans.rcnSelected ? consultaSerialesBeans.rcnSelected.idRCN : '', not empty consultaSerialesBeans.rcnSelected ? consultaSerialesBeans.rcnSelected.fuente : '')}" ajax="false"/>
+                                            </f:facet>
+                                        </p:dataTable>
+                                        <p:separator />
+                                    </p:panel>
+
+                                    <p:commandButton value="Regresar"
+                                                     action="/ConsultaDeSeriales/ConsultaSeriales" 
+                                                     process="panelGPNAFSRcx" update="panelGPNAFSRcx" title="Cancelar" />
+
+                                    <p:commandButton value="Cancelar"
+                                                     action="/ConsultaDeSeriales/ConsultaSeriales" 
+                                                     process="@form" update="@form" title="Cancelar" />
+
+                                    <p:commandButton value="&nbsp; Aceptar"
+                                                     actionListener="#{consultaSerialesBeans.consultarNAFS()}"
+                                                     process=":frmOpciones:tvPestanas:panelGPNAFSRCN" 
+                                                     update="panelGPNAFSRcx, panelNAFSRCN :frmOpciones:growlOpciones" 
+                                                     title="Aceptar" />
+                                </h:panelGroup> 
+                            </h:panelGroup>
+                        </p:tab>
+
+                        <p:tab id="idSerial" title="Serial">
+                            <h:panelGroup id="panelGPSerialRcx">
+                                <p:panel id="SerialRcx" header="Seleccione Tipo de Registro">
+                                    <h:panelGrid id="panelGridSerialRcx" columns="2" cellpadding="10">
+                                        <p:column>
+                                            <h:outputLabel value="Tipo de Registro:" />
+                                            <br />
+                                            <h:selectOneMenu id="idTipodeRegistroPorSerial"  
+                                                             value="#{consultaSerialesBeans.opcionesSerial}"
+                                                             style="width:100px;">
+                                                <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                                <f:selectItem itemLabel="RCD" itemValue="rcdSerial" />
+                                                <f:selectItem itemLabel="RCM" itemValue="rcmSerial" />
+                                                <f:selectItem itemLabel="RCN" itemValue="rcnSerial" />
+
+                                                <p:ajax process="@this"
+                                                        listener="#{consultaSerialesBeans.redireccionSerial()}"
+                                                        update="@parent:@parent:@parent:@parent" /> 
+                                            </h:selectOneMenu>
+                                        </p:column>
+                                    </h:panelGrid>
+                                </p:panel>
+
+                                <h:panelGroup id="panelGPSerialRCN" rendered="#{consultaSerialesBeans.opcionesSerial eq 'rcnSerial'}">
+                                    <p:panel id="SerialRcn" header="Busqueda por Serial">
+                                        <h:panelGrid id="panelGridSerialRcn" columns="2" cellpadding="10">
+                                            <p:column>
+                                                <h:outputLabel value="Serial*:" /><br/>
+                                                <p:inputText 
+                                                    value="#{consultaSerialesBeans.rcn.serial}"
+                                                    style="width: 200px"/>
+                                            </p:column>
+                                            <p:column>
+                                                <h:outputLabel id="idFechaIns" value="Fecha de Inscripcion:" /> <br/> 
+                                                <p:calendar id="calendarIns"
+                                                            value="#{consultaSerialesBeans.fechaInscripcion}"
+                                                            converter="fechaInvalidaConverter" pattern="dd/MM/yyyy"
+                                                            navigator="true" autocomplete="true" size="20"
+                                                            readonlyInput="false" onkeyup="this.value = formateafecha(this.value);"
+                                                            onblur="this.value = longitudfecha(this.value);" 
+                                                            mindate="01/01/1900" 
+                                                            yearRange="1900:2030">
+                                                </p:calendar>
+                                            </p:column>  
+                                        </h:panelGrid>
+
+                                    </p:panel>
+
+                                    <p:panel id="datosOficina" header="Datos de Oficina">
+                                        <p:dataTable id="listOficina" style="width:100%;" var="oficina"
+                                                     value="#{consultaSerialesBeans.listTodasOficinas}"                                         
+                                                     emptyMessage="No Existe Oficina " paginator="true" rows="10"
+                                                     paginatorPosition="bottom"
+                                                     paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                     rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                     rowKey="#{oficina.codOficina}"
+                                                     selection="#{consultaSerialesBeans.selectOficina}" selectionMode="single"
+                                                     scrollWidth="98%" scrollable="true" scrollHeight="150" widgetVar="listaOficinas">
+                                            <p:ajax event="rowSelect"
+                                                    listener="#{consultaSerialesBeans.compararOficinasPorId()}"/>
+                                            
+                                            <p:column headerText="Codigo" filterBy="#{oficina.codOficina}"
+                                                      style="width:20px">
+                                                <h:outputText value="#{oficina.codOficina}" />
+                                            </p:column>
+
+                                            <p:column headerText="Descripcion"
+                                                      filterBy="#{oficina.descOficina}" style="width:150px">
+                                                <h:outputText value="#{oficina.descOficina}" />
+                                            </p:column>
+
+                                            <p:column headerText="Tipo de Oficina"
+                                                      filterBy="#{oficina.descTipoOficina}" style="width:150px">
+                                                <h:outputText value="#{oficina.descTipoOficina}" />
+                                            </p:column>
+                                        </p:dataTable>
+                                    </p:panel>
+
+                                    <p:panel id="panelSerialRCN" rendered="#{consultaSerialesBeans.renderedRegistroExpedido}">
+                                        <p:dataTable id="listSerialRCN" style="width:100%;" var="listaSerial"
+                                                     value="#{consultaSerialesBeans.listExpedidoInscrito}"
+                                                     selection="#{consultaSerialesBeans.rcnSelected}"
+                                                     emptyMessage="No Existe contrayentes por criterio de busqueda  "
+                                                     paginator="true" rows="10" paginatorPosition="bottom"
+                                                     paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                     rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                     scrollWidth="98%" scrollable="true"
+                                                     rowKey="#{listaSerial.idRCN}">
+
+                                            <p:column headerText="Identificador" style="width:100px">
+                                                <h:outputText value="#{listaSerial.idRCN le 0?'':listaSerial.idRCN}" />
+                                            </p:column>          
+
+                                            <p:column headerText="Fecha de Inscripcion" style="width:100px">
+                                                <h:outputText value="#{listaSerial.fechaInscripcion}">
+                                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                </h:outputText>
+                                            </p:column>
+
+                                            <p:column headerText="Serial" style="width:100px">
+                                                <h:outputText value="#{listaSerial.serial}" />
+                                            </p:column>
+
+                                            <p:column headerText="Nombres y Apellidos" style="width:400px">
+                                                <h:outputText value="#{listaSerial.nombresYApellidos}" />
+                                            </p:column>
+
+                                            <p:column headerText="Fecha de Nacimiento" style="width:100px">
+                                                <h:outputText value="#{listaSerial.fechaNacimientoInscrito}">
+                                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                </h:outputText>
+                                            </p:column>
+
+                                            <p:column headerText="Sexo" style="width:50px">
+                                                <h:outputText
+                                                    value="#{listaSerial.sexo}" />
+                                            </p:column>
+
+                                            <p:column headerText="Lugar de Nacimiento" style="width:400px">
+                                                <h:outputText value="#{listaSerial.lugarDeNacimiento}" />
+                                            </p:column>
+
+                                            <p:column headerText="Documento" style="width:100px">
+                                                <h:outputText
+                                                    value="#{listaSerial.numeroDocIdentidadInscrito}" />
+                                            </p:column>
+
+                                            <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                <h:outputText value="#{listaSerial.tipoEventoRCX}" />
+                                            </p:column>
+
+                                            <p:column headerText="Tomo" style="width:100px">
+                                                <h:outputText value="#{listaSerial.tomo}" />
+                                            </p:column>
+
+                                            <p:column headerText="Folio" style="width:100px">
+                                                <h:outputText value="#{listaSerial.folio}" />
+                                            </p:column>
+
+                                            <p:column headerText="Estado" style="width:100px">
+                                                <h:outputText value="#{listaSerial.estado}" />
+                                            </p:column>
+
+                                            <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                <h:outputText value="#{listaSerial.fuente}" />
+                                            </p:column>
+
+                                            <p:column headerText="Observaciones" style="width:80px" >  
+                                                <p:commandButton  update=":frmObservacionesRCN"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCN(listaImplicado.idRCN)}"  oncomplete="dlgObservacionesRCN.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>                                                   
+                                            </p:column> 
+
+                                            <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                                            <f:facet name="footer">
+                                                <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRCN', not empty consultaSerialesBeans.rcnSelected ? consultaSerialesBeans.rcnSelected.idRCN : '', not empty consultaSerialesBeans.rcnSelected ? consultaSerialesBeans.rcnSelected.fuente : '')}" ajax="false"/>
+                                            </f:facet>
+                                        </p:dataTable>
+                                        <p:separator />
+
+                                    </p:panel>
+
+                                    <p:commandButton value="Regresar"
+                                                     action="/ConsultaDeSeriales/ConsultaSeriales" 
+                                                     process="panelGPSerialRcx" update="panelGPSerialRcx" title="Cancelar" />
+
+
+                                    <p:commandButton value="Cancelar"
+                                                     action="/ConsultaDeSeriales/ConsultaSeriales" 
+                                                     process="@form" update="@form" title="Cancelar" />   
+
+
+
+                                    <p:commandButton value="&nbsp; Aceptar"
+                                                     actionListener="#{consultaSerialesBeans.validarRegistroExpedido()}"
+                                                     process="panelGPSerialRcx" 
+                                                     update="panelGPSerialRcx, panelGPSerialRCN" 
+                                                     title="Aceptar" />
+                                </h:panelGroup>
+
+
+                                <h:panelGroup id="panelGPSerialRCD" rendered="#{consultaSerialesBeans.opcionesSerial eq 'rcdSerial'}">
+                                    <p:panel id="SerialRcd" header="Busqueda por Serial">
+                                        <h:panelGrid id="panelGridSerialRcd" columns="2" cellpadding="10">
+                                            <p:column>
+                                                <h:outputLabel value="Serial*:" /><br/>
+                                                <p:inputText 
+                                                    value="#{consultaSerialesBeans.rcd.serial}"
+                                                    style="width: 200px"/>
+                                            </p:column>
+                                            <p:column>
+                                                <h:outputLabel id="idFechaDefuncion" value="Fecha de Defuncion:" /> <br/> 
+                                                <p:calendar id="calendarDefuncion"
+                                                            value="#{consultaSerialesBeans.fechaDefuncion}"
+                                                            converter="fechaInvalidaConverter" pattern="dd/MM/yyyy"
+                                                            navigator="true" autocomplete="true" size="20"
+                                                            readonlyInput="false" onkeyup="this.value = formateafecha(this.value);"
+                                                            yearRange="1900:2030">
+                                                </p:calendar>
+                                            </p:column>  
+                                        </h:panelGrid>
+
+                                    </p:panel>
+
+                                    <p:panel id="datosOficinaRCD" header="Datos de Oficina">
+                                        <p:dataTable id="listOficinaRCD" style="width:100%;" var="oficina"
+                                                     value="#{consultaSerialesBeans.listTodasOficinas}"                                         
+                                                     emptyMessage="No Existe Oficina " paginator="true" rows="10"
+                                                     paginatorPosition="bottom"
+                                                     paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                     rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                     scrollWidth="98%" scrollable="true" scrollHeight="150"
+                                                     rowKey="#{oficina.codOficina}" selection="#{consultaSerialesBeans.selectOficina}"
+                                                     selectionMode="single">
+                                            <p:ajax event="rowSelect"
+                                                    listener="#{consultaSerialesBeans.compararOficinasPorId()}"/>
+
+                                            <p:column headerText="Codigo" filterBy="#{oficina.codOficina}"
+                                                      style="width:20px">
+                                                <h:outputText value="#{oficina.codOficina}" />
+                                            </p:column>
+
+                                            <p:column headerText="Descripcion"
+                                                      filterBy="#{oficina.descOficina}" style="width:150px">
+                                                <h:outputText value="#{oficina.descOficina}" />
+                                            </p:column>
+
+                                            <p:column headerText="Tipo de Oficina"
+                                                      filterBy="#{oficina.descTipoOficina}" style="width:150px">
+                                                <h:outputText value="#{oficina.descTipoOficina}" />
+                                            </p:column>
+                                        </p:dataTable>
+                                    </p:panel>
+
+
+                                    <p:panel id="panelSerialRCD" rendered="#{consultaSerialesBeans.renderedRegistroExpedidoRCD}">
+                                        <p:dataTable id="listSerialRCD" style="width:100%;" var="listaSerial2"
+                                                     value="#{consultaSerialesBeans.listExpedidoInscritoRCD}"
+                                                     emptyMessage="No Existe contrayentes por criterio de busqueda  "
+                                                     paginator="true" rows="10" paginatorPosition="bottom"
+                                                     paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                     rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                     scrollWidth="98%" scrollable="true"
+                                                     rowKey="#{listaSerial2.idRCD}" selection="#{consultaSerialesBeans.rcdSelected}"
+                                                     >
+
+                                            <p:column headerText="Identificador" style="width:100px">
+                                                <h:outputText value="#{listaSerial2.idRCD le 0?'':listaSerial2.idRCD}" />
+                                            </p:column>        
+
+                                            <p:column headerText="Fecha de Inscripcion" style="width:100px">
+                                                <h:outputText value="#{listaSerial2.fechaInscripcion}">
+                                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                </h:outputText>
+                                            </p:column>
+
+                                            <p:column headerText="Serial" style="width:100px">
+                                                <h:outputText value="#{listaSerial2.serial}" />
+                                            </p:column>
+
+                                            <p:column headerText="Nombres y Apellidos" style="width:400px">
+                                                <h:outputText value="#{listaSerial2.nombresYApellidos}" />
+                                            </p:column>
+
+                                            <p:column headerText="Fecha de Defuncion" style="width:100px">
+                                                <h:outputText value="#{listaSerial2.fechaDefuncion}">
+                                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                </h:outputText>
+                                            </p:column>
+
+                                            <p:column headerText="Lugar de Defuncion" style="width:200px">
+                                                <h:outputText value="#{listaSerial2.lugarDeDefuncion}" />
+                                            </p:column>                                        
+
+                                            <p:column headerText="Documento" style="width:100px">
+                                                <h:outputText
+                                                    value="#{listaSerial2.numeroDocIdentidadFallecido}" />
+                                            </p:column>
+
+                                            <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                <h:outputText value="#{listaSerial2.tipoEventoRCX}" />
+                                            </p:column>
+
+                                            <p:column headerText="Tomo" style="width:100px">
+                                                <h:outputText value="#{listaSerial2.tomo}" />
+                                            </p:column>
+
+                                            <p:column headerText="Folio" style="width:100px">
+                                                <h:outputText value="#{listaSerial2.folio}" />
+                                            </p:column>
+
+                                            <p:column headerText="Estado" style="width:100px">
+                                                <h:outputText value="#{listaSerial2.estado}" />
+                                            </p:column>
+
+                                            <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                <h:outputText value="#{listaSerial2.fuente}" />
+                                            </p:column>
+
+                                            <p:column headerText="Observaciones" style="width:80px" >  
+                                                <p:commandButton  update=":frmObservacionesRCD"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCD(listaSerial2.idRCD)}"  oncomplete="dlgObservacionesRCD.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>                                                   
+                                            </p:column>  
+
+                                            <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                                            <f:facet name="footer">
+                                                <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRC', not empty consultaSerialesBeans.rcdSelected ? consultaSerialesBeans.rcdSelected.idRCD : '', not empty consultaSerialesBeans.rcdSelected ? consultaSerialesBeans.rcdSelected.fuente : '')}" ajax="false"/>
+                                            </f:facet>
+
+                                        </p:dataTable>
+                                        <p:separator />
+
+
+                                    </p:panel>
+
+                                    <p:commandButton value="Regresar"
+                                                     action="/ConsultaDeSeriales/ConsultaSeriales" 
+                                                     process="panelGPSerialRcx" update="panelGPSerialRcx" title="Cancelar" />
+
+
+                                    <p:commandButton value="Cancelar"
+                                                     action="/ConsultaDeSeriales/ConsultaSeriales" 
+                                                     process="@form" update="@form" title="Cancelar" />   
+
+                                    <p:commandButton value="&nbsp; Aceptar"
+                                                     actionListener="#{consultaSerialesBeans.validarRegistroExpedidoPorSerialRCD()}"
+                                                     process="panelGPSerialRcx" 
+                                                     update="panelGPSerialRcx, panelGPSerialRCN" 
+                                                     title="Aceptar" />
+                                </h:panelGroup>
+
+
+
+                                <h:panelGroup id="panelGPSerialRCM" rendered="#{consultaSerialesBeans.opcionesSerial eq 'rcmSerial'}">
+                                    <p:panel id="SerialRcm" header="Busqueda por Serial">
+                                        <h:panelGrid id="panelGridSerialRcm" columns="2" cellpadding="10">
+                                            <p:column>
+                                                <h:outputLabel value="Serial*:" /><br/>
+                                                <p:inputText 
+                                                    value="#{consultaSerialesBeans.rcm.serial}"
+                                                    style="width: 200px"/>
+                                            </p:column>
+                                            <p:column>
+                                                <h:outputLabel id="idFechaDeCelebracion" value="Fecha de inscripción:" /> <br/> 
+                                                <p:calendar id="calendarCelebracion"
+                                                            value="#{consultaSerialesBeans.fechaInscripcion}"
+                                                            converter="fechaInvalidaConverter" pattern="dd/MM/yyyy"
+                                                            navigator="true" autocomplete="true" size="20"
+                                                            readonlyInput="false" onkeyup="this.value = formateafecha(this.value);"
+                                                            yearRange="1900:2030">
+                                                </p:calendar>
+                                            </p:column>  
+                                        </h:panelGrid>
+
+                                    </p:panel>
+
+                                    <p:panel id="datosOficinaRCM" header="Datos de Oficina">
+                                        <p:dataTable id="listOficinaRCM" style="width:100%;" var="oficina"
+                                                     value="#{consultaSerialesBeans.listTodasOficinas}"                                         
+                                                     emptyMessage="No Existe Oficina " paginator="true" rows="10"
+                                                     paginatorPosition="bottom"
+                                                     paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                     rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                     scrollWidth="98%" scrollable="true" scrollHeight="150"
+                                                     rowKey="#{oficina.codOficina}" selection="#{consultaSerialesBeans.selectOficina}"
+                                                     selectionMode="single">
+                                            <p:ajax event="rowSelect"
+                                                    listener="#{consultaSerialesBeans.compararOficinasPorId()}"/>
+
+                                            <p:column headerText="Codigo" filterBy="#{oficina.codOficina}"
+                                                      style="width:20px">
+                                                <h:outputText value="#{oficina.codOficina}" />
+                                            </p:column>
+
+                                            <p:column headerText="Descripcion"
+                                                      filterBy="#{oficina.descOficina}" style="width:150px">
+                                                <h:outputText value="#{oficina.descOficina}" />
+                                            </p:column>
+
+                                            <p:column headerText="Tipo de Oficina"
+                                                      filterBy="#{oficina.descTipoOficina}" style="width:150px">
+                                                <h:outputText value="#{oficina.descTipoOficina}" />
+                                            </p:column>
+                                        </p:dataTable>
+                                    </p:panel>
+
+
+                                    <p:panel id="panelSerialRCM" rendered="#{consultaSerialesBeans.renderedRegistroExpedidoRCM}">
+                                        <p:dataTable id="listSerialRCM" style="width:100%;" var="listaSerial3"
+                                                     value="#{consultaSerialesBeans.listExpedidoInscritoRCM}"
+                                                     emptyMessage="No Existe contrayentes por criterio de busqueda  "
+                                                     paginator="true" rows="10" paginatorPosition="bottom"
+                                                     selection="#{consultaSerialesBeans.rcmSelected}"
+                                                     paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                     rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                     scrollWidth="98%" scrollable="true"
+                                                     rowKey="#{listaSerial3.idRCM}">
+
+
+                                            <p:column headerText="Identificador" style="width:100px">
+                                                <h:outputText value="#{listaSerial3.idRCM le 0 ?'':listaSerial3.idRCM}" />
+                                            </p:column>        
+
+                                            <p:column headerText="Fecha de Inscripcion" style="width:100px">
+                                                <h:outputText value="#{listaSerial3.fechaInscripcion}">
+                                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                </h:outputText>
+                                            </p:column>        
+
+                                            <p:column headerText="Serial" style="width:100px">
+                                                <h:outputText value="#{listaSerial3.serial}" />
+                                            </p:column>
+
+                                            <p:column headerText="Nombres y Apellidos Primer Contrayente" style="width:400px">
+                                                <h:outputText value="#{listaSerial3.nombresYApellidosContrayente}" />
+                                            </p:column>
+
+                                            <p:column headerText="Documento Primer Contrayente" style="width:100px">
+                                                <h:outputText value="#{listaSerial3.numDocContrayente}" />
+                                            </p:column>
+                                            
+                                            <p:column headerText="Nombres y Apellidos Segundo Contrayente" style="width:400px">
+                                                <h:outputText value="#{listaSerial3.nombresYApellidosDeLaContrayente}" />
+                                            </p:column>
+
+                                            <p:column headerText="Documento Segundo Contrayente" style="width:100px">
+                                                <h:outputText value="#{listaSerial3.numDocDeLaContrayente}" />
+                                            </p:column>
+                                            
+                                            <p:column headerText="Fecha de Celebracion" style="width:100px">
+                                                <h:outputText value="#{listaSerial3.fechaCelebracionMatrimonio}">
+                                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd"/>
+                                                </h:outputText>
+                                            </p:column>
+
+                                            <p:column headerText="Lugar de Celebracion" style="width:200px">
+                                                <h:outputText value="#{listaSerial3.lugarDeCelebracion}" />
+                                            </p:column>
+
+                                            <p:column headerText="Evento (SRCW)" style="width:100px">
+                                                <h:outputText value="#{listaSerial3.tipoEventoRCX}" />
+                                            </p:column>
+
+                                            <p:column headerText="Tomo" style="width:100px">
+                                                <h:outputText value="#{listaSerial3.tomo}" />
+                                            </p:column>
+
+                                            <p:column headerText="Folio" style="width:100px">
+                                                <h:outputText value="#{listaSerial3.folio}" />
+                                            </p:column>
+
+                                            <p:column headerText="Fuente SRCW/SIRC" style="width:100px">
+                                                <h:outputText value="#{listaSerial3.fuente}" />
+                                            </p:column>
+
+                                            <p:column headerText="Estado" style="width:100px">
+                                                <h:outputText value="#{listaSerial3.estado}" />
+                                            </p:column>
+
+                                            <p:column headerText="Observaciones" style="width:80px" >  
+                                                <p:commandButton  update=":frmObservacionesRCM"  actionListener="#{consultaSerialesBeans.obtenerObservacionesRCM(listaSerial3.idRCM)}"  oncomplete="dlgObservacionesRCM.show();" icon="ui-icon-comment" title="Observaciones">  </p:commandButton>                                                   
+                                            </p:column>
+
+                                            <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                                            <f:facet name="footer">
+                                                <p:commandButton value="Detalle" action="#{consultaSerialesBeans.generarPDF('idRCM', not empty consultaSerialesBeans.rcmSelected ? consultaSerialesBeans.rcmSelected.idRCM : '', not empty consultaSerialesBeans.rcmSelected ? consultaSerialesBeans.rcmSelected.fuente : '')}" ajax="false"/>
+                                            </f:facet>
+                                        </p:dataTable>
+                                        <p:separator />
+                                    </p:panel>
+                                    
+                                    <p:commandButton value="Regresar"
+                                                     action="/ConsultaDeSeriales/ConsultaSeriales" 
+                                                     process="panelGPSerialRcx" update="panelGPSerialRcx" title="Cancelar" />
+
+
+                                    <p:commandButton value="Cancelar"
+                                                     action="/ConsultaDeSeriales/ConsultaSeriales" 
+                                                     process="@form" update="@form" title="Cancelar" />   
+
+                                    <p:commandButton value="&nbsp; Aceptar"
+                                                     actionListener="#{consultaSerialesBeans.validarRegistroExpedidoPorSerialRCM()}"
+                                                     process="panelGPSerialRcx" 
+                                                     update="panelGPSerialRcx, panelGPSerialRCM" 
+                                                     title="Aceptar" />
+                                </h:panelGroup>
+
+
+                            </h:panelGroup>
+                        </p:tab>
+                    </p:tabView>
+                </p:panel>
+            </h:form>
+
+            <h:form id="frmObservacionesRCD">
+                <p:dialog header="Lista de Observaciones" widgetVar="dlgObservacionesRCD"
+                          resizable="false" id="dlgObservacionesRCD" modal="true">
+                    <p:growl id="growlObservacionesRCD"  sticky="true" />
+                    <p:dataTable id="listObserRCD" style="width:630px;" var="listaObsRcd"
+                                 value="#{consultaSerialesBeans.listObservacionesRCD}"
+                                 rowKey="#{listaObsRcd.id}">
+
+                        <p:column headerText="Codigo Observacion">
+                            <h:outputText value="#{listaObsRcd.codObservacion.codObservacion}" />
+                        </p:column>
+
+                        <p:column headerText="Descripcion">
+                            <h:outputText value="#{listaObsRcd.codObservacion.descrObservacion}" />
+                        </p:column> 
+
+                        <p:column headerText="Nombre del Campo">
+                            <h:outputText value="#{listaObsRcd.idCampo.nombre}" />
+                        </p:column> 
+
+                        <p:column headerText="Tipo RCX">
+                            <h:outputText value="#{listaObsRcd.idCampo.tipoRCX}" />
+                        </p:column>  
+
+                        <p:column headerText="Comentario" style="font-size: 11px">
+                            <p:outputLabel id="olObsColumnComentarioRcd" value="#{listaObsRcd.comentario}"/>
+                            <p:tooltip for="olObsColumnComentarioRcd" value="#{listaObsRcd.comentario}"/>
+                        </p:column> 
+
+                        <p:column headerText="Asignado Por el Sistema" style="font-size: 11px">
+                            <h:outputText value="#{listaObsRcd.asignadaPorSistema}"/>            
+                        </p:column>   
+                    </p:dataTable>
+                </p:dialog>
+            </h:form>
+
+            <h:form id="frmObservacionesRCM">
+                <p:dialog header="Lista de Observaciones" widgetVar="dlgObservacionesRCM"
+                          resizable="false" id="dlgObservacionesRCM" modal="true">
+                    <p:growl id="growlObservacionesRCM"  sticky="true" />  
+                    <p:dataTable id="listObserRCM" style="width:630px;" var="listaObsRcm"
+                                 value="#{consultaSerialesBeans.listObservacionesRCM}"
+                                 rowKey="#{listaObsRcm.id}">
+                        <p:column headerText="Codigo Observacion">
+                            <h:outputText value="#{listaObsRcm.codObservacion.codObservacion}" />
+                        </p:column>
+
+                        <p:column headerText="Descripcion">
+                            <h:outputText value="#{listaObsRcm.codObservacion.descrObservacion}" />
+                        </p:column> 
+
+                        <p:column headerText="Nombre del Campo">
+                            <h:outputText value="#{listaObsRcm.idCampo.nombre}" />
+                        </p:column> 
+
+                        <p:column headerText="Tipo RCX">
+                            <h:outputText value="#{listaObsRcm.idCampo.tipoRCX}" />
+                        </p:column>  
+
+                        <p:column headerText="Comentario" style="font-size: 11px">
+                            <p:outputLabel id="olObsColumnComentarioRcm" value="#{listaObsRcm.comentario}"/>
+                            <p:tooltip for="olObsColumnComentarioRcm" value="#{listaObsRcm.comentario}"/>
+                        </p:column> 
+
+                        <p:column headerText="Asignado Por el Sistema" style="font-size: 11px">
+                            <h:outputText value="#{listaObsRcm.asignadaPorSistema}"/>            
+                        </p:column>   
+                    </p:dataTable>
+                </p:dialog>
+            </h:form>
+
+            <h:form id="frmObservacionesRCN">
+                <p:dialog header="Lista de Observaciones" widgetVar="dlgObservacionesRCN"
+                          resizable="false" id="dlgObservacionesRCN" modal="true">
+                    <p:growl id="growlObservacionesRCN"  sticky="true" />  
+                    <p:dataTable id="listObserRCN" style="width:630px;" var="listaObsRcn"
+                                 value="#{consultaSerialesBeans.listObservacionesRCN}"
+                                 rowKey="#{listaObsRcn.id}">
+                        <p:column headerText="Codigo Observacion">
+                            <h:outputText value="#{listaObsRcn.codObservacion.codObservacion}" />
+                        </p:column>
+
+                        <p:column headerText="Descripcion">
+                            <h:outputText value="#{listaObsRcn.codObservacion.descrObservacion}" />
+                        </p:column> 
+
+                        <p:column headerText="Nombre del Campo">
+                            <h:outputText value="#{listaObsRcn.idCampo.nombre}" />
+                        </p:column> 
+
+                        <p:column headerText="Tipo RCX">
+                            <h:outputText value="#{listaObsRcn.idCampo.tipoRCX}" />
+                        </p:column>  
+
+                        <p:column headerText="Comentario" style="font-size: 11px">
+                            <p:outputLabel id="olObsColumnComentarioRcn" value="#{listaObsRcn.comentario}"/>
+                            <p:tooltip for="olObsColumnComentarioRcn" value="#{listaObsRcn.comentario}"/>
+                        </p:column> 
+
+                        <p:column headerText="Asignado Por el Sistema" style="font-size: 11px">
+                            <h:outputText value="#{listaObsRcn.asignadaPorSistema}"/>            
+                        </p:column>   
+                    </p:dataTable>
+                </p:dialog>
+            </h:form>
+        </f:view>
+    </ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    <ui:composition template="mainTemplate.xhtml">      
+        <ui:define name="content">            
+            <h1>
+                <h:outputText value="#{i18n['postgrabacion.expedir.rcm.titulo']}"
+                              rendered="#{postGrabarExpedirRCMBean.renderExpedicion || postGrabarExpedirRCMBean.renderSeleccionOpcion}"
+                              />
+                <!--rendered="{postGrabarExpedirRCMBean.renderExpedicion}"-->
+                <p:separator style="color: green; background-color: green;" />
+                <h:outputText value="#{i18n['postgrabacion.reemplazo.rcm.titulo']}"
+                              rendered="#{postGrabarExpedirRCMBean.renderReemplazo or postGrabarExpedirRCMBean.renderContrayentesReemplazo}"/>
+            </h1>
+            <ui:include src="postGrabacionRCM/expedicion/dialogo.xhtml"/>
+            <ui:include src="postGrabacionRCM/expedicion/index.xhtml"/>
+            <ui:include src="postGrabacionRCM/expedicion/TomoFolioYContrayentes.xhtml"/>
+            <ui:include src="postGrabacionRCM/expedicion/tomaSerialYContrayentes.xhtml"/>
+            <ui:include src="postGrabacionRCM/expedicion/dialogoNotas.xhtml"/>            
+            <h:form id="frmSeleccionOficina" rendered="#{postGrabarExpedirRCMBean.renderSeleccionOficina}">
+                <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                <input type="hidden" name="item" id="item" value="${param.item}"/>
+                
+                <p:growl autoUpdate="true" globalOnly="false" showDetail="true" life="10000" widgetVar="fechaSerialVacia"/>
+                <p:outputLabel value="El registro a reemplazar no existe en la base de datos. Debe efectuar la Post Grabación del registro, para proceder con el reemplazo"
+                               style="font-size: 16px; color: red;"
+                               styleClass="ani-normal"
+                               rendered="#{postGrabarExpedirRCMBean.renderTextoReemplazo}"/>
+                <ui:include src="/cuComunes/oficina.xhtml"/>
+                <p:growl autoUpdate="true" globalOnly="false" showDetail="true" life="10000"/>
+                <p:column>
+                    <p:commandButton process="@this"  icon="ui-icon-comment"                         
+                                     actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_CODIGO_OFICINA_RCM)}"
+                                     update="@widgetVar(dlgObservaciones)"/>
+                </p:column>                
+                <p:panel styleClass="panelAlienadoDerecha">
+                    <p:commandButton id="continuarUno" value="#{i18n['postgrabacion.expedir.rcm.seleccionoficinacontinuar']}"
+                                     actionListener="#{postGrabarExpedirRCMBean.btAceptarSeleccionOficinaListener}"
+                                     rendered="#{postGrabarExpedirRCMBean.renderExpedicion}"
+                                     update="@all"/>
+                    <p:commandButton id="continuarDos" value="#{i18n['postgrabacion.expedir.rcm.seleccionoficinacontinuar']}"
+                                     actionListener="#{postGrabarExpedirRCMBean.btAceptarSeleccionOficinaListenerReemplazo}"
+                                     rendered="#{postGrabarExpedirRCMBean.renderReemplazo or postGrabarExpedirRCMBean.renderContrayentesReemplazo}"
+                                     update="@all"/>
+                    <p:commandButton value="#{i18n['postgrabacion.expedir.rcm.volver']}"
+                                     process="@this" update="@all"
+                                     actionListener="#{postGrabarExpedirRCMBean.volverDeOficinaListener()}"/>
+                    <p:commandButton value="#{i18n['postgrabacion.expedir.rcm.cancelaropcion']}"
+                                     actionListener="#{postGrabarExpedirRCMBean.btCancelarSeleccioOficinaListener}"
+                                     process="@this" update="@all"/>
+                </p:panel>
+                <p:dialog widgetVar="dlgAvisoGuardar" appendTo="@(body)" closable="false" draggable="false"
+                          resizable="false" header="Confirmación">
+                    <h:panelGrid columns="1">
+                        <h:outputText value="El registro se ha postgrabado exitosamente"/>
+                        <h:panelGrid columns="1" style="text-align: center">
+                            <p:commandButton value="Aceptar" process="@this" onclick="PF('dlgAvisoGuardar').hide()"/>                            
+                        </h:panelGrid>                        
+                    </h:panelGrid>
+                </p:dialog>
+                <p:dialog header="Observaciones" widgetVar="dlgObservaciones" 
+                          position="top"
+                          id="dlgObserv" modal="true" minHeight="40">
+                    <h:form>
+                        <p:scrollPanel style="width: 800px; height: 300px" mode="native">
+                            <ui:include src="cuComunes/observacionesRCM.xhtml"/>
+                        </p:scrollPanel>
+                    </h:form>
+                </p:dialog>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+    <script type="text/javascript">
+        $(".datepicker").datepicker({
+            inline: true,
+            firstDay: 1,
+            yearRange: "c-120:c+10",
+            navigator: "true",
+            changeMonth: true,
+            changeYear: true
+        });
+        $.datepicker.regional['es'] = {
+            closeText: 'Cerrar',
+            prevText: 'Anterior',
+            nextText: 'Siguiente',
+            currentText: 'Hoy',
+            monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+            monthNamesShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+            dayNames: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+            dayNamesShort: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+            dayNamesMin: ['D', 'L', 'M', 'M', 'J', 'V', 'S'],
+            weekHeader: 'Sm',
+            dateFormat: 'dd/mm/yy',
+            firstDay: 1,
+            isRTL: false,
+            showMonthAfterYear: false,
+            yearSuffix: ''
+        };
+        $.datepicker.setDefaults($.datepicker.regional['es']);
+    </script>
+</html>
+

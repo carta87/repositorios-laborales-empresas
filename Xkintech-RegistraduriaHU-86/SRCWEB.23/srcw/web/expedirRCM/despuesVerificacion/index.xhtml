@@ -1,0 +1,199 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:outputPanel id="afterVerificacionOutPutPanel">
+        <p:tabView id="tabView" 
+                   dynamic="false" 
+                   activeIndex="#{expedirRCMController.tabViewIndex}"
+                   rendered="#{expedirRCMController.afterValidation}">
+            <p:tab title="#{i18nDefuncion['exprcd.subtitulo.oficina']}"
+                   rendered="#{expedirRCMController.afterValidation}">
+                <ui:include src="oficinaRegistro.xhtml"/>
+            </p:tab>
+            <p:tab title="#{i18nMatrimonio['datosMatrimonio']}"
+                   rendered="#{expedirRCMController.afterValidation}"
+                   id="tab2">
+                <ui:include src="datosMatrimonio.xhtml"/>
+            </p:tab>
+            <p:tab title="#{i18nMatrimonio['datosContrayentes']}"
+                   rendered="#{expedirRCMController.afterValidation}"
+                   id="tab3">
+                <ui:include src="datosContrayente.xhtml"/>
+                <ui:include src="datosLaContrayente.xhtml"/>
+            </p:tab>
+            <p:tab title="#{i18nMatrimonio['datosDeclarante']}"
+                   rendered="#{expedirRCMController.afterValidation}">
+                <ui:include src="datosDenunciante.xhtml"/>
+            </p:tab>
+            <p:tab title="#{i18nMatrimonio['capitulacionesMatrimoniales']}"
+                   rendered="#{expedirRCMController.afterValidation}">
+                <ui:include src="capitulacionesMatrimoniales.xhtml"/>
+            </p:tab>
+            <p:tab title="#{i18nMatrimonio['hijosLegitimados']}"
+                   rendered="#{expedirRCMController.afterValidation}">
+                <ui:include src="hijosLegitimos.xhtml"/>
+            </p:tab>
+            <p:tab title="#{i18nMatrimonio['notas']}"
+                   rendered="#{expedirRCMController.afterValidation}">
+                <ui:include src="notasNuevas.xhtml"/>
+            </p:tab>
+            <p:tab title="Ver Borrador" disabled="#{not expedirRCMController.saveOk}"
+                   rendered="#{expedirRCMController.afterValidation}">
+                <ui:include src="vistaPreviaRCM.xhtml" />
+
+            </p:tab>
+        </p:tabView>
+
+        <p:separator style="color: green; background-color: green;"/>
+
+        <h:panelGrid rendered="#{expedirRCMController.afterValidation}"
+                     style="text-align: center; width: 100%;">
+            <h:panelGroup>
+
+                <p:commandButton value="#{i18nNacimiento['exprcn.boton.grabar']}"
+                                 action="#{expedirRCMController.saveOk}"
+                                 disabled="#{not expedirRCMController.contiuarGrabar|| expedirRCMController.guardar}"
+                                 update="messages growl mainForm"
+                                 accesskey="G"/>
+
+                <p:commandButton value="#{i18nNacimiento['exprcn.boton.continuar']}"
+                                 action="#{expedirRCMController.continuar()}"
+                                 disabled="#{expedirRCMController.contiuarGrabar}"
+                                 update="messages growl mainForm"
+                                 accesskey="O"/>
+                
+                <p:commandButton value="Continuar Grabar" 
+                                 disabled="#{not expedirRCMController.saveOk || expedirRCMController.contiuarGrabar}"                                
+                                 update="mainForm"
+                                 action="#{expedirRCMController.validarContinuarGrabacion}"
+                                 
+                                 />
+
+                <p:commandButton value="#{i18n['imprimirBorrador']}" 
+                                 disabled="#{not expedirRCMController.guardar}"
+                                 action="#{expedirRCMController.createBorrador}"/>
+
+                <p:button href="index.jsp" value="#{i18nMatrimonio['reemplazo.serial.rcn.cancelar']}"
+                          accesskey="C"
+                          />
+
+            </h:panelGroup>
+        </h:panelGrid>
+
+        <p:confirmDialog id="confirmationExpRCM"
+                         widgetVar="confirmation"
+                         severity="alert"
+                         style="width: 30%"
+                         header="#{i18nMatrimonio['confirmacion']}">
+            <f:facet name="message">
+                <h:panelGrid columns="1" id="confirmationExpRCMMsg">
+                    <h:outputText value="#{expedirRCMController.correccionDocsContrayentesMessage}"
+                                  rendered="#{expedirRCMController.afterValidation}"/>
+                    <h:outputText value="#{i18nMatrimonio['realizarCambios']}"/>
+                </h:panelGrid>                
+            </f:facet>
+            <h:panelGrid columns="1" width="100%" style="text-align: center">
+                <h:panelGroup>
+                    <p:commandButton value="#{i18n['label.si']}"
+                                     action="#{expedirRCMController.continuarGrabar()}"
+                                     update="messages growl mainForm"
+                                     onstart="confirmation.hide();"/>
+                    <p:commandButton value="#{i18n['label.no']}"
+                                     action="confirmation.hide();"
+                                     ajax="false"
+                                     immediate="true"/>
+                </h:panelGroup>                
+            </h:panelGrid>            
+        </p:confirmDialog>
+
+        <p:confirmDialog id="confirmationContinuarGrabarExpRCM"
+                         widgetVar="confirmationContinuarGrabar"
+                         severity="alert"
+                         style="width: 30%"
+                         header="Cofirmación">
+            <f:facet name="message">
+                <h:panelGrid columns="1" id="confirmationExpRCMMsg14">
+                    <h:outputText value="Seleccione Aceptar si está de acuerdo con el contenido del borrador generado. Si desea hacer modificaciones selecciones Cancelar."
+                                  rendered="#{expedirRCMController.afterValidation}"/>
+                    <h:outputText value="Tenga en cuenta que al aceptar el contenido, la información no podrá ser modificada y deberá volver a ingresar el registro completo."/>
+                </h:panelGrid>                
+            </f:facet>
+            <h:panelGrid columns="1" width="100%" style="text-align: center">
+                <h:panelGroup>
+                    <p:commandButton value="Aceptar"
+                                     action="confirmationContinuarGrabar.hide();"
+                                     update="messages growl mainForm"
+                                     oncomplete="document.getElementById('panelPdf').style.display = 'none'; confirmation.show()"
+                                     onstart="confirmationContinuarGrabar.hide();"/>
+                    <p:commandButton value="Cancelar"
+                                     action="confirmationContinuarGrabar.hide();"
+                                     ajax="false"
+                                     immediate="true"/>
+                </h:panelGroup>                
+            </h:panelGrid>            
+        </p:confirmDialog>
+        <!--
+        <p:confirmDialog id="confirmacionAntesBorrador"
+                         widgetVar="confirmacionAntesBorrador"
+                         severity="alert"
+                         style="width: 30%"
+                         header="Confirmación">
+            <f:facet name="message">
+                <h:panelGrid columns="1" id="confirmacionAntesBorrador1">
+                    <h:outputText value="¿El registro será firmado digitalmente?."
+                                  rendered="#{expedirRCMController.afterValidation}"/>
+                    </h:panelGrid>                
+            </f:facet>
+            <h:panelGrid columns="1" width="100%" style="text-align: center">
+                <h:panelGroup>
+                     <p:commandButton value="#{i18n['label.si']}"
+                                     actionListener="#{expedirRCMController.getFirmaDigital}"
+                                     update="messages growl mainForm"
+                                     oncomplete="confirmacionFirmante.show(); confirmationContinuarGrabar.hide()"
+                                     onstart="confirmacionFirmante.show();"/>
+                    <p:commandButton value="#{i18n['label.no']}"
+                                     action="confirmationContinuarGrabar.hide();"
+                                     oncomplete="document.getElementById('panelPdf').style.display = 'none'; confirmationContinuarGrabar.hide()"
+                                     ajax="false"
+                                     immediate="true"/>
+                </h:panelGroup>                
+            </h:panelGrid>            
+        </p:confirmDialog>
+        
+        <p:confirmDialog id="confirmacionFirmante"
+                         widgetVar="confirmacionFirmante"
+                         severity="alert"
+                         style="width: 30%"
+                         header="Confirmación">
+            <f:facet name="message">
+                <h:panelGrid columns="1" id="confirmacionFirmante1">
+                    <h:outputText value="¿El registro tendrá un firmante a ruego?."
+                                  rendered="#{expedirRCMController.afterValidation}"/>
+                    </h:panelGrid>                
+            </f:facet>
+            <h:panelGrid columns="1" width="100%" style="text-align: center">
+                <h:panelGroup>
+                     <p:commandButton value="#{i18n['label.si']}"
+                                     action="#{expedirRCMController.getFirmanteARuego}"
+                                     update="messages growl mainForm"                                     
+                                     onstart="confirmation.hide();"/>
+                    <p:commandButton value="#{i18n['label.no']}"
+                                     action="confirmationContinuarGrabar.hide();"
+                                     update="messages growl mainForm" 
+                                     ajax="false"
+                                     immediate="true"/>
+                </h:panelGroup>                
+            </h:panelGrid>            
+        </p:confirmDialog>
+        -->
+
+
+    </p:outputPanel>
+
+</html>
+

@@ -1,0 +1,308 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"> 
+    <!--
+    HU-85
+    Diálogos llamados en el formulario con estilos como expedir RCN.
+    Autor: Carlos Tafur - Nitolo - 2023/10/30.
+    -->
+    
+    <!--Dialogo cuando se valida nota divorcio el contrayente -->                    
+    <p:dialog id="iddlgConfirmacionDivorcioEl" header="#{i18nMatrimonio['confirmacion']}" 
+              resizable="false"
+              modal="true"
+              dynamic="true"
+              widgetVar="dlgConfirmacionDivorcioEl"                               
+              styleClass="confimarDialogo" >
+        <h:panelGrid columns="1" cellpadding="5">  
+            <h:outputText value="#{expedirRCMController.mensajeConfirmacionDivorcio}#{i18nMatrimonio['expedir.rcm.confirmeNotaDivorcio']}" 
+                          escape="false"/> 
+        </h:panelGrid> 
+        <f:facet name="footer"> 
+            <div style="display: flex; justify-content: center;">
+                <p:commandButton  
+                    value="#{i18n['label.si']}"                                
+                    action="#{expedirRCMController.validarNotaDivorcioContrayentes}"
+                    type="submit"
+                    styleClass="confimarDialogoBotones"
+                    onclick="PF('dlgConfirmacionDivorcioEl').hide();"
+                    style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                    <p:ajax process="@this" listener="#{expedirRCMController.setNotaDivorcioContrayente(true)}"></p:ajax>                               
+                </p:commandButton>
+                <p:commandButton  
+                    value="#{i18n['label.no']}"                                 
+                    type="submit"
+                    action="#{expedirRCMController.validarNotaDivorcioContrayentes}"
+                    onclick="PF('dlgConfirmacionDivorcioEl').hide();"
+                    styleClass="confimarDialogoBotones"
+                    style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                    <p:ajax process="@this" listener="#{expedirRCMController.setNotaDivorcioContrayente(false)}"></p:ajax>                               
+                </p:commandButton>
+            </div>
+        </f:facet>
+    </p:dialog>     
+
+    <!--Dialogo cuando se valida nota divorcio la contrayente -->                    
+    <p:dialog id="iddlgConfirmacionDivorcioElla" header="#{i18nMatrimonio['confirmacion']}" 
+              resizable="false"
+              modal="true"
+              dynamic="true"
+              widgetVar="dlgConfirmacionDivorcioElla" 
+              styleClass="confimarDialogo" >
+        <h:panelGrid columns="1" cellpadding="5">  
+            <h:outputText value="#{expedirRCMController.mensajeConfirmacionDivorcio}#{i18nMatrimonio['expedir.rcm.confirmeNotaDivorcio']}" 
+                          escape="false"/> 
+        </h:panelGrid> 
+        <f:facet name="footer">   
+            <div style="display: flex; justify-content: center;">
+                <p:commandButton  
+                    value="#{i18n['label.si']}"                                
+                    action="#{expedirRCMController.validarNotaDivorcioContrayentes}"
+                    type="submit"
+                    styleClass="confimarDialogoBotones"
+                    onclick="PF('dlgConfirmacionDivorcioElla').hide();"
+                    style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                    <p:ajax process="@this" listener="#{expedirRCMController.setNotaDivorcioLaContrayente(true)}"></p:ajax>                               
+                </p:commandButton>
+                <p:commandButton  
+                    value="#{i18n['label.no']}"                                 
+                    type="submit"
+                    action="#{expedirRCMController.validarNotaDivorcioContrayentes}"
+                    onclick="PF('dlgConfirmacionDivorcioElla').hide();"
+                    styleClass="confimarDialogoBotones"
+                    style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                    <p:ajax process="@this" listener="#{expedirRCMController.setNotaDivorcioLaContrayente(false)}"></p:ajax>                               
+                </p:commandButton>
+            </div>
+        </f:facet>
+    </p:dialog> 
+
+    <!--HU-52 Autor: Calos Tafur Fecha 2023/04/14 - Dialogo  cuando los contrayentes y nota complementaria  tienen un RCM valido - Comienzo -->                    
+    <p:confirmDialog id="idEstadoContrayentes" 
+                     header="#{i18nMatrimonio['agregarNota']}"  
+                     showEffect="fade" hideEffect="fade" 
+                     widgetVar="dlgEstadoContrayentes" 
+                     width="40%"
+                     message="#{expedirRCMController.mensajeNotaComplentaria}" 
+                     styleClass="confimarDialogo" >
+        <div style="display: flex; justify-content: center;">
+            <p:commandButton   id="buttonSiEstadoCivilContrayentes"
+                               value="#{i18n['label.si']}"                            
+                               action="#{expedirRCMController.agregarNotaComplementaria}"
+                               type="submit"
+                               styleClass="confimarDialogoBotones"
+                               onclick="PF('dlgEstadoContrayentes').hide();"
+                               style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                <p:ajax event="click"  process="@this" update="@this"   />
+            </p:commandButton>
+            <p:commandButton  id="buttonNoEstadoCivilContrayentes"
+                              value="#{i18n['label.no']}"               
+                              type="submit"
+                              onclick="PF('dlgEstadoContrayentes').hide();"
+                              styleClass="confimarDialogoBotones"
+                              style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+                <p:ajax event="click"  process="@this"  update="@form"   />
+            </p:commandButton>
+        </div>
+    </p:confirmDialog>                    
+    <!--HU-52 Autor: Calos Tafur Fecha 2023/06/20 -  Modificación: se agrega botón aceptar para permanecer en formulario  -->
+    <p:confirmDialog  id="idInformativoNotaComplementara" 
+                      header="#{i18n['confirmacion']}"   
+                      showEffect="fade" hideEffect="fade" 
+                      widgetVar="dlgInformativoNotaComplementara" 
+                      message="#{expedirRCMController.mensajeNotaComplentaria}" 
+                      styleClass="confimarDialogo" >
+        <div style="display: flex; justify-content: center;">
+            <p:commandButton  
+                value="#{i18n['label.aceptar']}" 
+                styleClass="confimarDialogoBotones" 
+                id="aceptarInformacion"
+                process="@this" 
+                update="@this @form" 
+                style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                onclick="PF('dlgInformativoNotaComplementara').hide(); habilitarFinalizar({enable: true});"
+                onblur="this.focus()">                               
+            </p:commandButton>
+        </div>
+    </p:confirmDialog>                       
+    <!--HU-52 Autor: Calos Tafur Fecha 2023/04/14 - Dialogo  cuando los contrayentes y nota complementaria  tienen un RCM valido - Fin -->
+
+    <!--Modales de confirmacion del borrador-->
+    <h:panelGroup id="dlgConfirmacionBorrador">
+        <p:confirmDialog  
+            header="Advertencia" 
+            showEffect="fade" 
+            hideEffect="fade" 
+            widgetVar="confirmationContinuarGrabar"  
+            height="80" 
+            width="350" 
+            message="#{i18n['confirmar.borrador.grabar']}" 
+            styleClass="confimarDialogo" 
+            rendered="#{not (expedirRCMController.activaLibroVarios and expedirRCMController.numeroActual eq expedirRCMController.numeroPestanias)}">
+            <p:commandButton  
+                id="dlg3AceptarButton"
+                value="#{i18n['label.aceptar']}"
+                type="button"
+                styleClass="confimarDialogoBotones" 
+                onclick="PF('confirmationContinuarGrabar').hide();"
+                style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;">
+                <p:ajax 
+                    event="click"
+                    update=":mainForm:dlgConfirmacionBorrador"
+                    oncomplete="PF('dlg4').show();habilitarFinalizar({enable: false});" />
+            </p:commandButton>
+            <p:commandButton 
+                id="dlg3CancelarButton"
+                value="#{i18n['label.cancelar']}"
+                type="button" 
+                styleClass="confimarDialogoBotones" 
+                onclick="PF('confirmationContinuarGrabar').hide(); habilitarFinalizar({enable: true});" 
+                style="float:right;color:white;color:white;border: none;font-weight: normal;text-shadow: none;">
+                <p:ajax process="@this" listener="#{expedirRCMController.setMostrarDialogosGrabacion(true)}"></p:ajax>                               
+            </p:commandButton>
+        </p:confirmDialog>
+        <p:confirmDialog  
+            header="Advertencia" 
+            showEffect="fade"
+            hideEffect="fade" 
+            id="validarBorrador"
+            widgetVar="dlg4"  
+            height="80" width="350"
+            styleClass="confimarDialogo" 
+            message="#{expedirRCMController.correccionDocsContrayentesMessage}">
+            <p:commandButton  
+                value="#{i18n['label.aceptar']}"
+                id="dlg4AceptarButton"
+                type="submit"
+                process="@this"
+                action="#{expedirRCMController.continuarGrabar}"
+                styleClass="confimarDialogoBotones" 
+                oncomplete="PF('wiz').next();  PF('dlg4').hide(); habilitarFinalizar({enable: true});" 
+                style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;"/>
+            <p:commandButton 
+                id="dlg4CancelarButton"
+                value="#{i18n['label.cancelar']}"
+                type="button" 
+                styleClass="confimarDialogoBotones" 
+                onclick="PF('dlg4').hide(); habilitarFinalizar({enable: true});" 
+                style="float:right;color:white;color:white;border: none;font-weight: normal;text-shadow: none;">
+                <p:ajax process="@this" listener="#{expedirRCMController.setMostrarDialogosGrabacion(true)}"></p:ajax>
+            </p:commandButton>
+        </p:confirmDialog>
+    </h:panelGroup>
+
+    <!--Dialogo cuando se pospone el libro de varios-->
+    <p:confirmDialog
+        id="modalDialogpos"
+        visible="#{expedirRCMController.posponerLibroVarios}" 
+        header="#{i18n['libvar.label.validacion']}" 
+        widgetVar="modalDialogok" 
+        message="#{i18n['libvar.label.pos']}"
+        styleClass="confimarDialogo" 
+        showEffect="fade" 
+        hideEffect="fade" 
+        height="auto"
+        width="350">  
+        <div style="display: flex; justify-content: center;">
+            <p:button id="aceptarpos"  
+                      value="#{i18n['gencer.label.aceptar']}" 
+                      styleClass="confimarDialogoBotones"
+                      style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                      accesskey="c">
+                <p:ajax 
+                    event="click" 
+                    listener="#{expedirRCMController.setPosponerLibroVarios(false)}" 
+                    oncomplete="window.location.href='index.jsp'"/>
+            </p:button>
+        </div>
+    </p:confirmDialog>
+    <!--Dialogo de finalización de creación de libro de varios-->
+    <p:confirmDialog id="libroVarios_procesoFinalizado"  
+                     visible="#{expedirRCMController.libroVariosDTO.procesoFinalizado}" 
+                     header="#{i18n['libvar.label.validacion']}"  
+                     widgetVar="creacionLB" 
+                     styleClass="confimarDialogo" 
+                     showEffect="fade" 
+                     hideEffect="fade" 
+                     height="auto" 
+                     width="254" 
+                     message="#{i18n['libvar.label.gardadook']}">  
+        <div style="display: flex; justify-content: center;">
+            <p:commandButton id="aceptar"
+                             value="#{i18n['label.aceptar']}" 
+                             onblur="this.focus()"
+                             styleClass="confimarDialogoBotones"
+                             style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                             ajax="true">
+                <p:ajax event="click" listener="#{expedirRCMController.libroVariosDTO.setProcesoFinalizado(false)}" 
+                        oncomplete="PF('creacionLB').hide(); habilitarFinalizar({enable: true});" process="@this"/>
+            </p:commandButton>
+        </div>
+    </p:confirmDialog> 
+
+    <!--Dialogo de cancelación-->
+    <h:panelGroup id="cancelarButton">
+        <p:confirmDialog  
+            header="Advertencia" 
+            showEffect="fade" 
+            hideEffect="fade" 
+            widgetVar="dlgCancelar"
+            height="50" 
+            width="350" 
+            message="#{expedirRCMController.cancelarMensaje}"
+            styleClass="confimarDialogo" >
+            <p:button href="index.jsp"
+                      id="cancelarSi"
+                      value="#{i18n['label.si']}"
+                      styleClass="confimarDialogoBotones"                                  
+                      style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;margin-left: 2.5em;right: 0px;"/>
+            <p:commandButton 
+                id="cancelarNo"
+                value="#{i18n['label.no']}" 
+                type="button" styleClass="confimarDialogoBotones" 
+                onclick="PF('dlgCancelar').hide(); habilitarFinalizar({enable: true});" 
+                style="float:right;color:white;color:white;border: none;font-weight: normal;text-shadow: none;"/>
+        </p:confirmDialog>
+    </h:panelGroup>
+
+    <!-- Confirmar firma digital-->
+    <p:confirmDialog widgetVar="dlgFirma" 
+                     header="Advertencia" 
+                     id="dlgFirmaId"
+                     styleClass="confimarDialogo" 
+                     showEffect="fade" 
+                     hideEffect="fade" 
+                     message="#{i18n['confirmar.mensaje.firma.digital']}">
+        <div style="display: flex; justify-content: center;">
+            <p:button value="#{i18n['label.si']}"
+                      id="dlgFirmaAceptarButton"
+                      styleClass="confimarDialogoBotones"
+                      style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                      href="firmaDigitalRcx.xhtml"/>
+            <p:commandButton value="#{i18n['label.no']}"
+                             id="dlgFirmaCancelarButton"
+                             styleClass="confimarDialogoBotones"
+                             style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                             onclick="PF('dlgAdvertenciaFirmaDigital').show(); PF('dlgFirma').hide();"/>
+        </div>
+    </p:confirmDialog>
+    <!--Cuando No se muestra la firma digital-->
+    <p:confirmDialog widgetVar="dlgAdvertenciaFirmaDigital" 
+                     header="Advertencia" 
+                     showEffect="fade" 
+                     hideEffect="fade" 
+                     message="#{i18n['confirmar.mensaje.conocer.implicados']}" 
+                     styleClass="confimarDialogo">
+        <div style="display: flex; justify-content: center;">
+            <p:commandButton value="#{i18n['label.aceptar']}"
+                             styleClass="confimarDialogoBotones"
+                             style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                             onclick="PF('dlgAdvertenciaFirmaDigital').hide(); habilitarFinalizar({enable: true});"
+                             onblur="this.focus()"/>
+        </div>
+    </p:confirmDialog>
+
+</html>

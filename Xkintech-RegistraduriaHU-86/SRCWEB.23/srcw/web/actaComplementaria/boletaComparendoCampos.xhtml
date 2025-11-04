@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+    <p:panelGrid columns="2" columnClasses="column1,column2">
+        <h:outputText value="Oficina de Registro" style="font-weight:bold"/>
+        <p:outputPanel>
+            <h:outputText value="#{actaComplementariaBean.rcn.codOficina.codOficina} "/>
+            <h:outputText value="#{actaComplementariaBean.rcn.codOficina.descripcion} "/>
+        </p:outputPanel>
+        <h:outputText value="Serial" style="font-weight:bold"/>
+        <h:outputText value="#{actaComplementariaBean.boletacitacion.serial}"/>
+        <h:outputText value="Fecha Inscripción" style="font-weight:bold"/>
+        <h:outputText value="#{actaComplementariaBean.obtenerFechaFormateada(actaComplementariaBean.boletacitacion.fechaInscripcion)}"/>            
+        <h:outputText value="Fecha Boleta" style="font-weight:bold"/>
+        <h:outputText value="#{actaComplementariaBean.obtenerFechaFormateada(actaComplementariaBean.boletacitacion.fechaBoleta)}"/>
+        <h:outputText value="Número de Boleta" style="font-weight:bold"/>
+        <h:outputText value="#{actaComplementariaBean.boletacitacion.numeroBoleta}"/>
+
+        <h:outputText value="Fecha Citación *" style="font-weight:bold"/>
+        <p:outputPanel>
+            <p:calendar id="calFechaCitacion" 
+                        value="#{actaComplementariaBean.fechaCitacion}"
+                        maxlength="10"
+                        navigator="true" pattern="dd/MM/yyyy"
+                        required="true"
+                        requiredMessage="Campo Requerido"
+                        yearRange="1900:2030" 
+                        mindate="#{actaComplementariaBean.fechaActual}"
+                        disabled="#{!actaComplementariaBean.editarBoletaComparendo}"
+                        onkeypress="if(event.which &lt; 48 || event.which &gt; 57) return false;"
+                        onkeyup="this.value = agregarSlash(this.value);"/>
+            <p:message for="calFechaCitacion"/>
+        </p:outputPanel>
+
+
+        <h:outputText value="Hora Citación *" style="font-weight:bold"/>
+        <p:outputPanel>
+            <p:calendar id="calHoraCitacion" value="#{actaComplementariaBean.horaCitacion}"
+                        maxlength="5"
+                        timeOnly="true" pattern="HH:mm"    
+                        required="true"
+                        requiredMessage="Campo Requerido"
+                        disabled="#{!actaComplementariaBean.editarBoletaComparendo}"
+                        onkeypress="if(event.which &lt; 48 || event.which &gt; 57) return false;"
+                        onkeyup="this.value = agregarDosPuntos(this.value);"/>
+            <p:message for="calHoraCitacion"/>
+        </p:outputPanel>
+
+    </p:panelGrid>
+</html>
+

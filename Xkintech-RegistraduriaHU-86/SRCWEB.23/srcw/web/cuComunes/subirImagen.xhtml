@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+    <p:panel header="Cargar Imagen Firma">
+        <p:fileUpload fileUploadListener="#{imagenesBean.cargarImagenFirma}" update="@form"
+                      allowTypes="/(\.|\/)(gif|jpe?g|png|bmp)$/" sizeLimit="200000" label="Elegir Imagen"/>
+        <p:commandButton value="Guardar Imagen" process="@this" update="@form"
+                         actionListener="#{imagenesBean.guardarImagenFirma('123', 'SI')}"/>
+    </p:panel>
+</html>
+

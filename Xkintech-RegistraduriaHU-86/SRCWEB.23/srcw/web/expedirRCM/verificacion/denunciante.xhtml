@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:fieldset legend="#{i18nMatrimonio['expedir.rcm.identificacionDeclarante']}"
+                rendered="#{not expedirRCMController.afterValidation}"
+                id="filtroDenunciante">
+
+        <!--Clase Documento Contrayente-->
+        <h:panelGrid columns="3">
+            <p:outputLabel value="#{i18nNacimiento['exprcn.label.declarante.tipo']}:*" 
+                           styleClass="ani-normal"/>
+
+            <h:selectOneMenu value="#{expedirRCMController.rcmNuevo.tipoDeclarante}" 
+                             required="true" 
+                             requiredMessage="#{i18nMatrimonio['expedir.rcm.tipo.declarante.requerido']}"
+                             id="tipoDenunciante"
+                             styleClass="ani-normalgrisdiez">
+                <p:ajax event="valueChange"
+                        update="claseDocumentoDenunciantePanel"
+                        process="@this"/>
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{expedirRCMController.tipoDenunciantes}"/>                                
+            </h:selectOneMenu>
+            <p:message for="tipoDenunciante" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+
+        <p:outputPanel id="claseDocumentoDenunciantePanel">
+
+            <h:outputText value="#{i18nMatrimonio['expedir.rcm.mensajeDeclarante']}"
+                          rendered="#{expedirRCMController.rcmNuevo.tipoDeclarante eq 'N'}"/>
+
+            <h:panelGrid rendered="#{expedirRCMController.rcmNuevo.tipoDeclarante eq 'N'}"
+                         columns="2">
+                <h:panelGrid columns="3">
+                    <p:outputLabel value="#{i18n['label.clasedoc']}:*" 
+                                   styleClass="ani-normal"/>
+
+                    <h:selectOneMenu value="#{expedirRCMController.rcmNuevo.claseDocDeclarante}" 
+                                     required="true" 
+                                     requiredMessage="#{i18n['valorRequerido']}"
+                                     id="claseDocumentoDenunciante"
+                                     styleClass="ani-normalgrisdiez"
+                                     valueChangeListener="#{expedirRCMController.docDeclaranteValueChange}">
+                        <p:ajax update="numeroDocumentoDenunciante"
+                                event="valueChange"/>
+                        <f:ajax execute="filtroDenunciante"/>
+                        <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                        <f:selectItems value="#{expedirRCMController.claseDocumentosDenunciante}"
+                                       var="claseDocumentoDenunciante"
+                                       itemLabel="#{claseDocumentoDenunciante.tipoDoc.descripcion}"
+                                       itemValue="#{claseDocumentoDenunciante.tipoDoc}"/>
+                        <f:converter converterId="claseDocJSFConverter"/>
+                    </h:selectOneMenu>
+                    <p:message for="claseDocumentoDenunciante" showDetail="false" showSummary="true"/>
+                </h:panelGrid>
+                <h:panelGrid columns="3">
+                    <p:outputLabel value="#{i18n['label.numdoc']}:*" 
+                                   styleClass="ani-normal"/>
+                    <h:inputText value="#{expedirRCMController.rcmNuevo.numDocDeclarante}"
+                                 required="true"
+                                 requiredMessage="#{i18n['valorRequerido']}"
+                                 styleClass="ani-normalgrisdiez"
+                                 maxlength="30"
+                                 id="numeroDocumentoDenunciante"/>
+                    <p:message for="numeroDocumentoDenunciante" showDetail="false" showSummary="true"/>
+                </h:panelGrid>
+
+            </h:panelGrid>
+
+        </p:outputPanel>
+
+    </p:fieldset>
+
+</html>
+

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+ <definitions 
+ xmlns="http://schemas.xmlsoap.org/wsdl/" 
+ xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" 
+ xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+ xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" name="mainclientconfig" 
+ >
+    <import location="CONSULTA_VRCD.xml" namespace="http://morpho.com/col/rnec/rcx/type/"/>
+    <import location="CONSULTA_VRCM.xml" namespace="http://morpho.com/col/rnec/rcx/type/"/>
+    <import location="CONSULTA_VRCN.xml" namespace="http://morpho.com/col/rnec/rcx/type/"/>
+    <import location="CONSULTA_VTI.xml" namespace="http://morpho.com/col/rnec/rcx/type/"/>
+    <import location="CONSULTA_VNIPRCN.xml" namespace="http://morpho.com/col/rnec/rcx/type/"/>
+    <import location="VINCULACION.xml" namespace="http://morpho.com/col/rnec/rcx/type/"/>
+    <import location="CONSULTA_NOTAS_RCX.xml" namespace="http://morpho.com/col/rnec/rcx/type/"/>
+    <import location="CONSULTA_VINCULACION.xml" namespace="http://morpho.com/col/rnec/rcx/type/"/>
+    <import location="CONSULTA_ESTADO.xml" namespace="http://morpho.com/col/rnec/rcx/type/"/>
+    <import location="COMPLEMENTACION_RCN.xml" namespace="http://morpho.com/col/rnec/rcx/type/"/>
+    <import location="COMPLEMENTACION_RCM.xml" namespace="http://morpho.com/col/rnec/rcx/type/"/>
+    <import location="COMPLEMENTACION_RCD.xml" namespace="http://morpho.com/col/rnec/rcx/type/"/>
+    <import location="CAMBIO_CLAVE.xml" namespace="http://morpho.com/col/rnec/rcx/type/"/>
+</definitions>

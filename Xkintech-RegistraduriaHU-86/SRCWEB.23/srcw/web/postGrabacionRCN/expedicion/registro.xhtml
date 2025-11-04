@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel  value="#{i18n['prercn.label.datos']}"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <h:panelGrid  columns="8" style="width: 600px" >
+        <p:outputLabel value="#{i18n['prercn.label.serial']}" />
+        <p:inputText id="serial" value="#{ctrlPostExpedicionRCN.registro.serial}" readonly="true"  />
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('serial')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="serial" />
+
+        <p:outputLabel value="#{i18n['prercn.label.fechains']}" />
+        <p:inputText id="fechaInscripcion" value="#{ctrlPostExpedicionRCN.fecInscripcion.fechaString}" readonly="true"  />
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('fechaInscripcion')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="fechaInscripcion" />
+    </h:panelGrid>
+
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel  value="#{i18n['prercn.label.ofireg']}"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <h:panelGrid columns="4" style="width: 700px"   >
+        <p:outputLabel value="#{i18n['prercn.label.código']}" />
+        <p:inputText id="codOficina" value="#{ctrlPostExpedicionRCN.registro.codOficina.codOficina}" style="width: 50px" readonly="true"  />
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('codOficina')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="codOficina" />
+
+        <p:outputLabel value="#{i18n['prercn.label.clase']}" />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.codOficina.tipoOficina.descripcion}" readonly="true"  />
+
+        <p:outputLabel value="#{i18n['prercn.label.nombre']}" />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.codOficina.descripcion}" style="width: 150px" readonly="true"  />
+
+        <p:outputLabel value="#{i18n['prercn.label.pais']}" />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.codOficina.pais.descripcion}" style="width: 150px" readonly="true"  />
+
+        <p:outputLabel value="#{i18n['prercn.label.depto']}" />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.codOficina.depto.descripcion}" style="width: 150px" readonly="true"  />
+
+        <p:outputLabel value="#{i18n['prercn.label.mpio']}" />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.codOficina.mpioDescripcion}" style="width: 150px" readonly="true"  />
+
+    </h:panelGrid>
+
+</html>

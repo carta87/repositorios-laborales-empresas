@@ -1,0 +1,364 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- 
+HU-39
+Def: Funcionalidad para cambio de estados de registros civiles 
+Raul Barrios NOV 2022
+Feb282023:Ajustes HotKey de teclas de atajo.
+--> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <style>
+        .ui-datatable-scrollable table, .ui-datatable-sticky table {
+            position: relative;
+        }
+    </style>
+    <ui:composition template="/WEB-INF/templates/template.xhtml">
+        <ui:define name="content">
+            <f:view>
+                <p:ajaxStatus onstart="PF('statusDialog').show()" onsuccess="PF('statusDialog').hide()" />
+                <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+                    <p:graphicImage value="../images/ajax-loader.gif" />
+                </p:dialog>
+
+                <h:form id="frmOpciones" style="width: auto; margin-left: 50px; ">
+
+                    <p:growl id="growlOpciones" showDetail="true" sticky="true"
+                             autoUpdate="true" widgetVar="true" globalOnly="true" />
+                    <p:panel header="Consultar Registro Civil" 
+                             style="margin-bottom:10px;">
+                        <p:tabView id="tvPestanas" >
+                            <p:tab id="idNAFS" title="NAFS">
+                                <h:panelGroup id="panelGPNAFSRcx">
+                                    <p:panel id="NAFSRcx" header="Selección de Tipo de registro">
+                                        <h:panelGrid id="panelGridNAFSRcx" columns="2" cellpadding="10">
+                                            <p:column>
+                                                <h:outputLabel value="Tipo de Registro:" />
+                                                <br />
+                                                <h:selectOneMenu id="idTipodeRegistroPorNAFS" 
+                                                                 value="#{gestionEstadosBeans.opcionesNAFS}" 
+                                                                 style="width:100px;">
+                                                    <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                                    <f:selectItem itemLabel="RCD" itemValue="rcdNAFS" />
+                                                    <f:selectItem itemLabel="RCM" itemValue="rcmNAFS" />
+                                                    <f:selectItem itemLabel="RCN" itemValue="rcnNAFS" />
+                                                    <p:ajax process="@this" 
+                                                            listener="#{gestionEstadosBeans.redireccionNAFS()}" 
+                                                            update="@parent:@parent:@parent:@parent" /> 
+                                                </h:selectOneMenu>
+                                            </p:column>
+                                        </h:panelGrid>
+                                    </p:panel>
+                                    <!-- Panel para pedir datos para registro civil de defuncion -->
+                                    <h:panelGroup id="panelGPNAFSRCD"  rendered="#{gestionEstadosBeans.opcionesNAFS eq 'rcdNAFS'}">
+                                        <p:panel id="NAFSRCD" header="#{i18n['gestionEstados.titulo.rcd']}">
+                                            <h:panelGrid id="panelGridNAFSRCD" columns="2" cellpadding="10">
+                                                <p:column width="50%"> <h:outputLabel value="Identificación:"/><br /> 
+                                                    <p:inputText value="#{gestionEstadosBeans.rcd.numDocIdentidadFallecido}" 
+                                                                 id="idIdentificacionRCD" size="30" /> 
+                                                    <p:message for="idIdentificacionRCD"/> </p:column>
+                                                <p:column> 
+                                                    <h:outputLabel value="Fecha de defuncion:*"/> <br /> 
+                                                    <p:calendar  value="#{gestionEstadosBeans.rcd.fechaDefuncion}" id="idFechaRCD" 
+                                                                 pattern="dd/MM/yyyy" navigator="true" size="20" readonlyInput="false" 
+                                                                 yearRange="1900:2030" onkeyup="this.value = formateafecha(this.value);"> 
+                                                    </p:calendar> 
+                                                    <p:message for="idFechaRCD"/>
+                                                </p:column>
+                                                <p:column> <h:outputLabel value="Primer Apellido*:"/><br /> 
+                                                    <p:inputText value="#{gestionEstadosBeans.rcd.apellido1Fallecido}" 
+                                                                 requiredMessage="#{i18n['postgrabacion.expedir.rcm.primerapellidorequerido']}"
+                                                                 id="idApellidoRCD" size="30" /> 
+                                                    <p:message for="idApellidoRCD"/></p:column>
+                                                <p:column> <h:outputLabel value="Segundo Apellido:" /><br /> 
+                                                    <p:inputText value="#{gestionEstadosBeans.rcd.apellido2Fallecido}" size="30" /> </p:column>
+                                                <p:column> <h:outputLabel value="Primer Nombre*:"/><br /> 
+                                                    <p:inputText value="#{gestionEstadosBeans.rcd.nombre1Fallecido}" id="idNombreRCD" size="30" /> 
+                                                    <p:message for="idNombreRCD"/> </p:column>
+                                                <p:column> <h:outputLabel value="Segundo Nombre:"/><br /> 
+                                                    <p:inputText value="#{gestionEstadosBeans.rcd.nombre2Fallecido}" size="30" /> </p:column>
+                                                <p:column> <h:outputLabel value="Sexo:" /><br/>  
+                                                    <h:selectOneMenu value="#{gestionEstadosBeans.sexo}" id="idSexoRCD"> 
+                                                        <f:selectItems value="#{SexoBeans.listSexo}" var="sexo" itemValue="#{sexo.codSexo}" 
+                                                                       itemLabel="#{sexo.descripcion}" /></h:selectOneMenu></p:column> 
+                                            </h:panelGrid>
+                                        </p:panel>
+                                        <!-- Grilla de resultados rcd-->
+                                        <p:panel id="panelNAFSRCD" header="Gestión de cambio de estado" rendered="#{gestionEstadosBeans.renderedNAFSRCD}">
+                                            <p:dataTable id="listNAFSRCD" style="width:100%;" var="listaNAFS1"
+                                                         value="#{gestionEstadosBeans.listNAFSRCD}"
+                                                         emptyMessage="#{i18n['reporterd.info.noRegistros']}"
+                                                         selectionMode="single" selection="#{gestionEstadosBeans.rcdSelected}"
+                                                         paginator="true" rows="10" paginatorPosition="bottom"
+                                                         paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                         rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                         scrollWidth="98%" scrollable="true"
+                                                         rowKey="#{listaNAFS1.idRCD}">
+                                                <p:ajax event="rowSelect" listener="#{gestionEstadosBeans.CargarEstados('RCD', gestionEstadosBeans.rcdSelected.codTipoEventoRCX, gestionEstadosBeans.rcdSelected.estado)}" 
+                                                        update="@form:frmOpciones:tvPestanas:listNAFSRCD"/>
+                                                <p:column headerText="Fecha de Inscripcion" ><h:outputText value="#{listaNAFS1.fechaInscripcion}">
+                                                        <f:convertDateTime type="date" pattern="dd/MM/yyyy"/></h:outputText></p:column>
+                                                <p:column headerText="Serial"><h:outputText value="#{listaNAFS1.serial}" /></p:column>
+                                                <p:column headerText="Nombres y Apellidos"><h:outputText value="#{listaNAFS1.nombresYApellidos}" /></p:column>
+                                                <p:column headerText="Fecha de Defuncion"><h:outputText value="#{listaNAFS1.fechaDefuncion}">
+                                                        <f:convertDateTime type="date" pattern="dd/MM/yyyy"/></h:outputText></p:column>
+                                                <p:column headerText="Sexo"><h:outputText value="#{listaNAFS1.sexo}"/></p:column>
+                                                <p:column headerText="Evento (SRCW)"><h:outputText value="#{listaNAFS1.tipoEventoRCX}" /></p:column>
+                                                <p:column headerText="Estado"><h:outputText value="#{listaNAFS1.descripcionEstado}"/></p:column>
+                                                <p:column headerText="Fuente SRCW/SIRC"><h:outputText value="#{listaNAFS1.fuente}"/></p:column>
+                                                <p:column headerText="Usuario modificación"><h:outputText value="#{listaNAFS1.usuarioModificacion}"/></p:column>
+                                                <f:facet name="footer"> 
+                                                    <p:column rendered="#{gestionEstadosBeans.renderNuevoEstadoRCD}">
+                                                        <h:outputLabel value="Seleccione el nuevo estado:" /><br />
+                                                        <p:selectOneMenu id="estadosRCD" value="#{gestionEstadosBeans.newEstado}" style="width:200px;">
+                                                            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                                            <f:selectItems value="#{gestionEstadosBeans.listaEstadosPosibles}" 
+                                                                           var="nuevoEstado" 
+                                                                           itemLabel="#{nuevoEstado.estadoProcesoNuevo.descripcion}" 
+                                                                           itemValue="#{nuevoEstado.estadoProcesoNuevo.codEstados}" />
+                                                        </p:selectOneMenu> 
+                                                    </p:column><br />
+
+                                                    <br />
+                                                    <p:column> 
+                                                        <p:commandButton value="#{i18n['boton.modificar']}" 
+                                                                         action="#{gestionEstadosBeans.cambiarEstadoRCD()}" 
+                                                                         accesskey="M"
+                                                                         ajax="false"/> 
+                                                    </p:column>
+                                                </f:facet>
+                                            </p:dataTable>
+                                            <p:separator />
+                                        </p:panel>
+
+                                        <p:commandButton value="#{i18n['boton.regresar.r']}" 
+                                                         action="/GestionEstadosRCX/GestionEstadosRCX"  
+                                                         process="panelGPNAFSRcx" 
+                                                         update="panelGPNAFSRcx" 
+                                                         accesskey="R"
+                                                         immediate="true"
+                                                         title="Regresar" />
+                                        <p:commandButton value="#{i18n['boton.cancelar']}"
+                                                         action="/GestionEstadosRCX/GestionEstadosRCX"  
+                                                         update="@form" 
+                                                         accesskey="C"
+                                                         title="Cancelar" />
+                                        <p:commandButton value="#{i18n['boton.buscar']}" 
+                                                         actionListener="#{gestionEstadosBeans.consultarNAFSRCD()}"
+                                                         accesskey="B"
+                                                         process=":frmOpciones:tvPestanas:panelGPNAFSRCD" 
+                                                         update="panelGPNAFSRcx, panelGPNAFSRCD :frmOpciones:growlOpciones" 
+                                                         title="Buscar" />
+                                    </h:panelGroup> 
+                                    <!-- Pane para pedir datos para registro civil de matrimonio -->
+                                    <h:panelGroup id="panelGPNAFSRCM"  rendered="#{gestionEstadosBeans.opcionesNAFS eq 'rcmNAFS'}"> 
+                                        <p:panel id="NAFSRCM" header="#{i18n['gestionEstados.titulo.rcm']}">
+                                            <h2>Ingrese la información de cualquiera de los dos contrayentes</h2>
+                                            <h:panelGrid id="panelGridNAFSRCM" columns="2" cellpadding="10">
+                                                <p:column width="50%"> <h:outputLabel value="Identificación:" /><br />
+                                                    <p:inputText value="#{gestionEstadosBeans.rcm.numDocContrayente}" id="idIdentificacionRCM" size="30" /> <p:message for="idIdentificacionRCM"/> </p:column>
+                                                <p:column> <h:outputLabel value="Fecha de Celebracion:" />        <br /> 
+                                                    <p:calendar  value="#{gestionEstadosBeans.rcm.fechaCelebracionMatrimonio}" id="idFechaRCM" pattern="dd/MM/yyyy" navigator="true" size="20" 
+                                                                 readonlyInput="false" yearRange="1900:2030" onkeyup="this.value = formateafecha(this.value);"> 
+                                                    </p:calendar>
+                                                    <p:message for="idFechaRCM"/>
+                                                </p:column>
+                                                <p:column> <h:outputLabel value="Primer Apellido*:" /> <br /> 
+                                                    <p:inputText value="#{gestionEstadosBeans.rcm.primerApellidoContrayente}" id="idApellidoRCM" size="30" /> 
+                                                    <p:message for="idApellidoRCM"/></p:column>
+                                                <p:column> <h:outputLabel value="Segundo Apellido:" /> <br /> 
+                                                    <p:inputText value="#{gestionEstadosBeans.rcm.segundoApellidoContrayente}" size="30" /> </p:column>
+                                                <p:column> <h:outputLabel value="Primer Nombre*:" /> <br /> 
+                                                    <p:inputText value="#{gestionEstadosBeans.rcm.primerNombreContrayente}" id="idNombreRCM" size="30" /> 
+                                                    <p:message for="idNombreRCM"/></p:column>
+                                                <p:column> <h:outputLabel value="Segundo Nombre:" /><br /> 
+                                                    <p:inputText value="#{gestionEstadosBeans.rcm.segundoNombreContrayente}" size="30" /> </p:column>
+                                            </h:panelGrid>
+                                        </p:panel>
+                                        <!-- Grilla de resultados rcm-->
+                                        <p:panel id="panelNAFSRCM" header="Gestión de cambio de estado" rendered="#{gestionEstadosBeans.renderedNAFSRCM}">
+                                            <p:dataTable id="listNAFSRCM" style="width:100%;" var="listaNAFS2"
+                                                         value="#{gestionEstadosBeans.listNAFSRCM}"
+                                                         emptyMessage="#{i18n['reporterd.info.noRegistros']}"
+                                                         selectionMode="single" selection="#{gestionEstadosBeans.rcmSelected}"
+                                                         paginator="true" rows="10" paginatorPosition="bottom"
+                                                         paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                         rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                         scrollWidth="98%" scrollable="true"
+                                                         rowKey="#{listaNAFS2.idRCM}">
+                                                <p:ajax event="rowSelect" listener="#{gestionEstadosBeans.CargarEstados('RCM', gestionEstadosBeans.rcmSelected.codTipoEventoRCX, gestionEstadosBeans.rcmSelected.estado)}" 
+                                                        update="@form:frmOpciones:tvPestanas:listNAFSRCM"/>
+                                                <p:column headerText="Fecha de Inscripcion"> <h:outputText value="#{listaNAFS2.fechaInscripcion}"> 
+                                                        <f:convertDateTime type="date" pattern="dd/MM/yyyy"/> </h:outputText></p:column>
+                                                <p:column headerText="Serial"><h:outputText value="#{listaNAFS2.serial}" /></p:column>
+                                                <p:column headerText="Nombres y Apellidos Primer Contrayente"><h:outputText value="#{listaNAFS2.nombresYApellidosContrayente}" /></p:column>
+                                                <p:column headerText="Documento Contrayente"><h:outputText value="#{listaNAFS2.numDocContrayente}" /> </p:column>
+                                                <p:column headerText="Nombres y Apellidos Segundo Contrayente"> <h:outputText value="#{listaNAFS2.nombresYApellidosDeLaContrayente}" /> </p:column>
+                                                <p:column headerText="Documento Segundo Contrayente"> <h:outputText value="#{listaNAFS2.numDocDeLaContrayente}" /> </p:column>
+                                                <p:column headerText="Fecha de Celebracion"> <h:outputText value="#{listaNAFS2.fechaCelebracionMatrimonio}"> 
+                                                        <f:convertDateTime type="date" pattern="dd/MM/yyyy"/> </h:outputText></p:column>
+                                                <p:column headerText="Evento (SRCW)"> <h:outputText value="#{listaNAFS2.tipoEventoRCX}" /> </p:column>
+                                                <p:column headerText="Estado"> <h:outputText value="#{listaNAFS2.descripcionEstado}" /> </p:column>
+                                                <p:column headerText="Fuente SRCW/SIRC"> <h:outputText value="#{listaNAFS2.fuente}" /> </p:column>
+                                                <p:column headerText="Usuario modificación"> <h:outputText value="#{listaNAFS2.usuarioModificacion}" /> </p:column>
+                                                <f:facet name="footer">
+                                                    <p:column rendered="#{gestionEstadosBeans.renderNuevoEstadoRCM}">
+                                                        <h:outputLabel value="Seleccione el nuevo estado:" /><br />
+                                                        <p:selectOneMenu id="estadosRCM" value="#{gestionEstadosBeans.newEstado}" style="width:200px;">
+                                                            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                                            <f:selectItems value="#{gestionEstadosBeans.listaEstadosPosibles}" 
+                                                                           var="nuevoEstado" 
+                                                                           itemLabel="#{nuevoEstado.estadoProcesoNuevo.descripcion}" 
+                                                                           itemValue="#{nuevoEstado.estadoProcesoNuevo.codEstados}" />
+                                                        </p:selectOneMenu> 
+                                                    </p:column><br />
+                                                    <p:column>
+                                                        <p:commandButton value="#{i18n['boton.modificar']}" 
+                                                                         action="#{gestionEstadosBeans.cambiarEstadoRCM()}" 
+                                                                         accesskey="M"
+                                                                         ajax="false"/> 
+                                                    </p:column>
+                                                </f:facet>
+                                            </p:dataTable>
+                                            <p:separator />
+                                        </p:panel>
+                                        <p:commandButton value="#{i18n['boton.regresar.r']}" 
+                                                         action="/GestionEstadosRCX/GestionEstadosRCX"  
+                                                         process="panelGPNAFSRcx" 
+                                                         accesskey="R"
+                                                         update="panelGPNAFSRcx" 
+                                                         title="Regresar" />
+                                        <p:commandButton value="#{i18n['boton.cancelar']}"
+                                                         action="/GestionEstadosRCX/GestionEstadosRCX"  
+                                                         process="@form" 
+                                                         accesskey="C"
+                                                         update="@form" 
+                                                         title="Cancelar" />
+                                        <p:commandButton value="#{i18n['boton.buscar']}" 
+                                                         actionListener="#{gestionEstadosBeans.consultarNAFSRCM()}" 
+                                                         accesskey="B"                                                         process="@parent :frmOpciones:tvPestanas:panelGPNAFSRCM"  
+                                                         update="panelGPNAFSRcx, panelNAFSRCM :frmOpciones:growlOpciones"  
+                                                         title="Buscar"/>
+                                    </h:panelGroup> 
+                                    <!-- Pane para pedir datos para registro civil de nacimiento-->
+                                    <h:panelGroup id="panelGPNAFSRCN"  rendered="#{gestionEstadosBeans.opcionesNAFS eq 'rcnNAFS'}"> 
+                                        <p:panel id="NAFSRCN" header = "#{i18n['gestionEstados.titulo.rcn']}">
+                                            <h:panelGrid id="panelGridNAFSRCN" columns="2" cellpadding="10">
+                                                <p:column width="50%"> 
+                                                    <h:outputLabel value="Identificación:" /><br/>
+                                                    <p:inputText value="#{gestionEstadosBeans.rcn.numeroDocIdentidadInscrito}" 
+                                                                 id="idIdentificacionRCN" 
+                                                                 size="30" /> 
+                                                    <p:message for="idIdentificacionRCN"/>
+                                                </p:column>
+                                                <p:column> <h:outputLabel value="Fecha de Nacimiento:" /><br />
+                                                    <p:calendar  value="#{gestionEstadosBeans.rcn.fechaNacimientoInscrito}" 
+                                                                 id="idFechaRCN" 
+                                                                 pattern="dd/MM/yyyy" 
+                                                                 navigator="true" 
+                                                                 size="20" 
+                                                                 readonlyInput="false" 
+                                                                 yearRange="1900:2030" 
+                                                                 onkeyup="this.value = formateafecha(this.value);"></p:calendar>
+                                                    <p:message for="idFechaRCN"/>
+                                                </p:column>
+                                                <p:column> <h:outputLabel value="Primer Apellido*:" /><br />
+                                                    <p:inputText value="#{gestionEstadosBeans.rcn.primerApellidoInscrito}" 
+                                                                 id="idApellidoRCN" 
+                                                                 size="30" /> 
+                                                    <p:message for="idApellidoRCN"/></p:column>
+                                                <p:column> <h:outputLabel value="Segundo Apellido:" />
+                                                    <br /><p:inputText value="#{gestionEstadosBeans.rcn.segundoApellidoInscrito}" 
+                                                                       size="30" /> </p:column>
+                                                <p:column> <h:outputLabel value="Primer Nombre*:" />
+                                                    <br /><p:inputText value="#{gestionEstadosBeans.rcn.primerNombreInscrito}" 
+                                                                       id="idNombreRCN" size="30" /> 
+                                                    <p:message for="idNombreRCN"/></p:column>
+                                                <p:column> <h:outputLabel value="Segundo Nombre:" />
+                                                    <br /><p:inputText value="#{gestionEstadosBeans.rcn.segundoNombreInscrito}" size="30" /> </p:column>
+                                                <p:column> <h:outputLabel value="Sexo:" />
+                                                    <br/>
+                                                    <h:selectOneMenu id="idSexoRCN" 
+                                                                     value="#{gestionEstadosBeans.sexo}"> 
+                                                        <f:selectItems value="#{SexoBeans.listSexo}" 
+                                                                       var="sexo" 
+                                                                       itemValue="#{sexo.codSexo}" itemLabel="#{sexo.descripcion}" /> </h:selectOneMenu> </p:column> 
+                                            </h:panelGrid>
+                                        </p:panel>
+                                        <!-- Grilla de resultados rcn-->
+                                        <p:panel id="panelNAFSRCN" header="Gestión de cambio de estado" rendered="#{gestionEstadosBeans.renderedNAFSRCN}">
+                                            <p:dataTable id="listNAFS" style="width:100%;" var="listaNAFS3"
+                                                         value="#{gestionEstadosBeans.listNAFSRCN}"
+                                                         emptyMessage="#{i18n['reporterd.info.noRegistros']}"
+                                                         selectionMode="single" selection="#{gestionEstadosBeans.rcnSelected}"
+                                                         paginator="true" rows="10" paginatorPosition="bottom"
+                                                         paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                         rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                                         scrollWidth="98%" scrollable="true"
+                                                         rowKey="#{listaNAFS3.idRCN}">
+                                                <p:ajax event="rowSelect" listener="#{gestionEstadosBeans.CargarEstados('RCN', gestionEstadosBeans.rcnSelected.codTipoEventoRCX, gestionEstadosBeans.rcnSelected.estado)}" 
+                                                        update="@form:frmOpciones:tvPestanas:listNAFS"/>
+                                                <p:column headerText="Fecha de inscripcion">
+                                                    <h:outputText value="#{listaNAFS3.fechaInscripcion}"> 
+                                                        <f:convertDateTime type="date" pattern="dd/MM/yyyy"/> </h:outputText> </p:column>
+                                                <p:column headerText="Serial"> <h:outputText value="#{listaNAFS3.serial}" /></p:column>
+                                                <p:column headerText="Nombres y Apellidos"><h:outputText value="#{listaNAFS3.nombresYApellidos}" /></p:column>
+                                                <p:column headerText="Fecha de Nacimiento"> <h:outputText value="#{listaNAFS3.fechaNacimientoInscrito}"> 
+                                                        <f:convertDateTime type="date" pattern="dd/MM/yyyy"/> </h:outputText></p:column>
+                                                <p:column headerText="Sexo"> <h:outputText value="#{listaNAFS3.sexo}" /></p:column>
+                                                <p:column headerText="Evento (SRCW)"> <h:outputText value="#{listaNAFS3.tipoEventoRCX}" /></p:column>
+                                                <p:column headerText="Documento"> <h:outputText value="#{listaNAFS3.numeroDocIdentidadInscrito}" /></p:column>
+                                                <p:column headerText="Estado"> <h:outputText value="#{listaNAFS3.descripcionEstado}" /></p:column>
+                                                <p:column headerText="Usuario modificación"> <h:outputText value="#{listaNAFS3.usuarioModificacion}" /></p:column>
+                                                <f:facet name="footer"> 
+                                                    <p:column id="estadosSection" rendered="#{gestionEstadosBeans.renderNuevoEstadoRCN}"> 
+                                                        <h:outputLabel value="Seleccione el nuevo estado:" /> <br />
+                                                        <p:selectOneMenu id="estadosRCN" value="#{gestionEstadosBeans.newEstado}" style="width:200px;">
+                                                            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                                            <f:selectItems value="#{gestionEstadosBeans.listaEstadosPosibles}" 
+                                                                           var="nuevoEstado" 
+                                                                           itemLabel="#{nuevoEstado.estadoProcesoNuevo.descripcion}" 
+                                                                           itemValue="#{nuevoEstado.estadoProcesoNuevo.codEstados}" />
+                                                        </p:selectOneMenu>
+                                                    </p:column>
+                                                    <br />
+                                                    <p:column> 
+                                                        <p:commandButton value="#{i18n['boton.modificar']}" 
+                                                                         action="#{gestionEstadosBeans.cambiarEstadoRCN()}" 
+                                                                         accesskey="M"
+                                                                         ajax="false"/>
+                                                    </p:column>
+                                                </f:facet>
+                                            </p:dataTable>
+                                            <p:separator />
+                                        </p:panel>
+                                        <p:commandButton value="#{i18n['boton.regresar.r']}" 
+                                                         action="/GestionEstadosRCX/GestionEstadosRCX" 
+                                                         accesskey="R"
+                                                         process="panelGPNAFSRcx" update="panelGPNAFSRcx"  
+                                                         title="Regresar" />
+                                        <p:commandButton value="#{i18n['boton.cancelar']}"
+                                                         action="/GestionEstadosRCX/GestionEstadosRCX" 
+                                                         process="@form" 
+                                                         accesskey="C"
+                                                         update="@form" 
+                                                         title="Cancelar" />
+                                        <p:commandButton value="#{i18n['boton.buscar']}" 
+                                                         actionListener="#{gestionEstadosBeans.consultarNAFSRCN()}" 
+                                                         accesskey="B"
+                                                         process=":frmOpciones:tvPestanas:panelGPNAFSRCN" 
+                                                         update="panelGPNAFSRcx, panelNAFSRCN :frmOpciones:growlOpciones" 
+                                                         title="Buscar" />
+                                    </h:panelGroup> 
+                                </h:panelGroup>
+                            </p:tab>
+                        </p:tabView>
+                    </p:panel>
+                </h:form>
+            </f:view>
+        </ui:define>
+    </ui:composition>
+</html>

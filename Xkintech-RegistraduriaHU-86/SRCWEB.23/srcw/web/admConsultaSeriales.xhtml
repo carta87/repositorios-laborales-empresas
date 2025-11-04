@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!--
+    Formulario con interfaz de usuario de Administración de Consulta de Rangos    
+    Creado por Manuel Fernando Soto Rey   29-08-2017
+    -->
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['admser.label.tituloConsultaSeriales']}"/>
+                    </h1>
+                </p:outputPanel>
+
+                <p:separator></p:separator>
+
+                <h:form id="form">                    
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+
+                    <!-- Seleccionar tipo de consulta --> 
+                    <p:outputPanel id="panelTipoProceso" rendered="#{ctrlAdmSeriales.proceso=='VL-1'}">                                                        
+                        <h:panelGrid id="panelGridNAFSRcx" columns="3" cellpadding="10">
+
+                            <p:column>
+                                <h:outputLabel value="#{i18n['admser.label.serialnuipfolio']}"/>&nbsp;&nbsp;&nbsp;                               
+                                <p:inputText id="serialNuipFolio" value="#{ctrlAdmSeriales.serialNuipFolio}" size="30" disabled="#{ctrlAdmSeriales.accion}"/>
+                            </p:column>
+
+                            <p:column>
+                                <p:commandButton id="botonConsultaSerialesRangos"
+                                                 value="#{i18n['boton.consultar']}"                                                                                                 
+                                                 style="margin-right:20px"
+                                                 action="#{ctrlAdmSeriales.consultaSerialNuipFolio('pantalla')}"                                                 
+                                                 ajax="false" 
+                                                 disabled="#{ctrlAdmSeriales.accion}"
+                                                 />                                    
+
+
+                            </p:column>
+
+                            <p:column>
+                                <p:commandButton id="botonResetearSerialesRangos"
+                                                 value="#{i18n['reporterd.gui.boton.retornar']}"                                                                                                 
+                                                 style="margin-right:20px"
+                                                 actionListener="#{ctrlAdmSeriales.redirigirInicio}" 
+                                                 ajax="false" 
+                                                 disabled="#{!ctrlAdmSeriales.accion}"
+                                                 />
+
+                            </p:column>
+                        </h:panelGrid>
+                        <br/>
+                        <!-- Lista de datos Consultados por filtros de pantalla -->                    
+                        <h:panelGroup id="idConsultaSerialesRangos" >
+                            <p:panel id="listaConsultaSerialesRangos" rendered="#{ctrlAdmSeriales.listaGeneralConsulta.size()>0}">
+                                <p:dataTable
+                                    var="listaGeneralConsulta" 
+                                    value="#{ctrlAdmSeriales.listaGeneralConsulta}"                                    
+                                    paginator="true" 
+                                    rows="20" 
+                                    sortBy="tipoProceso"
+                                    sortOrder="ascending"
+                                    id="tablaConsultaSerialesRangos"
+                                    >                                  
+                                    <p:column id="listaConsultaCol1" style="width:10%" filterBy="#{listaGeneralConsulta.tipoProceso}"   
+                                              headerText="#{i18n['admser.label.tipoproceso']}"  
+                                              filterOptions="#{ctrlAdmSeriales.opcionesTipoProceso}"  
+                                              filterMatchMode="exact"
+                                              >  
+                                        <h:outputText value="#{listaGeneralConsulta.tipoProceso}" />  
+                                    </p:column>
+
+                                    <p:column id="listaConsultaCol2" style="width:10%" filterBy="#{listaGeneralConsulta.tipoRegistro}"   
+                                              headerText="#{i18n['admser.label.tipreg']}"  
+                                              filterOptions="#{ctrlAdmSeriales.opcionesTipoRegistro}"  
+                                              filterMatchMode="exact">  
+                                        <h:outputText value="#{listaGeneralConsulta.tipoRegistro}" />  
+                                    </p:column>
+
+                                    <p:column id="listaConsultaCol3" headerText="#{i18n['admser.label.serini']}" style="width:10%" filterBy="valorInicial" filterMatchMode="contains" >  
+                                        #{listaGeneralConsulta.valorInicial}
+                                    </p:column>  
+
+                                    <p:column id="listaConsultaCol4" headerText="#{i18n['admser.label.serfin']}" style="width:10%" filterBy="valorFinal" filterMatchMode="contains" >  
+                                        #{listaGeneralConsulta.valorFinal}
+                                    </p:column>  
+
+                                    <p:column id="listaConsultaCol5" style="width:10%" filterBy="#{listaGeneralConsulta.codOficina}"   
+                                              headerText="#{i18n['libvar.label.oficina']}"  
+                                              filterOptions="#{OficinaBeans.listOficinasFiltro}"  
+                                              filterMatchMode="exact">  
+                                        <h:outputText value="#{listaGeneralConsulta.codOficina}" />  
+                                    </p:column>
+
+                                    <p:column id="listaConsultaCol6" style="width:10%" filterBy="#{listaGeneralConsulta.estadoRango}"   
+                                              headerText="#{i18n['admser.label.estado']}"  
+                                              filterOptions="#{ctrlAdmSeriales.estadoSerial}"  
+                                              filterMatchMode="exact">  
+                                        <h:outputText value="#{listaGeneralConsulta.estadoRango}" />  
+                                    </p:column>
+
+                                    <p:column id="listaConsultaCol7" headerText="#{i18n['admser.label.ultfolio']}" style="width:10%" filterBy="numLibro" filterMatchMode="contains" >  
+                                        #{listaGeneralConsulta.numLibro}
+                                    </p:column>
+
+                                    <p:column id="listaConsultaCol8" headerText="#{i18n['label.fecha.ano']}" style="width:10%" filterBy="periodo" filterMatchMode="contains" >  
+                                        #{listaGeneralConsulta.periodo}
+                                    </p:column>
+
+                                    <p:column id="listaConsultaCol9" headerText="#{i18n['admser.label.observacion']}" style="width:45%" filterBy="comentario" filterMatchMode="contains" >  
+                                        #{listaGeneralConsulta.comentario}
+                                    </p:column>
+
+                                </p:dataTable>
+                            </p:panel>
+                        </h:panelGroup>
+                        <br/>
+                        <p:separator></p:separator>                       
+                    </p:outputPanel>
+
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

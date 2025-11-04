@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Pestaña del declarante natural con estilos como expedir RCN.
+    Autor: Carlos Tafur - Nitolo - 2023/10/30.
+    -->
+    <p:panelGrid style="width:100%;"  id="datosDeclaranteNatural"
+                 rendered="#{expedirRCMController.declaranteNatural}">
+        <p:row>
+            <!--Clase Documento Declarantel-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelTipoDocDec" value="#{i18n['label.clasedoc']}:" for="tipoDocDeclaranteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="tipoDocDeclaranteRCMNuevo"
+                                 value="#{expedirRCMController.rcmNuevo.claseDocDeclarante}" 
+                                 valueChangeListener="#{expedirRCMController.cargarTipoDocumentoDeclarante}"  
+                                 requiredMessage="#{i18n['alert.error.declarante.clase.doc']}"
+                                 widgetVar="tipoDocDeclaranteRCMNuevo" 
+                                 required="true" 
+                                 filter="true"
+                                 filterMatchMode="contains"
+                                 onchange="borrarRequeridoInput('primerApellidoDeclaranteRCMNuevo'); borrarRequeridoInput('primerNombreDeclaranteRCMNuevo');">
+                    <p:ajax event="valueChange"
+                            update="@this datosDeclaranteNatural primerApellidoDeclaranteRCMNuevo primerNombreDeclaranteRCMNuevo"
+                            process="@this" 
+                            oncomplete="borrarRequeridoInput('primerApellidoDeclaranteRCMNuevo'); borrarRequeridoInput('primerNombreDeclaranteRCMNuevo');"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{expedirRCMController.claseDocumentosDenunciante}"
+                                   var="claseDocumentoElContrayente"
+                                   itemValue="#{claseDocumentoElContrayente.tipoDoc}"
+                                   itemLabel="#{claseDocumentoElContrayente.tipoDoc.descripcion}"/>
+                    <f:converter converterId="claseDocJSFConverter"/>
+                </p:selectOneMenu>
+            </p:column>
+            <!--Numero Documento Declarante-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelNumDocDec" value="#{i18n['label.numdoc']}:"  for="numeroDocDeclaranteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="numeroDocDeclaranteRCMNuevo"
+                             value="#{expedirRCMController.rcmNuevo.numDocDeclarante}" 
+                             valueChangeListener="#{expedirRCMController.numeroElDenuncianteValueChange}"  
+                             requiredMessage="#{i18n['alert.error.declarante.numdoc']}"
+                             widgetVar="numeroDocDeclaranteRCMNuevo" 
+                             required="#{expedirRCMController.requeridosCamposDenunciante}" 
+                             maxlength="20">
+                    <p:ajax event="valueChange"
+                            update="datosDeclaranteNatural primerApellidoDeclaranteRCMNuevo segundoApellidoDeclaranteRCMNuevo primerNombreDeclaranteRCMNuevo segundoNombreDeclaranteRCMNuevo"
+                            process="@this"
+                            oncomplete="componentController.onComplete(); borrarRequeridoInput('primerApellidoDeclaranteRCMNuevo'); borrarRequeridoInput('primerNombreDeclaranteRCMNuevo');"
+                            />
+                </p:inputText>
+                <p:remoteCommand name="resetNumDenunciante" 
+                                 action="#{expedirRCMController.resetNumDenunciante}" 
+                                 update="datosDeclaranteNatural"/>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!--Primer Apellido Declarante-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelApellidoUnoDec" value="#{i18n['label.apellido1']}:" for="primerApellidoDeclaranteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="primerApellidoDeclaranteRCMNuevo"
+                              widgetVar="primerApellidoDeclaranteRCMNuevo"
+                              value="#{expedirRCMController.rcmNuevo.primerApellidoDenunciante}" 
+                              required="#{expedirRCMController.requeridosCamposDenunciante}"                                                                                        
+                              onkeypress="return !isNumberKey(event);"
+                              requiredMessage="#{i18n['alert.error.declarante.apellido1']}"
+                              disabled="#{expedirRCMController.rcmNuevo.claseDocDeclarante.claseDoc eq expedirRCMController.CEDULA_DE_CIUDADANIA}">
+                    <p:ajax event="change"
+                            update="@this"/>
+                </p:inputText>
+            </p:column>
+            <!--Segundo Apellido Declarante-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelApellidoDosDec" value="#{i18n['label.apellido2']}:" for="segundoApellidoDeclaranteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText value="#{expedirRCMController.rcmNuevo.segundoApellidoDenunciante}" 
+                             required="false"
+                             id="segundoApellidoDeclaranteRCMNuevo"
+                             widgetVar="segundoApellidoDeclaranteRCMNuevo"
+                             onkeypress="return !isNumberKey(event);"
+                             disabled="#{expedirRCMController.rcmNuevo.claseDocDeclarante.claseDoc eq expedirRCMController.CEDULA_DE_CIUDADANIA}">
+                    <p:ajax event="change"
+                            update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!--Primer Nombre Declarante-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelNombreUnoDec" value="#{i18n['label.nombre1']}:"   for="primerNombreDeclaranteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="primerNombreDeclaranteRCMNuevo"
+                              value="#{expedirRCMController.rcmNuevo.primerNombreDenunciante}" 
+                              required="#{expedirRCMController.requeridosCamposDenunciante}"                              
+                              requiredMessage="#{i18n['alert.error.declarante.nombre1']}"
+                              widgetVar="primerNombreDeclaranteRCMNuevo"
+                              onkeypress="return !isNumberKey(event);"
+                              disabled="#{expedirRCMController.rcmNuevo.claseDocDeclarante.claseDoc eq expedirRCMController.CEDULA_DE_CIUDADANIA}">
+                    <p:ajax event="change"
+                            update="@this"/>
+                </p:inputText>
+            </p:column>
+            <!-- Segundo Nombre Declarante -->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelNombreDosDec" value="#{i18n['label.nombre2']}:"  for="segundoNombreDeclaranteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="segundoNombreDeclaranteRCMNuevo"
+                             value="#{expedirRCMController.rcmNuevo.segundoNombreDenunciante}" 
+                             required="false"                              
+                             widgetVar="segundoNombreDeclaranteRCMNuevo"
+                             onkeypress="return !isNumberKey(event);"
+                             disabled="#{expedirRCMController.rcmNuevo.claseDocDeclarante.claseDoc eq expedirRCMController.CEDULA_DE_CIUDADANIA}">
+                    <p:ajax event="change"
+                            update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+
+</html>

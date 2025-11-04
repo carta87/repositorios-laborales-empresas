@@ -1,0 +1,593 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    
+    <!--
+    Modificado: Incluir un nuevo campo con la información de la oficina del 
+                documento registrado en el libro de varios
+    
+    Leonartdo Herrera Rojas   10-10-2016
+    
+    -->
+
+    <style type="text/css">
+        .column1{width: 80px;height:auto}
+        .column2{width: 500px;height:auto}
+    </style>
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['libvar.label.titulo']}"/>
+                    </h1>
+                </p:outputPanel>
+
+                <h:form id="form">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:messages id="messages"  autoUpdate="true"  />  
+                    <f:event type="preRenderView" listener="#{ctrlLibroVarios.mensajeInicio}"/> 
+
+                    <!-- Seleccionar tipo de consulta --> 
+                    <p:outputPanel id="panelOficinas" rendered="#{ctrlLibroVarios.proceso=='VL-1'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['libvar.label.tipreg']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:outputPanel  >  
+                            <p:selectOneRadio id="tiporegistro" value="#{ctrlLibroVarios.tipoRegistro}" layout="custom">  
+                                <f:selectItem itemLabel="#{i18n['libvar.label.rcd']}" itemValue="RCD" />  
+                                <f:selectItem itemLabel="#{i18n['libvar.label.rcm']}" itemValue="RCM" />  
+                                <f:selectItem itemLabel="#{i18n['libvar.label.rcn']}" itemValue="RCN" />  
+                            </p:selectOneRadio>  
+
+                            <br/>
+                            <h:panelGrid columns="2">  
+
+                                <p:radioButton id="optiporegistro1" for="tiporegistro" itemIndex="0"  />  
+                                <h:outputLabel for="optiporegistro1" value="#{i18n['libvar.label.rcd']}" />  
+
+                                <p:radioButton id="optiporegistro2" for="tiporegistro" itemIndex="1"/>  
+                                <h:outputLabel for="optiporegistro2" value="#{i18n['libvar.label.rcm']}" />  
+
+                                <p:radioButton id="optiporegistro3" for="tiporegistro" itemIndex="2"/>  
+                                <h:outputLabel for="optiporegistro3" value="#{i18n['libvar.label.rcn']}" />  
+
+                            </h:panelGrid>  
+                        </p:outputPanel>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['libvar.label.continuar']}"  
+                                             action="#{ctrlLibroVarios.presentarRegistros}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button  value="#{i18n['libvar.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+
+                    <p:outputPanel id="panelRegistro" rendered="#{ctrlLibroVarios.proceso=='VL-2'}">
+
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['libvar.label.selreg']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid  columns="2" cellpadding="5" >
+                            <p:outputLabel for="tipoReg" value="Tipo de registro" />
+                            <p:inputText id="tipoReg" value="#{ctrlLibroVarios.tipoRegistro}" styleClass="ani-normalgrisdiez" readonly="true" />
+                        </h:panelGrid>
+
+                        <p:outputPanel id="panelRegistrorcd" rendered="#{ctrlLibroVarios.tipoRegistro=='RCD'}">
+
+
+                            <p:dataTable id="tablarcd" 
+                                         var="registro" 
+                                         value="#{ctrlLibroVarios.listaRcd}"  
+                                         selection="#{ctrlLibroVarios.rcdSeleccionado}"
+                                         rowKey="#{registro.idRCD}"  
+                                         paginator="true" 
+                                         rows="20" 
+                                         sortOrder="descending"
+                                         >
+
+                                <p:column selectionMode="single" style="width:5%; text-align:  center"  headerText="#{i18n['libvar.label.seleccione']}"  />
+
+                                <p:column headerText="#{i18n['libvar.label.oficina']}" style="width:30%" sortBy="#{registro.codOficinaRCD.codOficina}" >  
+                                    #{registro.codOficinaRCD.codOficina} - #{registro.codOficinaRCD.descripcion}
+                                </p:column>  
+
+                                <p:column headerText="#{i18n['libvar.label.fecins']}" style="width:10%" sortBy="#{registro.fechaInscripcion}"  >  
+                                    <h:outputText value="#{registro.fechaInscripcion}" >
+                                        <f:convertDateTime pattern="dd/MM/yyyy" />
+                                    </h:outputText>
+                                </p:column>
+
+                                <p:column headerText="#{i18n['libvar.label.ideins']}" style="width:20%"  sortBy="#{registro.numDocIdentidadFallecido}" >  
+                                    #{registro.claseDocIdentidadFallecido.claseDoc.replaceAll('SI', '').replaceAll('null', '')}  #{registro.numDocIdentidadFallecido.replaceAll('SI', '').replaceAll('null', '')}
+                                </p:column> 
+
+                                <p:column headerText="#{i18n['libvar.label.nomins']}" style="width:30%" sortBy="#{registro.nombre1Fallecido}"  >  
+                                    #{registro.nombre1Fallecido}  #{registro.nombre2Fallecido}  #{registro.apellido1Fallecido} #{registro.apellido2Fallecido}
+                                </p:column> 
+
+
+
+                            </p:dataTable>
+                        </p:outputPanel>
+
+
+                        <p:outputPanel id="panelRegistrorcm" rendered="#{ctrlLibroVarios.tipoRegistro=='RCM'}">
+
+
+                            <p:dataTable id="tablarcm" 
+                                         var="registro" 
+                                         value="#{ctrlLibroVarios.listaRcm}"  
+                                         selection="#{ctrlLibroVarios.rcmSeleccionado}"
+                                         rowKey="#{registro.idRCM}"  
+                                         paginator="true" 
+                                         rows="20" 
+                                         sortOrder="descending"
+                                         >
+
+                                <p:column selectionMode="single" style="width:5%; text-align:  center"  headerText="#{i18n['libvar.label.seleccione']}"  />
+
+                                <p:column headerText="#{i18n['libvar.label.oficina']}" style="width:30%" sortBy="#{registro.codOficinaRCM.codOficina}">  
+                                    #{registro.codOficinaRCM.codOficina} - #{registro.codOficinaRCM.descripcion}
+                                </p:column>  
+
+
+                                <p:column headerText="#{i18n['libvar.label.fecins']}" style="width:10%" sortBy="#{registro.fechaInscripcion}" >  
+                                    <h:outputText value="#{registro.fechaInscripcion}" >
+                                        <f:convertDateTime pattern="dd/MM/yyyy" />
+                                    </h:outputText>
+                                </p:column>
+
+                                <p:column headerText="#{i18n['libvar.label.idecon']}" style="width:20%" sortBy="#{registro.numDocContrayente}" >  
+                                    #{registro.claseDocContrayente.claseDoc.replaceAll('SI', '').replaceAll('null', '')}  #{registro.numDocContrayente.replaceAll('SI', '').replaceAll('null', '')} <br></br>
+                                    #{registro.claseDocDeLaContrayente.claseDoc.replaceAll('SI', '').replaceAll('null', '')}  #{registro.numDocDeLaContrayente.replaceAll('SI', '').replaceAll('null', '')}
+                                </p:column> 
+
+                                <p:column headerText="#{i18n['libvar.label.nomcon']}" style="width:30%" sortBy="#{registro.primerNombreContrayente}" >  
+                                    #{registro.primerNombreContrayente}  #{registro.segundoNombreContrayente}  #{registro.primerApellidoContrayente} #{registro.segundoApellidoContrayente} <br></br>
+                                    #{registro.primerNombreDeLaContrayente}  #{registro.segundoNombreDeLaContrayente}  #{registro.primerApellidoDeLaContrayente} #{registro.segundoApellidoDeLaContrayente}
+                                </p:column> 
+
+
+
+                            </p:dataTable>
+                        </p:outputPanel>
+
+                        <p:outputPanel id="panelRegistrorcn" rendered="#{ctrlLibroVarios.tipoRegistro=='RCN'}">
+
+
+                            <p:dataTable id="tablarcn" 
+                                         var="registro" 
+                                         value="#{ctrlLibroVarios.listaRcn}"  
+                                         selection="#{ctrlLibroVarios.rcnSeleccionado}"
+                                         rowKey="#{registro.idRCN}"  
+                                         paginator="true" 
+                                         rows="20" 
+                                         sortOrder="descending"
+                                         >
+
+                                <p:column selectionMode="single" style="width:5%; text-align:  center"  headerText="#{i18n['libvar.label.seleccione']}"  />
+
+                                <p:column headerText="#{i18n['libvar.label.oficina']}" style="width:30%" sortBy="#{registro.codOficina.codOficina}" >  
+                                    #{registro.codOficina.codOficina} - #{registro.codOficina.descripcion}
+                                </p:column>  
+
+
+                                <p:column headerText="#{i18n['libvar.label.fecins']}" style="width:10%" sortBy="#{registro.fechaInscripcion}">  
+                                    <h:outputText value="#{registro.fechaInscripcion}" >
+                                        <f:convertDateTime pattern="dd/MM/yyyy" />
+                                    </h:outputText>
+                                </p:column>
+
+                                <p:column headerText="#{i18n['libvar.label.ideins']}" style="width:20%" sortBy="#{registro.numeroDocIdentidadInscrito}" >  
+                                    #{registro.numeroDocIdentidadInscrito}
+                                </p:column> 
+
+                                <p:column headerText="#{i18n['libvar.label.nomins']}" style="width:30%" sortBy="#{registro.primerNombreInscrito}" >  
+                                    #{registro.primerNombreInscrito}  #{registro.segundoNombreInscrito}  #{registro.primerApellidoInscrito} #{registro.segundoApellidoInscrito}
+                                </p:column> 
+
+
+
+                            </p:dataTable>
+                        </p:outputPanel>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['libvar.label.continuar']}"  
+                                             action="#{ctrlLibroVarios.presentarActos}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <!-- <p:commandButton value="#{i18n['libvar.label.regresar']}"  
+                                             action="#{ctrlLibroVarios.init()}" 
+                                             update="modalDialog"
+                                             accesskey="c"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> -->
+
+                            <p:button  value="#{i18n['libvar.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <!--Selección de la naturaleza jurídica del acto-->
+                    <p:outputPanel id="panelActo" rendered="#{ctrlLibroVarios.proceso=='VL-3'}">
+
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['libvar.label.selacto']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="2" cellpadding="5">
+                            <p:outputLabel for="tipoActo" value="#{i18n['libvar.label.acto']} *" />
+                            <p:selectOneMenu
+                                id="tipoActo"
+                                value="#{ctrlLibroVarios.actoSeleccionado}"
+                                >
+                                <f:converter converterId="actoLibroVariosJSFConverter"/>
+                                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                <f:selectItems value="#{ctrlLibroVarios.listaActos}" 
+                                               var="acto"
+                                               itemLabel="#{acto.descripcion}"
+                                               itemValue="#{acto}"/>
+                            </p:selectOneMenu>
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['libvar.label.continuar']}"  
+                                             action="#{ctrlLibroVarios.consultarDatos}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <!-- <p:commandButton value="#{i18n['libvar.label.regresar']}"  
+                                             action="#{ctrlLibroVarios.presentarRegistros()}" 
+                                             update="modalDialog"
+                                             accesskey="c"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> -->
+
+                            <p:commandButton value="#{i18n['libvar.label.cancelar']}"  
+                                             action="#{ctrlLibroVarios.setCancelarProceso(true)}" 
+                                             update="modalDialog"
+                                             accesskey="c"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:commandButton value="#{i18n['libvar.label.posponer']}"  
+                                             action="#{ctrlLibroVarios.setProceso('VL-7')}" 
+                                             update="modalDialog"
+                                             accesskey="p"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+
+                    <p:outputPanel id="panelDatos" rendered="#{ctrlLibroVarios.proceso=='VL-4' || ctrlLibroVarios.proceso=='VL-5'}">
+                        <!--Datos de oficina-->
+                        <p:outputPanel autoUpdate="true">
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['libvar.label.infoacto']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="2" cellpadding="5">
+                            <p:outputLabel for="descActo" value="#{i18n['libvar.label.acto']}" />
+                            <p:inputText id="descActo" value="#{ctrlLibroVarios.actoSeleccionado.descripcion}" styleClass="ani-normalgrisdiez" size="80" readonly="true" />
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputLabel value="#{i18n['libvar.label.ofireg']}" /><br/><br/>
+                        
+                        <h:panelGrid columns="2"  columnClasses="column1,column2">
+                            <p:outputLabel for="oficina" value="#{i18n['libvar.label.oficina']}" />
+                            <p:inputText id="oficina" value="#{ctrlLibroVarios.oficina.codOficina} - #{ctrlLibroVarios.oficina.descripcion}" styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+
+                            <p:outputLabel for="pais" value="#{i18n['libvar.label.pais']}" />
+                            <p:inputText id="pais" value="#{ctrlLibroVarios.oficina.pais.descripcion}" styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+
+                            <p:outputLabel for="depar" value="#{i18n['libvar.label.depar']}" />
+                            <p:inputText id="depar" value="#{ctrlLibroVarios.oficina.depto.descripcion}" styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+
+                            <p:outputLabel for="muni" value="#{i18n['libvar.label.muni']}" />
+                            <p:inputText id="muni" value="#{ctrlLibroVarios.oficina.mpioDescripcion}" styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+
+                        <!--Sección migrada a wizard Expedir RCN-->
+                        <!--Detalle declarante-->
+                        <h:panelGrid columns="2" cellpadding="5" columnClasses="column1,column2" rendered="#{ctrlLibroVarios.tipoDeclarante=='N'}">
+                            <p:outputLabel for="declarante" value="#{i18n['libvar.label.decla']}" />
+                            <p:inputText id="declarante" value="#{ctrlLibroVarios.nombreDeclarante}" styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+
+                            <p:outputLabel for="docdeclarante" value="" />
+                            <p:inputText id="docdeclarante" value="#{ctrlLibroVarios.claseDocDeclarante.claseDoc.replaceAll('SI', '').replaceAll('null', '')} #{ctrlLibroVarios.numDocDeclarante.replaceAll('SI', '').replaceAll('null', '')}" styleClass="ani-normalgrisdiez" size="30"  readonly="true" />
+                        </h:panelGrid>
+
+                        <h:panelGrid columns="2" cellpadding="5" columnClasses="column1,column2" rendered="#{ctrlLibroVarios.tipoDeclarante=='J'}">
+                            <p:outputLabel for="declarantej" value="#{i18n['libvar.label.decla']}" />
+                            <p:inputText id="declarantej" value="#{ctrlLibroVarios.declaranteJuridico}" styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        
+                        <!--Personas beneficiadas-->
+                        <p:outputLabel  value="#{i18n['libvar.label.personas']}"/><br/>
+
+                        <h:panelGrid columns="2" cellpadding="5" columnClasses="column1,column2" rendered="#{ctrlLibroVarios.tipoRegistro=='RCD'}">
+                            <p:outputLabel for="insrcd" value="#{i18n['libvar.label.nomins']}" />
+                            <p:inputText id="insrcd" value="#{ctrlLibroVarios.rcdSeleccionado.nombre1Fallecido}  #{ctrlLibroVarios.rcdSeleccionado.nombre2Fallecido}  #{ctrlLibroVarios.rcdSeleccionado.apellido1Fallecido} #{ctrlLibroVarios.rcdSeleccionado.apellido2Fallecido}" styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+
+                            <p:outputLabel for="docinsrcd" value="" />
+                            <p:inputText id="docinsrcd" value="#{ctrlLibroVarios.rcdSeleccionado.claseDocIdentidadFallecido.claseDoc.replaceAll('SI', '').replaceAll('null', '')}  #{ctrlLibroVarios.rcdSeleccionado.numDocIdentidadFallecido.replaceAll('SI', '').replaceAll('null', '')}" styleClass="ani-normalgrisdiez" size="30"  readonly="true" />
+                        </h:panelGrid>
+
+
+                        <p:outputPanel  rendered="#{ctrlLibroVarios.tipoRegistro=='RCM'}">
+
+                            <p:outputPanel  rendered="#{ctrlLibroVarios.presentarHijos}">
+                                <p:dataTable id="hijos" 
+                                             var="hijo" 
+                                             value="#{ctrlLibroVarios.listaHijoLegitimo}"
+                                             sortBy="fechaInscripcion"
+                                             sortOrder="descending"
+                                             >
+
+                                    <p:column headerText="#{i18n['libvar.label.serial']}" style="width:10%"  >  
+                                        #{hijo.serial}
+                                    </p:column>  
+
+                                    <p:column headerText="#{i18n['libvar.label.fecins']}" style="width:10%"  >  
+                                        <h:outputText value="#{hijo.fechaInscripcion}" >
+                                            <f:convertDateTime pattern="dd/MM/yyyy" />
+                                        </h:outputText>
+                                    </p:column>
+
+                                    <p:column headerText="#{i18n['libvar.label.ideins']}" style="width:20%"  >  
+                                        #{hijo.numeroDocIdentidadInscrito}
+                                    </p:column> 
+
+                                    <p:column headerText="#{i18n['libvar.label.nomins']}" style="width:30%"  >  
+                                        #{hijo.primerNombre}  #{hijo.segundoNombre}  #{hijo.primerApellido} #{hijo.segundoApellido}
+                                    </p:column> 
+
+
+
+                                </p:dataTable>
+                            </p:outputPanel> 
+
+                            <!--
+                            <p:outputPanel  rendered="#{!ctrlLibroVarios.presentarHijos}">
+                                <p:dataTable id="rcmInscrito" 
+                                             var="registro" 
+                                             value="#{ctrlLibroVarios.rcmSeleccionado}"
+                                             >
+
+                                    <p:column headerText="#{i18n['libvar.label.serial']}" style="width:10%"  >  
+                            #{registro.serial}
+                        </p:column>  
+
+                        <p:column headerText="#{i18n['libvar.label.fecins']}" style="width:10%"  >  
+                            <h:outputText value="#{registro.fechaInscripcion}" >
+                                <f:convertDateTime pattern="dd/MM/yyyy" />
+                            </h:outputText>
+                        </p:column>
+
+                        <p:column headerText="#{i18n['libvar.label.idecon']}" style="width:20%"  >  
+                            #{registro.claseDocContrayente.claseDoc}  #{registro.numDocContrayente} <br></br>
+                            #{registro.claseDocDeLaContrayente.claseDoc}  #{registro.numDocDeLaContrayente}
+                        </p:column> 
+
+                        <p:column headerText="#{i18n['libvar.label.nomcon']}" style="width:30%"  >  
+                            #{registro.primerNombreContrayente}  #{registro.segundoNombreContrayente}  #{registro.primerApellidoContrayente} #{registro.segundoApellidoContrayente} <br></br>
+                            #{registro.primerNombreDeLaContrayente}  #{registro.segundoNombreDeLaContrayente}  #{registro.primerApellidoDeLaContrayente} #{registro.segundoApellidoDeLaContrayente}
+                        </p:column>  
+
+
+
+                    </p:dataTable>
+                </p:outputPanel>-->    
+                        </p:outputPanel>
+
+                        <!--Personas beneficiadas o afectadas-->
+                        <h:panelGrid columns="2" cellpadding="5" columnClasses="column1,column2" rendered="#{ctrlLibroVarios.tipoRegistro=='RCN'}">
+                            <p:outputLabel for="insrcn" value="#{i18n['libvar.label.nomins']}" />
+                            <p:inputText id="insrcn" value="#{ctrlLibroVarios.rcnSeleccionado.primerNombreInscrito}  #{ctrlLibroVarios.rcnSeleccionado.segundoNombreInscrito}  #{ctrlLibroVarios.rcnSeleccionado.primerApellidoInscrito} #{ctrlLibroVarios.rcnSeleccionado.segundoApellidoInscrito}" styleClass="ani-normalgrisdiez" size="80"  readonly="true" />
+
+                            <p:outputLabel for="docinsrcn" value="" />
+                            <p:inputText id="docinsrcn" value="#{ctrlLibroVarios.rcnSeleccionado.numeroDocIdentidadInscrito}" styleClass="ani-normalgrisdiez" size="30"  readonly="true" />
+                        </h:panelGrid> 
+
+                        <p:separator></p:separator>
+
+                        <!--Documento registrado-->
+                        <p:outputLabel  value="#{i18n['libvar.label.docreg']}"/><br/>
+
+                        <h:panelGrid columns="2" cellpadding="5" >
+                            <p:outputLabel for="claseDocReg" value="#{i18n['libvar.label.cladocreg']}" />
+                            <p:inputText id="claseDocReg" value="#{ctrlLibroVarios.claseDocReg}" styleClass="ani-normalgrisdiez" size="50"  maxlength="45"  />
+
+                            <p:outputLabel for="numDocReg" value="#{i18n['libvar.label.numdocreg']}" />
+                            <p:inputText value="#{ctrlLibroVarios.numDocReg}" 
+                                         id="numDocReg"
+                                         converterMessage="#{i18n['valorNumerico']}"
+                                         styleClass="soloNumeros ani-normalgrisdiez"
+                                         onkeypress="return isNumberKey(event)"
+                                         maxlength="14"/>
+
+                            <p:outputLabel for="fecDocReg" value="#{i18n['libvar.label.fecdocreg']}" />
+                            <p:calendar value="#{ctrlLibroVarios.fecDocReg}" 
+                                        id="fecDocReg" 
+                                        pattern="dd/MM/yyyy"
+                                        locale="es"
+                                        yearRange="c-120:c+10"
+                                        size="8"
+                                        navigator="true"
+                                        onkeyup="this.value = formateafecha(this.value);"
+                                        maxdate="#{ctrlLibroVarios.today}"
+                                        >
+                                <f:converter converterId="dateJSFConverter"/>
+                                <f:validator validatorId="maxTodayJSFValidator" /> 
+                            </p:calendar>
+
+                            <p:outputLabel for="ofiDocReg" value="#{i18n['libvar.label.ofidocreg']}" />
+                            <p:inputText id="ofiDocReg" value="#{ctrlLibroVarios.ofiDocReg}" styleClass="ani-normalgrisdiez" size="115"  maxlength="70"  />
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+
+                        <!--Información adicional-->
+                        <p:outputLabel  value="#{i18n['libvar.label.datadi']}"/><br/>
+
+                        <h:panelGrid columns="1" cellpadding="5" >
+                            <p:inputText id="datadi" value="#{ctrlLibroVarios.descBefeniciarios}" styleClass="ani-normalgrisdiez" size="150"  maxlength="500"  />
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputLabel  value="#{i18n['libvar.label.obser']}"/><br/>
+
+                        <h:panelGrid columns="1" cellpadding="5" >
+                            <p:inputText id="obser" value="#{ctrlLibroVarios.infoAdicional}" styleClass="ani-normalgrisdiez" size="150"  maxlength="500"  />
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['libvar.label.grabar']}"  
+                                             action="#{ctrlLibroVarios.validarDatos()}" 
+                                             accesskey="g"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <!-- <p:commandButton value="#{i18n['libvar.label.regresar']}"  
+                                             action="#{ctrlLibroVarios.presentarActos()}" 
+                                             update="modalDialog"
+                                             accesskey="c"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> -->
+
+                            <p:commandButton value="#{i18n['libvar.label.cancelar']}"  
+                                             action="#{ctrlLibroVarios.setCancelarProceso(true)}" 
+                                             update="modalDialog"
+                                             accesskey="c"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:commandButton value="#{i18n['libvar.label.posponer']}"  
+                                             action="#{ctrlLibroVarios.setProceso('VL-7')}" 
+                                             update="modalDialog"
+                                             accesskey="p"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+                        </p:outputPanel>
+
+                    </p:outputPanel>   
+
+
+                    <p:dialog id="modalDialog"  
+                              visible="#{ctrlLibroVarios.cancelarProceso}" 
+                              header="#{i18n['libvar.label.validacion']}"  
+                              modal="true"  
+                              widgetVar="modalDialog" 
+                              closable="false" 
+                              resizable="false"  >  
+                        <h:outputText value="#{i18n['libvar.label.preguta']}" />  
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+
+                            <p:commandButton value="#{i18n['libvar.label.si']}"  id="botonsi"  
+                                             action="#{ctrlLibroVarios.cancelar()}" 
+                                             accesskey="s"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['libvar.label.no']}"  id="botonno"  
+                                             action="#{ctrlLibroVarios.setCancelarProceso(false)}" 
+                                             accesskey="n"
+                                             ajax="false" 
+                                             />  
+                        </p>
+                    </p:dialog> 
+
+                    <p:dialog id="modalDialogok"  
+                              visible="#{ctrlLibroVarios.proceso=='VL-6'}" 
+                              header="#{i18n['libvar.label.validacion']}"  
+                              modal="true"  
+                              widgetVar="modalDialogok" 
+                              closable="false" 
+                              resizable="false"  >  
+                        <h:outputText value="#{i18n['libvar.label.gardadook']}" />  
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+
+                            <p:button  id="aceptar"  value="#{i18n['gencer.label.aceptar']}" accesskey="c"   href="index.jsp"/>
+                        </p>
+                    </p:dialog> 
+
+
+                    <p:dialog id="modalDialogpos"  
+                              visible="#{ctrlLibroVarios.proceso=='VL-7'}" 
+                              header="#{i18n['libvar.label.validacion']}"  
+                              modal="true"  
+                              widgetVar="modalDialogok" 
+                              closable="false" 
+                              resizable="false"  >  
+                        <h:outputText value="#{i18n['libvar.label.pos']}" />  
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+
+                            <p:button  id="aceptarpos"  value="#{i18n['gencer.label.aceptar']}" accesskey="c"   href="index.jsp"/>
+                        </p>
+                    </p:dialog> 
+
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

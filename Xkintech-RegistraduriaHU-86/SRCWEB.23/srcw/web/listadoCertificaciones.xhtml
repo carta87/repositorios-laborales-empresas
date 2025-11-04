@@ -1,0 +1,457 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+     <h:head>
+         
+         <style type="text/css">
+             .archivoEncontrado td{
+                border:none !important;
+             }
+            
+            .div-center {
+               width: 50%; margin: 0 auto;
+             }
+              .panelGridCSS tr, .panelGridCSS td{
+                  border: none;
+              }
+         </style>
+    </h:head>
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            
+            
+            <ui:define name="content">
+                    <p:outputPanel autoUpdate="true">
+                        <h1>
+                            <h:outputText  rendered="#{!listadoCertificacionesController.faseDetalle}" value="#{i18n['certificacionese.listado.titulo']}"/>
+                            <h:outputText  rendered="#{listadoCertificacionesController.faseDetalle}" value="#{i18n['certificaciones.tituloDetalle']}"/>
+                          </h1>
+                    </p:outputPanel>
+ 
+                    <h:form>
+                        <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                        <input type="hidden" name="item" id="item" value="${param.item}"/>
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator rendered="#{listadoCertificacionesController.mostrarFechas and !listadoCertificacionesController.faseDetalle}"
+                                         styleClass="separador"/><br/>
+                            <p:outputPanel autoUpdate="true" id="oficina-usuario" 
+                                               rendered="#{!listadoCertificacionesController.administradorCentral and 
+                                                           listadoCertificacionesController.mostrarFechas and 
+                                                           !listadoCertificacionesController.faseDetalle}">
+                                    <table border="0">
+                                        <tr>
+                                            <th><p:outputLabel value="#{i18n['certificacionese.listado.enunciado']}"/></th>
+                                            <th>#{listadoCertificacionesController.oficina.descripcion}</th>
+                                        </tr>
+                                    </table>
+                            </p:outputPanel>
+                            <p:outputLabel  rendered="#{listadoCertificacionesController.mostrarFechas 
+                                                        and !listadoCertificacionesController.faseDetalle}" 
+                                            value="#{i18n['certificacionese.crieterios']}"
+                                            style="margin-left: 12px; margin-bottom: 10px;"
+                                            />
+                        </p:outputPanel>
+
+                        <!--PANEL CON LOS RESPECTIVOS CALENDARIOS PARA
+                            REALIZAR LA SELECCION DE ENTIDADES QUE SE ENCUENTREN
+                           DENTRO DEL PERIODO ESPECIFICADO. 
+                        -->
+                        <p:outputPanel  id="filtro-periodo" rendered="#{!listadoCertificacionesController.faseDetalle}">
+                            <p:separator rendered="#{listadoCertificacionesController.mostrarFechas}" styleClass="separador" style="margin-top: 20px; margin-bottom: 20px;"></p:separator>
+
+                            <p:outputLabel style="margin-left: 12px; margin-top: 20px;" value="#{i18n['certificacionese.periodo']}" /> 
+  
+                             
+                            <p:panelGrid  styleClass="panelGridCSS" columns="8" id="panel-fechas-ub"
+                                          style="margin: 15px;"   
+                                          >
+                                    <p:outputLabel styleClass="ani-normal"
+                                               rendered="#{listadoCertificacionesController.mostrarFechas}"
+                                               value="#{i18n['reporte.mes']}"
+                                    ></p:outputLabel>
+                                    <!--MES INICIO-->
+                                    <p:selectOneMenu
+                                        rendered="#{listadoCertificacionesController.mostrarFechas}"
+                                        id="mes-inicial"
+                                        value="#{listadoCertificacionesController.mesInicial}"
+                                        disabled="#{!listadoCertificacionesController.faseFechas}"
+                                         style="min-width:100px;"
+                                        >
+                                        <f:selectItems value="#{listadoCertificacionesController.mesesInicio}" />  
+
+                                    </p:selectOneMenu>
+
+                                    <p:outputLabel styleClass="ani-normal"
+                                                   rendered="#{listadoCertificacionesController.mostrarFechas}"
+                                                   value="#{i18n['reporte.ano']}"
+                                    ></p:outputLabel>
+                                     <!--ANO INICIO-->
+                                    <p:selectOneMenu
+                                        rendered="#{listadoCertificacionesController.mostrarFechas}"
+                                        id="ano-inicial"
+                                        value="#{listadoCertificacionesController.anualInicial}"
+                                        valueChangeListener="#{listadoCertificacionesController.cambiarAnoInicial}"
+                                        disabled="#{!listadoCertificacionesController.faseFechas}"
+                                        style="min-width:100px;text-align: center;"
+                                        >
+                                         <p:ajax event="valueChange" update="mes-inicial"/>
+                                         <f:selectItems value="#{listadoCertificacionesController.anosInicio}" />  
+
+                                    </p:selectOneMenu>
+                               
+                               
+                               
+                                      <p:outputLabel styleClass="ani-normal" 
+                                                     rendered="#{listadoCertificacionesController.mostrarFechas}"
+                                                     value="#{i18n['reporte.filtro.A']} #{i18n['reporte.mes']}"
+                                      ></p:outputLabel>
+
+                                     <!--MES FINAL -->
+                                    <p:selectOneMenu
+                                        rendered="#{listadoCertificacionesController.mostrarFechas}"
+                                        id="mes-final"
+                                        value="#{listadoCertificacionesController.mesFinal}"
+                                        disabled="#{!listadoCertificacionesController.faseFechas}"
+                                         style="min-width:100px;"
+                                        >
+                                      
+                                        <f:selectItems value="#{listadoCertificacionesController.mesesFin}" />  
+
+                                    </p:selectOneMenu>
+
+                                    <p:outputLabel styleClass="ani-normal"  
+                                                   rendered="#{listadoCertificacionesController.mostrarFechas}"
+                                                   value="#{i18n['reporte.ano']}"
+                                                   
+                                    ></p:outputLabel>
+
+                                     <!--AÑO FINAL-->
+                                 
+                                    <p:selectOneMenu
+                                        rendered="#{listadoCertificacionesController.mostrarFechas}"
+                                        value="#{listadoCertificacionesController.anualFinal}"
+                                        valueChangeListener="#{listadoCertificacionesController.cambiarAnoFinal}"
+                                        disabled="#{!listadoCertificacionesController.faseFechas}"
+                                        style="min-width:100px; text-align: center;"
+                                    >
+                                        <p:ajax event="valueChange" update="mes-final"/>
+                                        <f:selectItems value="#{listadoCertificacionesController.anosFin}" />  
+
+                                    </p:selectOneMenu>
+                                </p:panelGrid>
+                                <!-- MENSAJES QUE SE PUEDEN PRESENTAR. -->
+                                <p:messages 
+                                            id="mensajesCalendario" severity="info,error"/>
+                                
+                        </p:outputPanel>
+                            <!--|
+                                |Panel de la lista de oficinas. 
+                            -->
+                        <p:outputPanel id="panel-oficinas" 
+                                       rendered="#{listadoCertificacionesController.mostrarFechas and listadoCertificacionesController.administradorCentral}"
+                                       >
+                            <p:outputLabel style="margin-left: 12px;"   rendered="#{listadoCertificacionesController.mostrarFechas
+                                                         and listadoCertificacionesController.faseSeleccionarOficinas}" 
+                                             value="#{i18n['reporterd.listadocotejo.sentidadEfectuo']}"></p:outputLabel>
+                                             
+                            <p:dataTable id="tabla-oficinas"
+                                         rendered="#{listadoCertificacionesController.mostrarFechas
+                                                     and listadoCertificacionesController.faseSeleccionarOficinas}"
+                                         value="#{listadoCertificacionesController.oficinas}"
+                                         var="oficina"
+                                         paginator="true"
+                                         paginatorAlwaysVisible="false"
+                                         style="width:40%;  margin: 40px;"
+                                         emptyMessage="#{i18n['reporterd.info.noFiltro']}"
+                                         selection="#{listadoCertificacionesController.oficinaSeleccionada}"
+                                         rowKey="#{oficina.codOficina}"
+                                         filteredValue="#{listadoCertificacionesController.oficinasFiltradas}"
+                                         
+                            >
+                                <p:column filterBy="descripcion" filterMatchMode="contains" style="text-align: center;" headerText="#{i18n['reporterd.gui.oficina']}">
+                                    <h:outputText value="#{oficina.descripcion}"/>
+                                </p:column>
+                                <p:column selectionMode="single" headerText="#{i18n['reporte.seleccione']}" style="width:2%; text-align: center;" />  
+                            
+                            </p:dataTable>
+                            
+                        </p:outputPanel>
+                        
+                        
+                        <!--|
+                            | Listado de certificaciones 
+                            |-->
+                        
+                        <p:outputPanel id="panel-certificacion">
+                            
+                            <p:outputPanel autoUpdate="true" rendered="#{listadoCertificacionesController.administradorCentral and listadoCertificacionesController.faseListado}"
+                                           style="margin:10px;">
+                                <table>
+                                    <tr>
+                                        <td><b> #{i18n['reporterd.esadisticoc.entidad']}: </b> </td>
+                                        <td>
+                                            <p:outputLabel value=" #{listadoCertificacionesController.getNombreOficina(listadoCertificacionesController.oficinaSeleccionada.codOficina)}"></p:outputLabel>
+                                           </td>
+                                    </tr>
+                                </table>
+
+                            </p:outputPanel>
+                            
+                                                        
+                            
+                            <p:outputLabel style="margin:20px;" value="#{i18n['certificacionese.mensajeConsultar']}" 
+                                           rendered="#{listadoCertificacionesController.faseListado}" ></p:outputLabel>
+                            <p:dataTable value="#{listadoCertificacionesController.certificaciones}"
+                                         rendered="#{listadoCertificacionesController.faseListado}"
+                                         rows="#{listadoCertificacionesController.NUMERO_REGISTROS_PAGINADOR}"
+                                         paginator="true"
+                                         paginatorAlwaysVisible="false"
+                                         var="certificacion"
+                                         rowKey="#{certificacion.id}"
+                                         style="width:90%;  margin: 40px;"
+                                         selection="#{listadoCertificacionesController.certificacionDetallada}"
+                                         
+                                         >
+                                <p:columnGroup type="header"> 
+                                    <p:row>
+                                        
+                                        <p:column rowspan="2" headerText="#{i18n['certificacionese.tiporegistro']}"  />
+                                        <p:column colspan="3" headerText="#{i18n['certificacionese.documentocertificado'] }" />
+                                        <p:column colspan="6" headerText="#{i18n['certificacionese.solicitante']}" />
+                                    
+                                    </p:row>
+                                    <p:row>
+                                        
+                                        <p:column headerText="#{i18n['certificacionese.serial']}"/>
+                                        <p:column headerText="#{i18n['certificacionese.fechaInscripcion']}"/>
+                                        <p:column headerText="#{i18n['certificacionese.ndocumento']}"/>
+                                        
+                                        <p:column headerText="#{i18n['certificacionese.tiposolictante']}"/>
+                                        <p:column headerText="#{i18n['certificacionese.clasedocumento']}"/>
+                                        <p:column headerText="#{i18n['certificacionese.numeroDocSol']}"/>
+                                        <p:column headerText="#{i18n['certificacionese.nombresolicitante']}"/>
+                                        <p:column headerText="#{i18n['certificacionese.fechasolicitud']}"/>
+                                        <p:column headerText="#{i18n['reporterd.gui.seleccione']}"/>
+                                    </p:row>
+                                </p:columnGroup>
+                             
+                                
+                                <p:column style="text-align: center;" > #{certificacion.tipoRegistro}</p:column>
+                                <p:column style="text-align: center;" >#{certificacion.serial}</p:column>
+                                
+                                <p:column style="text-align: center;" >#{listadoCertificacionesController.getFormatoFecha(certificacion.fechaInscripcion)}</p:column>
+                                <p:column style="text-align: center;" >#{listadoCertificacionesController.convertirANumero(certificacion.numeroDocumento)}</p:column>
+                                <p:column style="text-align: center;" >
+                                    <p:outputLabel value=" #{listadoCertificacionesController.getTipoSolicitante(certificacion.tipoSolicitante)} ">
+                                </p:outputLabel>
+                                   
+                                </p:column>
+                                <p:column style="text-align: center;" >#{certificacion.claseDocSolicitante}</p:column>
+                                <p:column style="text-align: center;" >#{listadoCertificacionesController.convertirANumero(certificacion.numDocSolicitante)}</p:column>
+                                <p:column style="text-align: center;" >
+                                    #{certificacion.nombreSolicitante}</p:column>
+                                <p:column style="text-align: center;" >#{listadoCertificacionesController.getFormatoFecha(certificacion.fechaSolicitud)}</p:column>
+                                <p:column style="text-align: center;width:20%;" selectionMode="single"/>
+                            </p:dataTable>
+                            
+                        </p:outputPanel>
+                        <!--|
+                            |PANEL DE DETALLE DE LA CERTIFICACIÓN.
+                            |-->
+                        <p:outputPanel id="panel-detalle" autoUpdate="true"
+                                       rendered="#{listadoCertificacionesController.faseDetalle}"
+                                       style="margin:25px; width: 80%"
+                                       >
+                            <table border="0">
+                                <tr>
+                                    <td><p:outputLabel value="#{i18n['certificacionese.oficinaexpide']}"></p:outputLabel></td>
+                                    <td>#{listadoCertificacionesController.certificacionDetallada.oficinaExpide.descripcion}</td>
+                                   
+                                </tr>
+                                <tr>
+                                    <td><p:outputLabel value="#{i18n['certificacionese.ttiporegistro']}"></p:outputLabel></td>
+                                    <td>#{listadoCertificacionesController.getTipoSolicitante(
+                                          listadoCertificacionesController.certificacionDetallada.tipoRegistro)}</td>
+                                
+                                    <td><p:outputLabel value="#{i18n['certificacionese.ffechasolicitud']}"></p:outputLabel> </td>
+                                    <td>
+                                        <p:outputLabel value="#{listadoCertificacionesController.getFormatoFecha(
+                                                                listadoCertificacionesController.certificacionDetallada.fechaSolicitud)}"></p:outputLabel>
+                                    </td>
+                                </tr>
+                            </table>
+                            
+             
+                            
+                            <p:separator rendered="#{listadoCertificacionesController.faseDetalle}"></p:separator>
+                            <b><p:outputLabel value="#{i18n['certificacionese.documento']}"></p:outputLabel></b>
+                            <table border="0">
+                                <tr>
+                                    <td><p:outputLabel value="#{i18n['certificacionese.serial']}"></p:outputLabel></td>
+                                    <td>#{listadoCertificacionesController.certificacionDetallada.serial}</td>
+                                </tr>
+                                <tr>
+                                    <td><p:outputLabel value="#{i18n['certificacionese.ffechasinscripcion']}" ></p:outputLabel></td>
+                                    <td>
+                                        <p:outputLabel value="#{listadoCertificacionesController.getFormatoFecha(
+                                                                listadoCertificacionesController.certificacionDetallada.fechaInscripcion)}"></p:outputLabel>
+                                         </td>  
+                                     </tr>
+                                <tr>
+                                    <td><p:outputLabel value="#{i18n['certificacionese.numerodocumento']}"></p:outputLabel></td>
+                                    <td>#{listadoCertificacionesController.convertirANumero(listadoCertificacionesController.certificacionDetallada.numeroDocumento)}</td>
+                                </tr>                     
+                            </table>
+                            
+                            <p:separator rendered="#{listadoCertificacionesController.faseDetalle}"></p:separator>
+                            <b><p:outputLabel value="#{i18n['certificacionese.solicitante']}"></p:outputLabel></b>
+                            <table border="0">
+                                <tr>
+                                    <td><p:outputLabel value="#{i18n['certificacionese.tipo']}"></p:outputLabel> </td>
+                                    <td>#{listadoCertificacionesController.getTipoSolicitante(listadoCertificacionesController.certificacionDetallada.tipoSolicitante)}</td>
+                                </tr>
+                                <tr>
+                                    <td><p:outputLabel value="#{i18n['certificacionese.cclasedocumento']}"></p:outputLabel> </td>
+                                    <td>#{listadoCertificacionesController.certificacionDetallada.claseDocSolicitante}</td>
+                                </tr>
+                                <tr>
+                                    <td><p:outputLabel value="#{i18n['certificacionese.nndocumento']}"></p:outputLabel> </td>
+                                    <td>#{listadoCertificacionesController.convertirANumero(listadoCertificacionesController.certificacionDetallada.numDocSolicitante)}</td>
+                                </tr>
+                                <tr>
+                                    <td><p:outputLabel value="#{i18n['certificacionese.nombre']}"></p:outputLabel> </td>
+                                    <td>#{listadoCertificacionesController.certificacionDetallada.nombreSolicitante}</td>
+                                </tr>
+                                
+                            </table>
+                            
+                           
+                            
+                            <p:separator rendered="#{listadoCertificacionesController.faseDetalle}"></p:separator>
+                            <b><p:outputLabel value="#{i18n['certificacionese.datossolicitud']}"></p:outputLabel></b>
+                            <table border="0">
+                                <tr>
+                                    <td><p:outputLabel value="#{i18n['certificacionese.nncopias']}"></p:outputLabel> </td>
+                                    <td>#{listadoCertificacionesController.certificacionDetallada.numeroCopias}</td>
+                                </tr>
+                                <tr>
+                                    <td><p:outputLabel value="#{i18n['certificacionese.concosto']}">
+                                        </p:outputLabel></td>
+                                    <td>#{listadoCertificacionesController.getCosto(
+                                          listadoCertificacionesController.certificacionDetallada.tieneCosto)}</td>
+                                </tr>
+                                <tr>
+                                    <td><p:outputLabel value="#{i18n['certificacionese.motivo']}"></p:outputLabel></td>
+                                    <td>#{listadoCertificacionesController.certificacionDetallada.motivo}</td>
+                                </tr>
+                                <tr>
+                                    <td><p:outputLabel value="#{i18n['certificacionese.ttipocertificacion']}"/></td>
+                                    <td>#{listadoCertificacionesController.getTipoCertificacion(
+                                          listadoCertificacionesController.certificacionDetallada)}</td>
+                                </tr>
+                               
+                            </table>
+                           
+                            
+                            <p:separator rendered="#{listadoCertificacionesController.faseDetalle}"></p:separator>
+                            <table border="0">
+                                    <tr>
+                                        <td><p:outputLabel value="#{i18n['certificacionese.usuarioregistra']}"></p:outputLabel> </td>
+                                        <td>#{listadoCertificacionesController.getUsuarioRegistraduria(
+                                              listadoCertificacionesController.certificacionDetallada.usuarioRegistra)}</td>
+                                    </tr>
+                                    <tr>
+                                        
+                                        <td><p:outputLabel value="#{i18n['certificacionese.ffechagrabacion']}"></p:outputLabel> </td>
+                                        <td>
+                                            <p:outputLabel value="#{listadoCertificacionesController.getFormatoFecha(
+                                                                listadoCertificacionesController.certificacionDetallada.fechaGrabacion)}"></p:outputLabel>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><p:outputLabel value="#{i18n['certificacionese.usuariogenera']}"></p:outputLabel> </td>
+                                        <td>#{listadoCertificacionesController.getUsuarioRegistraduria(listadoCertificacionesController.certificacionDetallada.usuarioImprime)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><p:outputLabel value="#{i18n['certificacionese.fechaexpedicion']}"></p:outputLabel> </td>
+                                        <td>
+                                             <p:outputLabel value="#{listadoCertificacionesController.getFormatoFecha(
+                                                               listadoCertificacionesController.certificacionDetallada.fechaExpedicion)}"></p:outputLabel>
+                                                                                           
+                                         
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><p:outputLabel value="#{i18n['certificacionese.nncopiasimpresas']}"></p:outputLabel></td>
+                                        <td>#{listadoCertificacionesController.certificacionDetallada.copiaImpresa}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><p:outputLabel value="#{i18n['certificacionese.fformatosdanados']}"></p:outputLabel></td>
+                                        <td>#{listadoCertificacionesController.certificacionDetallada.formatoDanado}</td>
+                                    </tr>
+                            </table>
+                        </p:outputPanel>
+                        <!--|
+                            |Botones 
+                        -->
+                        <p:outputPanel  autoUpdate="true" id="botones"  >
+                                    
+                            <p:separator rendered="#{listadoCertificacionesController.mostrarFechas}" styleClass="separador"  />
+                            <p:panelGrid columns="8" styleClass="panelGridCSS"
+                                         style="margin: 20px;"
+                                         > 
+                                   <p:selectOneRadio id="seleccionar-formato" 
+                                                     value="#{listadoCertificacionesController.formatoSeleccionado}"
+                                                     rendered="#{listadoCertificacionesController.faseListado}"                                          
+                                            >
+                                                  <f:selectItem  itemValue="#{i18n['reporte.item.pdf']}" itemLabel="#{i18n['reporte.informe.exportar.pdf']}" />
+                                                  <f:selectItem itemValue="#{i18n['reporte.item.excel']}" itemLabel="#{i18n['reporte.informe.exportar.excel']}"/>
+                                    </p:selectOneRadio>
+                                    <p:commandButton 
+                                        rendered="#{listadoCertificacionesController.faseListado}" 
+                                              id="btn-exportar"
+                                              value="#{i18n['reporte.boton.exportar']}"
+                                              accesskey="x"
+                                              action="#{listadoCertificacionesController.etapaExportar()}"
+                                             ajax="false" 
+                                    />
+                                    <p:commandButton id="boton-retornar"
+                                                     ajax="false"
+                                        value="#{i18n['reporterd.gui.boton.retornar']}" 
+                                        accesskey="R"
+                                        update="panel-certificacion panel-detalle"
+                                        action="#{listadoCertificacionesController.retornar()}"
+                                        rendered="#{listadoCertificacionesController.mostrarFechas and listadoCertificacionesController.faseDetalle}"
+                                    ></p:commandButton>
+                                    <p:commandButton id="boton-consultar"
+                                                     ajax="false"
+                                        value="#{i18n['reporterd.gui.boton.consultar']}" 
+                                        accesskey="c"
+                                        update="panel-certificacion panel-detalle"
+                                        action="#{listadoCertificacionesController.consultar()}"
+                                        rendered="#{listadoCertificacionesController.mostrarFechas and listadoCertificacionesController.faseListado}"
+                                    ></p:commandButton>
+                                    <p:commandButton id="boton-continuar"
+                                                     ajax="false"
+                                        value="#{i18n['boton.continuar']}" 
+                                        accesskey="O"
+                                        update="filtro-periodo panel-botones-exportar panel-fecha panel-oficinas panel-detalle panel-oficinas"
+                                        action="#{listadoCertificacionesController.ejecutar()}"
+                                        rendered="#{listadoCertificacionesController.mostrarFechas and !listadoCertificacionesController.faseDetalle and !listadoCertificacionesController.faseListado}"
+                                     ></p:commandButton>
+                                     <p:button id="cancelar" rendered="#{listadoCertificacionesController.mostrarFechas}" value="#{i18n['boton.cancelar2']}" accesskey="a"   href="index.jsp"/>
+                            </p:panelGrid>           
+                        </p:outputPanel>
+
+                    </h:form> 
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>
+

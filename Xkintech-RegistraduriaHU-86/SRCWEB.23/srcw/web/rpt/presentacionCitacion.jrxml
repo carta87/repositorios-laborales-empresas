@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="actaComplementaria" pageWidth="612" pageHeight="931" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="62374669-2113-4406-b79d-f1c563941911">
+	<property name="ireport.zoom" value="1.1269722013523675"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="idActa" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select
+CAST(DAY( ac.fechaHoraComparecio) AS CHAR) AS diaComparecio,
+
+CASE WHEN MONTH(ac.fechaHoraComparecio) = 1 THEN "ENERO"
+WHEN MONTH(ac.fechaHoraComparecio) = 2 THEN "FEBRERO"
+WHEN MONTH(ac.fechaHoraComparecio) = 3 THEN "MARZO"
+WHEN MONTH(ac.fechaHoraComparecio) = 4 THEN "ABRIL"
+WHEN MONTH(ac.fechaHoraComparecio) = 5 THEN "MAYO"
+WHEN MONTH(ac.fechaHoraComparecio) = 6 THEN "JUNIO"
+WHEN MONTH(ac.fechaHoraComparecio) = 7 THEN "JULIO"
+WHEN MONTH(ac.fechaHoraComparecio) = 8 THEN "AGOSTO"
+WHEN MONTH(ac.fechaHoraComparecio) = 9 THEN "SEPTIEMBRE"
+WHEN MONTH(ac.fechaHoraComparecio) = 10 THEN "OCTUBRE"
+WHEN MONTH(ac.fechaHoraComparecio) = 11 THEN "NOVIEMBRE"
+WHEN MONTH(ac.fechaHoraComparecio) = 12 THEN "DICIEMBRE"
+ELSE " " END AS mesComparecio,
+
+CAST(YEAR( ac.fechaHoraComparecio) AS CHAR) AS anioComparecio,
+ac.claseDocComparecio,
+ac.numeroDocComparecio,
+ac.lugarDocComparecio,
+ac.primerNombreComparecio,
+ac.segundoNombreComparecio,
+ac.primerApellidoComparecio,
+ac.segundoApellidoComparecio,
+ac.declaracion
+from RCN r
+LEFT JOIN oficina o ON o.codOficina = r.codOficina
+LEFT JOIN particula pInscrito ON pInscrito.PARId = r.particulaInscrito
+LEFT JOIN actaComplementaria ac ON r.serial = ac.serial AND r.fechaInscripcion = ac.fechaInsc
+LEFT JOIN particula pMadre ON pMadre.PARId = r.particulaMadre
+LEFT JOIN depto deptoO ON deptoO.codDepto = o.depto
+LEFT JOIN mpio mpioO ON (mpioO.pais = o.pais AND mpioO.depto = o.depto AND mpioO.mpio = o.mpio)
+WHERE ac.id = $P{idActa}
+ORDER BY r.idRCN]]>
+	</queryString>
+	<field name="diaComparecio" class="java.lang.String"/>
+	<field name="mesComparecio" class="java.lang.String"/>
+	<field name="anioComparecio" class="java.lang.String"/>
+	<field name="claseDocComparecio" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="numeroDocComparecio" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="lugarDocComparecio" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerNombreComparecio" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoNombreComparecio" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primerApellidoComparecio" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="segundoApellidoComparecio" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="declaracion" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<image>
+				<reportElement uuid="c71d520d-caf4-4e95-ac5e-2425a6e25127" x="0" y="0" width="141" height="79"/>
+				<imageExpression><![CDATA["../images/logornecmiddle.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement uuid="4ab00734-49bd-4c15-956a-0183e980e68d" x="141" y="0" width="360" height="33"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="20" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PRESENTACION CITACION]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="550608b6-d926-4791-b606-a248eec10a46" x="141" y="33" width="360" height="33"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="20" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ANEXO 1 ACTA COMPLEMENTARIA]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="441" splitType="Stretch">
+			<textField>
+				<reportElement uuid="5354b647-b5c6-41a1-894f-2b27615a4f80" x="11" y="10" width="26" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{diaComparecio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="8738221a-75c0-4e69-b240-5970b7c2f035" x="0" y="10" width="11" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[A]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="b168d5e8-976c-43fe-a32a-3cfeb4c32f39" x="37" y="10" width="20" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[de]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="69f1efbc-09d1-4046-9628-51689bb1a86f" x="57" y="10" width="87" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mesComparecio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="a1e23753-ad62-461c-b090-a532dcaa5285" x="156" y="10" width="47" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{anioComparecio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="e57fe388-0296-47e1-b687-ceac4c769b60" x="203" y="10" width="98" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[se presento el señor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="2137527d-59d8-4250-acd7-954812b95362" x="144" y="10" width="12" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[de]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="3b7e11e3-a7ec-421c-80b9-0e5046bd5d7b" x="301" y="10" width="271" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+  ($F{primerNombreComparecio} != null ? " " + $F{primerNombreComparecio}.toUpperCase(): "")
+  + ($F{segundoNombreComparecio} != null ? " " + $F{segundoNombreComparecio}.toUpperCase() : "")
+  + ($F{primerApellidoComparecio} != null ? " " + $F{primerApellidoComparecio}.toUpperCase() : "")
+  + ($F{segundoApellidoComparecio} != null ? " " + $F{segundoApellidoComparecio}.toUpperCase() : "")
+)
++
+" "
++
+String.format(
+    "%"+
+    (Math.abs(((
+          ($F{primerNombreComparecio} != null ? " " + $F{primerNombreComparecio}.toUpperCase(): "")
+        + ($F{segundoNombreComparecio} != null ? " " + $F{segundoNombreComparecio}.toUpperCase() : "")
+        + ($F{primerApellidoComparecio} != null ? " " + $F{primerApellidoComparecio}.toUpperCase() : "")
+        + ($F{segundoApellidoComparecio} != null ? " " + $F{segundoApellidoComparecio}.toUpperCase() : "")
+
+    ).length()-68)))
+    + "s","*"
+).replace(" "," *")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="464f5213-31fa-4df6-bfee-543606240eed" x="0" y="40" width="61" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[identificado con]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="118902cb-6427-448e-9aea-aae97ae1094d" x="61" y="40" width="23" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{claseDocComparecio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="6cd3e048-cfa3-4ec7-b3d1-34bff0600a8f" x="84" y="40" width="83" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new BigInteger($F{numeroDocComparecio})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="d8a99181-099f-4517-8489-da364e7f40b2" x="0" y="70" width="458" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[lo mismo que del registro de nacimiento que se complementa, para los efectos del articulo 1o. de la Ley 75 de 1968, dijo:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="2f421b7b-90b5-411e-bb5c-7ff989116082" x="0" y="111" width="572" height="59"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{declaracion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="cbfc98e3-a965-4777-8a9e-376f307e7cd2" x="0" y="180" width="572" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Se firma la presente acta en dos ejemplares]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="c1cd5544-b2c8-4e13-9c6d-9d7f6caca624" x="12" y="23" width="26" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="348e3558-f339-427e-95a2-445e5ff73180" x="57" y="23" width="87" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="3e117951-d570-4580-9d59-e09aa187c4e2" x="156" y="23" width="47" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="8f031dad-8fb8-4ef9-ad42-3bc0ccff076b" x="301" y="23" width="271" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="e1a6fdbf-07b8-4925-b13c-da4ac82637be" x="80" y="55" width="87" height="1"/>
+			</line>
+			<staticText>
+				<reportElement uuid="90bae748-a625-4ccd-8623-5f51137655cf" x="84" y="228" width="488" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[El notificado,]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="ff224ca8-df49-490b-afea-9443e9e17004" x="141" y="240" width="431" height="1"/>
+			</line>
+			<staticText>
+				<reportElement uuid="a7c390a5-81a6-44f4-93bf-ba3ffc59401c" x="13" y="269" width="560" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[El funcionario del Registro Civil,]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="c28fbfc4-56e4-4802-b36a-c9a7efcd74e4" x="141" y="281" width="431" height="1"/>
+			</line>
+			<staticText>
+				<reportElement uuid="211af3bb-5018-4bad-abb0-835393c9a4bf" x="1" y="321" width="392" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[En la fecha se remitio al ejemplar de copia de la anterior acta complementaria al funcionario competente]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="46593e1c-aed0-43d5-be99-688060a2816b" x="144" y="355" width="429" height="1"/>
+			</line>
+			<staticText>
+				<reportElement uuid="d3ae5fa1-732e-49ee-a084-93b5662cdbdb" x="68" y="391" width="118" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[El funcionario del Registro Civil,]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="e3ab8677-544a-4ca2-b720-12676d98a2d4" x="186" y="403" width="384" height="1"/>
+			</line>
+			<staticText>
+				<reportElement uuid="93d2b507-72bd-4af8-8b66-260505b27723" x="323" y="403" width="54" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[(firma y sello)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="408f6fb7-36cc-4a50-b3c8-f435c836ded7" x="323" y="282" width="54" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[(firma y sello)]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="c295bb33-6657-4874-aeb3-fcabf033860a" x="179" y="41" width="214" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{lugarDocComparecio} != null ? " " + $F{lugarDocComparecio}.toUpperCase(): "")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="2b2ab6b3-9792-413f-91a4-129f127d9cdd" x="167" y="41" width="12" height="15"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[de]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="d590c03e-2fd4-468a-a580-2a07338cf842" x="393" y="41" width="177" height="15"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[quien enterado del contenido del acta anterior,]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="b421136d-eb52-49db-b5b6-6e5380c8262d" x="179" y="56" width="214" height="1"/>
+			</line>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="81" splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

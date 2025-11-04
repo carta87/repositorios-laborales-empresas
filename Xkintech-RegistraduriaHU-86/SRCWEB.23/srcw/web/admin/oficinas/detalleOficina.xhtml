@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <ui:composition>
+        <p:messages id="messages" globalOnly="true"/>
+        <h:form id="detalleOficina">
+            <p:outputPanel rendered="#{administrarOficinasBean.detallePage}" >
+                <h1>
+                    <h:outputText  value="#{i18n['adminOficinas.label.detalleDeOficina']}" />
+                </h1>
+                <p:separator styleClass="separador"/>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{i18n['adminOficinas.label.codOficina']}:"
+                        style="width: 160px; display: table"/>
+                    <p:inputText id="codOficinaDetalle"
+                        value="#{administrarOficinasBean.oficinaSelect.codOficina}"
+                        style="width: 442px"
+                        readonly="true"/>
+                    <h:outputLabel value="#{i18n['adminOficinas.label.nombreOficina']}:"
+                        style="width: 160px; display: table"/>
+                    <p:inputText id="nombreOficinaDetalle"
+                        value="#{administrarOficinasBean.oficinaSelect.descripcion}"
+                        style="width: 442px"
+                        readonly="true"/>
+                </h:panelGrid>
+                <h:panelGrid columns="3" 
+                             id="oficinaSlctAInsertar">
+                    <h:outputLabel value="#{i18n['adminOficinas.label.oficinaAutoriza']}:"
+                        style="width: 160px; display: table"/>
+                    <p:inputText id="idCodAut"
+                        value="#{administrarOficinasBean.oficinaQueAutorizara.codOficina}"
+                        style="width: 46px ; align-items:  center"
+                        readonly="true"/>
+                    <p:inputText id="idNombreOfi"
+                        value="#{administrarOficinasBean.oficinaQueAutorizara.descripcion} - #{administrarOficinasBean.oficinaQueAutorizara.tipoOficina.descripcion}"
+                        style="width: 383px ; align-items: center"
+                        readonly="true"/>
+                </h:panelGrid>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{i18n['adminOficinas.label.funcionarioAutoriza']}:"
+                        style="width: 160px; display: table"/>
+                    <p:inputText id="funciAutorizaDetalle"
+                        value="#{administrarOficinasBean.oficinaSelect.funcionarioResponsable}"
+                        style="width: 442px"
+                        readonly="true"/>
+                    <h:outputLabel value="#{i18n['adminOficinas.label.correoRecaudo']}:"
+                        style="width: 160px; display: table"/>
+                    <p:inputText id="correoRecaudoDetalle"
+                        value="#{administrarOficinasBean.oficinaSelect.correo}"
+                        style="width: 442px"
+                        readonly="true"/>
+                    <h:outputLabel value="#{i18n['adminOficinas.label.correoOperaciones']}:"
+                        style="width: 160px; display: table"/>
+                    <p:inputText id="correoOperacionesDetalle"
+                        value="#{administrarOficinasBean.oficinaSelect.correoOperaciones}"
+                        style="width: 442px"
+                        readonly="true"/>
+                    <h:outputLabel value="#{i18n['adminOficinas.label.departamentoOficina']}:"
+                        style="width: 160px; display: table"/>
+                    <p:inputText id="deptoDetalle"
+                                 value="#{administrarOficinasBean.oficinaSelect.depto.descripcion}"
+                        style="width: 442px" 
+                        readonly="true"/>
+                    <h:outputLabel value="#{i18n['adminOficinas.label.municipioOficina']}:"
+                        style="width: 160px; display: table"/>
+                    <p:inputText id="mpioDetalle"
+                        value="#{administrarOficinasBean.obtNombreMunicipio()}"
+                        style="width: 442px" 
+                        readonly="true"/>
+                    <h:outputLabel value="#{i18n['adminOficinas.label.paisOfina']}:"
+                        style="width: 160px; display: table"/>
+                    <p:inputText id="paisDetalle"
+                        value="#{administrarOficinasBean.oficinaSelect.pais.descripcion}"
+                        style="width: 442px" 
+                        readonly="true"/>
+                    <h:outputLabel value="#{i18n['adminOficinas.label.tipoOficina']}:"
+                        style="width: 160px; display: table"/>
+                    <p:inputText id="tipoOfiDetalle"
+                        value="#{administrarOficinasBean.oficinaSelect.tipoOficina.descripcion}"
+                        style="width: 442px"
+                        readonly="true"/>
+                </h:panelGrid>
+                <h:panelGrid columns="2" >
+                    <h:outputLabel 
+                        value="#{i18n['adminOficinas.label.oficinasHijas']}:"
+                        rendered="#{administrarOficinasBean.consultarOficinasHijasDetalle().size()>=1 ? administrarOficinasBean.detallePage : false}">
+                        <div style="width: 160px;"></div>
+                    </h:outputLabel>
+                    <p:dataTable id="oficinasHijasEncontradas"
+                        rendered="#{administrarOficinasBean.consultarOficinasHijasDetalle().size()>=1 ? administrarOficinasBean.detallePage : false}"
+                        value="#{administrarOficinasBean.consultarOficinasHijasDetalle()}"
+                        var="oficinasHijas" 
+                        rows="10" 
+                        widgetVar="oficinaDetalle"
+                        paginator="true"
+                        paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                        rowsPerPageTemplate="5,10,15"
+                        selection="#{administrarOficinasBean.oficina.codOficina}"
+                        rowKey="#{oficinasHijas.codOficina}"
+                        emptyMessage="#{i18n['adminOficinas.msg.notFoudData']}" 
+                        filteredValue="#{administrarOficinasBean.oficinasFiltroDetalle}">
+
+                        <p:column headerText="#{i18n['adminOficinas.label.codOficina']}"
+                            filterBy="#{oficinasHijas.codOficina}"
+                            sortBy="#{oficinasHijas.codOficina}"
+                            filterMatchMode="contains"
+                            style="text-align: center">
+                            <h:outputText value="#{oficinasHijas.codOficina}"/>
+                        </p:column>
+                        <p:column headerText="#{i18n['adminOficinas.label.nombreOficina']}"
+                            filterBy="#{oficinasHijas.descripcion}"
+                            sortBy="#{oficinasHijas.descripcion}"
+                            filterMatchMode="contains"
+                            style="text-align: center">
+                            <h:outputText value="#{oficinasHijas.descripcion}" />
+                        </p:column>
+                        <p:column headerText="#{i18n['adminOficinas.label.tipoOficina']}" 
+                            filterBy="#{oficinasHijas.tipoOficina.descripcion}" 
+                            sortBy="#{oficinasHijas.tipoOficina.descripcion}" 
+                            filterMatchMode="contains"
+                            style="text-align: center">
+                            <h:outputText value="#{oficinasHijas.tipoOficina.descripcion}" />
+                        </p:column>
+                    </p:dataTable>
+                </h:panelGrid>
+                <p:separator styleClass="separador"/>
+
+                <p:outputPanel>
+                    <p:commandButton style="display: none"/>
+                    <h:panelGrid  columns="3"
+                                  styleClass="panelGridCentrado">
+                        <p:row>
+                            <p:commandButton value="#{i18n['adminOficinas.boton.editar']}"
+                                actionListener="#{administrarOficinasBean.navegar('editar')}"
+                                ajax="false"
+                                accesskey="i"
+                                update=":detalleOficina :editarOficina">
+                            </p:commandButton>    
+                            <p:commandButton value="#{i18n['adminOficinas.boton.regresar']}"                                                                                                 
+                                accesskey="r"
+                                immediate="true"
+                                actionListener="#{administrarOficinasBean.navegar('regresar_a_consultar')}"
+                                style="margin-left:50px"
+                                update=":detalleOficina :consultarOficinas">
+                            </p:commandButton>
+                        </p:row>
+                    </h:panelGrid>
+                </p:outputPanel>
+            </p:outputPanel>
+        </h:form>
+    </ui:composition>
+</html>

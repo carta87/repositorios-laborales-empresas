@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+     
+    <p:panel id ="CreaFirma" header="Crear Firma" rendered="#{firmaHuellaImplicadosBean.banderaCrearFirmaHuella}" >
+        <p:panelGrid columns="4" columnClasses="column1,column2,column3,column4">
+            <h:outputText value="Clase Documento" />
+            <p:selectOneMenu id="tipoDocumentoCrear" value="#{firmaHuellaImplicadosBean.claseDocumento}" >
+                <f:selectItem itemLabel="CC" itemValue="CC" />
+                <f:selectItem itemLabel="CE" itemValue="CE" />
+                <f:selectItem itemLabel="DE" itemValue="DE" />
+                <f:selectItem itemLabel="PP" itemValue="PP" />
+                <f:selectItem itemLabel="TI" itemValue="TI" />
+            </p:selectOneMenu> 
+            <h:outputText value="Numero Documento Identidad" />
+            <p:inputText id="itNumeroCrear"  
+                         value="#{firmaHuellaImplicadosBean.itNumeroIdentificacion}"/>
+        </p:panelGrid>
+        
+       <!--
+        <p:panelGrid columns="4" columnClasses="column1,column2,column3,column4">
+             <h:outputText value="Firma"/> 
+                <p:outputPanel>
+                    <p:fileUpload fileUploadListener="{imagenesBeanImplicados.cargarImagenFirma}" update="@form"
+                          allowTypes="/(\.|\/)(gif|jpe?g|png|bmp)$/" sizeLimit="200000" label="Elegir Imagen"/>
+                </p:outputPanel>
+            
+            <h:outputText value="Huella" />
+            <p:outputPanel>
+               <p:fileUpload fileUploadListener="{imagenesBeanImplicados.cargarImagenHuella}" update="@form"
+                          allowTypes="/(\.|\/)(gif|jpe?g|png|bmp)$/" sizeLimit="200000" label="Elegir Imagen"/>
+            </p:outputPanel>
+        </p:panelGrid>
+      -->
+         
+         <p:panelGrid columns="4" columnClasses="column1,column2,column3,column4">
+            <h:outputText value="Firma"/>
+            <p:graphicImage value="/images/dynamic/?posIni=#{imagenesBeanImplicados.firmaPosInicial}&amp;longi=#{imagenesBeanImplicados.firmaLongitud}&amp;ruta=#{imagenesBeanImplicados.obtenerRutaArchivoDat()}"
+                            height="80" width="200" />
+            
+            <h:outputText value="Huella" />
+            <p:graphicImage value="/images/dynamic/?posIni=#{imagenesBeanImplicados.huellaPosInicial}&amp;longi=#{imagenesBeanImplicados.huellaLongitud}&amp;ruta=#{imagenesBeanImplicados.obtenerRutaArchivoDat()}"
+                            height="80" width="200" />
+        </p:panelGrid>
+          
+         
+        
+        <p:panelGrid columns="2" columnClasses="column1,column2">
+            <h:outputText value="Fecha creacion o Actualizacion" />
+          
+            <p:calendar id="itFechaCreacion" 
+                      value="#{firmaHuellaImplicadosBean.firmaHuellaImplicados.fechaYhoraCreacion}"
+                        pattern="MM/dd/yyyy HH:mm:ss" disabled="true"/>
+       
+        </p:panelGrid>
+        <br></br>
+        <br></br>
+        
+        <p:commandButton value="Continuar"
+                         process="@this"
+                         actionListener="#{firmaHuellaImplicadosBean.listenerGuardarFirmaHuella()}"
+                         update="@form"
+                         disabled="#{firmaHuellaImplicadosBean.disabledBtContinuarCrearFirmaImplicado}"/>
+        <p:commandButton value="Volver"
+                         process="@this "
+                         actionListener="#{firmaHuellaImplicadosBean.listenerVolverCrearFirma()}"
+                         update="@form"/>
+
+        <p:commandButton value="Cancelar"
+                         process="@this"
+                         actionListener="#{firmaHuellaImplicadosBean.terminar()}"
+                         update="@form"/>
+
+    </p:panel>
+
+</html>
+

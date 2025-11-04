@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context antiJARLocking="true" path="/srcw">
+    <Resource auth="Container" driverClassName="com.mysql.cj.jdbc.Driver" maxActive="20" maxIdle="10" maxWait="-1" name="jdbc/srcwDS" password="w3DjND233GejU9H#," type="javax.sql.DataSource" url="jdbc:mysql://54.211.102.221:3306/SIRCANI?zeroDateTimeBehavior=convertToNull" username="admin"/>
+    <Resource auth="Container" driverClassName="com.mysql.jdbc.Driver" maxActive="20" maxIdle="10" maxWait="-1" name="jdbc/aniDS" password="w3DjND233GejU9H" type="javax.sql.DataSource" url="jdbc:mysql://registraduria-ani-db.cvmu5vqkkdn6.us-east-1.rds.amazonaws.com:3306/ani?zeroDateTimeBehavior=convertToNull" username="admin"/>
+</Context>

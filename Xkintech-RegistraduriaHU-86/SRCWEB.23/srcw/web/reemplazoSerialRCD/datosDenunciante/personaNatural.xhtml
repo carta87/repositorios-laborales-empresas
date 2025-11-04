@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!--
+    Contiene la información de la pestaña de pestaña del declarante 
+    natural, para reemplazo RCD.
+    Creado por la HU 85.
+    Autor: Maria Camila Herrera - Nitolo - 2023/10/30
+    -->
+
+    <p:panelGrid style="width:100%;"  id="datosDenuncianteNatural"
+                 rendered="#{reemplazoRCDController.denuncianteNatural}">
+        <p:row>
+            <!--Clase Documento Denunciante-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.clasedoc']}:" for="tipoDocDeclaranteRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="tipoDocDeclaranteRCDNuevo"
+                                 value="#{reemplazoRCDController.rcdNuevo.claseDocIdentidadDenunciante}" 
+                                 valueChangeListener="#{reemplazoRCDController.cargarTipoDocumentoDeclarante}"  
+                                 requiredMessage="#{i18n['alert.error.declarante.clase.doc']}"
+                                 widgetVar="tipoDocDeclaranteRCDNuevo" 
+                                 required="true"
+                                 filter="true"
+                                 filterMatchMode="contains">
+                    <p:ajax event="valueChange" process="@this"
+                            update="@this datosDenuncianteNatural" />
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoRCDController.claseDocumentosDenunciante}"
+                                   var="claseDocumentoDenunciante"
+                                   itemValue="#{claseDocumentoDenunciante.tipoDoc}"
+                                   itemLabel="#{claseDocumentoDenunciante.tipoDoc.descripcion}"/>
+                    <f:converter converterId="claseDocJSFConverter"/>
+                </p:selectOneMenu>
+            </p:column>
+            <!--Numero Documento Denunciante-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.numdoc']}:"  for="numeroDocDenuncianteRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="numeroDocDenuncianteRCDNuevo" 
+                             value="#{reemplazoRCDController.rcdNuevo.numDocIdentidadDenunciante}" 
+                             valueChangeListener="#{reemplazoRCDController.numeroElDenuncianteValueChange}"  
+                             requiredMessage="#{i18n['alert.error.declarante.numdoc']}"
+                             onkeypress="#{reemplazoRCDController.soloNumeroDocumentoIdentidad ? 'return isNumberKey(event)' : 'return isNumberText(event)'}"
+                             widgetVar="numeroDocDenuncianteRCDNuevo"
+                             required="true"
+                             maxlength="20">
+                     <p:ajax event="change" process="@this"
+                            update="@this datosDenuncianteNatural" />
+                    <p:ajax event="blur"
+                            update="formularioRCX:datosDenuncianteNatural"
+                            process="@this segundoApellidoDenuncianteRCDNuevo segundoNombreDenuncianteRCDNuevo primerApellidoDenuncianteRCDNuevo primerNombreDenuncianteRCDNuevo datosDef_particulaDeclarante"
+                            oncomplete="componentController.onComplete()"/>
+                </p:inputText> 
+            </p:column>
+        </p:row>
+        
+        <p:row>
+            <!--Primer Apellido Denunciante-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.apellido1']}:" for="primerApellidoDenuncianteRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <h:panelGroup id="Declarante_datosApellido" style="display: flex;">
+                    <p:inputText  id="primerApellidoDenuncianteRCDNuevo"
+                                  widgetVar="primerApellidoDenuncianteRCDNuevo"
+                                  value="#{reemplazoRCDController.rcdNuevo.apellido1Denunciante}"
+                                  required="true"
+                                  onkeypress="return !isNumberKey(event);" 
+                                  requiredMessage="#{i18n['alert.error.declarante.apellido1']}">
+                        <p:ajax event="valueChange" update="@this primerApellidoDenuncianteRCDNuevo "/>
+                    </p:inputText>
+                    <!--Partícula Denunciante-->
+                    <p:selectOneMenu id="datosDef_particulaDeclarante"
+                                     widgetVar="datosDef_particulaDeclarante"
+                                     value="#{reemplazoRCDController.rcdNuevo.particulaDenunciante}"
+                                     filter="true" 
+                                     filterMatchMode="contains"
+                                     valueChangeListener="#{reemplazoRCDController.particulaElDenuncianteValueChange}"
+                                     style="width: 60% !important; min-width: 0%; top: 1px; left: 2%; margin-right: 6px;">
+                        <f:selectItems value="#{reemplazoRCDController.listaParticulas}" var="particula" itemLabel="#{particula.PARDescr}" itemValue="#{particula.PARId}"/>
+                    </p:selectOneMenu>
+                </h:panelGroup>
+            </p:column>
+            <!--Segundo Apellido Denunciante-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.apellido2']}:" for="segundoApellidoDenuncianteRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText value="#{reemplazoRCDController.rcdNuevo.apellido2Denunciante}" 
+                             required="false"                             
+                             id="segundoApellidoDenuncianteRCDNuevo"
+                             onkeypress="return !isNumberKey(event);">
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+        <p:row>
+            <!--Primer Nombre Denunciante-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.nombre1']}:"   for="primerNombreDenuncianteRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="primerNombreDenuncianteRCDNuevo"
+                              value="#{reemplazoRCDController.rcdNuevo.nombre1Denunciante}"
+                              required="true"
+                              requiredMessage="#{i18n['alert.error.declarante.nombre1']}"
+                              widgetVar="primerNombreDenuncianteRCDNuevo"
+                              onkeypress="return !isNumberKey(event);">
+                    <p:ajax event="valueChange" update="@this primerNombreDenuncianteRCDNuevo "/>
+                </p:inputText>
+            </p:column>
+            <!-- Segundo Nombre Denunciante -->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.nombre2']}:"  for="segundoNombreDenuncianteRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="segundoNombreDenuncianteRCDNuevo"
+                             value="#{reemplazoRCDController.rcdNuevo.nombre2Denunciante}" 
+                             required="false"                              
+                             widgetVar="segundoNombreDenuncianteRCDNuevo"
+                             onkeypress="return !isNumberKey(event);">
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>
+

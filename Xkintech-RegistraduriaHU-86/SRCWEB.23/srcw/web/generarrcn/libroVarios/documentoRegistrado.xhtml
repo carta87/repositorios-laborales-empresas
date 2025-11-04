@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+     <p:panelGrid style="width: 100%" id="documentoRegistrado">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="4">
+                    <p:outputLabel  value="#{i18n['libvar.label.docreg']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+        
+        
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelClaseDocumento"
+                               value="#{i18n['libvar.label.cladocreg']}" 
+                               for="libroVarios_claseDocumento"/>
+            </p:column>
+
+            <p:column style="width: 35%;">
+                <p:inputText 
+                    id="libroVarios_claseDocumento"
+                    binding="#{libroVarios_claseDocumento}"
+                    value="#{ManageBeanRCN.libroVariosDTO.claseDocumentoRegistrado}" 
+                    size="50"
+                    autocomplete="off"
+                    maxlength="45"
+                    onkeypress="borrarRequirido('formularioRCN:labelClaseDocumento'); 
+                                if(event.keyCode === 13) {event.preventDefault();};" 
+                    validator="#{ManageBeanRCN.validarCamposLibroVarios}">
+                    <f:attribute name="claseDocumentoRegistrado" value="#{libroVarios_claseDocumento}"/>
+                    <f:attribute name="numeroDocumentoRegistrado" value="#{libroVarios_numeroDocumentoRegistrado}"/>
+                    <f:attribute name="oficinaDocumentoRegistrado" value="#{libroVarios_oficinaOrigen}"/>
+                    <f:attribute name="fechaDocumentoRegistrado" value="#{libroVarios_fechaDocumentoInscrito}"/>
+                    <!--p:ajax event="blur" update="wizard" process="@form" oncomplete="scrollToElement('libroVariosMessages')"/-->
+                </p:inputText>
+            </p:column>
+            
+            <p:column>
+                <p:outputLabel 
+                    id="labelNumeroDocumento"
+                    value="#{i18n['libvar.label.numdocreg']}" 
+                    for="libroVarios_numeroDocumentoRegistrado"/>
+            </p:column>
+
+            <p:column style="width: 35%;">
+                <p:inputText 
+                    id="libroVarios_numeroDocumentoRegistrado"
+                    autocomplete="off"
+                    binding="#{libroVarios_numeroDocumentoRegistrado}"
+                    value="#{ManageBeanRCN.libroVariosDTO.numeroDocumentoRegistrado}"
+                    converterMessage="#{i18n['valorNumerico']}"
+                    onkeypress="borrarRequirido('formularioRCN:labelNumeroDocumento'); 
+                                if(event.keyCode === 13) {event.preventDefault();}; return isNumberKey(event);"
+                    maxlength="14"
+                    validator="#{ManageBeanRCN.validarCamposLibroVarios}">
+                    <f:attribute name="claseDocumentoRegistrado" value="#{libroVarios_claseDocumento}"/>
+                    <f:attribute name="numeroDocumentoRegistrado" value="#{libroVarios_numeroDocumentoRegistrado}"/>
+                    <f:attribute name="oficinaDocumentoRegistrado" value="#{libroVarios_oficinaOrigen}"/>
+                    <f:attribute name="fechaDocumentoRegistrado" value="#{libroVarios_fechaDocumentoInscrito}"/>
+                    <!--p:ajax event="blur" update="wizard" process="@form" oncomplete="scrollTo('libroVariosMessages')"/-->
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel 
+                    id="labelFechaDocumento"
+                    value="#{i18n['libvar.label.fecdocreg']}" 
+                    for="libroVarios_fechaDocumentoInscrito"/>
+            </p:column>
+
+            <p:column>
+                <p:calendar value="#{ManageBeanRCN.libroVariosDTO.fechaDocumentoRegistrado}" 
+                            id="libroVarios_fechaDocumentoInscrito"
+                            binding="#{libroVarios_fechaDocumentoInscrito}"
+                            pattern="dd/MM/yyyy"
+                            locale="es"
+                            yearRange="c-120:c+10"
+                            size="8"
+                            navigator="true"
+                            maxdate="#{ctrlLibroVarios.today}"
+                            showOn="button"
+                            style="white-space: nowrap;"
+                            onchange="borrarRequirido('formularioRCN:labelFechaDocumento');"
+                            onkeypress="borrarRequirido('formularioRCN:labelFechaDocumento');
+                                        if(event.keyCode === 13) {event.preventDefault();};"
+                            onfocus="fechaController.wrapper(this)"
+                            validator="#{ManageBeanRCN.validarCamposLibroVarios}">
+                    <f:converter converterId="dateJSFConverter"/>
+                    <f:validator validatorId="maxTodayJSFValidator"/>
+                    <f:attribute name="claseDocumentoRegistrado" value="#{libroVarios_claseDocumento}"/>
+                    <f:attribute name="numeroDocumentoRegistrado" value="#{libroVarios_numeroDocumentoRegistrado}"/>
+                    <f:attribute name="oficinaDocumentoRegistrado" value="#{libroVarios_oficinaOrigen}"/>
+                    <f:attribute name="fechaDocumentoRegistrado" value="#{libroVarios_fechaDocumentoInscrito}"/>
+                </p:calendar>
+                <script type="text/javascript">
+                    fechaController.wrapper($('#formularioRCN\\:libroVarios_fechaDocumentoInscrito_input').get(0));
+                </script>
+            </p:column>
+
+            <p:column>
+                <p:outputLabel 
+                    id="labelOficinaOrigen"
+                    value="#{i18n['libvar.label.ofidocreg']}" for="libroVarios_oficinaOrigen"/>
+            </p:column>
+
+            <p:column>
+                <p:inputText 
+                    id="libroVarios_oficinaOrigen"
+                    autocomplete="off"
+                    binding="#{libroVarios_oficinaOrigen}"
+                    value="#{ManageBeanRCN.libroVariosDTO.oficinaDocumentoRegistrado}"
+                    size="115"
+                    maxlength="70"
+                    onkeypress=" borrarRequirido('formularioRCN:labelOficinaOrigen');if(event.keyCode === 13) {event.preventDefault();};" 
+                    validator="#{ManageBeanRCN.validarCamposLibroVarios}">
+                    <f:attribute name="claseDocumentoRegistrado" value="#{libroVarios_claseDocumento}"/>
+                    <f:attribute name="numeroDocumentoRegistrado" value="#{libroVarios_numeroDocumentoRegistrado}"/>
+                    <f:attribute name="oficinaDocumentoRegistrado" value="#{libroVarios_oficinaOrigen}"/>
+                    <f:attribute name="fechaDocumentoRegistrado" value="#{libroVarios_fechaDocumentoInscrito}"/>
+                    <!--p:ajax event="blur" update="wizard" process="@form" oncomplete="scrollTo('libroVariosMessages')"/-->
+                </p:inputText>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>
+

@@ -1,0 +1,191 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Pestaña de lugar de celebración con estilos como expedir RCN.
+    Autor: Carlos Tafur - Nitolo - 2023/10/30.
+    -->
+    <p:panelGrid id="detallesMatrimonio" style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6"> 
+                    <h:outputText value="#{i18nMatrimonio['lugarDeCelebracion']}"/>
+                </p:column>
+            </p:row>
+        </f:facet> 
+
+        <p:row>
+            <!-- Pais de Celebracion -->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelPaisMatrimonio" value="#{i18n['label.lugar.pais']}: "  for="paisCelebracion"/> 
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="paisCelebracion" 
+                                 value="#{reemplazoSerialRCMCtrl.rcmNuevo.paisCelebracion}" 
+                                 valueChangeListener="#{reemplazoSerialRCMCtrl.paisCelebracionValueChange}"
+                                 required="true"
+                                 filter="true"
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['alert.error.pais.matrimonio']}"
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['lugarCelebracion']}"
+                                 widgetVar="paisCelebracion" >
+                    <f:converter converterId="paisJSFConverter"/>    
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.paisList}"
+                                   var="pais" itemLabel='#{pais.descripcion} - #{pais.codPais}' 
+                                   itemValue="#{pais}"  />
+                    <p:ajax event="valueChange"
+                            ignoreAutoUpdate="true"
+                            update="@this departamentoCelebracion municipioCelebracion"/>   
+                </p:selectOneMenu>              
+            </p:column>
+            <!-- Departamento de Celebracion -->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelDeptoMatrimonio" 
+                               value="#{i18n['label.lugar.departamento']}: " 
+                               for="departamentoCelebracion" />
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="departamentoCelebracion" style="width: 100%;"
+                                 value="#{reemplazoSerialRCMCtrl.rcmNuevo.deptoCelebracion}" 
+                                 valueChangeListener="#{reemplazoSerialRCMCtrl.departamentoCelebracionValueChange}"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['alert.error.depto.matrimonio']}"
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['lugarCelebracion']}"
+                                 widgetVar="departamentoCelebracion" >                   
+                    <f:converter converterId="deptoJSFConverter"/>   
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.departamentoList}"  var="depto"
+                                   itemLabel="#{depto.descripcion}-#{depto.codDepto}" itemValue="#{depto}"/>
+                    <p:ajax event="valueChange" ignoreAutoUpdate="true" 
+                            update="@this municipioCelebracion mainForm:oficinaMatrimonio"/>
+                </p:selectOneMenu>             
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!-- Municipio de Celebracion -->
+            <p:column>
+                <p:outputLabel id="labelMunicipioMatrimonio"  
+                               value="#{i18n['label.lugar.municipio']}: "
+                               for="municipioCelebracion"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="municipioCelebracion" 
+                                 value="#{reemplazoSerialRCMCtrl.rcmNuevo.mpioCelebracion}"  
+                                 valueChangeListener="#{reemplazoSerialRCMCtrl.municipioCelebracionValueChange}"
+                                 style="width: 100%;"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['alert.error.mpio.matrimonio']}"
+                                 widgetVar="municipioCelebracion"                                
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['lugarCelebracion']}">
+                    <p:ajax event="valueChange" ignoreAutoUpdate="true" 
+                            update="@this"/> 
+                    <f:converter converterId="municipioJSFConverter"/>   
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.municipioList}"
+                                   var="mun" 
+                                   itemLabel="#{mun.descripcion}-#{mun.codMpio}"
+                                   itemValue="#{mun}"/>
+                </p:selectOneMenu>              
+            </p:column>
+            <!-- Fecha Celebracion -->
+            <p:column>
+                <p:outputLabel for="fechaCelebracion" value="#{i18n['fechaCelebracion']}: " />
+            </p:column>
+            <p:column>
+                <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.fechaCelebracionMatrimonio}"
+                             readonly="true"
+                             rendered="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['fechaCelebracion']}">
+                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                </h:inputText>
+                <p:calendar id="fechaCelebracion" 
+                            mode="popup" 
+                            showOn="button" 
+                            value="#{reemplazoSerialRCMCtrl.rcmNuevo.fechaCelebracionMatrimonio}"
+                            required="true" 
+                            maxdate="#{reemplazoSerialRCMCtrl.today}"
+                            pattern="dd/MM/yyyy"
+                            requiredMessage="#{i18n['alert.error.fecha.celebracion.matrimonio']}"
+                            rendered="#{not reemplazoSerialRCMCtrl.saveOk and not empty reemplazoSerialRCMCtrl.editMap['fechaCelebracion']}"
+                            navigator="true"
+                            effect="slideDown"
+                            yearRange="c-100:c+100"
+                            size="12"
+                            maxlength="10"
+                            style="white-space: nowrap; position"
+                            onkeyup="this.value = formateafecha(this.value);"
+                            autocomplete="off">
+                     <p:ajax event="dateSelect"   update="@this"/> 
+                </p:calendar>              
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!-- Clase Matrimoinio -->
+            <p:column>
+                <p:outputLabel id="labelClaseMatrimonio" value="#{i18nMatrimonio['claseMatrimonio']}:"  for="claseMatrimonio"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="claseMatrimonio"                                 
+                                 value="#{reemplazoSerialRCMCtrl.rcmNuevo.claseMatrimonio}" 
+                                 valueChangeListener="#{reemplazoSerialRCMCtrl.claseMatrimonioValueChange}"
+                                 style="width: 100%;"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['alert.error.tipo.matrimonio']}"
+                                 widgetVar="claseMatrimonio"                              
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['claseMatrimonio']}">
+                    <p:ajax event="valueChange" ignoreAutoUpdate="true" 
+                            update="@this"/> 
+                    <f:converter converterId="claseMatrimonioJSFConverter"/>   
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.claseMatrimonioList}"
+                                   var="iteratorClaseMatrimonio" 
+                                   itemLabel="#{iteratorClaseMatrimonio.descripcion}" 
+                                   itemValue="#{iteratorClaseMatrimonio}" />
+                </p:selectOneMenu>
+            </p:column>
+            <!-- Fecha Inscripcion -->
+            <p:column>                 
+                <p:outputLabel  value="#{i18n['label.fecha.inscripcion']}: 
+                                (dd/mm/aaaa)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" />
+            </p:column>
+            <p:column>
+                <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.fechaInscripcion}"
+                             readonly="true"
+                             rendered="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['fechaInscripcion']}">
+                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                </h:inputText>
+                <p:calendar id="fechaInscripcionRCM" 
+                            mode="popup" 
+                            showOn="button" 
+                            value="#{reemplazoSerialRCMCtrl.rcmNuevo.fechaInscripcion}"
+                            required="true" 
+                            maxdate="#{reemplazoSerialRCMCtrl.today}"
+                            pattern="dd/MM/yyyy"
+                            requiredMessage="#{i18n['alert.error.fecha.celebracion.matrimonio']}"
+                            rendered="#{not reemplazoSerialRCMCtrl.saveOk and not empty reemplazoSerialRCMCtrl.editMap['fechaInscripcion']}"
+                            navigator="true"
+                            effect="slideDown"
+                            yearRange="c-100:c+100"
+                            size="12"
+                            maxlength="10"
+                            style="white-space: nowrap; position"
+                            onkeyup="this.value = formateafecha(this.value);"
+                            autocomplete="off">
+                    <p:ajax event="dateSelect"   update="@this" /> 
+                </p:calendar>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

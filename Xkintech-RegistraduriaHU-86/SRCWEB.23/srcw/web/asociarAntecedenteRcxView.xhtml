@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    
+    <!--
+    <ul>
+        <li> Modificado: Reemplazo del componente <code>graphicImage</code> por <code>media</code>
+             Autor:      Jaime Aguilar    28-02-2017
+        </li>
+    </ul>
+    -->
+
+    <h:body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['aimg.label.titulo']}"/>
+                    </h1>
+                </p:outputPanel>
+
+                <h:form id="form">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+
+                    
+                    <p:messages id="messages" showDetail="true" autoUpdate="true" />
+                    
+                    <p:separator />
+                    <h:panelGrid columns="2" style="width: 400px">
+                        <h:outputText value="#{i18n['aimg.label.tipoRegistro']}" style="width: 5%; font-size: 14px"/>
+                        <p:selectOneMenu id="somTipoRegistro" value="#{asociarAntecedenteRcxView.tipoRcx}" style="width: 120px">
+                            <p:ajax event="valueChange" listener="#{asociarAntecedenteRcxView.handleChangeTipoRcx}" 
+                                    update="form:radioDT form:asocImgBtn form:consImgBtn form:elimImgBtn"/>
+                            <f:selectItem itemValue="S" itemLabel="Seleccione"/>
+                            <f:selectItem itemValue="RCN" itemLabel="RCN"/>
+                            <!-- <f:selectItem itemValue="RCM" itemLabel="RCM"/> -->
+                            <f:selectItem itemValue="RCD" itemLabel="RCD"/>
+                        </p:selectOneMenu>
+                    </h:panelGrid>
+                    <p:separator/>
+                    <!-- SECCION BOTONES -->
+                    <p:spacer />
+                    <p:outputPanel>
+                        <p:commandButton id="asocImgBtn" value="#{i18n['aimg.label.asociar.img']}"  
+                                         disabled="#{asociarAntecedenteRcxView.tipoRcx eq 'S' or (asociarAntecedenteRcxView.tipoRcx ne 'S' and asociarAntecedenteRcxView.selectedRcx eq null) or asociarAntecedenteRcxView.selectedRcx.imgAsociada eq true}"
+                                         accesskey="a"
+                                         action="#{asociarAntecedenteRcxView.buscarImagen()}" 
+                                         style="margin-right:20px"
+                                         update=":@form">
+                        </p:commandButton>
+
+                        <p:commandButton id="consImgBtn" value="#{i18n['aimg.label.consultar']}"
+                                         disabled="#{asociarAntecedenteRcxView.tipoRcx eq 'S' or (asociarAntecedenteRcxView.tipoRcx ne 'S' and asociarAntecedenteRcxView.selectedRcx eq null) or asociarAntecedenteRcxView.tipoRcx eq null or asociarAntecedenteRcxView.selectedRcx.imgAsociada eq false}"
+                                         action="#{asociarAntecedenteRcxView.consultarImagen()}" 
+                                         accesskey="o"
+                                         update=":@form"
+                                         style="margin-right:20px"/>
+
+                        <p:commandButton id="elimImgBtn" value="#{i18n['aimg.label.eliminar']}" 
+                                         disabled="#{asociarAntecedenteRcxView.tipoRcx eq 'S' or (asociarAntecedenteRcxView.tipoRcx ne 'S' and asociarAntecedenteRcxView.selectedRcx eq null) or asociarAntecedenteRcxView.tipoRcx eq null or asociarAntecedenteRcxView.selectedRcx.imgAsociada eq false}"
+                                         actionListener="#{asociarAntecedenteRcxView.eliminarImagen()}"
+                                         update=":@form" 
+                                         accesskey="e"
+                                         style="margin-right:20px">
+                            <p:confirm header="#{i18n['aimg.label.advertencia']}" message="#{i18n['aimg.confirm.eliminarImg']}" icon="ui-icon-alert" />
+                        </p:commandButton> 
+
+                        <p:button  value="#{i18n['aimg.label.cancelar']}" accesskey="c" href="index.jsp"/>
+
+                    </p:outputPanel>
+
+                    <p:spacer />
+                    <!-- SECCION TABLE DE REGISTROS -->
+                    <p:dataTable id="radioDT" var="rcxItem" value="#{asociarAntecedenteRcxView.docAntecedenteRcxList}" 
+                                 paginator="true" paginatorAlwaysVisible="false" rows="10" 
+                                 paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 selectionMode="single" selection="#{asociarAntecedenteRcxView.selectedRcx}" rowKey="#{rcxItem.idRcx}" emptyMessage="No hay registros">
+                        
+                        <p:ajax event="rowSelect" update=":form:asocImgBtn :form:consImgBtn :form:elimImgBtn" process="@this" />
+                        
+                        
+                        <p:column headerText="Oficina">
+                            <h:outputText value="#{rcxItem.codOficina}" />
+                        </p:column>
+
+                        <p:column headerText="Fecha Inscripción (dd/mm/aaaa)">
+                            <h:outputText value="#{rcxItem.fechaInscripcion}">
+                                <f:convertDateTime pattern="dd/MM/yyyy" />
+                            </h:outputText>
+                        </p:column>
+
+                        <p:column headerText="Inscrito o Contrayentes">
+                            <h:outputText value="#{rcxItem.inscritoContrayente}" />
+                        </p:column>
+
+                        <p:column headerText="Evento">
+                            <h:outputText value="#{rcxItem.evento}" />
+                        </p:column>
+
+                        <p:column headerText="Imagen Asociada" style="width:32px;text-align: center">
+                            <p:selectBooleanCheckbox value="#{rcxItem.imgAsociada}" disabled="true"/>
+                        </p:column>
+
+                    </p:dataTable>
+
+                    <!-- Ventana de Imagenes Transferidas -->
+                    <p:dialog id="dlgImg" header="#{asociarAntecedenteRcxView.operacion ne 'CI' ? i18n['aimg.dlg.tituloArchivTransf'] : i18n['aimg.dlg.tituloArchivAsoc']}" 
+                              widgetVar="dlgImgTransf" modal="true" 
+                              height="570px" width="60%" resizable="false">
+                        <p:outputPanel id="opImgTransf" >
+                            <h:outputText value="Clase Documento Atecedente: " style="width: 5%; font-size: 12px"/>
+                            <h:outputText value="#{asociarAntecedenteRcxView.descDocAntecedente}" style="width: 5%; font-size: 12px"/>
+                            <p:separator/>
+                            <p:spacer />
+                            
+                            <p:media value="/CargarImagenDocumentoAntecedente?tipoRcx=#{asociarAntecedenteRcxView.tipoRcx}&amp;codOficina=#{asociarAntecedenteRcxView.selectedRcx.codOficina}&amp;codTipoAntecedente=#{asociarAntecedenteRcxView.docAntecedente.tipoDocAntecedente.codTipoDocAntecedente}&amp;idRcx=#{asociarAntecedenteRcxView.selectedRcx.idRcx}&amp;operacion=#{asociarAntecedenteRcxView.operacion}" 
+                                     width="100%" height="500px" player="pdf" />
+                            
+                            <p:spacer />
+                                <p:spacer />
+                            <p:commandButton value="#{i18n['aimg.btn.si']}" accesskey="g" onstart="PF('dlgImgTransf').hide();"
+                                             rendered="#{asociarAntecedenteRcxView.operacion ne 'CI'}"
+                                             update=":form:radioDT :form:asocImgBtn :form:consImgBtn :form:elimImgBtn" process="@this"
+                                             action="#{asociarAntecedenteRcxView.asociarImagen()}" 
+                                             icon="ui-icon-check"  style="left: 29%" />
+
+                            <p:commandButton value="#{i18n['aimg.btn.no']}" onclick="PF('dlgImgTransf').hide();" 
+                                             rendered="#{asociarAntecedenteRcxView.operacion ne 'CI'}"
+                                             accesskey="c"
+                                             icon="ui-icon-close" style="left: 31%" />
+
+                        </p:outputPanel>
+                    </p:dialog> 
+
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                        <p:commandButton value="#{i18n['aimg.btn.aceptar']}" type="button" styleClass="ui-confirmdialog-yes" 
+                                         accesskey="g" icon="ui-icon-check" />
+                                         
+                        <p:commandButton value="#{i18n['aimg.btn.no']}" type="button" styleClass="ui-confirmdialog-no" 
+                                         accesskey="c" icon="ui-icon-close" />
+                    </p:confirmDialog>
+
+                </h:form>
+                
+            </ui:define>
+
+        </ui:composition>
+    </h:body>
+</html>
+

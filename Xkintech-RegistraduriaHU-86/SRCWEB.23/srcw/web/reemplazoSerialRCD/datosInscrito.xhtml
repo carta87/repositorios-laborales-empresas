@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!--
+    Contiene la información de la pestaña del Inscrito (Fallecido) 
+    para reemplazo RCD.
+    Creado por la HU 85.
+    Autor: Maria Camila Herrera - Nitolo - 2023/10/30
+    -->
+
+    <p:messages id="mensajesInscrito"
+                autoUpdate="true"
+                showDetail="false"
+                closable="true"/>
+    <script type="text/javascript">componentUtils.setMensaje("mensajesInscrito");</script>
+    <!--Título-->
+    <p:message for="tipoDocInscritoRCDNuevo" />
+    <p:panelGrid style="width:100%;" id="datosInscritoPanelGrid">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">#{i18n['label.inscrito']}</p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+            <!--Clase Documento Fallecido-->
+            <p:column style="width: 220px">
+                <p:outputLabel  value="#{i18n['label.clasedoc']}:"  for="tipoDocInscritoRCDNuevo"/> 
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu   id="tipoDocInscritoRCDNuevo"
+                                   value="#{reemplazoRCDController.rcdNuevo.claseDocIdentidadFallecido}"
+                                   valueChangeListener="#{reemplazoRCDController.docInscritoValueChange}"
+                                   required="true" 
+                                   requiredMessage="#{i18n['exprcd.error.clasedocinscrito']}"
+                                   filter="true"
+                                   filterMatchMode="contains"
+                                   styleClass="ani-normalgrisdiez"
+                                   widgetVar="ClaseDocumento" >
+                    <p:ajax event="valueChange" process="@this"
+                            update="@this datosInscritoPanelGrid"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoRCDController.claseDocumentosInscrito}"
+                                   var="claseDocumentosInscrito"
+                                   itemValue="#{claseDocumentosInscrito.tipoDoc}"
+                                   itemLabel="#{claseDocumentosInscrito.tipoDoc.descripcion}"/>
+                    <f:converter converterId="claseDocJSFConverter"/>
+                </p:selectOneMenu>    
+            </p:column> 
+            <p:column rowspan="4" style="width: 30px;"> </p:column>
+            <!--Numero Documento Fallecido-->
+            <p:column style="width: 220px">
+                <p:outputLabel  value="#{i18n['label.numdoc']}:&nbsp;" for="numDocIdentidadFallecidoRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="numDocIdentidadFallecidoRCDNuevo" 
+                             value="#{reemplazoRCDController.rcdNuevo.numDocIdentidadFallecido}" 
+                             valueChangeListener="#{reemplazoRCDController.numeroDocFallecidoValueChange}"
+                             required="true"
+                             requiredMessage="#{i18n['alert.error.inscrito.numdoc']}"                             
+                             maxlength="20"
+                             widgetVar="numDocIdentidadFallecidoRCDNuevo" 
+                             onkeypress="#{reemplazoRCDController.soloNumeroDocumentoIdentidad ? 'return isNumberKey(event)' : 'return isNumberText(event)'}"
+                             styleClass="ani-normalgrisdiez">
+                    <p:ajax event="change" process="@this"
+                            update="@this datosInscritoPanelGrid"/>
+                    <p:ajax event="blur"
+                            update="formularioRCX:datosInscritoPanelGrid"
+                            process="@this segundoApellidoFallecidoRCDNuevo segundoNombreFallecidoRCDNuevo primerApellidoFallecidoRCDNuevo primerNombreFallecidoRCDNuevo datosDef_particula datosDef_Sexo"
+                            oncomplete="componentController.onComplete()"/>
+                </p:inputText>       
+            </p:column>
+        </p:row>  
+
+        <p:row>
+            <!--Primer Apellido Fallecido-->
+            <p:column style="width: 220px">
+                <p:outputLabel  value="#{i18n['label.apellido1']}:"   for="primerApellidoFallecidoRCDNuevo"/> 
+            </p:column>
+            <p:column style="width: 420px">
+                <h:panelGroup id="datosDef_datosApellido" style="display: flex;">
+                    <p:inputText  id="primerApellidoFallecidoRCDNuevo"
+                                  widgetVar="primerApellidoFallecidoRCDNuevo"
+                                  value="#{reemplazoRCDController.rcdNuevo.apellido1Fallecido}"
+                                  requiredMessage="#{i18n['rd.expedirrd.error.ape1']}"
+                                  required="true"
+                                  maxlength="60"                             
+                                  styleClass="ani-normalgrisdiez "
+                                  onkeypress="return !isNumberKey(event);"> 
+                        <p:ajax event="valueChange" update="@this primerApellidoFallecidoRCDNuevo "/>
+                    </p:inputText>
+                    <p:selectOneMenu id="datosDef_particula" 
+                                     value="#{reemplazoRCDController.rcdNuevo.particulaFallecido}"
+                                     widgetVar="datosDef_particula"
+                                     filter="true" 
+                                     filterMatchMode="contains"
+                                     valueChangeListener="#{reemplazoRCDController.particulaElInscritoValueChange}"
+                                     style="width: 60% !important; min-width: 0%; top: 1px; left: 2%; margin-right: 6px;">
+                        <f:selectItems value="#{reemplazoRCDController.listaParticulas}" var="particula" itemLabel="#{particula.PARDescr}" itemValue="#{particula.PARId}"/>
+                        <p:ajax event="change" update="datosDef_particula"/>
+                    </p:selectOneMenu>
+                </h:panelGroup>
+            </p:column>
+            <!--Segundo Apellido Fallecido-->
+            <p:column style="width: 220px">
+                <p:outputLabel  value="#{i18n['label.apellido2']}:&nbsp;" for="segundoApellidoFallecidoRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="segundoApellidoFallecidoRCDNuevo"
+                             value="#{reemplazoRCDController.rcdNuevo.apellido2Fallecido}" 
+                             maxlength="60"
+                             required="false"  
+                             styleClass="ani-normalgrisdiez"
+                             onkeypress="return !isNumberKey(event);"> 
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!--Primer Nombre Fallecido-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.nombre1']}:" for="primerNombreFallecidoRCDNuevo"/> 
+            </p:column>
+            <p:column style="width: 420px" rendered="#{not empty reemplazoRCDController.rcdNuevo}">
+                <p:inputText id="primerNombreFallecidoRCDNuevo"
+                             value="#{reemplazoRCDController.rcdNuevo.nombre1Fallecido}" 
+                             requiredMessage="#{i18n['exprcd.error.inscrito.nombre1']}"
+                             required="true"
+                             maxlength="60"                                                       
+                             styleClass="ani-normalgrisdiez"
+                             onkeypress="return !isNumberKey(event);"> 
+                    <p:ajax event="valueChange" update="@this primerNombreFallecidoRCDNuevo "/>
+                </p:inputText>
+            </p:column>
+            <!--Segundo Nombre Fallecido-->
+            <p:column style="width: 220px">
+                <p:outputLabel  value="#{i18n['label.nombre2']}:&nbsp;" for="segundoNombreFallecidoRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText   id="segundoNombreFallecidoRCDNuevo"
+                               value="#{reemplazoRCDController.rcdNuevo.nombre2Fallecido}"                                
+                               maxlength="60"
+                               widgetVar="segundoNombreFallecidoRCDNuevo"
+                               styleClass="ani-normalgrisdiez"
+                               onkeypress="return !isNumberKey(event);"> 
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+        <p:row>
+            <!--Sexo del Fallecido-->
+            <p:column>
+                <p:outputLabel id="labelSexoInscrito" value="#{i18n['label.sexo']}: " for="datosDef_Sexo"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="datosDef_Sexo" value="#{reemplazoRCDController.rcdNuevo.sexo}" 
+                                 required="true"
+                                 widgetVar="datosDef_Sexo"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['exprcd.error.inscrito.sexo']}" >
+                    <f:converter converterId="sexoJSFConverter"/> 
+                    <f:selectItems value="#{reemplazoRCDController.sexoList}"  var="genero" itemLabel="#{genero.descripcion}" itemValue="#{genero}"/>
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+    <style>
+        .ui-messages-close .ui-icon-close {
+            display: none !important;
+        }
+    </style>
+</html>

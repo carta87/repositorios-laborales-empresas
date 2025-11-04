@@ -1,0 +1,68 @@
+[
+  {
+    "nombre": "JAVA", //nombre que aparece en el instalador
+    "urlRegistro": "//java.J2EE", //aun no se donde se usa
+    "habilitado": "True", // aun no se usa
+    "nombre64": "jre-8u221-windows-x64.exe", //nombre del programa a descargar si es de arquitectura 64
+    "nombre32": "jre-8u221-windows-i586.exe", //nombre del programa a descargar si es de arquitectura 32
+    "nombreInstalado": "Java 8 Update", //nombre del programa como debe quedar instalado
+    "urlDescarga": "//url//descarga//hola.exe", // aun no se usa
+    "variableEntorno": "True", //determina si el aplicativo a instalar necesita crear variable de entorno(actualmente solo java)
+    "obligatorio": "True" //se usara para determinar si este aplicativo es un prerequisito de la app 
+  },
+  {
+    "habilitado": "True", //*
+    "nombre": "Visual C++",
+    "nombre32": "vcredist_x86_8061001.EXE",
+    "nombre64": "vcredist_x64_8061000.EXE",
+    "nombreInstalado": "Visual C\\+\\+ 2005",
+    "obligatorio": "True",
+    "urlDescarga": "//url//descarga//hola.exe", //*
+    "urlRegistro": "//url//descarga//hola.exe", //*
+    "variableEntorno": "False"
+  },
+  {
+    "nombre": "WACON DRIVER",
+    "urlRegistro": "//url//descarga//hola.exe", //*
+    "habilitado": "True", //*
+    "nombre64": "Wacom-STU-Driver-5.2.1.exe",
+    "nombre32": "Wacom-STU-Driver-5.2.1.exe",
+    "nombreInstalado": "Wacom STU Driver",
+    "urlDescarga": "//url//descarga//hola.exe", //*
+    "variableEntorno": "False",
+    "obligatorio": "True"
+  },
+  {
+    "nombre": "WACON SDK",
+    "urlRegistro": "//url//descarga//hola.exe", //*
+    "habilitado": "True", //*
+    "nombre64": "Wacom-STU-SDK-2.9.0.msi",
+    "nombre32": "Wacom-STU-SDK-2.9.0.msi",
+    "nombreInstalado": "Wacom STU SDK",
+    "urlDescarga": "//url//descarga//hola.exe", //*
+    "variableEntorno": "False",
+    "obligatorio": "True"
+  },
+  {
+    "nombre": "Futronic",
+    "urlRegistro": "//url//descarga//hola.exe", //*
+    "habilitado": "True", //*
+    "nombre64": "ftrDriverSetup_winxp_vista_win7_whql_2307.exe",
+    "nombre32": "ftrDriverSetup_winxp_vista_win7_whql_2307.exe",
+    "nombreInstalado": "Futronic Fingerprint Scanner",
+    "urlDescarga": "//url//descarga//hola.exe", //*
+    "variableEntorno": "False",
+    "obligatorio": "True"
+  },
+  {
+    "nombre": "Topaz sigpluspro",
+    "urlRegistro": "//url//descarga//hola.exe", //*
+    "habilitado": "True", //*
+    "nombre64": "sigplus.exe",
+    "nombre32": "sigplus.exe",
+    "nombreInstalado": "Topaz e-Signatures SigPlus",
+    "urlDescarga": "//url//descarga//hola.exe", //*
+    "variableEntorno": "False",
+    "obligatorio": "True"
+  }
+]

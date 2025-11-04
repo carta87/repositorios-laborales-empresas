@@ -1,0 +1,229 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['otoaut.label.titulo']}"/>
+                    </h1>
+                </p:outputPanel>
+
+                <h:form id="form">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:messages id="messages"  autoUpdate="true"  />  
+
+                    <!-- Seleccionar tipo de consulta --> 
+                    <p:outputPanel id="panelOficinas" rendered="#{ctrlOtorgamientoyAutorizacion.proceso=='VL-1'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['otoaut.label.criterios']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:outputPanel  >  
+                            <p:selectOneRadio id="tiporegistro" value="#{ctrlOtorgamientoyAutorizacion.tipoRegistro}" layout="custom">  
+                                <f:selectItem itemLabel="#{i18n['otoaut.label.rcd']}" itemValue="1" />  
+                                <f:selectItem itemLabel="#{i18n['otoaut.label.rcm']}" itemValue="2" />  
+                                <f:selectItem itemLabel="#{i18n['otoaut.label.rcn']}" itemValue="3" />  
+                                <f:selectItem itemLabel="#{i18n['otoaut.label.todos']}" itemValue="0" />  
+                            </p:selectOneRadio>  
+
+                            <br/>
+                            <p:outputLabel  value="#{i18n['otoaut.label.tiporegistro']}"/>
+                            <h:panelGrid columns="2">  
+
+                                <p:radioButton id="optiporegistro1" for="tiporegistro" itemIndex="0"/>  
+                                <h:outputLabel for="optiporegistro1" value="#{i18n['otoaut.label.rcd']}" />  
+
+                                <p:radioButton id="optiporegistro2" for="tiporegistro" itemIndex="1"/>  
+                                <h:outputLabel for="optiporegistro2" value="#{i18n['otoaut.label.rcm']}" />  
+
+                                <p:radioButton id="optiporegistro3" for="tiporegistro" itemIndex="2"/>  
+                                <h:outputLabel for="optiporegistro3" value="#{i18n['otoaut.label.rcn']}" />  
+
+                                <p:radioButton id="optiporegistro4" for="tiporegistro" itemIndex="3"/>  
+                                <h:outputLabel for="optiporegistro4" value="#{i18n['otoaut.label.todos']}" />  
+                            </h:panelGrid>  
+                        </p:outputPanel>  
+
+                        <br/>
+                        <br/>
+
+                        <p:outputPanel  >  
+                            <p:selectOneRadio id="tipoconsulta" value="#{ctrlOtorgamientoyAutorizacion.tipoConsulta}" layout="custom">  
+                                <f:selectItem itemLabel="#{i18n['otoaut.label.porusuario']}" itemValue="1" />  
+                                <f:selectItem itemLabel="#{i18n['otoaut.label.poroficina']}" itemValue="2" />  
+
+                            </p:selectOneRadio>  
+
+                            <p:outputLabel  value="#{i18n['otoaut.label.tipoconsulta']}"/>
+                            <h:panelGrid columns="2" >  
+
+
+                                <p:radioButton id="optipoconsulta1" for="tipoconsulta" itemIndex="0"/>  
+                                <h:outputLabel for="optipoconsulta2" value="#{i18n['otoaut.label.porusuario']}" />  
+
+                                <p:radioButton id="optipoconsulta2" for="tipoconsulta" itemIndex="1"/>  
+                                <h:outputLabel for="optipoconsulta2" value="#{i18n['otoaut.label.poroficina']}" />  
+                            </h:panelGrid>  
+                        </p:outputPanel>  
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['otoaut.label.continuar']}"  id="continuar1"  
+                                             action="#{ctrlOtorgamientoyAutorizacion.listarRegistros}" 
+                                             accesskey="o"
+                                             update="panelUsuarios"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button id="cancelar1"  value="#{i18n['otoaut.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+
+                    </p:outputPanel>
+
+
+                    <!-- Seleccionar REGISTROS --> 
+                    <p:outputPanel id="panelUsuarios" rendered="#{ctrlOtorgamientoyAutorizacion.proceso=='VL-2'}" autoUpdate="true">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['otoaut.label.marque']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="2">  
+                            <p:outputLabel  value="#{i18n['otoaut.label.tiporegistro']}"/>
+                            <p:outputLabel rendered="#{ctrlOtorgamientoyAutorizacion.tipoRegistro==1}" value="#{i18n['otoaut.label.rcd']}"/>
+                            <p:outputLabel rendered="#{ctrlOtorgamientoyAutorizacion.tipoRegistro==2}" value="#{i18n['otoaut.label.rcm']}"/>
+                            <p:outputLabel rendered="#{ctrlOtorgamientoyAutorizacion.tipoRegistro==3}" value="#{i18n['otoaut.label.rcn']}"/>
+                            <p:outputLabel rendered="#{ctrlOtorgamientoyAutorizacion.tipoRegistro==0}" value="#{i18n['otoaut.label.todos']}"/>
+
+                            <p:outputLabel  value="#{i18n['otoaut.label.tipoconsulta']}"/>
+                            <p:outputLabel rendered="#{ctrlOtorgamientoyAutorizacion.tipoConsulta==1}" value="#{i18n['otoaut.label.porusuario']}"/>
+                            <p:outputLabel rendered="#{ctrlOtorgamientoyAutorizacion.tipoConsulta==2}" value="#{i18n['otoaut.label.poroficina']}"/>
+                            
+                            
+                        </h:panelGrid> 
+                        
+                        <p:separator></p:separator>
+                        <h:panelGrid columns="1" rendered="#{ctrlOtorgamientoyAutorizacion.mostrarFiltro}">
+                            <p:outputLabel value="#{i18n['otoaut.label.filtroOficina']}" 
+                                               for="oficinaFiltro" styleClass="label"/>
+                            <p:selectManyMenu id="oficinaFiltro" showCheckbox="true"
+                                                  value="#{ctrlOtorgamientoyAutorizacion.selectedOficina}">
+                                <f:selectItems value="#{ctrlOtorgamientoyAutorizacion.listadoOficinas}" var="oficina" 
+                                               itemValue="#{oficina.codOficina}" itemLabel="#{oficina.descripcion}"/>
+                            </p:selectManyMenu>
+                             <p:commandButton value="#{i18n['otoaut.label.filtrar']}"  id="filtrar"  
+                                              action="#{ctrlOtorgamientoyAutorizacion.filtrarOficina()}" 
+                                             accesskey="o"
+                                             update="tabla-registros"
+                                             ajax="true" 
+                                             style="margin-right:20px"
+                                             />  
+                        </h:panelGrid>
+                        <p:dataTable id="tabla-registros" 
+                                     var="registro" 
+                                     value="#{ctrlOtorgamientoyAutorizacion.listaFiltrado}"  
+                                     rowKey="#{registro.ID}"  
+                                     sortBy="serial"
+                                     sortOrder="ascending"
+                                     rendered="#{ctrlOtorgamientoyAutorizacion.mostrarTabla}">
+                            
+                            <p:column  headerText="#{i18n['otoaut.label.Oficina']}" style="width:10%" >  
+                                #{registro.oficina}
+                            </p:column>  
+                            
+                            <p:column  headerText="#{i18n['otoaut.label.tiporeg']}" style="width:10%" >  
+                                #{registro.tipoRegistro}
+                            </p:column>  
+                            
+
+                            <p:column  headerText="#{i18n['otoaut.label.serial']}" style="width:10%" >  
+                                #{registro.serial}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['otoaut.label.fechains']}" style="width:20%"  >  
+                                <h:outputText value="#{registro.fechaInscripcion}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>  
+
+                            <p:column  headerText="#{i18n['otoaut.label.inscon']}" style="width:30%" >  
+                                #{registro.nombreInscrito}
+                            </p:column>  
+                            
+                            <p:column  headerText="#{i18n['otoaut.label.numDocumento']}" style="width:30%" >  
+                                #{registro.numeroDocumento}
+                            </p:column>  
+
+                            <p:column  headerText="#{i18n['otoaut.label.evento']}" style="width:10%" >  
+                                #{registro.evento}
+                            </p:column>  
+
+                            <p:column  headerText="#{i18n['otoaut.label.otorgamiento']}" style="width:10%; text-align:  center"   >  
+                                <p:selectBooleanCheckbox value="#{registro.otorgado}" /> 
+                            </p:column>  
+
+                            <p:column  headerText="#{i18n['otoaut.label.autorizacion']}" style="width:10%; text-align:  center"   >  
+                                <p:selectBooleanCheckbox value="#{registro.autorizado}" /> 
+                            </p:column>  
+
+
+                        </p:dataTable>
+                        <p:separator></p:separator>
+
+                        <p:outputPanel>
+                            <p:commandButton value="#{i18n['otoaut.label.continuar']}"  id="continuar2"  
+                                             action="#{ctrlOtorgamientoyAutorizacion.grabarDatos}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             rendered="#{ctrlOtorgamientoyAutorizacion.mostrarTabla}"/>  
+
+                            <p:button id="cancelar2"  value="#{i18n['otoaut.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+
+                    <p:dialog id="modalDialogok"  
+                              visible="#{ctrlOtorgamientoyAutorizacion.proceso=='VL-3'}" 
+                              header="#{i18n['otoaut.label.validacion']}"  
+                              modal="true"  
+                              widgetVar="modalDialogok" 
+                              closable="false" 
+                              resizable="false"  >  
+                        <h:outputText value="#{i18n['otoaut.label.gardadook']}" />  
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+
+                            <p:button  id="aceptar"  value="#{i18n['otoaut.label.aceptar']}" accesskey="c"   href="index.jsp"/>
+                        </p>
+                    </p:dialog> 
+
+                </h:form>
+
+            </ui:define>
+
+        </ui:composition>
+
+    </body>
+</html>

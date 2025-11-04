@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <ui:composition template="./mainTemplate.xhtml">
+        <ui:define name="content">
+            <h:form id="vinculacion" style="width: 100%">
+
+                <!--Modal de carga cuando sucede un ajax-->
+                <p:ajaxStatus onstart="PF('statusDialog').show();"  />
+                <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+                    <p:graphicImage value="/images/ajax-loader.gif" />
+                </p:dialog> 
+                
+                <p:confirmDialog id="idMensageExisteRcn" header="Información" showEffect="fade" hideEffect="fade" 
+                                 widgetVar="cdFin" width="40%" message="#{ManageBeanVinculacion.mensaje}"
+                                 styleClass="dialogAlert" >
+                    <div style="display: flex; justify-content: center;">
+                        <p:commandButton  
+                            value="#{i18n['label.aceptar']}"
+                            id="cancelarButtonValidateRCN"
+                            type="button"
+                            process="@this"
+                            styleClass="dialogAlertBottons" 
+                            style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"
+                            >
+                            <p:ajax event="click" 
+                                    listener="#{ManageBeanVinculacion.establecerValoresIniciales()}"
+                                    update="vinculacion"
+                                    process="@this"
+                                    oncomplete="PF('cdFin').hide();PF('statusDialog').hide();"/>
+                        </p:commandButton>
+                    </div>
+                </p:confirmDialog>
+
+                <h:panelGroup id="headerDiv" layout="block" style="height:50px;">
+                    <h:outputText value="#{i18n['vinculacion.titulo']}" style="font-weight:900;font-size: x-large;"/>
+                </h:panelGroup>
+
+                <p:growl id="growl" sticky="true" showDetail="true" showSummary="false"/>
+                <p:messages id="messages" globalOnly="true"/>
+
+                <h:panelGrid cellpadding="5" id="vistas">
+                    <h:panelGrid id="vistaConsulta" styleClass="solid-border" cellpadding="5">
+                        <h:panelGroup layout="block" style="height:30px;" styleClass="label_ns solid-border-bottom">
+                            <p:outputLabel value="#{i18n['vinculacion.label.cedula.inicial']}" for="nuip" />
+
+                            <p:inputText id="nuip" type="number" maxlength="10" autocomplete="off"
+                                         value="#{ManageBeanVinculacion.nuipConsultar}"
+                                         required="true"
+                                         requiredMessage="#{i18n['vinculacion.label.cedula.inicial.requerido']}"
+                                         onkeypress="if (event.keyCode === 13) {
+                                                     event.preventDefault();
+                                                 }
+                                                 ;"
+                                         onkeyup="this.value = this.value.replace(/[^A-Za-z0-9]/g, '')"
+                                         >
+                                <f:attribute name="claseDocumentoIdentificacion" value="#{datosNac_tipoDocumento}"/>
+                                <p:ajax event="blur"
+                                        listener="#{ManageBeanVinculacion.consultarNuip}"
+                                        update="messages growl vistas vistaConsulta vistaVinculacion panelBotones"
+                                        oncomplete="PF('statusDialog').hide();"
+                                        />
+                            </p:inputText>
+                        </h:panelGroup>
+
+                        <p:panelGrid id="datosAni">
+                            <p:row >
+                                <p:column style="height:30px;" styleClass="label_ns">
+                                    <p:outputLabel value="#{i18n['label.apellido1']}" for="apellido1" />
+                                </p:column>
+                                <p:column style="height:30px;" styleClass="label">
+                                    <p:inputText id="apellido1" autocomplete="off"
+                                                 label="#{i18n['label.apellido1']}" 
+                                                 value="#{not empty ManageBeanVinculacion.datosANI.ani.ANIApellido1 ? ManageBeanVinculacion.datosANI.ani.ANIApellido1 : ''}"
+                                                 size="40"
+                                                 disabled="true"
+                                                 ></p:inputText>
+                                </p:column>
+                                <p:column style="height:30px;" styleClass="label_ns">
+                                    <p:outputLabel value="#{i18n['label.apellido2']}" for="apellido2" />
+                                </p:column>
+                                <p:column style="height:30px;" styleClass="label">
+                                    <p:inputText id="apellido2" autocomplete="off"
+                                                 label="#{i18n['label.apellido2']}" 
+                                                 value="#{not empty ManageBeanVinculacion.datosANI.ani.ANIApellido2 ? ManageBeanVinculacion.datosANI.ani.ANIApellido2 : ''}"
+                                                 size="40"
+                                                 disabled="#{!ManageBeanVinculacion.apellido2Editable}"
+                                                 ></p:inputText>
+                                </p:column>
+                            </p:row>
+                            <p:row >
+                                <p:column style="height:30px;" styleClass="label_ns">
+                                    <p:outputLabel value="#{i18n['label.nombre1']}" for="nombre1" />
+                                </p:column>
+                                <p:column style="height:30px;" styleClass="label">
+                                    <p:inputText id="nombre1" autocomplete="off"
+                                                 label="#{i18n['label.nombre1']}" 
+                                                 value="#{not empty ManageBeanVinculacion.datosANI.ani.ANINombre1 ? ManageBeanVinculacion.datosANI.ani.ANINombre1 : ''}"
+                                                 size="40"
+                                                 disabled="true"
+                                                 ></p:inputText>
+                                </p:column>
+                                <p:column style="height:30px;" styleClass="label_ns">
+                                    <p:outputLabel value="#{i18n['label.nombre2']}" for="nombre2" />
+                                </p:column>
+                                <p:column style="height:30px;" styleClass="label">
+                                    <p:inputText id="nombre2" autocomplete="off"
+                                                 label="#{i18n['label.nombre2']}" 
+                                                 value="#{not empty ManageBeanVinculacion.datosANI.ani.ANINombre2 ? ManageBeanVinculacion.datosANI.ani.ANINombre2 : ''}"
+                                                 size="40"
+                                                 disabled="true"
+                                                 ></p:inputText>
+                                </p:column>
+                            </p:row>
+                            <p:row >
+                                <p:column style="height:30px;" styleClass="label_ns">
+                                    <p:outputLabel value="#{i18n['label.fecha.nacimiento']}" for="fechaNacimiento" />
+                                </p:column>
+                                <p:column style="height:30px;" styleClass="label">
+                                    <p:inputText id="fechaNacimiento" autocomplete="off"
+                                                 label="#{i18n['label.fecha.nacimiento']}" 
+                                                 value="#{not empty ManageBeanVinculacion.datosANI.ani.ANIFchNacimiento ? ManageBeanVinculacion.datosANI.ani.ANIFchNacimiento : ''}"
+                                                 size="40"
+                                                 disabled="true"
+                                                 >
+                                        <f:convertDateTime pattern="dd/MM/yyyy" />
+                                    </p:inputText>
+                                </p:column>
+                                <p:column style="height:30px;" styleClass="label_ns">
+                                    <p:outputLabel value="#{i18n['label.sexo']}" for="sexo" />
+                                </p:column>
+                                <p:column style="height:30px;" styleClass="label">
+                                    <p:inputText id="sexo" autocomplete="off"
+                                                 label="#{i18n['label.sexo']}" 
+                                                 value="#{not empty ManageBeanVinculacion.datosANI.sexo ? ManageBeanVinculacion.datosANI.sexo : ''}"
+                                                 size="40"
+                                                 disabled="true"
+                                                 ></p:inputText>
+                                </p:column>
+                            </p:row>
+                            <p:row >
+                                <p:column style="height:30px;" styleClass="label_ns">
+                                    <p:outputLabel value="#{i18n['exprcn.subtitulo.lugarnacimiento']}" for="lugarNacimiento" />
+                                </p:column>
+                                <p:column style="height:30px;" styleClass="label" colspan="4">
+                                    <p:inputText id="lugarNacimiento" autocomplete="off"
+                                                 label="#{i18nNacimiento['exprcn.subtitulo.lugarnacimiento']}" 
+                                                 value="#{not empty ManageBeanVinculacion.datosANI.lugarNacimiento ? ManageBeanVinculacion.datosANI.lugarNacimiento : ''}"
+                                                 size="40"
+                                                 disabled="true"
+                                                 ></p:inputText>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </h:panelGrid>
+                    
+                    <h:panelGrid id="vistaVinculacion" styleClass="solid-border" cellpadding="5" rendered="#{ManageBeanVinculacion.faseVincular}">
+                        <h:panelGroup layout="block" style="height:30px;" styleClass="label_ns solid-border-top solid-border-bottom">
+                            <p:outputLabel value="#{i18n['tiporc.label.rcn']}"  />
+                        </h:panelGroup>
+
+                        <p:dataTable id="tablaRCN"
+                                     value="#{ManageBeanVinculacion.listaRCN}"
+                                     var="rcn" rowKey="#{rcn.serial}"
+                                     rows="1" paginator="false"
+                                     >
+                            <p:column headerText="#{i18n['label.nip']}">
+                                <div align="center">
+                                    <h:outputText value="#{rcn.nip}"/>
+                                </div>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.nombre1']}">
+                                <div align="center">
+                                    <h:outputText value="#{rcn.nombre1}"/>
+                                </div>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.nombre2']}">
+                                <div align="center">
+                                    <h:outputText value="#{rcn.nombre2}"/>
+                                </div>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.apellido1']}">
+                                <div align="center">
+                                    <h:outputText value="#{rcn.apellido1}"/>
+                                </div>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.apellido2']}">
+                                <div align="center">
+                                    <h:outputText value="#{rcn.apellido2}"/>
+                                </div>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.sexo']}">
+                                <div align="center">
+                                    <h:outputText value="#{rcn.sexo}"/>
+                                </div>
+                            </p:column>
+                            <p:column headerText="#{i18n['exprcn.subtitulo.lugarnacimiento']}">
+                                <div align="center">
+                                    <h:outputText value="#{rcn.lugarNacimiento}"/>
+                                </div>
+                            </p:column>
+                        </p:dataTable>
+
+                        <h:panelGroup layout="block" style="height:30px;" styleClass="label_ns solid-border-top solid-border-bottom">
+                            <p:outputLabel value="#{i18n['label.cedula.ciudadania']}"  />
+                        </h:panelGroup>
+
+                        <p:dataTable id="tablaANI"
+                                     value="#{ManageBeanVinculacion.listaANI}"
+                                     var="ani" rowKey="#{ani.ani.ANINuip}"
+                                     rows="1" paginator="false"
+                                     styleClass=" solid-border-bottom"
+                                     >
+                            <p:column headerText="#{i18n['label.cedula.ciudadania']}">
+                                <div align="center">
+                                    <h:outputText value="#{ani.ani.ANINuip}"/>
+                                </div>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.nombre1']}">
+                                <div align="center">
+                                    <h:outputText value="#{ani.ani.ANINombre1}"/>
+                                </div>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.nombre2']}">
+                                <div align="center">
+                                    <h:outputText value="#{ani.ani.ANINombre2}"/>
+                                </div>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.apellido1']}">
+                                <div align="center">
+                                    <h:outputText value="#{ani.ani.ANIApellido1}"/>
+                                </div>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.apellido2']}">
+                                <div align="center">
+                                    <h:outputText value="#{ani.ani.ANIApellido2}"/>
+                                </div>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.sexo']}">
+                                <div align="center">
+                                    <h:outputText value="#{ani.sexo}"/>
+                                </div>
+                            </p:column>
+                            <p:column headerText="#{i18n['exprcn.subtitulo.lugarnacimiento']}">
+                                <div align="center">
+                                    <h:outputText value="#{not empty ani.lugarNacimiento ? ani.lugarNacimiento : ''}"/>
+                                </div>
+                            </p:column>
+                        </p:dataTable>
+                    </h:panelGrid>
+                    
+                    <h:panelGroup style="height:20px;" styleClass="solid-border-top" id="panelBotones">
+                        <div style="text-align: right;">
+                            <p:commandButton value="#{i18n['boton.consultar']}" 
+                                             styleClass="button-continue" 
+                                             id="continuar" 
+                                             accesskey="C"
+                                             action="#{ManageBeanVinculacion.validarVinculacion()}"
+                                             oncomplete="PF('statusDialog').hide();"
+                                             update="messages growl vistas vistaConsulta vistaVinculacion panelBotones"
+                                             disabled="#{!ManageBeanVinculacion.botonContinuarHabilitado}"
+                                             rendered="#{!ManageBeanVinculacion.faseVincular}"
+                                             process="@this"
+                                             />
+                        </div>
+
+                        <div style="text-align: center;">
+                            <p:commandButton value="#{i18n['boton.vincular.v']}" 
+                                             styleClass="button" 
+                                             id="vincular" 
+                                             accesskey="V"
+                                             update="messages growl idMensageExisteRcn vistas vistaConsulta vistaVinculacion panelBotones"
+                                             oncomplete="PF('statusDialog').hide();"
+                                             rendered="#{ManageBeanVinculacion.botonVincularMostrar}"
+                                             action="#{ManageBeanVinculacion.vincular()}"
+                                             process="@this"
+                                             />
+                        </div>
+                    </h:panelGroup>
+                </h:panelGrid>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>

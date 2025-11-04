@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel  value="Datos del Registro a Post Grabar"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid columns="2" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+        <h:outputText value="Serial*"/>
+        <p:inputText value="#{postGrabacionRCDBean.rcd.serial}"
+                     disabled="true">
+            <f:validateDoubleRange minimum="0" maximum="9999999999"/>
+        </p:inputText>        
+    </p:panelGrid>
+
+    <p:panelGrid columns="2" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+        <h:outputText value="Fecha Inscripcion (dd/mm/aaaa)"/>
+        <p:calendar value="#{postGrabacionRCDBean.fechaInscripcion}"
+                    converter="fechaInvalidaConverter"
+                    navigator="true"
+                    disabled="true"
+                    pattern="dd/MM/yyyy"
+                    readonlyInput="false"
+                    yearRange="1900:2030">
+        </p:calendar>       
+    </p:panelGrid>
+
+</html>
+

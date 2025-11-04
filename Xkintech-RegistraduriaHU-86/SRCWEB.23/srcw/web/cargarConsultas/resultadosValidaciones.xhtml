@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                template="/WEB-INF/templates/template.xhtml">
+
+    <ui:define name="content">
+
+        <h1>
+            <h:outputText value="#{i18n['cargarconsulta.titulo']}"/>
+        </h1>
+        <p:separator />
+
+        <h:outputText value="#{i18n['cargarconsulta.label.verificacion']}" style="font-size: small"/>
+        <p:separator/>
+
+        <h:form id="form" enctype="multipart/form-data">
+            <h:messages id="messages" globalOnly="true"/>
+            <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+            <input type="hidden" name="item" id="item" value="${param.item}"/>
+            <p:dataTable id="filesWithErrors" var="file" value="#{validatorController.model.processFilesAndErrorsAsList('true')}">  
+                <f:facet name="header">  
+                    #{i18n['cargarconsulta.label.archivos.inconsistentes']}
+                </f:facet> 
+
+                    
+                <p:column headerText="#{i18n['cargarconsulta.archivo']}">  
+                    <h:outputText value="#{file.key}"/>                    
+                </p:column>  
+
+                <p:column headerText="#{i18n['cargarconsulta.inconsistencias']}">  
+                    <p:dataList value="#{file.value}" var="error" itemType="square">  
+                        #{error}
+                    </p:dataList> 
+                </p:column>  
+            </p:dataTable>  
+
+            <p:separator/>
+
+            <p:dataTable id="filesPropertiesWithoutErrors" var="file" value="#{validatorController.model.processFilesProperties()}">  
+                <f:facet name="header">  
+                    #{i18n['cargarconsulta.label.archivos.consistentes']}                    
+                </f:facet>  
+
+                <p:column headerText="Archivo">  
+                    <h:outputText value="#{file.key}"/>                    
+                </p:column>  
+                
+                <p:column headerText="No. de registros en el archivo para consultas">  
+                    <h:outputText value="#{file.value.get(0)}"/>                    
+                </p:column>  
+                
+                <p:column headerText="Tablas en las que se efectuará la búsqueda">  
+                    <h:outputText value="#{file.value.get(1)}"/>                    
+                </p:column>  
+                
+                <p:column headerText="Clase de consulta">  
+                    <h:outputText value="#{file.value.get(2)}"/>                    
+                </p:column>  
+            </p:dataTable>  
+            <p:separator/>
+
+            <h:panelGroup style="text-align: center; width: 100%">                
+                <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O" 
+                                 action="#{validatorController.saveFiles()}" update=":form:messages" 
+                                 disabled="#{!validatorController.model.continuar}"/>
+                <p:commandButton value="#{i18n['boton.cancelar']}" accesskey="c"
+                                 action="#{cargarConsultasController.cancelar()}" ajax="false"/>
+            </h:panelGroup>
+        </h:form> 
+
+    </ui:define>
+</ui:composition>

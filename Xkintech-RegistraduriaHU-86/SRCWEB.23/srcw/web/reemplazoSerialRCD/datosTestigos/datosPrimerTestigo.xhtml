@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <!--
+    Contiene la información de datos del primer testigo para reemplazo RCD.
+    Creado por la HU 85.
+    Autor: Maria Camila Herrera - Nitolo - 2023/10/30
+    -->
+
+    <p:panelGrid style="width:100%;"  id="datosTestigoUno">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">#{i18n['exprcd.subtitulo.testigouno']}</p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+            <!--Clase Documento Testigo-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.clasedoc']}:" for="tipoDocTestigoUnoRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="tipoDocTestigoUnoRCDNuevo"
+                                 value="#{reemplazoRCDController.rcdNuevo.claseDocIdentidadTestigo1}" 
+                                 valueChangeListener="#{reemplazoRCDController.cargarTipoDocumentoTestigoUno}"  
+                                 requiredMessage="#{i18n['alert.rcd.clasedocTestigo']}"
+                                 widgetVar="tipoDocTestigoUnoRCDNuevo" 
+                                 required="true"
+                                 filter="true"
+                                 disabled="#{reemplazoRCDController.habilitaDeshabilitaListaClaseDocumentoTestigos}"
+                                 filterMatchMode="contains">
+                    <p:ajax event="valueChange" process="@this"
+                            update="@this datosTestigoUno" />
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoRCDController.claseDocumentosTestigoUno}"
+                                   var="claseDocumentoTestigoUno"
+                                   itemValue="#{claseDocumentoTestigoUno.tipoDoc}"
+                                   itemLabel="#{claseDocumentoTestigoUno.tipoDoc.descripcion}"/>
+                    <f:converter converterId="claseDocJSFConverter"/>
+                </p:selectOneMenu>
+            </p:column>
+
+            <!--Numero Documento Testigo1-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.numdoc']}:"  for="numeroDocTestigoUnoRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="numeroDocTestigoUnoRCDNuevo"
+                             onchange="borrarRequirido('numeroDocTestigoUnoRCDNuevo')"
+                             value="#{reemplazoRCDController.rcdNuevo.numDocIdentidadTestigo1}" 
+                             valueChangeListener="#{reemplazoRCDController.numeroTestigoUnoValueChange}"  
+                             requiredMessage="#{i18n['exprcd.error.testigo1.numdoc']}"
+                             widgetVar="numeroDocTestigoUnoRCDNuevo"
+                             onkeypress="#{reemplazoRCDController.soloNumeroDocumentoIdentidad ? 'return isNumberKey(event)' : 'return isNumberText(event)'}"
+                             required="true"
+                             disabled="#{reemplazoRCDController.deshabilitaCamposTestigoUno}"
+                             readonly="#{reemplazoRCDController.deshabilitaCamposTestigoUno}"
+                             immediate="true"
+                             maxlength="20">
+                    <p:ajax event="change" process="@this"
+                            update="@this datosTestigoUno"/>
+                    <p:ajax event="blur"
+                            update="formularioRCX:datosTestigoUno"
+                            process="@this segundoApellidoTestigoUnoRCDNuevo segundoNombreTestigoUnoRCDNuevo primerApellidoTestigoUnoRCDNuevo primerNombreTestigoUnoRCDNuevo particulaTestigoUnoRCDNuevo"
+                            oncomplete="componentController.onComplete()"/>
+                </p:inputText>
+                <p:remoteCommand name="resetNumTestigoUno" 
+                                 action="#{reemplazoRCDController.resetNumTestigoUno}" 
+                                 update="datosTestigoUno" /> 
+            </p:column>
+        </p:row>
+        <p:row>
+            <!--Primer Apellido Testigo1-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.apellido1']}:" for="primerApellidoTestigoUnoRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <h:panelGroup id="TestigoUno_datosApellido" style="display: flex;">
+                    <p:inputText  id="primerApellidoTestigoUnoRCDNuevo"
+                                  widgetVar="primerApellidoTestigoUnoRCDNuevo"
+                                  value="#{reemplazoRCDController.rcdNuevo.apellido1Testigo1}" 
+                                  onkeypress="return !isNumberKey(event);"
+                                  requiredMessage="#{i18n['exprcd.val.error.testigo1.apellido1']}"
+                                  required="true"
+                                  disabled="#{reemplazoRCDController.deshabilitaCamposTestigoUno}"
+                                  readonly="#{reemplazoRCDController.deshabilitaCamposTestigoUno}">
+                        <p:ajax event="valueChange" update="@this primerApellidoTestigoUnoRCDNuevo "/>
+                    </p:inputText>
+                    <!--Particula Testigo1-->
+                    <p:selectOneMenu id="particulaTestigoUnoRCDNuevo" 
+                                     value="#{reemplazoRCDController.rcdNuevo.particulaTestigo1}"
+                                     valueChangeListener="#{reemplazoRCDController.particulaTestigoUnoValueChange}" 
+                                     widgetVar="particulaTestigoUnoRCDNuevo"
+                                     filter="true" 
+                                     filterMatchMode="contains"
+                                     style="width: 60% !important; min-width: 0%; top: 1px; left: 2%; margin-right: 6px;"
+                                     disabled="#{reemplazoRCDController.deshabilitaCamposTestigoUno}">
+                        <p:ajax event="valueChange" process="@this"
+                                update="@this datosTestigoUno" /> 
+                        <f:selectItems value="#{reemplazoRCDController.listaParticulas}" 
+                                       var="particula" 
+                                       itemValue="#{particula.PARId}"
+                                       itemLabel="#{particula.PARDescr}"/>
+                    </p:selectOneMenu>
+                </h:panelGroup>
+            </p:column>
+            <!--Segundo Apellido Testigo1-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.apellido2']}:" for="segundoApellidoTestigoUnoRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText value="#{reemplazoRCDController.rcdNuevo.apellido2Testigo1}" 
+                             required="false"                             
+                             id="segundoApellidoTestigoUnoRCDNuevo"
+                             widgetVar="segundoApellidoTestigoUnoRCDNuevo"
+                             onkeypress="return !isNumberKey(event);"
+                             disabled="#{reemplazoRCDController.deshabilitaCamposTestigoUno}"
+                             readonly="#{reemplazoRCDController.deshabilitaCamposTestigoUno}"> 
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!--Primer Nombre Testigo1-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.nombre1']}:"   for="primerNombreTestigoUnoRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="primerNombreTestigoUnoRCDNuevo"
+                              value="#{reemplazoRCDController.rcdNuevo.nombre1Testigo1}" 
+                              requiredMessage="#{i18n['exprcd.val.error.testigo1.nombre1']}"
+                              widgetVar="primerNombreTestigoUnoRCDNuevo"
+                              onkeypress="return !isNumberKey(event);"
+                              required="true"
+                              disabled="#{reemplazoRCDController.deshabilitaCamposTestigoUno}"
+                              readonly="#{reemplazoRCDController.deshabilitaCamposTestigoUno}"> 
+                    <p:ajax event="valueChange" update="@this primerNombreTestigoUnoRCDNuevo "/>
+                </p:inputText>
+            </p:column>
+            <!-- Segundo Nombre Testigo1 -->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.nombre2']}:"  for="segundoNombreTestigoUnoRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="segundoNombreTestigoUnoRCDNuevo"
+                             value="#{reemplazoRCDController.rcdNuevo.nombre2Testigo1}" 
+                             required="false"                              
+                             widgetVar="segundoNombreTestigoUnoRCDNuevo"
+                             onkeypress="return !isNumberKey(event);"
+                             disabled="#{reemplazoRCDController.deshabilitaCamposTestigoUno}"
+                             readonly="#{reemplazoRCDController.deshabilitaCamposTestigoUno}"> 
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

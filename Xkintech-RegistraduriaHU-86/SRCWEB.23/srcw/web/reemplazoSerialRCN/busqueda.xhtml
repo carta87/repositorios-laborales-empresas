@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"> 
+    <!--
+    HU-85
+    Pestaña búsqueda donde se realiza las verificaciones iniciales con estilos como expedir RCN.
+    Autor: David Santana - Nitolo - 2023/10/30
+    -->
+    <p:messages id="mensajesVerificacion"
+                autoUpdate="true"
+                showDetail="false"
+                closable="true"/>
+    <script type="text/javascript">controlSiguiente.onUpdateWizard();componentUtils.setMensaje("mensajesVerificacion");</script>
+    <p:panelGrid id="VerificarReemplazo" style="width:100%;">
+        <f:facet name="header" >
+            <p:row>
+                <p:column colspan="4" >
+                        <h:outputText  styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.registro.reemplazar']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.serial.reemplazar']}: *" styleClass="ani-normal"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="campoSerial" 
+                             value="#{ManageBeanReemplazoRCN.serialAReemplazarRCN}"
+                             required="true"
+                             requiredMessage="#{i18n['rrcn.alert.serial']}"
+                             maxlength="10"
+                             disabled="#{ManageBeanReemplazoRCN.bloquearSerialfechaBusqueda}"
+                             converterMessage="#{i18n['valorNumerico']}"                           
+                             onkeypress="return isNumberKey(event)">
+                    <f:convertNumber pattern="########"/>
+                    <p:ajax event="change"
+                            update="@this @form" 
+                            listener="#{ManageBeanReemplazoRCN.verificacionSerialFechaValueChange}"
+                            immediate="true"/>
+                </p:inputText>
+            </p:column>
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['rrcn.label.fchinscripcion']}" styleClass="ani-normal" for="campoFechaInscripcion"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:calendar id="campoFechaInscripcion" 
+                            mode="popup" 
+                            showOn="button" 
+                            value="#{ManageBeanReemplazoRCN.fechaInscripcionReemplazo}"
+                            required="true" 
+                            maxdate="#{ManageBeanReemplazoRCN.today}"
+                            pattern="dd/MM/yyyy"
+                            requiredMessage="#{i18n['rrcn.alert.fchinscripcion']}"
+                            disabled="#{ManageBeanReemplazoRCN.bloquearSerialfechaBusqueda}"
+                            navigator="true"
+                            effect="slideDown"
+                            yearRange="c-100:c+100"
+                            size="12"
+                            maxlength="10"
+                            style="white-space: nowrap;"
+                            onkeyup="this.value = formateafecha(this.value);"
+                            widgetVar="datepickerMatrimonio"
+                            autocomplete="on">
+                    <p:ajax event="dateSelect"
+                            update="@this @form"
+                            listener="#{ManageBeanReemplazoRCN.verificacionSerialFechaValueChange}" 
+                            oncomplete="componentUtils.getPFElement('campoFechaInscripcion').input.next().focus()"/>
+                    <p:ajax event="change"
+                            update="@this @form"
+                            listener="#{ManageBeanReemplazoRCN.verificacionSerialFechaValueChange}" 
+                            oncomplete="componentUtils.getPFElement('campoFechaInscripcion').input.next().focus()"/>
+                </p:calendar>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+
+    <p:panelGrid id="panelDocAntecedenteMotivo" 
+                 rendered="#{(ManageBeanReemplazoRCN.numeroActual == 1) 
+                             and (ManageBeanReemplazoRCN.verificacionPanelDocumentoAntecedente) 
+                             and (ManageBeanReemplazoRCN.verificacionPanelDocumentoAntecedente)}"  
+                 style="width: 100%">
+        <f:facet name="header" >
+            <p:row>
+                <p:column colspan="6" rendered="#{ManageBeanReemplazoRCN.verificacionPanelDocumentoAntecedente}">
+                        <h:outputText  styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['rrcn.label.reemplazo']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+            <p:column rendered="#{ManageBeanReemplazoRCN.verificacionPanelDocumentoAntecedente}">
+                <p:outputLabel value="#{i18n['rrcn.alert.docAntecedente']}: *"/>
+            </p:column>
+            <p:column rendered="#{ManageBeanReemplazoRCN.verificacionPanelDocumentoAntecedente}">
+                <p:selectOneMenu 
+                    id="documento_Antecedente" 
+                    styleClass="ani-normalgrisdiez"
+                    value="#{ManageBeanReemplazoRCN.tipoDocSeleccionado}"
+                    style="width: 400px;" >
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{ManageBeanReemplazoRCN.tipoDocAntecedente}" var="docA" 
+                                   itemLabel="#{docA.descripcion}" 
+                                   itemValue="#{docA.codTipoDocAntecedente}" />
+                    <p:ajax update="@form:panelDocAntecedenteMotivo panelMotivos tablaMotivos @form:growl" 
+                            listener="#{ManageBeanReemplazoRCN.changeDocAntecedente()}"/>
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+        <p:row>
+            <p:column >
+                <p:outputLabel value="#{i18n['label.descripcion.antecedente']}:" 
+                               rendered="#{ManageBeanReemplazoRCN.verificacionPanelDocumentoAntecedente}"/>
+            </p:column>
+            <p:column >
+                <p:inputTextarea id="descripcionAntecedente"
+                                 autoResize="false" 
+                                 value="#{ManageBeanReemplazoRCN.descripcionAntecedente}"                                
+                                 style=" width: 400px; resize:none;"                       
+                                 maxlength="160"
+                                 rendered="#{ManageBeanReemplazoRCN.verificacionPanelDocumentoAntecedente}"
+                                 rows="10"
+                                 cols="50" 
+                                 tabindex="0">
+                    <p:ajax event="change"
+                            update="@this @form"/> 
+                </p:inputTextarea>
+            </p:column>
+        </p:row>
+        <p:row>
+            <p:column rendered="#{ManageBeanReemplazoRCN.verificacionPanelDocumentoAntecedente}">
+                <p:outputLabel value="#{i18n['label.motivos.reemplazo']}: *"
+                               escape="false"
+                               rendered="#{ManageBeanReemplazoRCN.verificacionPanelDocumentoAntecedente}"/>
+            </p:column>
+            <p:column rendered="#{ManageBeanReemplazoRCN.verificacionPanelDocumentoAntecedente}">
+                <p:panelGrid id="panelMotivos" columns="2" rendered="#{not empty ManageBeanReemplazoRCN.tipoDocSeleccionado}" >
+                    <p:selectManyMenu id="tablaMotivos" 
+                                      value="#{ManageBeanReemplazoRCN.motivosReemplazoSelected}" 
+                                      style="width:500px;height:200px " showCheckbox="true"
+                                      rendered="#{ManageBeanReemplazoRCN.verificacionPanelDocumentoAntecedente}"
+                                      converter="javax.faces.Integer"
+                                      styleClass="ani-normalgrisdiez"> 
+                        <p:ajax event="valueChange" update="@form" 
+                                listener="#{ManageBeanReemplazoRCN.vistaLibroVariosPestaniaBusqueda}"/>
+                        <f:selectItems value="#{ManageBeanReemplazoRCN.motivosReemplazo}" 
+                                       var="motRem" itemLabel="#{motRem.codNota.descripcionNota}" 
+                                       itemValue="#{motRem.idAntecedenteNota}" />
+                    </p:selectManyMenu>
+                </p:panelGrid>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+    <style>
+        .ui-messages-close .ui-icon-close {
+            display: none !important;
+        }
+    </style>
+    <script type="text/javascript">
+        function goToTop() {
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</html>

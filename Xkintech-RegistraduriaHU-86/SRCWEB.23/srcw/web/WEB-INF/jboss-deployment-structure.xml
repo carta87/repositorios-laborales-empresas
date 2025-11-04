@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jboss-deployment-structure xmlns="urn:jboss:deployment-structure:1.2">
+    <deployment>
+        <exclude-subsystems>
+            <subsystem name="webservices"/>
+            <subsystem name="jpa"/>
+            <!--subsystem name="jsf"/-->
+        </exclude-subsystems>
+        <exclusions>
+            <module name="org.hibernate"/>
+            <module name="javax.persistence" />
+            <module name="javax.persistence.api" />
+            <module name="org.springframework.spring" />
+            <module name="org.reactivestreams" />
+            <module name="org.antlr" />
+            <module name="org.apache.cxf.impl" />
+            <!--module name="com.sun.jsf-impl" /-->
+            <module name="com.sun.xml.bind"/>
+            <module name="javax.servlet.api" />
+            <module name="javax.servlet.jstl.api" />
+            <module name="org.apache.xalan" />
+            <module name="org.hibernate.commons-annotations"/>
+            <!--module name="org.jboss.as.jsf" />
+            <module name="org.jboss.as.jsf-injection"/-->
+            <!--module name="javax.faces.api"/-->
+            <module name="javax.mail.api"/>
+            <!--module name="javax.annotation.api"/-->
+            <!--module name="org.apache.openjpa"/>
+            <module name="org.eclipse.persistence"/>
+            <module name="org.hibernate"/>
+            <module name="org.hibernate.jipijapa-hibernate4-3"/>
+            <module name="org.hibernate.jipijapa-hibernate5"/>
+            <module name="org.hibernate.jipijapa-hibernate5-3"/>
+            <module name="org.infinispan.hibernate-cache"/>
+            <module name="org.jboss.as.jpa.hibernate"/>
+            <module name="org.jboss.as.jpa"/>
+            <module name="org.jboss.as.jpa.openjpa"/>
+            <module name="org.jboss.as.jpa.spi"/>
+            <module name="org.wildfly.extension.picketlink"/-->
+        </exclusions>
+    </deployment>
+</jboss-deployment-structure>

@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['conimg.label.titulo']}"/>
+                    </h1>
+                </p:outputPanel>
+
+                <h:form id="form">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:messages id="messages"  autoUpdate="true"  />  
+
+                    <p:outputPanel autoUpdate="true">
+                        <!-- Separador del título--> 
+                        <p:separator  styleClass="separador"/><br/>
+                        <p:outputLabel  value="#{i18n['conimg.label.enunciado']}"/><br/>
+                        <p:separator  styleClass="separador"/><br/>
+                    </p:outputPanel>
+
+                    <!-- Seleccionar tipo de consulta --> 
+                    <p:outputPanel id="panelOficinas" rendered="#{ctrlConsultarImagen.proceso=='VL-1'}">
+
+                        <p:outputLabel  value="#{i18n['conimg.label.infoimagen']}"/><br/>
+
+
+                        <p:outputPanel  >  
+                            <p:selectOneRadio id="tiporegistro" value="#{ctrlConsultarImagen.tipoRegistro}" layout="custom">  
+                                <f:selectItem itemLabel="#{i18n['conimg.label.rcd']}" itemValue="1" />  
+                                <f:selectItem itemLabel="#{i18n['conimg.label.rcm']}" itemValue="2" />  
+                                <f:selectItem itemLabel="#{i18n['conimg.label.rcn']}" itemValue="3" />  
+                            </p:selectOneRadio>  
+
+                            <br/>
+                            <p:outputLabel  value="* #{i18n['conimg.label.tiporegistro']}"/>
+                            <h:panelGrid columns="2">  
+
+                                <p:radioButton id="optiporegistro1" for="tiporegistro" itemIndex="0"/>  
+                                <h:outputLabel for="optiporegistro1" value="#{i18n['conimg.label.rcd']}" />  
+
+                                <p:radioButton id="optiporegistro2" for="tiporegistro" itemIndex="1"/>  
+                                <h:outputLabel for="optiporegistro2" value="#{i18n['conimg.label.rcm']}" />  
+
+                                <p:radioButton id="optiporegistro3" for="tiporegistro" itemIndex="2"/>  
+                                <h:outputLabel for="optiporegistro3" value="#{i18n['conimg.label.rcn']}" />  
+
+                            </h:panelGrid>  
+
+                            <br/>
+                            <h:panelGrid columns="2" cellpadding="5">
+                                <h:outputText value="* #{i18n['conimg.label.serial']}" />  
+                                <p:inputText value="#{ctrlConsultarImagen.serial}" 
+                                             id="serial"
+                                             converterMessage="#{i18n['valorNumerico']}"
+                                             styleClass="numbersOnly ani-normalgrisdiez"
+                                             onkeypress="return isNumberKey(event)"
+                                             maxlength="10">
+                                </p:inputText>  
+
+                                <h:outputText value="* #{i18n['conimg.label.fechains']}" />  
+                                <p:calendar value="#{ctrlConsultarImagen.fechaInscripcion}" 
+                                            id="fechaInscripcion" 
+                                            pattern="dd/MM/yyyy"
+                                            locale="es"
+                                            onkeyup="this.value = formateafecha(this.value);"
+                                            maxdate="#{ctrlConsultarImagen.today}"
+                                            >  
+                                    <f:converter converterId="dateJSFConverter"/>
+                                    <f:validator validatorId="maxTodayJSFValidator" /> 
+                                </p:calendar>
+
+                            </h:panelGrid>  
+
+                            <p:separator></p:separator>
+                            <p:outputPanel >
+
+                                <p:commandButton value="#{i18n['conimg.label.continuar']}"   
+                                                 action="#{ctrlConsultarImagen.validarSerial()}" 
+                                                 accesskey="o"
+                                                 ajax="false" 
+                                                 style="margin-right:20px"
+                                                 />  
+
+                                <p:button   value="#{i18n['conimg.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                            </p:outputPanel>
+                        </p:outputPanel>  
+
+                        <br/>
+                        <br/>
+
+                    </p:outputPanel>
+
+                    <p:dialog id="modalDialog"  
+                              visible="#{ctrlConsultarImagen.proceso=='VL-2'}" 
+                              header=""  
+                              modal="true"  
+                              widgetVar="modalDialog" 
+                              closable="false" 
+                              width="600"
+                              resizable="false"  >  
+                        <h:outputText value="#{i18n['conimg.label.serial']}: #{ctrlConsultarImagen.serial}" />  
+                        <br></br>
+                        <h:outputText value="#{i18n['conimg.label.fechains']}: " />  
+                        <h:outputText value="#{ctrlConsultarImagen.fechaInscripcion}" >
+                            <f:convertDateTime pattern="dd/MM/yyyy" />
+                        </h:outputText>
+                        <br></br>
+                        <h:outputText value="#{i18n['conimg.label.tiporegistro']}: #{ctrlConsultarImagen.descTipo}" />  
+                        <br></br>
+                        <br></br>
+                        <h:outputText value="#{i18n['conimg.error.sinimagen']}" />  
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+
+                            <p:commandButton value="#{i18n['conimg.label.si']}"  id="botonsi"  
+                                             action="#{ctrlConsultarImagen.init()}" 
+                                             accesskey="s"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button   value="#{i18n['conimg.label.no']}" accesskey="n"   href="index.jsp"/>
+
+                        </p>
+                    </p:dialog> 
+
+
+                    <p:dialog id="modalDdescargar"  
+                              visible="#{ctrlConsultarImagen.proceso=='VL-3'}" 
+                              header="#{i18n['conimg.label.descargar']}"  
+                              modal="true"  
+                              widgetVar="modalDdescargar" 
+                              closable="false" 
+                              resizable="false"  >  
+                        <h:outputText value="#{i18n['conimg.label.desimg']}" />  
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+
+                            <p:commandButton id="downloadLink" 
+                                             value="#{i18n['conimg.label.descargar']}" 
+                                             ajax="false" 
+                                             onclick="PrimeFaces.monitorDownload(start, stop)"   
+                                             icon="ui-icon-arrowthichk-s"
+                                             update="downloadLink modalDialog"
+                                             actionListener="#{ctrlConsultarImagen.descargar}">  
+
+                                <p:fileDownload value="#{ctrlConsultarImagen.file}" />  
+                            </p:commandButton> 
+
+                            <p:remoteCommand name="borrarArchivoTempDescarga" action="#{ctrlConsultarImagen.init()}"/>
+                        </p>
+                    </p:dialog> 
+
+                    <p:dialog 
+                        visible="#{ctrlVincularImagen.proceso=='VL-0'}" 
+                        header="#{i18n['vinimg.label.validacion']}"  
+                        modal="true"  
+                        widgetVar="modalDialog" 
+                        closable="false" 
+                        resizable="false"  >  
+                        <h:outputText value="#{i18n['vinimg.error.rutacarga']}" />  
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+
+                            <p:button  value="#{i18n['vinimg.label.aceptar']}" accesskey="c"   href="index.jsp"/>
+                        </p>
+                    </p:dialog> 
+                </h:form>
+                
+                 <script type="text/javascript">
+                                          function start() {
+                                              //statusDialog.show();
+                                          }
+
+                                          function stop() {
+                                              //borrarArchivoTempDescarga();
+                                              modalDdescargar.hide();
+                                              document.location('index.jsp');
+                                              
+
+                                          }
+                </script> 
+            </ui:define>
+        </ui:composition>                   
+    </body>
+</html>
+

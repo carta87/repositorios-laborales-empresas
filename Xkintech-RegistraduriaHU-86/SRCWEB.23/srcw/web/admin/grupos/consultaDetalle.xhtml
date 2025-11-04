@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+    <p:outputPanel id="panelDetalleGrupo" rendered="#{administrarGrupos.btnVerDetalleGrupo}">
+        <p:outputPanel>
+            <h1>
+                <h:outputText  value="#{i18n['admingrupos.label.detalleTitulo']}"/>
+            </h1>
+        </p:outputPanel>
+        <p:separator styleClass="separador" style=""/>
+
+        <h:panelGrid columns="2">
+
+            <h:outputLabel  value="#{i18n['admingrupos.label.detalleNombre']}"/>
+            <h:inputText value="#{administrarGrupos.grupoCompleto.nombre}"
+                         readonly="true"
+                         style="width: 600px"
+
+                         />
+
+            <h:outputLabel  value="#{i18n['admingrupos.label.detalleDescripcion']}"/>
+            
+            <h:inputTextarea readonly="true"
+                             value="#{administrarGrupos.grupoCompleto.descripcion}"
+                             style="width: 600px; resize: none;"
+                             >
+            </h:inputTextarea>
+
+                <h:outputLabel  value="#{i18n['admingrupos.label.detalleHorario']}"/>
+                <h:inputText value="#{administrarGrupos.grupoCompleto.idHorario.HOIDescripcion}"
+                             readonly="true"
+                             style="width: 600px"
+                             />
+
+                <h:outputLabel  value="#{i18n['admingrupos.label.rolesAsignados']}"/>
+                <h:inputTextarea readonly="true"
+                                 value="#{administrarGrupos.detalleRoles()}"
+                                 style="width: 600px; resize: none;"
+                                 rows="10"
+                                 >                        
+                </h:inputTextarea>
+
+                <h:outputLabel  value="#{i18n['admingrupos.label.usuariosAsociados']}"/>
+                <h:inputTextarea readonly="true" 
+                                 value="#{administrarGrupos.detalleUsuarios()}"
+                                 style="width: 600px; resize: none;"
+                                 rows="10"
+                                 ></h:inputTextarea>
+
+                <h:outputLabel value="Estado: #{administrarGrupos.grupoCompleto.idEstado.descripcion}"></h:outputLabel>
+        </h:panelGrid>
+
+        <p:separator styleClass="separador" style=""/>
+
+
+        <p:outputPanel id="botonesDetalle">
+            <h:panelGrid  columns="3">
+                <p:commandButton id="botonEditarGrupo"
+                                 accesskey="I"
+                                 value="#{i18n['admingrupos.boton.editar']}"                                                                                                 
+                                 style="margin-left:50px"
+                                 action="#{administrarGrupos.listenerBtnEditarGrupo()}"
+                                 update=":administrarGrupos"
+                                 >
+                </p:commandButton>
+                <p:commandButton id="botonRegresar"
+                                 accesskey="r"
+                                 value="#{i18n['admingrupos.boton.regresar']}"                                                                                                 
+                                 style="margin-left:50px"
+                                 action="#{administrarGrupos.listenerBtnRegresar()}"
+                                 update=":administrarGrupos"
+                                 />
+                <p:commandButton id="botonCancelar"
+                                 accesskey="c"
+                                 value="#{i18n['admingrupos.boton.cancelar']}"                                                                                                 
+                                 style="margin-left:50px"
+                                 action="#{administrarGrupos.listenerBtnCancelar()}"
+                                 update=":administrarGrupos"
+                                 >
+
+                </p:commandButton>
+            </h:panelGrid>
+        </p:outputPanel>   
+    </p:outputPanel>
+
+</html>
+

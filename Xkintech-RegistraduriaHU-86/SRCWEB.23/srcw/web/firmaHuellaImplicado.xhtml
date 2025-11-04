@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+    <style> 
+        .panelGridCSS tr, .panelGridCSS td{
+            border: none;
+        }
+        .ui-selectonemenu-panel{
+            width:250px;            
+        }
+        .ui-selectonemenu-list{
+            width: 250px;
+            height: 150px;
+        }
+        .ui-selectonemenu-label{
+            width:200px !important;
+        }
+        .ui-selectonemenu{
+            width:200px !important;
+        }
+        .ui-widget,.ui-widget .ui-widget {
+            font-size: 110% !important;
+        }
+        .companyHeaderGrid.ui-panelgrid>*>tr,
+        .companyHeaderGrid.ui-panelgrid .ui-panelgrid-cell {
+            border: none;
+        }
+        .ui-widget-content {
+            border: 1px solid #fff;
+        }
+        .ui-panelgrid td {
+            border-width: 0px;
+        }
+        .column1{width: 100px;height:auto}
+        .column2{width: 400px;height:auto}  
+        .column3{width: 100px;height:auto}
+        .column4{width: 400px;height:auto}  
+
+
+    </style>
+
+    <ui:composition template="mainTemplate.xhtml">
+        <ui:define name="content">
+            <h:form>
+                <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                <input type="hidden" name="item" id="item" value="${param.item}"/>
+                
+                <p:growl autoUpdate="true" globalOnly="true" showDetail="true" showSummary="false"/>
+                <ui:include src="implicadosFimaHuellaDigital/numeroIdentificacion.xhtml"/>                
+                <ui:include src="implicadosFimaHuellaDigital/cargaDatosFirmaImplicados.xhtml"/>
+                <ui:include src="implicadosFimaHuellaDigital/modificarFimaHuellaImplicado.xhtml"/>
+                <ui:include src="implicadosFimaHuellaDigital/creaFirmaImplicado.xhtml"/>
+
+                
+                    <p:dialog widgetVar="dlgNoExisteFirma" modal="true" closable="false">
+                        <p:panelGrid columns="1">
+                        Debe Cargar una Firma y una Huella 
+                        <p:commandButton process="@this" update="@form"
+                                     value="Aceptar" 
+                                     actionListener="#{firmaHuellaImplicadosBean.listenerVolverCrearFirmaMensaje()}"/>
+                        </p:panelGrid>
+
+                    </p:dialog> 
+
+            </h:form> 
+        </ui:define>
+    </ui:composition>
+</html>

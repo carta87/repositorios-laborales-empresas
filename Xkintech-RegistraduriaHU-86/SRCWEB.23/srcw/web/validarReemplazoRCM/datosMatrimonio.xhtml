@@ -1,0 +1,291 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:panelGrid id="datosMatrimonioPanel">
+
+    <!--
+    Modificado: Las fechas se presenten con un calendario que permita 
+                seleccionar un rango amplio de años.
+    Auto:       Leonardo Herrera Rojas
+    Fecha:      21/04/2015
+    
+    Modificado: Ampliar la longitud Datos de los Contrayentes(Nombres y Apellidos).
+    Autor:      Leidy Rico
+    Fecha:      27-01-2017
+      
+    -->
+
+        <h:panelGrid columns="1">
+            <h3>
+                #{i18nMatrimonio['lugarDeCelebracion']}
+            </h3>
+        </h:panelGrid>
+        <h:panelGrid columns="4" width="100%">
+            <!-- Pais de Celebracion -->
+            <p:outputLabel value="#{i18nDefuncion['rd.expedirrd.label.paisentidad']}:*" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="2">
+                <h:selectOneMenu id="paisCelebracion" 
+                                 value="#{reemplazoSerialRCMCtrl.rcmNuevo.paisCelebracion}" 
+                                 required="true"
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosMatrimonio']}: #{i18nDefuncion['rd.expedirrd.label.paisentidad']}"
+                                 styleClass="ani-normalgrisdiez"
+                                 valueChangeListener="#{reemplazoSerialRCMCtrl.paisCelebracionValueChange}"
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['lugarCelebracion']}">
+                    <p:ajax event="valueChange"
+                            update="departamentoCelebracion municipioCelebracion oficinaMatrimonio :mainForm:messages :mainForm:growl"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.paisList}" 
+                                   var="iteratorPais" itemLabel="#{iteratorPais.descripcion}" 
+                                   itemValue="#{iteratorPais}" />
+                    <f:converter converterId="paisJSFConverter"/>
+                </h:selectOneMenu>
+                <p:message for="paisCelebracion" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!-- Departamento de Celebracion -->
+            <p:outputLabel value="#{i18nNacimiento['exprcn.label.oficina.dpto']}:*" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="2">
+                <h:selectOneMenu id="departamentoCelebracion" 
+                                 value="#{reemplazoSerialRCMCtrl.rcmNuevo.deptoCelebracion}" 
+                                 required="true"
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosMatrimonio']}: #{i18nNacimiento['exprcn.label.oficina.dpto']}"
+                                 styleClass="ani-normalgrisdiez"
+                                 valueChangeListener="#{reemplazoSerialRCMCtrl.departamentoCelebracionValueChange}"
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['lugarCelebracion']}">
+                    <p:ajax event="valueChange"
+                            update="municipioCelebracion oficinaMatrimonio :mainForm:messages :mainForm:growl"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.departamentoList}" 
+                                   var="iteratorDepartamento" itemLabel="#{iteratorDepartamento.descripcion}" 
+                                   itemValue="#{iteratorDepartamento}" />
+                    <f:converter converterId="deptoJSFConverter"/>
+                </h:selectOneMenu>
+                <p:message for="departamentoCelebracion" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!-- Municipio de Celebracion -->
+            <p:outputLabel value="#{i18nNacimiento['exprcn.label.oficina.mpio']}:*" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="2">
+                <h:selectOneMenu id="municipioCelebracion" 
+                                 value="#{reemplazoSerialRCMCtrl.rcmNuevo.mpioCelebracion}" 
+                                 required="true"
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosMatrimonio']}: #{i18nNacimiento['exprcn.label.oficina.mpio']}"
+                                 styleClass="ani-normalgrisdiez"
+                                 valueChangeListener="#{reemplazoSerialRCMCtrl.municipioCelebracionValueChange}"
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['lugarCelebracion']}">
+                    <p:ajax event="valueChange"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.municipioList}" 
+                                   var="iteratorMunicipio" itemLabel="#{iteratorMunicipio.descripcion}" 
+                                   itemValue="#{iteratorMunicipio}" />
+                    <f:converter converterId="municipioJSFConverter"/>
+                </h:selectOneMenu>
+                <p:message for="municipioCelebracion" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!-- Fecha Celebracion -->
+            <p:outputLabel value="#{i18nMatrimonio['fechaCelebracion']}:*" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="2">
+                <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.fechaCelebracionMatrimonio}"
+                             readonly="true"
+                             styleClass="ani-normalgrisdiez"
+                             rendered="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['fechaCelebracion']}">
+                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                </h:inputText>
+                <p:calendar required="true"
+                            label="#{i18nMatrimonio['expedir.rcm.pestaña.datosMatrimonio']}: #{i18nMatrimonio['fechaCelebracion']}"
+                            id="fechaCelebracion"
+                            value="#{reemplazoSerialRCMCtrl.rcmNuevo.fechaCelebracionMatrimonio}"
+                            pattern="dd/MM/yyyy"
+                            styleClass="ani-normalgrisdiez"
+                            yearRange="c-60:c+5"
+                            navigator="true"
+                            rendered="#{not reemplazoSerialRCMCtrl.saveOk and not empty reemplazoSerialRCMCtrl.editMap['fechaCelebracion']}"
+                            maxdate="#{reemplazoSerialRCMCtrl.today}"
+                            onkeyup="this.value = formateafecha(this.value);">
+                    <f:validator validatorId="maxTodayJSFValidator" />
+                    <f:converter converterId="dateJSFConverter"/>
+                </p:calendar>
+                <p:message for="fechaCelebracion" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+
+            <!-- Clase Matrimoinio -->
+            <p:outputLabel value="#{i18nMatrimonio['claseMatrimonio']}*" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="2">
+                <h:selectOneMenu id="claseMatrimonio" 
+                                 value="#{reemplazoSerialRCMCtrl.rcmNuevo.claseMatrimonio.codClaseMatrimonio}" 
+                                 required="true"
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosMatrimonio']}: #{i18nMatrimonio['claseMatrimonio']}"
+                                 styleClass="ani-normalgrisdiez"
+                                 valueChangeListener="#{reemplazoSerialRCMCtrl.claseMatrimonioValueChange}"
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['claseMatrimonio']}">
+                    <p:ajax event="valueChange"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.claseMatrimonioList}" 
+                                   var="iteratorClaseMatrimonio" itemLabel="#{iteratorClaseMatrimonio.descripcion}" 
+                                   itemValue="#{iteratorClaseMatrimonio.codClaseMatrimonio}" />
+                </h:selectOneMenu>
+                <p:message for="claseMatrimonio" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+
+            <!-- Fecha Inscripcion -->
+            <p:outputLabel value="#{i18nMatrimonio['reemplazo.serial.rcm.label.fechainscripcion']}:*" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="2">
+                <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.fechaInscripcion}"
+                             readonly="true"
+                             styleClass="ani-normalgrisdiez"
+                             rendered="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['fechaInscripcion']}">
+                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                </h:inputText>
+                <p:calendar required="true"
+                            label="#{i18nMatrimonio['expedir.rcm.pestaña.datosMatrimonio']}: #{i18nMatrimonio['reemplazo.serial.rcm.label.fechainscripcion']}"
+                            id="fechaInscripcionRCM"
+                            value="#{reemplazoSerialRCMCtrl.rcmNuevo.fechaInscripcion}"
+                            pattern="dd/MM/yyyy"
+                            navigator="true"
+                            yearRange="c-60:c+10"
+                            styleClass="ani-normalgrisdiez"
+                            rendered="#{not reemplazoSerialRCMCtrl.saveOk and not empty reemplazoSerialRCMCtrl.editMap['fechaInscripcion']}"
+                            maxdate="#{reemplazoSerialRCMCtrl.today}"
+                            onkeyup="this.value = formateafecha(this.value);">
+                            <!-- -->
+                    <f:converter converterId="dateJSFConverter"/>
+                    <f:validator validatorId="maxTodayJSFValidator" />
+                </p:calendar>
+                <p:message for="fechaInscripcionRCM" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+        </h:panelGrid>  
+        <!-- Documento que acredita el matrimonio -->
+        <h:panelGrid columns="1" rendered="#{reemplazoSerialRCMCtrl.fase3}">
+            <h3>
+                #{i18nMatrimonio['documentoAcreditaMatrimonio']}
+            </h3>
+        </h:panelGrid>
+        <p:separator/>
+        <!-- Tipo Documento -->
+        <h:panelGrid columns="4" width="100%">
+            <p:outputLabel value="#{i18nMatrimonio['tipoDocumento']}*" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="2">
+                <h:selectOneMenu value="#{reemplazoSerialRCMCtrl.rcmNuevo.tipoDocAntecedente.codTipoDocAntecedente}"
+                                 required="true" 
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosMatrimonio']}: #{i18nMatrimonio['tipoDocumento']}"
+                                 id="tipoDocAntecedenteRcmNew"
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk}">
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.antecedentesDocs}"
+                                   var="antecedenteDoc"
+                                   itemValue="#{antecedenteDoc.tipoDocumentoAntecedente.codTipoDocAntecedente}"
+                                   itemLabel="#{antecedenteDoc.tipoDocumentoAntecedente.descripcion}"/>
+                </h:selectOneMenu>
+                <p:message for="tipoDocAntecedenteRcmNew"/>                
+            </h:panelGrid>
+            <p:outputLabel value="#{i18nDefuncion['rd.expedirrd.label.numdocidentidadfallecido']}:*" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="2">
+                <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.numeDocAntecedente}"
+                             styleClass="ani-normalgrisdiez"
+                             maxlength="20"
+                             required="true"
+                             label="#{i18nMatrimonio['expedir.rcm.pestaña.datosMatrimonio']}: #{i18nDefuncion['rd.expedirrd.label.numdocidentidadfallecido']}"
+                             id="numeroDocAntecedente"
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk}"/>
+                             <!-- -->
+                <p:message for="numeroDocAntecedente" showDetail="false" showSummary="true"/> 
+            </h:panelGrid>
+        </h:panelGrid>
+        <!-- Entidad que reporta -->
+        <h:panelGrid columns="1">
+            <p:outputLabel value="#{i18nDefuncion['rd.expedirrd.label.entidadreporta']}" 
+                           styleClass="ani-normal"/>
+        </h:panelGrid>
+        <p:separator/>
+        <h:panelGrid columns="4" width="100%">
+            <p:outputLabel value="#{i18nDefuncion['exprcd.label.oficina.clase']}:*" 
+                           styleClass="ani-normal"/>
+            <!-- Clase -->
+            <h:panelGrid columns="2">
+                <h:selectOneMenu value="#{reemplazoSerialRCMCtrl.rcmNuevo.claseEntidadQueAcreditaMatrimonio}"
+                                 required="#{empty reemplazoSerialRCMCtrl.rcmNuevo.otra}"
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosMatrimonio']}: #{i18nDefuncion['exprcd.label.oficina.clase']}"
+                                 id="tipoOficinaAntecedenteRcmNew"
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk}">
+                    <f:ajax event="valueChange"
+                            render="oficinaMatrimonio :mainForm:messages :mainForm:growl @this"
+                            listener="#{reemplazoSerialRCMCtrl.claseMatrimonioListener}"
+                            execute="@this"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.tipoOficinas}"
+                                   var="iterator"
+                                   itemValue="#{iterator}"
+                                   itemLabel="#{iterator.descripcion}"/>
+                    <f:converter converterId="tipoOficinaJSFConverter"/>
+                </h:selectOneMenu>
+                <p:message for="tipoOficinaAntecedenteRcmNew" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <p:outputLabel value="#{i18nMatrimonio['nombre']}:*" 
+                           styleClass="ani-normal"/>
+            
+             <h:panelGrid columns="2">
+        <p:selectOneMenu     id="oficinaMatrimonio" 
+                             value="#{reemplazoSerialRCMCtrl.rcmNuevo.entidadQueAcredita}" 
+                             panelStyle="width:180px"
+                             disabled="#{reemplazoSerialRCMCtrl.saveOk}"
+                             required="#{empty reemplazoSerialRCMCtrl.rcmNuevo.otra}" 
+                             styleClass="ani-normalgrisdiez"
+                             label="#{i18nMatrimonio['expedir.rcm.pestaña.datosMatrimonio']}: #{i18nMatrimonio['nombre']}"
+                             effect="fade" var="iterator" style="width:160px" filter="true" filterMatchMode="startsWith">
+            
+<!--            <p:ajax update="@this" event="valueChange" process="@this"
+                        immediate="true"/>-->
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{reemplazoSerialRCMCtrl.oficinasMatrimonioList}"
+                               var="iterator"
+                               itemValue="#{iterator.codOficina}"
+                               itemLabel="#{iterator.descripcion}"/>
+            <p:column>
+                <h:outputText value="#{iterator.descripcion}"/>
+            </p:column>
+<!--                <f:converter converterId="oficinaJSFConverter"/>-->
+        </p:selectOneMenu>  
+<p:message for="oficinaMatrimonio"  showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+            
+<!--            <h:panelGrid columns="2">
+                <h:selectOneMenu value="#{reemplazoSerialRCMCtrl.rcmNuevo.entidadQueAcredita}"
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosMatrimonio']}: #{i18nMatrimonio['nombre']}"
+                                 id="oficinaMatrimonio"
+                                 required="#{empty reemplazoSerialRCMCtrl.rcmNuevo.otra}"
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk}">
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.oficinasMatrimonioList}"
+                                   var="iterator"
+                                   itemValue="#{iterator.codOficina}"
+                                   itemLabel="#{iterator.descripcion}"/>
+                </h:selectOneMenu>
+                <p:message for="oficinaMatrimonio" showDetail="false" showSummary="true"/>
+            </h:panelGrid>-->
+            <p:outputLabel value="#{i18nMatrimonio['otra']}" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="1">
+                <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.otra}"
+                             styleClass="ani-normalgrisdiez"
+                             size="70"
+                             maxlength="60"
+                             id="otraOficina"
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk}">
+                    <p:ajax update="@this" process="@this"/>
+                </h:inputText>
+            </h:panelGrid>
+        </h:panelGrid>
+    </h:panelGrid>
+
+</html>
+

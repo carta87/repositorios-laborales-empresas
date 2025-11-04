@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <p:panel id="opAgregarFirmaDigital" 
+             rendered="#{firmaCertificadoDigitalBean.renderedPanelAgregarFirmaDigital}"
+             header="Agregar Firma Digital">
+
+        <p:fileUpload fileUploadListener="#{firmaCertificadoDigitalBean.cargarImagenFirma}" update="@form"
+                      allowTypes="/(\.|\/)(keystore|p12)$/" sizeLimit="200000" label="Elegir Firma Digital"/>
+
+        <p:panelGrid columns="3">
+            <h:outputText value="Alias Keystore"/>
+            <p:inputText id="itAliasKeyStore" value="#{firmaCertificadoDigitalBean.itAliasKeyStore}"
+                         required="true" requiredMessage="Campo Requerido"/>
+            <p:message for="itAliasKeyStore"/>
+            <h:outputText value="Password Keystore"/>
+            <p:inputText id="itPasswordKeyStore" value="#{firmaCertificadoDigitalBean.itPasswordKeyStore}"
+                         required="true" requiredMessage="Campo Requerido"/>
+            <p:message for="itPasswordKeyStore"/>
+        </p:panelGrid>
+
+        <p:commandButton value="Firmar Registros" 
+                         process="itAliasKeyStore, itPasswordKeyStore, @this"
+                         onstart="PF('firmandoRegistrosDialog').show()" onsuccess="PF('firmandoRegistrosDialog').hide()" 
+                         update="@form"
+                         actionListener="#{firmaCertificadoDigitalBean.listenerBtFirmarRegistros()}"/>
+
+        <p:commandButton value="Volver" process="@this" update="@form"
+                         actionListener="#{firmaCertificadoDigitalBean.irASeleccionarRegistros()}"/>
+    </p:panel>
+</html>
+

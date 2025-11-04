@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:ns="http://morpho.com/col/rnec/rcx/type/" 
+	targetNamespace="http://morpho.com/col/rnec/rcx/type/"
+	version="0.2">
+	<!-- Import basics (or common) -->
+	<xs:include schemaLocation="BaseElements.xsd"/>
+	
+	<!-- Elements -->
+	<xs:element name="consultaVTIRequest" type="ns:consultaVTIRequest"/>
+	<xs:element name="consultaVTIResponse" type="ns:consultaVTIResponse"/>
+	
+	<!-- Complex types -->
+	<!-- REQUEST -->
+	<xs:complexType name="consultaVTIRequest">
+		<xs:sequence>
+			<xs:choice>
+				<xs:element name="caso1" type="ns:caso1VTI"/>
+				<xs:element name="caso2" type="ns:caso2VTI"/>
+			</xs:choice>
+			<xs:element name="cliente" type="ns:cliente"/>
+		</xs:sequence>
+		
+	</xs:complexType>
+	
+	<xs:complexType name="caso1VTI">
+		<xs:sequence>
+			<xs:element name="numDocIdentidad" type="ns:doc"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="caso2VTI">
+		<xs:sequence>
+			<xs:element name="NAF" type="ns:NAF" />
+			<xs:element name="genero" type="ns:genero" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	
+	<!-- RESPONSE -->
+	<xs:complexType name="consultaVTIResponse">
+		<xs:sequence>
+			<xs:element name="NUT" type="ns:NUT"/>
+			<xs:element name="codigoRespuesta" type="ns:codigoRespuesta"/>
+			<xs:element name="registroVTI" type="ns:registroVTI" minOccurs="0" maxOccurs="10000" />
+		</xs:sequence>
+	</xs:complexType>
+
+	
+	<xs:complexType name="registroVTI">
+		<xs:sequence>
+			<xs:element name="numDocIdentidad" type="xs:string" minOccurs="0"/>
+			<xs:element name="nombre1" type="xs:string" minOccurs="0"/>
+			<xs:element name="nombre2" type="xs:string" minOccurs="0"/>
+			<xs:element name="apellido1" type="xs:string" minOccurs="0"/>
+			<xs:element name="apellido2" type="xs:string" minOccurs="0"/>
+			<xs:element name="sexo" type="xs:string" minOccurs="0"/>
+			<xs:element name="fechaNacimiento" type="xs:string" minOccurs="0"/>
+			<xs:element name="paisNacimiento" type="xs:string" minOccurs="0"/>
+			<xs:element name="deptoNacimiento" type="xs:string" minOccurs="0"/>
+			<xs:element name="mpioNacimiento" type="xs:string" minOccurs="0"/>
+			<xs:element name="corregNacimiento" type="xs:string" minOccurs="0"/>
+			<xs:element name="codGrupoSang" type="xs:string" minOccurs="0"/>
+			<xs:element name="nacextmpiocod" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

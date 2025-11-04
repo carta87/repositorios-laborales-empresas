@@ -1,0 +1,754 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!--
+Descripción Formulario que agrupa los controles para el proceso de 
+            Post Grabacion de Expedición  RCN
+Autor:      Leonardo Herrera Rojas
+Fecha:      26-05-2015
+    -->
+
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+
+
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['pexrcn.label.titulo']}"/>
+                    </h1>
+                </p:outputPanel>
+
+                <h:form id="form">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:growl id="growl"  for="form" showDetail="true" sticky="true" /> 
+
+                    <!-- Tipo de búsqueda de registro -->
+                    <p:outputPanel id="tipoRegistro" rendered="#{ctrlPostExpedicionRCN.proceso=='VL-1'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['pexrcn.label.seltipreg']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:selectOneRadio id="tipoBuscar" value="#{ctrlPostExpedicionRCN.buscaPorSerial}" layout="custom">
+                            <f:selectItem itemValue="true" />
+                            <f:selectItem itemValue="false" />
+                        </p:selectOneRadio>
+
+                        <h:panelGrid columns="4"  cellpadding="5">
+                            <p:radioButton id="opt1" for="tipoBuscar" itemIndex="0" />
+                            <h:outputLabel for="opt1" value="#{i18n['pexrcn.label.conserial']}" />
+                            <p:radioButton id="opt2" for="tipoBuscar" itemIndex="1" />
+                            <h:outputLabel for="opt2" value="#{i18n['pexrcn.label.contomo']}" />
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['pexrcn.label.continuar']}"  
+                                             action="#{ctrlPostExpedicionRCN.validarInicio()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button  value="#{i18n['pexrcn.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <!-- Registro de tomo y folio  -->
+                    <p:outputPanel id="buscarTomoFolio" rendered="#{ctrlPostExpedicionRCN.proceso=='VL-2'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['pexrcn.label.contomo']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        
+                        <h:panelGrid columns="4"   cellpadding="4">
+                            <p:outputLabel for="tftomo" value="#{i18n['pexrcn.label.numtomo']}" />
+                            <p:inputText id="tftomo" value="#{ctrlPostExpedicionRCN.registro.tomo}" 
+                                         styleClass="ani-normalgrisdiez" 
+                                         onkeypress="return isNumberKey(event);" 
+                                         onblur="isNumberText(this);"  
+                                         maxlength="10"
+                                         />
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('tomo')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="tftomo" />
+
+                            <p:outputLabel for="tffolio" value="#{i18n['pexrcn.label.numfolio']}" />
+                            <p:inputText id="tffolio" value="#{ctrlPostExpedicionRCN.registro.folio}" 
+                                         styleClass="ani-normalgrisdiez" 
+                                         onkeypress="return isNumberKey(event);" 
+                                         onblur="isNumberText(this);"  
+                                         maxlength="10" 
+                                         />
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('folio')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="tffolio" />
+
+                            <p:outputLabel for="tfFecInscripcion" value="#{i18n['pexrcn.label.fechains']}" />
+                            <p:inputMask id="tfFecInscripcion" 
+                                         value="#{ctrlPostExpedicionRCN.fecInscripcion}"
+                                         size="8"
+                                         mask="99/99/9999"
+                                         styleClass="datepicker"
+                                         converter="fechaInvalidaConverter"/>
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('fechaInscripcion')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="tfFecInscripcion" />
+
+                        </h:panelGrid>
+
+                        <p:separator  styleClass="separador"/><br/>
+                        <p:outputLabel value="#{i18n['pexrcn.label.datosinsc']}" /><br/>
+                        <p:separator  styleClass="separador"/><br/>
+
+                        <h:panelGrid columns="4"   cellpadding="5">
+                            <p:outputLabel for="tfprimerApellidoInscrito" value="#{i18n['pexrcn.label.priape']} *" />
+                            <p:inputText id="tfprimerApellidoInscrito" value="#{ctrlPostExpedicionRCN.registro.primerApellidoInscrito}" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('primerApellidoInscrito')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="tfprimerApellidoInscrito" />
+
+                            <p:outputLabel for="tfsegundoApellidoInscrito" value="#{i18n['pexrcn.label.segape']}" />
+                            <p:inputText id="tfsegundoApellidoInscrito" value="#{ctrlPostExpedicionRCN.registro.segundoApellidoInscrito}" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('segundoApellidoInscrito')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="tfsegundoApellidoInscrito" />
+
+                            <p:outputLabel for="tfprimerNombreInscrito" value="#{i18n['pexrcn.label.prinom']} *" />
+                            <p:inputText id="tfprimerNombreInscrito" value="#{ctrlPostExpedicionRCN.registro.primerNombreInscrito}" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('primerNombreInscrito')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="tfprimerNombreInscrito" />
+
+                            <p:outputLabel for="tfsegundoNombreInscrito" value="#{i18n['pexrcn.label.segnom']}" />
+                            <p:inputText id="tfsegundoNombreInscrito" value="#{ctrlPostExpedicionRCN.registro.segundoNombreInscrito}" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('segundoNombreInscrito')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="tfsegundoNombreInscrito" />
+
+                            <p:outputLabel for="tffechaNacimientoInscrito" value="#{i18n['pexrcn.label.fecnac']}" />
+                            <p:inputMask id="tffechaNacimientoInscrito" 
+                                         value="#{ctrlPostExpedicionRCN.fechaNacimientoInscrito}"
+                                         size="8"
+                                         mask="99/99/9999"
+                                         styleClass="datepicker"
+                                         converter="fechaInvalidaConverter"/>
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('fechaNacimientoInscrito')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="tffechaNacimientoInscrito" />
+
+                            <p:outputLabel for="tfSexo" value="#{i18n['pexrcn.label.sexo']} " />
+                            <p:selectOneMenu 
+                                id="tfSexo" 
+                                value="#{ctrlPostExpedicionRCN.registro.sexo}" 
+                                style="width: 150px"
+                                >
+                                <f:converter converterId="sexoJSFConverter"/>    
+                                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                <f:selectItems value="#{ctrlPostExpedicionRCN.listaSexo}" var="sexo" itemLabel="#{sexo.descripcion}" itemValue="#{sexo}"  />
+                            </p:selectOneMenu>
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('sexo')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="tfSexo" />
+                            
+                            <p:outputLabel for="tfnumDocInsc" value="#{i18n['pexrcn.label.numdoctf']}" />
+                            <!--INICIO HU-87
+                            Se configura el campo de solo lectura-->
+                            <p:inputText value="#{ctrlPostExpedicionRCN.registro.numeroDocIdentidadInscrito}" 
+                                         id="tfnumDocInsc"
+                                         readonly="true"
+                                         maxlength="11">
+                            </p:inputText>
+                            <!--FIN HU-87-->
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('numeroDocIdentidadInscrito')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="tfnumDocInsc" />
+                        </h:panelGrid>
+
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['pexrcn.label.ofireg']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="2"  cellpadding="5">
+                            <f:subview id="tfofiRegistro">
+                                <ui:include src="/cuComunes/oficina.xhtml"/>   
+                            </f:subview>
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('codOficina')}"
+                                              update="@form:dlgObserv"/>
+                        </h:panelGrid>
+                        
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['pexrcn.label.regresar']}"  
+                                             action="#{ctrlPostExpedicionRCN.inicio()}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['pexrcn.label.continuar']}"  
+                                             action="#{ctrlPostExpedicionRCN.buscarRegistro()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button  value="#{i18n['pexrcn.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+                    <!-- Registro de serial -->
+                    <p:outputPanel id="buscarSerial" rendered="#{ctrlPostExpedicionRCN.proceso=='VL-3'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['pexrcn.label.conserial']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+                        
+                        <h:panelGrid columns="4"  cellpadding="5">
+                            <p:outputLabel for="serialPost" value="#{i18n['pexrcn.label.serial']} *" />
+                            <p:inputText value="#{ctrlPostExpedicionRCN.registro.serial}" 
+                                         id="serialPost"
+                                         converterMessage="#{i18n['valorNumerico']}"
+                                         styleClass="soloNumeros ani-normalgrisdiez"
+                                         onkeypress="return isNumberKey(event)"
+                                         maxlength="10">
+                                <f:convertNumber pattern="##########"/>
+                            </p:inputText>  
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('serial')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="serialPost" />
+
+                            <p:outputLabel for="fechaInscPost" value="#{i18n['prercn.label.fechains']}" />
+                            <p:inputMask id="fechaInscPost" 
+                                         value="#{ctrlPostExpedicionRCN.fecInscripcion}"
+                                         styleClass="datepicker"
+                                         mask="99/99/9999"
+                                         converter="fechaInvalidaConverter"/>
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('fechaInscripcion')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="fechaInscPost" />
+
+                        </h:panelGrid>
+
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['pexrcn.label.infoinsc']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="4"  cellpadding="5">
+                            <p:outputLabel for="claseDocPost" value="#{i18n['pexrcn.label.clasedoc']} *" />
+                            <p:selectOneMenu 
+                                id="claseDocPost" 
+                                value="#{ctrlPostExpedicionRCN.registro.claseDocIdentidadInscrito}" 
+                                style="width: 150px"
+                                >
+                                <f:converter converterId="claseDocJSFConverter"/>    
+                                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                <f:selectItems value="#{ctrlPostExpedicionRCN.listaClaseDocPost}" var="clasedoc" itemLabel="#{clasedoc.descripcion}" itemValue="#{clasedoc}"  />
+                            </p:selectOneMenu>
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('claseDocIdentidadInscrito')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="claseDocPost" />
+
+                            <p:outputLabel for="numDocInscPost" value="#{i18n['pexrcn.label.numdocpost']}" />
+                            <p:inputText value="#{ctrlPostExpedicionRCN.registro.numeroDocIdentidadInscrito}" 
+                                         id="numDocInscPost"
+                                         maxlength="11">
+                            </p:inputText>  
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('numeroDocIdentidadInscrito')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="numDocInscPost" />
+
+                            <p:outputLabel for="otroDocInscPost" value="#{i18n['pexrcn.label.otrodocpost']}" />
+                            <p:inputText value="#{ctrlPostExpedicionRCN.registro.otroDocIdentidadInscrito}" 
+                                         id="otroDocInscPost"
+                                         maxlength="11">
+                            </p:inputText>  
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('otroDocIdentidadInscrito')}"
+                                              update="@form:dlgObserv"/>
+                            <p:message for="otroDocInscPost" />
+                        </h:panelGrid>
+
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['pexrcn.label.ofireg']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="2"  cellpadding="5">
+                            <f:subview id="postOfiRegistro">
+                                <ui:include src="/cuComunes/oficina.xhtml"/>   
+                            </f:subview>
+                            <p:commandButton  process="@this" 
+                                              icon="ui-icon-comment" 
+                                              actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('codOficina')}"
+                                              update="@form:dlgObserv"/>
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['pexrcn.label.regresar']}"  
+                                             action="#{ctrlPostExpedicionRCN.inicio()}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['pexrcn.label.continuar']}"  
+                                             action="#{ctrlPostExpedicionRCN.buscarRegistro()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button  value="#{i18n['pexrcn.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+                        
+                    </p:outputPanel>
+                    
+                    <!-- Resultados de busqueda de tomo y folio -->
+                    <p:outputPanel id="resultadoTomoFolio" rendered="#{ctrlPostExpedicionRCN.proceso=='VL-4'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="2"   cellpadding="5">
+                            <p:outputLabel value="#{i18n['prercn.label.priape']}" />
+                            <p:inputText  value="#{ctrlPostExpedicionRCN.registro.primerApellidoInscrito}"  readonly="true" />
+
+                            <p:outputLabel value="#{i18n['prercn.label.segape']}" />
+                            <p:inputText value="#{ctrlPostExpedicionRCN.registro.segundoApellidoInscrito}" readonly="true" />
+
+                            <p:outputLabel value="#{i18n['prercn.label.prinom']}" />
+                            <p:inputText value="#{ctrlPostExpedicionRCN.registro.primerNombreInscrito}" readonly="true" />
+
+                            <p:outputLabel value="#{i18n['prercn.label.segnom']}" />
+                            <p:inputText value="#{ctrlPostExpedicionRCN.registro.segundoNombreInscrito}" readonly="true"  />
+
+                            <p:outputLabel value="#{i18n['prercn.label.fecnac']}" />
+                            <p:inputText value="#{ctrlPostExpedicionRCN.fechaNacimientoInscrito.fechaString}" readonly="true"  >
+                                <f:convertDateTime pattern="dd/MM/yyyy" />
+                            </p:inputText>
+
+                            <p:outputLabel value="#{i18n['prercn.label.sexo']} " />
+                            <p:inputText value="#{ctrlPostExpedicionRCN.registro.sexo.descripcion}" readonly="true" />
+
+                            <p:outputLabel value="#{i18n['prercn.label.oficina']}"  />
+                            <p:inputText value="#{ctrlPostExpedicionRCN.registro.codOficina.descripcion}" readonly="true" size="50" />
+
+                        </h:panelGrid>
+
+                        <p:dataTable id="tabla-encontradosTomoFolio" 
+                                     var="registro" 
+                                     value="#{ctrlPostExpedicionRCN.consultaRCN}"  
+                                     rowKey="#{registro.id}"  
+                                     paginator="true" 
+                                     rows="10" 
+                                     sortBy="serial"
+                                     sortOrder="ascending"
+                                     >
+
+                            <p:column headerText="#{i18n['prercn.label.fechains']}" style="width:10%" >  
+                                <h:outputText value="#{registro.fechaInscripcion}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.serial']}" style="width:5%" >  
+                                #{registro.serial}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.fecnac']}" style="width:10%" >  
+                                <h:outputText value="#{registro.fechaNacimiento}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.sexo']}" style="width:5%" >  
+                                #{registro.sexo}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.documento']}" style="width:10%"  >  
+                                #{registro.claseDocIdentidadInscrito}  #{registro.numeroDocIdentidadInscrito} 
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.nombre']}" style="width:10%"  >  
+                                #{registro.primerApellidoInscrito}  #{registro.segundoApellidoInscrito} #{registro.primerNombreInscrito} #{registro.segundoNombreInscrito}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.lugnac']}" style="width:20%"  >  
+                                #{registro.lugNac} 
+                            </p:column> 
+
+                            <p:column headerText="#{i18n['prercn.label.oficina']}" style="width:15%"  >  
+                                #{registro.oficina}
+                            </p:column> 
+
+                            <p:column headerText="#{i18n['prercn.label.evento']}" style="width:5%"  >  
+                                #{registro.tipoEventoRCx}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.tomo']}" style="width:5%"  >  
+                                #{registro.tomo}
+                            </p:column> 
+
+                            <p:column headerText="#{i18n['prercn.label.folio']}" style="width:5%"  >  
+                                #{registro.folio}
+                            </p:column> 
+
+                            <p:column headerText="#{i18n['prercn.label.fuente']}" style="width:5%"  >  
+                                #{registro.fuenteMostrar}
+                            </p:column> 
+
+
+                        </p:dataTable>
+
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['prercn.label.regresar']}"  
+                                             action="#{ctrlPostExpedicionRCN.validarInicio()}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['prercn.label.continuar']}"  
+                                             action="#{ctrlPostExpedicionRCN.bucarRegistroPostGrabar()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button  value="#{i18n['prercn.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>
+                    
+                    <!-- Resultados de busqueda de serial y fecha -->
+                    <p:outputPanel id="resultadoSerial" rendered="#{ctrlPostExpedicionRCN.proceso=='VL-5'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['prercn.label.regser']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="2"   cellpadding="5">
+                            <p:outputLabel value="#{i18n['prercn.label.serial']}" />
+                            <p:inputText value="#{ctrlPostExpedicionRCN.registro.serial}" readonly="true"  />
+
+                            <p:outputLabel value="#{i18n['prercn.label.fechains']}" />
+                            <p:inputText value="#{ctrlPostExpedicionRCN.fecInscripcion.fechaString}" readonly="true"  >
+                                <f:convertDateTime pattern="dd/MM/yyyy" />
+                            </p:inputText>
+                        </h:panelGrid>
+
+                        <p:dataTable id="tabla-encontradosSerial" 
+                                     var="registro" 
+                                     value="#{ctrlPostExpedicionRCN.consultaRCN}"  
+                                     rowKey="#{registro.id}"  
+                                     paginator="true" 
+                                     rows="10" 
+                                     sortBy="serial"
+                                     sortOrder="ascending"
+                                     >
+
+                            <p:column headerText="#{i18n['prercn.label.fechains']}" style="width:10%" >  
+                                <h:outputText value="#{registro.fechaInscripcion}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.serial']}" style="width:5%" >  
+                                #{registro.serial}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.fecnac']}" style="width:10%" >  
+                                <h:outputText value="#{registro.fechaNacimiento}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.sexo']}" style="width:5%" >  
+                                #{registro.sexo}
+                            </p:column>
+
+                            <p:column headerText="#{i18n['prercn.label.documento']}" style="width:10%"  >  
+                                #{registro.claseDocIdentidadInscrito}  #{registro.numeroDocIdentidadInscrito} 
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.nombre']}" style="width:15%"  >  
+                                #{registro.primerApellidoInscrito}  #{registro.segundoApellidoInscrito} #{registro.primerNombreInscrito} #{registro.segundoNombreInscrito}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.lugnac']}" style="width:15%"  >  
+                                #{registro.lugNac} 
+                            </p:column> 
+
+                            <p:column headerText="#{i18n['prercn.label.oficina']}" style="width:10%"  >  
+                                #{registro.oficina}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.evento']}" style="width:5%"  >  
+                                #{registro.tipoEventoRCx}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['prercn.label.tomo']}" style="width:5%"  >  
+                                #{registro.tomo}
+                            </p:column> 
+
+                            <p:column headerText="#{i18n['prercn.label.folio']}" style="width:5%"  >  
+                                #{registro.folio}
+                            </p:column> 
+
+                            <p:column headerText="#{i18n['prercn.label.fuente']}" style="width:5%"  >  
+                                #{registro.fuenteMostrar}
+                            </p:column> 
+
+                        </p:dataTable>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['prercn.label.regresar']}"  
+                                             action="#{ctrlPostExpedicionRCN.validarInicio()}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+                            
+                            
+
+
+                            <p:button  value="#{i18n['prercn.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>
+                    
+                    
+                    <!-- Presentar los datos del registro -->
+                    <p:outputPanel id="arearegistro" rendered="#{ctrlPostExpedicionRCN.proceso=='VL-6'}">
+
+                        <ui:include src="/postGrabacionRCN/expedicion/registro.xhtml"/>    
+
+                        <p:separator></p:separator>
+
+                        <p:tabView id="tabs"  dynamic="false" cache="false" activeIndex="#{ctrlPostExpedicionRCN.pestanaActual}" >
+                            <p:tab title="#{i18n['prercn.label.inscrito']}" >
+                                <ui:include src="/postGrabacionRCN/expedicion/inscrito.xhtml"/>                        
+                            </p:tab> 
+                            <p:tab title="#{i18n['prercn.label.padres']}" >
+                                <ui:include src="/postGrabacionRCN/expedicion/padres.xhtml"/>                        
+                            </p:tab> 
+                            <p:tab title="#{i18n['prercn.label.decla']}" >
+                                <ui:include src="/postGrabacionRCN/expedicion/declarante.xhtml"/>                        
+                            </p:tab> 
+                            <p:tab title="#{i18n['prercn.label.testigos']}" >
+                                <ui:include src="/postGrabacionRCN/expedicion/testigos.xhtml"/>                        
+                            </p:tab> 
+                            <p:tab title="#{i18n['prercn.label.notas']}" >
+                                <ui:include src="/postGrabacionRCN/expedicion/notas.xhtml"/>                        
+                            </p:tab> 
+                            <p:tab title="#{i18n['prercn.label.firmas']}" >
+                                <ui:include src="/postGrabacionRCN/expedicion/firmas.xhtml"/>                        
+                            </p:tab> 
+                        </p:tabView>
+
+                        <p:separator></p:separator>
+
+                        <p:outputPanel >
+                            <p:commandButton value="#{i18n['prercn.label.regresar']}"  
+                                             action="#{ctrlPostExpedicionRCN.validarInicio()}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['prercn.label.validar']}"  
+                                             action="#{ctrlPostExpedicionRCN.validarDatos(true)}" 
+                                             accesskey="v"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['prercn.label.continuar']}"  
+                                             action="#{ctrlPostExpedicionRCN.validarDatos(false)}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button  value="#{i18n['prercn.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+                    
+                    <p:dialog header="#{i18n['pexrcn.label.comentario']}" widgetVar="dlgObservaciones" id="dlgObserv" modal="true" >
+                        <p:scrollPanel style="width: 800px; height: 400px" mode="native">
+                            <ui:include src="/postGrabacionRCN/expedicion/observaciones.xhtml"/>
+                        </p:scrollPanel>
+                    </p:dialog>
+                    
+                    
+                    <p:dialog header="#{i18n['prercn.label.confirmacion']}" widgetVar="dlgConfirmar" id="dlgConf" modal="true" visible="#{ctrlPostExpedicionRCN.proceso=='VL-10'}" >
+
+                        <p:separator></p:separator>
+
+                        <p:outputLabel value="#{i18n['prercn.label.confirmar']}" /><br/><br/>
+
+                        <p:outputLabel value="#{i18n['prercn.label.nombre']}: #{ctrlPostExpedicionRCN.registro.primerNombreInscrito} #{ctrlPostExpedicionRCN.registro.segundoNombreInscrito}  #{ctrlPostExpedicionRCN.registro.primerApellidoInscrito} #{ctrlPostExpedicionRCN.registro.segundoApellidoInscrito}" /><br/>
+                        <p:outputLabel value="#{i18n['prercn.label.numdoc']}: #{ctrlPostExpedicionRCN.registro.numeroDocIdentidadInscrito}" /><br/>
+                        <p:outputLabel value="#{i18n['prercn.label.fecnacimiento']}: " />
+                        <p:outputLabel value="#{ctrlPostExpedicionRCN.registro.fechaNacimientoInscrito}" >
+                            <f:convertDateTime pattern="dd/MM/yyyy" />
+                        </p:outputLabel><br/>
+                        <p:outputLabel value="#{i18n['prercn.label.sexo']}: #{ctrlPostExpedicionRCN.registro.sexo.descripcion}" /><br/>
+                        <br/><br/><br/>
+
+                        <p:separator></p:separator>
+
+
+                        <p:commandButton value="#{i18n['prercn.label.continuar']}"  
+                                         action="#{ctrlPostExpedicionRCN.grabarRegistro()}" 
+                                         accesskey="o"
+                                         ajax="false" 
+                                         style="margin-right:20px"
+                                         />  
+
+                        <p:commandButton value="#{i18n['prercn.label.cancelar']}"  
+                                         onclick="PF('dlgConfirmar').hide();"
+                                         action="#{ctrlPostExpedicionRCN.setProceso('VL-6')}" 
+                                         accesskey="c"
+                                         ajax="false" 
+                                         style="margin-right:20px"
+                                         />  
+
+                    </p:dialog>
+                    
+                     <p:dialog header="#{i18n['prercn.label.finalizar']}" widgetVar="dlgFinalizar" id="dlgFinalizar" modal="true" visible="#{ctrlPostExpedicionRCN.proceso=='VL-11'}" >
+
+                        <p:separator></p:separator>
+                        <p:outputLabel value="#{i18n['prercn.label.ok']}" /><br/><br/>
+
+                        <p:separator></p:separator>
+
+                        <p:button  value="#{i18n['prercn.label.borrador']}" style="margin-right:20px"  href="#{ctrlPostExpedicionRCN.imprimirBorrador()}.xhtml" target="_blank"  />
+
+                        <p:commandButton value="#{i18n['prercn.label.editar']}" style="margin-right:20px" process="@this" actionListener="#{ctrlPostExpedicionRCN.redirigirAEdicionDeSeriales()}"/>
+
+                        <p:button  value="#{i18n['prercn.label.finalizar']}"  style="margin-right:20px"   href="index.jsp"/>
+
+                    </p:dialog>
+                    
+                    <p:confirmDialog header="Advertencia" widgetVar="dlgDobleInscripcion" 
+                                 id="dlgDobleInscripcion" 
+                                 message="#{ctrlPostExpedicionRCN.mensajeDobleIscripcion}"
+                                 width="750"
+                                 height="100"
+                                 style="font-size: 12px;"
+                                 visible="#{ctrlPostExpedicionRCN.mostrarDlgDobleInscripcion}">
+                        <p:scrollPanel mode="native">
+                            <p:commandButton value="Aceptar"
+                                             actionListener="#{ctrlPostExpedicionRCN.cerrarDlgDobleInscripcion()}"/>                          
+                        </p:scrollPanel>
+                    </p:confirmDialog> 
+
+                </h:form>
+
+
+            </ui:define>
+        </ui:composition>    
+        
+        <script type="text/javascript">
+            $(".datepicker").datepicker({
+                inline: true,
+                firstDay: 1,
+                yearRange: "c-120:c+10",
+                navigator: "true",
+                changeMonth: true,
+                changeYear: true
+            });
+            $.datepicker.regional['es'] = {
+                closeText: 'Cerrar',
+                prevText: 'Anterior',
+                nextText: 'Siguiente',
+                currentText: 'Hoy',
+                monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                monthNamesShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                dayNames: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+                dayNamesShort: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+                dayNamesMin: ['D', 'L', 'M', 'M', 'J', 'V', 'S'],
+                weekHeader: 'Sm',
+                dateFormat: 'dd/mm/yy',
+                firstDay: 1,
+                isRTL: false,
+                showMonthAfterYear: false,
+                yearSuffix: ''
+            };
+            $.datepicker.setDefaults($.datepicker.regional['es']);
+        </script>
+        
+    </body>
+</html>

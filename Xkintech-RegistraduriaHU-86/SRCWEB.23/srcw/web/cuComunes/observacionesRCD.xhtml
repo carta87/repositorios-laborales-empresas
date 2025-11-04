@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    Observaciones RCD Comun
+    <p:dataTable id="dtObservaciones"
+                 value="#{observacionesBean.observacionesRCDPorCampoList}"
+                 var="obs" rowKey="#{obs.id}"
+                 selection="#{observacionesBean.observacionesRCDPorCampoSeleccionadasList}"                 
+                 resizableColumns="true"
+                 scrollRows="10"                 
+                 paginator="true"
+                 paginatorPosition="top"
+                 paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {NextPageLink} {LastPageLink}"
+                 rows="10">        
+        <f:facet name="header">
+            Observaciones Asignadas al Campo
+        </f:facet>
+        <p:column selectionMode="multiple">
+
+        </p:column>       
+        <p:column headerText="Codigo Observacion" style="font-size: 11px">
+            <h:outputText value="#{obs.codObservacion.codObservacion}"/>
+        </p:column>
+        <p:column headerText="Descripcion" style="font-size: 11px">
+            <h:outputText value="#{obs.codObservacion.descrObservacion}"/>
+        </p:column>
+        <p:column headerText="Comentario" style="font-size: 11px">
+            <p:inputText value="#{obs.comentario}"/>            
+        </p:column>
+    </p:dataTable>
+    <p:dataTable id="dtObservacionesAsignadasSistema"
+                 value="#{observacionesBean.obtenerObservacionesRCDAsignadasPorSistema()}"
+                 var="obsAsigSis" rowKey="#{obsAsigSis.id}"                                                            
+                 scrollRows="10"                 
+                 paginator="true"
+                 paginatorPosition="top"
+                 paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {NextPageLink} {LastPageLink}"
+                 rows="10">
+        <f:facet name="header">
+            Observaciones Asignadas por el Sistema
+        </f:facet>
+        <p:column headerText="Codigo Observacion" style="font-size: 11px">
+            <h:outputText value="#{obsAsigSis.codObservacion.codObservacion}"/>
+        </p:column>
+        <p:column headerText="Descripcion" style="font-size: 11px">
+            <h:outputText value="#{obsAsigSis.codObservacion.descrObservacion}"/>
+        </p:column>
+        <p:column headerText="Comentario" style="font-size: 11px">
+            <h:outputText value="#{obsAsigSis.comentario}"/>            
+        </p:column>
+    </p:dataTable>
+    <p:panel styleClass="panelAlienadoCentro">
+        <p:commandButton value="Aceptar"
+                         process="@this, @parent:dtObservaciones"
+                         actionListener="#{observacionesBean.agregarObservacionesRCDSeleccionadas()}"/>
+    </p:panel>
+</html>
+

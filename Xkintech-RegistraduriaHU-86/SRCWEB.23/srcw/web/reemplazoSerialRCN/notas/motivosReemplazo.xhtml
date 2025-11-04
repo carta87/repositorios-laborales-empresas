@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <!--
+    HU-85
+    Pestaña notas con estilos como expedir RCN.
+    Autor: David Santana - Nitolo - 2023/10/30
+    -->
+    <h:panelGrid id="motivosReemplazo" style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="4">
+                    <h:outputText value="#{i18n['notasActuales']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <p:column>
+                <p:dataTable value="#{ManageBeanReemplazoRCN.reemplazoRCNServicio.notasMotivos}" 
+                             var="nota">
+                    
+                    <p:column headerText="#{i18n['notas.label.nota']}">
+                        <h:outputText value="#{nota.descripcionNota}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['notas.label.descripcion']}">
+                        <h:inputText value="#{nota.descripcionUsuario}"
+                                     maxlength="100"
+                                     readonly="#{nota.codNota eq ManageBeanReemplazoRCN.CODIGO_NOTA_LIBRO_VARIOS}"
+                                     size="80"/>
+                    </p:column>
+                </p:dataTable>
+            </p:column>
+        </p:row>
+
+    </h:panelGrid>
+</html>

@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <!--
+    HU-86
+    Pestaña búsqueda donde se realiza las verificaciones iniciales con estilos como expedir RCN.
+    Autor: Carlos Tafur - 2023/10/30.
+    -->
+    <p:messages id="mensajesBusqueda"
+                autoUpdate="true"
+                showDetail="false"
+                closable="true"/>
+    <script type="text/javascript">controlSiguiente.onUpdateWizard();componentUtils.setMensaje("mensajesBusqueda");</script>
+    <p:panelGrid style="width:100%;" id="datosBusquedaRCMPanelGrid">
+        <!--Sección Serial a reemplazar-->
+        <f:facet name="header" >
+            <p:row>
+                <p:column colspan="4" >
+                        <h:outputText  styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.registro.reemplazar']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <!--Numero de Serial a Reemplazar-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.serial.reemplazar']}: "  for="noSerialAReemplazar" />
+            </p:column>
+            <p:column  style="width: 420px">
+                <p:inputText id="noSerialAReemplazar"
+                             required="true" maxlength="10" 
+                             requiredMessage="#{i18n['alert.numero.serial.reemplazar']}"
+                             value="#{reemplazoSerialRCMCtrl.noSerial}"
+                             converterMessage="#{i18n['valorNumerico']}"                           
+                             onkeypress="return isNumberKey(event)"
+                             disabled="#{reemplazoSerialRCMCtrl.bloquearSerialfechaBusqueda}">
+                    <f:convertNumber pattern="########"/>
+                    <p:ajax event="change"
+                            update="@this @form" 
+                            listener="#{reemplazoSerialRCMCtrl.verificacionSerialFechaValueChange}"
+                            immediate="true"/>
+                </p:inputText>
+            </p:column>
+
+            <!--Fecha de inscripción-->
+            <p:column style="width: 220px">
+                <p:outputLabel for="fechainscripcion"  
+                               value="#{i18n['label.fecha.inscripcion']} #{i18n['formatofecha']}: " />
+            </p:column>
+            <p:column style="width: 420px" >
+                <p:calendar id="fechainscripcion" 
+                            style="white-space: nowrap;"
+                            mode="popup" 
+                            showOn="button" 
+                            value="#{reemplazoSerialRCMCtrl.fechaInscripcion}"
+                            required="true" 
+                            maxdate="#{reemplazoSerialRCMCtrl.today}"
+                            pattern="dd/MM/yyyy"
+                            requiredMessage="#{i18n['alert.error.fecha.inscripcion']}"                            
+                            navigator="true"
+                            effect="slideDown"
+                            yearRange="c-100:c+100"
+                            size="12"
+                            locale="es"
+                            maxlength="10"                            
+                            onkeyup="this.value = formateafecha(this.value);"
+                            widgetVar="fechainscripcion"
+                            autocomplete="off"
+                            disabled="#{reemplazoSerialRCMCtrl.bloquearSerialfechaBusqueda}">
+                    <p:ajax event="dateSelect"
+                            update="@this @form"
+                            listener="#{reemplazoSerialRCMCtrl.verificacionSerialFechaValueChange}" />
+                </p:calendar>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+
+    <p:panelGrid id="panelDocAntecedenteMotivo"
+                 rendered="#{reemplazoSerialRCMCtrl.fase2 and !reemplazoSerialRCMCtrl.fase3}"  
+                 style="width:100%;" >
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6"> 
+                    <h:outputText value="#{i18n['label.reemplazo.seleccione.antecedente']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <!--Seleccion Documento Antecedente -->
+            <p:column style="width: 220px">
+                <h:outputText value="#{i18n['label.documento.antecedente']}:  * "/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="tipoAntedenteSelected" 
+                                 value="#{reemplazoSerialRCMCtrl.tipoAntedenteSelected}"
+                                 style="width: 100%;"                            
+                                 filter="true" 
+                                 filterMatchMode="contains"                                 
+                                 disabled="#{reemplazoSerialRCMCtrl.contiuarGrabar}"
+                                 widgetVar="tipoAntedenteSelected"   >
+                    <p:ajax update="@form:panelMotivos @form:motivosRemplazo @form:labelMotivosRemplazo" 
+                            listener="#{edicionBeanReemplazoRCM.changeDocAntecedente()}"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{edicionBeanReemplazoRCM.reemplazoSerialRCMCtrl.antecedentesDocs}"
+                                   var="antecedenteDoc"
+                                   itemValue="#{antecedenteDoc.tipoDocumentoAntecedente.codTipoDocAntecedente}"
+                                   itemLabel="#{antecedenteDoc.tipoDocumentoAntecedente.descripcion}"/>
+                </p:selectOneMenu>  
+            </p:column>
+        </p:row>
+
+        <p:row>  
+            <!--Descripcion Documento Antecedente -->
+            <p:column style="width: 220px">
+                <h:outputText value="#{i18n['label.descripcion.antecedente']}:"/>
+            </p:column>
+            <p:column  style="width: 420px">
+                <p:inputTextarea id="descripcionAntecedente"
+                                 autoResize="false" 
+                                 value="#{reemplazoSerialRCMCtrl.descripcionAntecedente}"                                
+                                 style=" width: 400px; resize:none;"                       
+                                 maxlength="160"
+                                 rows="10"
+                                 cols="50" 
+                                 tabindex="0">
+                    <p:ajax event="change" update="@this"/>
+                </p:inputTextarea>                           
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!--Motivos de reemplazo -->
+            <p:column style="width: 220px">
+                <h:outputText  id="labelMotivosRemplazo"     
+                               value="#{i18n['label.motivo.reemplazo']}*"                             
+                               rendered="#{not empty reemplazoSerialRCMCtrl.tipoAntedenteSelected}"/>
+            </p:column>
+            <p:column   id="panelMotivos" 
+                        style="width: 820px;" 
+                        rendered="#{not empty reemplazoSerialRCMCtrl.tipoAntedenteSelected}" >
+                <p:selectManyMenu id="motivosRemplazo" 
+                                  value="#{reemplazoSerialRCMCtrl.motivosReemplazoSelected}"                                       
+                                  style="width:500px;height:200px" 
+                                  showCheckbox="true"                                  
+                                  converter="javax.faces.Integer" >  
+                    <p:ajax event="change" update="@form" 
+                            listener="#{edicionBeanReemplazoRCM.validarVistaLibroVarios}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.motivosReemplazo}" 
+                                   var="motRem" itemLabel="#{motRem.codNota.descripcionNota}" 
+                                   itemValue="#{motRem.idAntecedenteNota}"
+                                   itemDisabled="#{motRem.codNota.codNota == edicionBeanReemplazoRCM.getBloqeoMotivoReemplazo()}"/>             
+                </p:selectManyMenu>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+
+</html>

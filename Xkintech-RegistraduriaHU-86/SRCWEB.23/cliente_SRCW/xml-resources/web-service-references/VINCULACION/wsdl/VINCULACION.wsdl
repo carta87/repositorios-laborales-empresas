@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://morpho.com/col/rnec/rcx/type/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns2="http://schemas.xmlsoap.org/soap/http" xmlns:ns1="http://www.morpho.com/RNECInterface/" name="vinculacion_service" targetNamespace="http://morpho.com/col/rnec/rcx/type/">
+  <wsdl:import location="VINCULACION.wsdl_VinculacionPort.wsdl" namespace="http://www.morpho.com/RNECInterface/">
+    </wsdl:import>
+  <wsdl:binding name="vinculacion_serviceSoapBinding" type="ns1:VinculacionPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="Vinculacion">
+      <soap:operation soapAction="http://www.morpho.com/RNECInterface/VINCULACION" style="document"/>
+      <wsdl:input name="Vinculacion">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="VinculacionResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="vinculacion_service">
+    <wsdl:port binding="tns:vinculacion_serviceSoapBinding" name="VinculacionPortPort">
+      <soap:address location="http://10.120.13.130:7730/RNECInterface/VINCULACION"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <!--
+    Contiene la información de datos de registro para reemplazo RCD.
+    Creado por la HU 85.
+    Autor: Maria Camila Herrera - Nitolo - 2023/10/30
+    -->
+
+    <p:panelGrid id="datosDelRegistroPanelGrid" style="width:100%;">
+        <!--Título-->
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">#{i18n['rercd.label.datos.registro']}</p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <!--Campo Serial-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.serial.reemplazar']}: *" styleClass="ani-normal"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="campoSerialDatosDelRegistro" 
+                             value="#{reemplazoRCDController.serialAReemplazarRCD}"
+                             styleClass="ani-normalgrisdiez soloNumeros" 
+                             readonly="true"
+                             disabled="true">
+                </p:inputText>
+            </p:column>
+            <!--Campo Fecha de inscripción-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['rrcn.label.fchinscripcion']}: *" styleClass="ani-normal" />
+            </p:column>
+            <p:column>
+                <p:inputText id="FechaInscripcionAct" 
+                             value="#{reemplazoRCDController.fechaFormateada}"
+                             styleClass="ani-normalgrisdiez soloNumeros" 
+                             readonly="true"
+                             disabled="true">
+                </p:inputText>
+            </p:column>
+            <p:row>
+                <p:separator/>
+            </p:row>  
+        </p:row>
+    </p:panelGrid>
+</html>

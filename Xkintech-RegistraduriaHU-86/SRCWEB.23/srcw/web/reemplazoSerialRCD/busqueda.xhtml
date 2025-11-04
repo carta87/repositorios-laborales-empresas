@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    
+    <!--
+    Contiene la información de la pestaña de verificación, documento antecedente 
+    y motivos para reemplazo RCD.
+    Creado por la HU 85.
+    Autor: Maria Camila Herrera - Nitolo - 2023/10/30
+    -->
+    <p:messages id="mensajesVerificacion"
+                autoUpdate="true"
+                showDetail="false"
+                closable="true"/>
+    <script type="text/javascript">controlSiguiente.onUpdateWizard();componentUtils.setMensaje("mensajesVerificacion");</script>
+    <p:panelGrid style="width:100%;" id="datosBusquedaPanelGrid">
+         <!--Sección Serial a reemplazar-->
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">
+                    <h:outputText value="#{i18n['label.registro.reemplazar']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+        <!--Serial a reemplazar-->
+        <p:row>
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.serial.reemplazar']}: *" styleClass="ani-normal"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="campoSerial"
+                             value="#{reemplazoRCDController.serialAReemplazarRCD}"
+                             required="#{reemplazoRCDController.requeridoSerialBusqueda}"
+                             maxlength="10" 
+                             widgetVar="campoSerial"
+                             requiredMessage="#{i18n['alert.numero.serial.reemplazar']}"
+                             onkeypress="return isNumberKey(event)"
+                             disabled="#{reemplazoRCDController.bloquearSerialfechaBusqueda}">
+                    <p:ajax event="change" listener="#{reemplazoRCDController.serialBusquedaChanged}" update="wrapperPanelDocAntecedenteMotivo"/>
+                </p:inputText>
+            </p:column>
+            <!--Fecha de inscripción-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.fecha.inscripcion']} #{i18n['formatofecha']}: *" styleClass="ani-normal" />
+            </p:column>
+            <p:column style="width: 420px">
+                <p:calendar id="campoFechaInscripcion" 
+                            mode="popup" 
+                            showOn="button" 
+                            value="#{reemplazoRCDController.fechaInscripcionReemplazo}"
+                            required="true" 
+                            maxdate="#{reemplazoRCDController.today}"
+                            pattern="dd/MM/yyyy"
+                            requiredMessage="#{i18n['alert.error.fecha.inscripcion']}"
+                            navigator="true"
+                            effect="slideDown"
+                            yearRange="c-100:c+100"
+                            size="12"
+                            maxlength="10"
+                            style="white-space: nowrap; vertical-align: middle;"
+                            onkeyup="this.value = formateafecha(this.value);"
+                            widgetVar="campoFechaInscripcion"
+                            autocomplete="on"
+                            disabled="#{reemplazoRCDController.bloquearSerialfechaBusqueda}">
+                    <p:ajax event="dateSelect" listener="#{reemplazoRCDController.serialBusquedaChanged}" update="wrapperPanelDocAntecedenteMotivo campoSerial wizard"/>
+                    <p:ajax event="change" listener="#{reemplazoRCDController.serialBusquedaChanged}" update="wrapperPanelDocAntecedenteMotivo campoSerial wizard"/>
+                </p:calendar>
+            </p:column> 
+        <p:row>
+            <p:separator/>
+        </p:row> 
+    </p:row>
+    </p:panelGrid>
+    <!--Sección documento antecedente-->
+    <p:outputPanel id="wrapperPanelDocAntecedenteMotivo">
+    <p:panelGrid id="panelDocAntecedenteMotivo" style="width:100%;" rendered="#{reemplazoRCDController.verificacionPanelDocumentoAntecedente}">
+        <f:facet name="header" >
+            <p:row>
+                <p:column colspan="6">
+                    <h:outputText styleClass="ani-normalgrisdiez-negrilla" value="#{i18n['label.reemplazo.seleccione.antecedente']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <p:column>                
+                <p:outputLabel value="#{i18n['rercd.label.antecedente']}:* "/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu 
+                    id="documento_Antecedente" 
+                    styleClass="ani-normalgrisdiez"
+                    value="#{reemplazoRCDController.tipoDocSeleccionado}"
+                    style="width: 100%;"
+                    filter="true" 
+                    filterMatchMode="contains">
+                    <p:ajax update="@form:panelDocAntecedenteMotivo panelMotivos tablaMotivos" 
+                            listener="#{reemplazoRCDController.changeDocAntecedente()}"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoRCDController.antecedentesDocs}" 
+                                   var="docA" 
+                                   itemLabel="#{docA.tipoDocumentoAntecedente.descripcion}" 
+                                   itemValue="#{docA.tipoDocumentoAntecedente.codTipoDocAntecedente}"/>
+                </p:selectOneMenu>
+            </p:column>
+          </p:row>
+          <p:row>
+              
+              <!--Descripcion Documento Antecedente -->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.descripcion.antecedente']}"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputTextarea value="#{reemplazoRCDController.descripcionAntecedente}" 
+                                 style=" width: 400px; resize:none;" 
+                                 autoResize="false"                       
+                                 maxlength="160"
+                                 rows="10"
+                                 cols="50" 
+                                 tabindex="0"/>
+            </p:column>
+        </p:row>
+        <!--Motivos de reemplazo-->
+        <p:row>
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.motivos.reemplazo']}:* "
+                               escape="false"/>
+            </p:column>
+            <p:column style="width: 820px;">
+                <p:panelGrid id="panelMotivos" columns="2" rendered="#{not empty reemplazoRCDController.tipoDocSeleccionado}">
+                    <p:selectManyMenu id="tablaMotivos" 
+                                      value="#{reemplazoRCDController.motivosReemplazoSelected}" 
+                                      style="width:500px;height:200px;" 
+                                      showCheckbox="true" 
+                                      converter="javax.faces.Integer"
+                                      styleClass="ani-normalgrisdiez">  
+                        <f:selectItems value="#{reemplazoRCDController.motivosReemplazo}" 
+                                       var="motRem" itemLabel="#{motRem.codNota.descripcionNota}" 
+                                       itemValue="#{motRem.idAntecedenteNota}" />
+                    </p:selectManyMenu>
+                </p:panelGrid>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</p:outputPanel>
+        
+    <style>
+        .ui-messages-close .ui-icon-close {
+            display: none !important;
+        }
+    </style>
+    <script type="text/javascript">
+        function goToTop() {
+            window.scrollTo(0, 0);
+        }
+    </script>
+</html>

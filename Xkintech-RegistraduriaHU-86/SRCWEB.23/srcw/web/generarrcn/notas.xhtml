@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!--Actualiza el wizard en caso de requerirlo-->
+    <script type="text/javascript">controlSiguiente.onUpdateWizard()</script>
+    
+    <p:panelGrid id="pestananotas">
+            <p:row>
+            <p:column>
+                <p:dataTable var="notas" value="#{ManageBeanRCN.listadoNotasDTO}" rowKey="#{notas.nota.codNota}">
+                     <p:column headerText="#{i18nNacimiento['exprcn.label.notas.seleccione']}" >
+                        <script>
+                            setTimeout(_=>{
+                                $('input[type="checkbox"]').keypress(function(ev){
+                                    if(event.keyCode === 13) {event.preventDefault();}
+                                });
+                            }, 0);
+                        </script>
+                         <p:selectBooleanCheckbox value="#{notas.seleccionado}" disabled="#{notas.habilitadoCheck}">
+                             <p:ajax process="@form" update="@widgetVar(wiz), @form:pasos1 @form:pasos2" listener="#{ManageBeanRCN.validarVistaLibroVarios}"/>
+                         </p:selectBooleanCheckbox>
+                    </p:column>
+                    <p:column headerText="#{i18nNacimiento['exprcn.label.notas.nota']}  ">
+                        <h:outputText value="#{notas.nota.descripcionNota}" />
+                    </p:column>
+                    <p:column headerText="#{i18nNacimiento['exprcn.label.notas.descripcion']} ">
+                        <p:inputText id="descripcion" value="#{notas.nota.descripcionUsuario}" 
+                                     maxlength="100" disabled="#{notas.habilitadoText}"
+                                     autocomplete="off"
+                                     onkeypress="if(event.keyCode === 13) {event.preventDefault();};"
+                                     onfocus="componentController.sanitizarString(this, componentController.PIPE_EQ_REGEX);"
+                                     >
+                            <p:ajax event="change" process="@this"/>
+                        </p:inputText>
+                    </p:column>
+                </p:dataTable>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

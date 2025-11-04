@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+    <h:form id="frmCrearNuevaNota">
+        <p:growl autoUpdate="true" globalOnly="false" showDetail="true"/>
+        <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.nuevanota']}"/>
+        <br />
+        <br />
+        <p:outputLabel  value="#{i18n['postgrabacion.expedir.rcm.tiponota']}:  "/>
+        <p:inputText
+            id="itTituloNota"
+            required="true" 
+            requiredMessage="#{i18n['postgrabacion.expedir.rcm.tiponotarequerida']}"/>
+        <p:message for="itTituloNota" showDetail="false" showSummary="true"/>
+        <br />
+        <br />
+        <p:inputTextarea rows="10" cols="100" id="taNuevaNota" />
+        <p:separator style="color: green; background-color: green;"/>
+        <p:commandButton 
+            value="#{i18n['postgrabacion.expedir.rcm.aceptaropcion']}" 
+            update="@form"/>    
+        <p:commandButton value="#{i18n['postgrabacion.expedir.rcm.cancelaropcion']}"
+                         process="@this" update="@all"/> 
+    </h:form>
+</html>
+

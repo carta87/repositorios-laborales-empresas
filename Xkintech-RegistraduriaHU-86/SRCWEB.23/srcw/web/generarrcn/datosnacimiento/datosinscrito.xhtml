@@ -1,0 +1,216 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+  
+    <p:panelGrid id="datosInscrito" style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">#{i18nNacimiento['exprcn.pestanaDatosNac.detallesInscrito']}</p:column>
+            </p:row>
+        </f:facet> 
+
+        <p:row>
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelTipoDocInscrito" value="#{i18n['label.clasedoc']}: " for="datosNac_tipoDocumento"/> 
+            </p:column>
+            <p:column style="width: 420px">     
+                <p:selectOneMenu id="datosNac_tipoDocumento" style="width: 100%;"
+                                 binding="#{datosNac_tipoDocumento}"
+                                 value="#{ManageBeanRCN.registroRCN.claseDocIdentidadInscrito}"
+                                 valueChangeListener="#{ManageBeanRCN.cargarTipoDocumentoInscrito}"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['exprcn.error.clasedocinscrito']}"
+                                 onchange="borrarRequirido('formularioRCN:labelTipoDocInscrito')"
+                                 >
+                    <p:ajax event="valueChange" update="@this datosNac_numeroDocumento datosNac_particula datosNac_grabarParticula
+                            datosNac_primerApellido datosNac_segundoApellido datosNac_primerNombre datosNac_datosApellido
+                            datosNac_segundoNombre datosNac_Sexo formularioRCN:panelNacimiento intercambioApellidos formularioRCN:labelNumInscrito
+                            formularioRCN:labelNumInscrito formularioRCN:labelApellido1Inscrito formularioRCN:labelApellido2Inscrito 
+                            formularioRCN:labelNombre1Inscrito formularioRCN:labelSexoInscrito"
+                            oncomplete="borrarGrupoRequerido({grupoLabel: 'inscrito'});
+                                    formularioController.nacimiento.inscrito.claseDoc.deshabilitarCamposOnSeleccione()"
+                            /> 
+                    <f:converter converterId="claseDocJSFConverter"/>  
+                    <f:selectItem itemLabel="#{i18n['cmb.contenidobase']}" itemValue="" />
+                    <f:selectItems value="#{ManageBeanRCN.tiposDocumentosInscrito}" var="docI" itemLabel="#{docI.tipoDoc.descripcion}" itemValue="#{docI.tipoDoc}"/>
+                </p:selectOneMenu>
+            </p:column>
+            <p:column rowspan="4" style="width: 30px; padding: 0px !important; padding-bottom: 42px !important;">
+                <h:panelGrid id="intercambioDeApellidos" style="padding: 0px !important;" width="0" columnClasses="columnas-exchange">
+                <div id="intercambioApellidos">
+                    <p:commandLink
+                        type="button"
+                        id="intercambioApellidos"
+                        process="@this datosNac_primerApellido datosNac_segundoApellido"
+                        disabled="#{!ManageBeanRCN.habilitarBotonIntercApellidos}"
+                        rendered="#{ManageBeanRCN.mostrarBotonIntercambiarApellidos}"
+                        action="#{ManageBeanRCN.intercambiarApellidos()}"
+                        update="@this datosNac_primerApellido datosNac_segundoApellido">
+                        <p:graphicImage value="images/exchange.png" width="45"/>
+                    </p:commandLink>
+                </div>
+                </h:panelGrid>
+            </p:column>
+            <p:column  style="width: 220px">
+                <p:outputLabel id="labelNumInscrito" value="#{i18nNacimiento['exprcn.label.numerodoc']}:&nbsp;" for="datosNac_numeroDocumento"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="datosNac_numeroDocumento" value="#{ManageBeanRCN.registroRCN.numeroDocIdentidadInscrito}"
+                             disabled="#{ManageBeanRCN.bloquearNumeroInscrito}"
+                             required="#{ManageBeanRCN.requeridoNumDocInscrito}"
+                             requiredMessage="#{i18n['exprcn.error.numdocinscrito']}"
+                             maxlength="20"
+                             autocomplete="off"
+                             valueChangeListener="#{ManageBeanRCN.validarOnChange}"
+                             onfocus="componentController.sanitizar(this)"
+                             type="#{ManageBeanRCN.tipoInputNumeroDocInscrito}"
+                             onkeypress="borrarRequirido('formularioRCN:labelNumInscrito');
+                                         if(event.keyCode === 13) {event.preventDefault();};"
+                             onkeyup="this.value = this.value.replace(/[^A-Za-z0-9]/g, '')"
+                             >
+                    <f:attribute name="claseDocumentoIdentificacion" value="#{datosNac_tipoDocumento}"/>
+                    <p:ajax event="blur"
+                            listener="#{ManageBeanRCN.cargarDatosAni('inscrito')}"
+                            onstart="controlSiguiente.registrarEvento('datosNac_numeroDocumento')"
+                            oncomplete="
+                                componentController.onComplete();
+                                controlSiguiente.concluirEvento('datosNac_numeroDocumento')"
+                            update="datosInscrito formularioRCN:panelNacimiento formularioRCN:idMensageExisteRcn 
+                                    datosNac_grabarParticula dlgConfirmarParticula"/>
+                </p:inputText>
+
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelApellido1Inscrito" value="#{i18nNacimiento['exprcn.label.apellido1']}: " for="datosNac_primerApellido"/>
+            </p:column>
+            <p:column>
+                <h:panelGroup id="datosNac_datosApellido" style="display: flex;">
+                    <p:inputText 
+                        id="datosNac_primerApellido" 
+                        disabled="#{ManageBeanRCN.bloquearInformacionInscrito}"
+                        required="true"
+                        value="#{ManageBeanRCN.registroRCN.primerApellidoInscrito}"
+                        requiredMessage="#{i18n['exprcn.error.inscrito.apellido1']}"
+                        maxlength="60"
+                        autocomplete="off"
+                        style="width: 100% !important;"
+                        onfocus="componentController.sanitizarString(this);"
+                        onkeypress="borrarRequirido('formularioRCN:labelApellido1Inscrito');if(event.keyCode === 13) {event.preventDefault();};">
+                    
+                        <p:ajax event="change" update="@this"/>
+                    </p:inputText>
+                    
+                    
+                    <p:selectOneMenu id="datosNac_particula" 
+                                     value="#{ManageBeanRCN.registroRCN.particulaInscrito}"
+                                     filter="true" 
+                                     filterMatchMode="contains"
+                                     valueChangeListener="#{ManageBeanRCN.validarParticulaInscrito}"
+                                     rendered="#{ManageBeanRCN.grabarParticula}"
+                                     style="width: 60% !important; min-width: 0%; top: 1px; left: 2%; margin-right: 6px;"
+                                     disabled="#{ManageBeanRCN.bloquearInformacionInscrito}">
+                        <p:ajax event="valueChange" update="@this datosNac_segundoApellido labelApellido2Inscrito"/> 
+                        <f:selectItems value="#{ManageBeanRCN.listadoParticulas}" var="particula" itemLabel="#{particula.PARDescr}" itemValue="#{particula.PARId}"/>
+                    </p:selectOneMenu>
+                </h:panelGroup>
+            </p:column>
+            <p:column>
+                <p:outputLabel id="labelApellido2Inscrito" value="#{i18nNacimiento['exprcn.label.apellido2']}: " for="datosNac_segundoApellido"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="datosNac_segundoApellido" 
+                             value="#{ManageBeanRCN.registroRCN.segundoApellidoInscrito}"
+                             required="#{ManageBeanRCN.segundoApellInscritroRequerido}"
+                             maxlength="60"
+                             autocomplete="off"
+                             disabled="#{ManageBeanRCN.bloquearInformacionInscrito and ManageBeanRCN.grabarParticula}"
+                             onfocus="componentController.sanitizarString(this);"
+                             requiredMessage="#{i18n['exprcn.error.inscrito.apellido2']}"
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};"
+                             >
+                    <p:ajax event="valueChange" update="@this"/> 
+                </p:inputText>
+            </p:column>
+        </p:row>
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelNombre1Inscrito" value="#{i18nNacimiento['exprcn.label.nombre1']}: " for="datosNac_primerNombre"/>
+            </p:column>
+            <p:column>
+                <p:inputText 
+                    id="datosNac_primerNombre" 
+                    disabled="#{ManageBeanRCN.bloquearInformacionInscrito}"
+                    required="true"
+                    autocomplete="off"                             
+                    value="#{ManageBeanRCN.registroRCN.primerNombreInscrito}"
+                    requiredMessage="#{i18n['exprcn.error.inscrito.nombre1']}"
+                    maxlength="60"
+                    onfocus="componentController.sanitizarString(this);"
+                    onkeypress="borrarRequirido('formularioRCN:labelNombre1Inscrito');if(event.keyCode === 13) {event.preventDefault();};">
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+            <p:column>
+                <p:outputLabel value="#{i18nNacimiento['exprcn.label.nombre2']}: " for="datosNac_segundoNombre"/>
+            </p:column>
+            <p:column>
+                <p:inputText 
+                    id="datosNac_segundoNombre" 
+                    disabled="#{ManageBeanRCN.bloquearInformacionInscrito}"
+                    maxlength="60"
+                    autocomplete="off"
+                    value="#{ManageBeanRCN.registroRCN.segundoNombreInscrito}"
+                    onfocus="componentController.sanitizarString(this);"
+                    onkeypress="if(event.keyCode === 13) {event.preventDefault();};">
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelSexoInscrito" value="#{i18nNacimiento['exprcn.label.sexo']}: " for="datosNac_Sexo"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="datosNac_Sexo" value="#{ManageBeanRCN.registroRCN.sexo}" disabled="#{ManageBeanRCN.bloquearInformacionInscrito}"
+                                 required="true"
+                                 widgetVar="datosNac_Sexo"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['exprcn.error.inscrito.sexo']}"
+                                 onchange="borrarRequirido(this); 
+                                           borrarRequeridoInput('datosNac_Sexo'); "
+                                 >
+                    <p:ajax event="change" update="@this"/>
+                    <f:converter converterId="sexoJSFConverter"/>  
+                    <f:selectItem itemLabel=" #{i18n['cmb.contenidobase']}" itemValue="" />
+                    <f:selectItems value="#{ManageBeanRCN.listadoGeneros}"  var="genero" itemLabel="#{genero.descripcion}" itemValue="#{genero}"/>
+                </p:selectOneMenu>
+            </p:column>
+            <p:column colspan="2">
+                <h:panelGrid id="datosNac_grabarParticula">
+                    <p:selectBooleanCheckbox value="#{ManageBeanRCN.grabarParticula}" 
+                                             itemLabel="&nbsp;&nbsp;Grabar Registro Con Partícula"
+                                             rendered="#{ManageBeanRCN.registroRCN.particulaInscrito != null and 
+                                                         (ManageBeanRCN.registroRCN.getParticulaInscrito() != '0' or
+                                                            ManageBeanRCN.cambiosParticula[0] == '1' or
+                                                            ManageBeanRCN.cambiosParticula[0] == '2') and
+                                                         ManageBeanRCN.registroRCN.claseDocIdentidadInscrito.claseDoc == 'CC'}">
+                        <p:ajax update="datosInscrito"
+                                process="datosInscrito"
+                                event="change"
+                                listener="#{ManageBeanRCN.cambioParticula()}"/>
+                    </p:selectBooleanCheckbox>
+                </h:panelGrid>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

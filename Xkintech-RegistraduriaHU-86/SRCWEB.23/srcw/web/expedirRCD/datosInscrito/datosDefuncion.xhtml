@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!--
+    Pestaña datos de defunción con estilos como expedir RCN.
+    Creado por la HU 85.
+    Autor: Daniel Salguero - 2023/10/30.
+    -->
+
+    <p:panelGrid style="width:100%;" id="datosDefuncionPanelGrid">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">#{i18n['exprcd.subtitulo.defuncion']}</p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+            <!--Pais de defunción-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelPaisDefuncion"  value="#{i18n['libvar.label.pais']}"  for="paisDefuncion"/> 
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="paisDefuncion" 
+                                 value="#{expedirRCDController.rcdNuevo.paisDefuncion}" 
+                                 valueChangeListener="#{expedirRCDController.paisDefuncionValueChange}" 
+                                 required="true"
+                                 filter="true"
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['rd.expedirrd.error.paisdef']}"
+                                 disabled="#{expedirRCDController.continuarGrabar}"
+                                 widgetVar="paisDefuncion"
+                                 onchange="borrarRequirido('formularioRCX:labelPaisDefuncion');
+                                         borrarRequeridoInput('paisDefuncion');">
+                    <f:converter converterId="paisJSFConverter"/>    
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{expedirRCDController.paisList}" var="pais" itemLabel='#{pais.descripcion} - #{pais.codPais}' itemValue="#{pais}"  />
+                    <p:ajax event="valueChange" ignoreAutoUpdate="true" update="@this departamentoDefuncion municipioDefuncion"/>
+                </p:selectOneMenu>              
+            </p:column>
+            <!-- Departamento de Defunción -->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelDeptoDefuncion" value="#{i18n['label.lugar.departamento']}: " for="departamentoDefuncion" />
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="departamentoDefuncion" style="width: 100%;"
+                                 value="#{expedirRCDController.rcdNuevo.deptoDefuncion}" 
+                                 valueChangeListener="#{expedirRCDController.departamentoDefuncionValueChange}"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['rd.expedirrd.error.depdef']}"
+                                 disabled="#{expedirRCDController.continuarGrabar}"
+                                 widgetVar="departamentoDefuncion"
+                                 onchange="borrarRequirido('formularioRCX:labelDeptoDefuncion');
+                                         borrarRequeridoInput('departamentoDefuncion');">
+                    <p:ajax event="valueChange" ignoreAutoUpdate="true" 
+                            update="municipioDefuncion"/>
+                    <f:converter converterId="deptoJSFConverter"/>   
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{expedirRCDController.departamentoList}" var="depto"
+                                   itemLabel="#{depto.descripcion}-#{depto.codDepto}" itemValue="#{depto}"/>
+                </p:selectOneMenu>             
+            </p:column>
+        </p:row> 
+
+        <p:row>
+            <!-- Municipio de Defunción -->
+            <p:column>
+                <p:outputLabel id="labelMunicipioDefuncion"  value="#{i18n['label.lugar.municipio']}: " for="municipioDefuncion"/> </p:column>
+            <p:column>
+                <p:selectOneMenu id="municipioDefuncion" 
+                                 value="#{expedirRCDController.rcdNuevo.mpioDefuncion}" 
+                                 valueChangeListener="#{expedirRCDController.municipioDefuncionValueChange}"                                 
+                                 style="width: 100%;"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['rd.expedirrd.error.mundef']}"
+                                 widgetVar="municipioDefuncion"
+                                 onchange="borrarRequirido('formularioRCX:labelMunicipioDefuncion');
+                                         borrarRequeridoInput('municipioDefuncion');"
+                                 disabled="#{expedirRCDController.continuarGrabar}">
+                    <p:ajax event="valueChange" ignoreAutoUpdate="true" 
+                            update="corregimientoDefuncion"/> 
+                    <f:converter converterId="municipioJSFConverter"/>   
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{expedirRCDController.municipioList}" var="mun" itemLabel="#{mun.descripcion}-#{mun.codMpio}" itemValue="#{mun}"/>
+                </p:selectOneMenu>              
+            </p:column>
+            <p:column>
+                <p:outputLabel id="labelCorregimientoDefuncion" value="#{i18n['exprcd.label.oficina.correg']}: " for="corregimientoDefuncion"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="corregimientoDefuncion" 
+                                 value="#{expedirRCDController.rcdNuevo.corregDefuncion}"
+                                 style="width: 100%;"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 widgetVar="corregimientoDefuncion"
+                                 disabled="#{expedirRCDController.continuarGrabar}"
+                                 onchange="borrarRequirido('formularioRCX:labelCorregimientoDefuncion');
+                                         borrarRequeridoInput('corregimientoDefuncion');">
+                    <p:ajax event="valueChange" ignoreAutoUpdate="true" update="@this"/>
+                    <f:converter converterId="corregJSFConverter"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>                    
+                    <f:selectItems value="#{expedirRCDController.corregimientoList}" var="corr" itemLabel="#{corr.descripcion}-#{corr.codCorreg}" itemValue="#{corr}"/>
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!-- Fecha Defunción -->
+            <p:column>
+                <p:outputLabel for="fechaDefuncion" value="#{i18n['exprcd.label.defuncion.fecha']}: " />
+            </p:column>
+            <p:column>
+                <p:calendar id="fechaDefuncion" 
+                            mode="popup" 
+                            showOn="button" 
+                            value="#{expedirRCDController.rcdNuevo.fechaDefuncion}"
+                            required="true" 
+                            maxdate="#{expedirRCDController.today}"
+                            pattern="dd/MM/yyyy"
+                            requiredMessage="#{i18n['exprcd.error.inscrito.fchdefuncion']}"
+                            disabled="#{expedirRCDController.continuarGrabar}"
+                            navigator="true"
+                            effect="slideDown"
+                            yearRange="c-100:c+100"
+                            size="12"
+                            maxlength="10"
+                            style="white-space: nowrap; position"
+                            onkeyup="this.value = formateafecha(this.value);"
+                            autocomplete="off">
+                    <p:ajax event="dateSelect" listener="#{expedirRCDController.fechaDefValueChange}" update="@this" oncomplete="componentUtils.getPFElement('fechaDefuncion').input.next().focus()"/>
+                    <p:ajax event="change" listener="#{expedirRCDController.fechaDefValueChange}" update="@this" oncomplete="componentUtils.getPFElement('fechaDefuncion').input.next().focus()"/>
+                </p:calendar>              
+            </p:column>
+            <p:column>
+                <p:outputLabel for="datosDef_horaDefuncion" value="#{i18n['exprcd.label.defuncion.hora']}: " /> (hh:mm)
+            </p:column>
+            <p:column>
+                <p:calendar id="datosDef_horaDefuncion" 
+                            value="#{expedirRCDController.rcdNuevo.horaDefuncion}" 
+                            locale="es"
+                            timeOnly="true"
+                            style=" white-space: nowrap;"
+                            mode="popup"
+                            showOn="button"
+                            effect="slideDown"
+                            requiredMessage="#{i18n['exprcd.error.inscrito.horadefuncion']}"                            pattern="HH:mm"
+                            onkeypress="if (event.keyCode === 13) {event.preventDefault();};"
+                            widgetVar="timepickerDefuncion"
+                            size="5"
+                            maxlength="5"
+                            autocomplete="off" >
+                    <p:ajax event="dateSelect" listener="#{expedirRCDController.fechaDefValueChange}" update="@this,datosDef_horaDefuncion, fechaDefuncion" oncomplete="componentUtils.getPFElement('fechaDefuncion').input.next().focus()"/>
+                    <p:ajax event="change" listener="#{expedirRCDController.fechaDefValueChange}" update="@this,datosDef_horaDefuncion, fechaDefuncion" oncomplete="componentUtils.getPFElement('fechaDefuncion').input.next().focus()"/>
+                </p:calendar>
+                <p:tooltip 
+                    id="datosDef_horaDefuncion_tooltip" 
+                    for="datosDef_horaDefuncion"
+                    showEvent="focus" 
+                    hideEvent="blur" >
+                </p:tooltip>
+            </p:column>
+        </p:row> 
+        <p:row>
+            <!-- Tipo Documento -->
+            <p:column>
+                <p:outputLabel id="labelTipoDocPresentadoRcd" value="#{i18n['exprcd.subtitulo.documento']}:"   for="tipoDocpresentadoRcd"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="tipoDocpresentadoRcd"                                
+                                 value="#{expedirRCDController.rcdNuevo.docAntecedente}"
+                                 style="width: 100%;"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['alert.error.tipo.documento']}"
+                                 widgetVar="tipoDocpresentadoRcd"
+                                 valueChangeListener="#{expedirRCDController.docAntecedenteValueChange}"
+                                 disabled="#{expedirRCDController.continuarGrabar}">
+                    <p:ajax event="change" update="@widgetVar(wiz), @form:pasos1 @form:pasos2" listener="#{expedirRCDController.validarVistaDocumentoPresentado}"/>
+                    <f:converter converterId="tipoDocAntecedenteJSFConverter"/>   
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{expedirRCDController.antecedentesDocs}"
+                                   var="presentadoDoc"
+                                   itemValue="#{presentadoDoc.tipoDocumentoAntecedente}"
+                                   itemLabel="#{presentadoDoc.tipoDocumentoAntecedente.descripcion}"/>
+                </p:selectOneMenu>
+            </p:column>            
+        </p:row>
+        <p:row>
+            <!-- Descripcion  documento antecedente-->
+            <p:column>
+                <p:outputLabel id="labelDescDocPresentado" value="#{i18n['label.defuncion.descdoc']}:" for="DescDocPresentado"/>
+            </p:column>
+            <p:column colspan="6" style="width: 420px">
+                <p:inputTextarea id="DescDocPresentado"
+                                 autoResize="false" 
+                                 value="#{expedirRCDController.descripcionAntecedente}"  
+                                 style="width: 100%; resize: none; height: 20px"                        
+                                 maxlength="500"
+                                 rows="10"
+                                 cols="50" 
+                                 tabindex="0"
+                                 disabled="#{expedirRCDController.continuarGrabar}" >
+                    <p:ajax event="blur" update="@this" />
+                </p:inputTextarea>                    
+            </p:column>
+        </p:row>        
+    </p:panelGrid>
+</html>

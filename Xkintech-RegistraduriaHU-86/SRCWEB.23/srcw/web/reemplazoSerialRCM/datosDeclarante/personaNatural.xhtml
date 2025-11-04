@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Pestaña de declarante natural con estilos como expedir RCN.
+    Autor: Carlos Tafur - Nitolo - 2023/10/30.
+     -->
+    <p:panelGrid style="width:100%;"  id="datosDeclaranteNatural"
+                 rendered="#{reemplazoSerialRCMCtrl.declaranteNatural}">
+        <p:row>
+            <!--Clase Documento Declarante-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelTipoDocDec" value="#{i18n['label.clasedoc']}:" for="tipoDocDeclaranteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="tipoDocDeclaranteRCMNuevo"
+                                 widgetVar="tipoDocDeclaranteRCMNuevo"
+                                 value="#{reemplazoSerialRCMCtrl.rcmNuevo.claseDocDeclarante}" 
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk}"
+                                 valueChangeListener="#{reemplazoSerialRCMCtrl.claseDocDenuncianteValueChange}"
+                                 requiredMessage="#{i18n['alert.error.declarante.clase.doc']}"
+                                 required="true" 
+                                 filter="true"
+                                 filterMatchMode="contains"
+                                 onchange="borrarRequeridoInput('primerApellidoDeclaranteRCMNuevo'); borrarRequeridoInput('primerNombreDeclaranteRCMNuevo');">
+                    <p:ajax event="valueChange"
+                            update="@this datosDeclaranteNatural primerApellidoDeclaranteRCMNuevo primerNombreDeclaranteRCMNuevo"
+                            process="@this" 
+                            oncomplete="borrarRequeridoInput('primerApellidoDeclaranteRCMNuevo'); borrarRequeridoInput('primerNombreDeclaranteRCMNuevo');"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.claseDocumentosDenunciante}"
+                                   var="claseDocumentoElContrayente"
+                                   itemValue="#{claseDocumentoElContrayente.tipoDoc}"
+                                   itemLabel="#{claseDocumentoElContrayente.tipoDoc.descripcion}"/>
+                    <f:converter converterId="claseDocJSFConverter"/>
+                </p:selectOneMenu>
+            </p:column>
+            <!--Numero Documento Declarante-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelNumDocDec" value="#{i18n['label.numdoc']}:"  for="numeroDocDeclaranteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="numeroDocDeclaranteRCMNuevo"
+                             widgetVar="numeroDocDeclaranteRCMNuevo"
+                             value="#{reemplazoSerialRCMCtrl.rcmNuevo.numDocDeclarante}" 
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk}"
+                             valueChangeListener="#{reemplazoSerialRCMCtrl.numeroDocDenuncianteValueChange}"
+                             requiredMessage="#{i18n['alert.error.declarante.numdoc']}" 
+                             required="#{reemplazoSerialRCMCtrl.requeridosCamposDenunciante}" 
+                             maxlength="20">
+                   <p:ajax event="valueChange"
+                            update="datosDeclaranteNatural primerApellidoDeclaranteRCMNuevo segundoApellidoDeclaranteRCMNuevo primerNombreDeclaranteRCMNuevo segundoNombreDeclaranteRCMNuevo"
+                            process="@this"
+                            oncomplete="componentController.onComplete(); borrarRequeridoInput('primerApellidoDeclaranteRCMNuevo'); borrarRequeridoInput('primerNombreDeclaranteRCMNuevo');"/>
+                </p:inputText>
+                <p:remoteCommand name="resetNumDenunciante" 
+                                 action="#{expedirRCMController.resetNumDenunciante}" 
+                                 update="datosDeclaranteNatural"/>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!--Primer Apellido Declarante-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelApellidoUnoDec" value="#{i18n['label.apellido1']}:" for="primerApellidoDeclaranteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="primerApellidoDeclaranteRCMNuevo"
+                              widgetVar="primerApellidoDeclaranteRCMNuevo"
+                              value="#{reemplazoSerialRCMCtrl.rcmNuevo.primerApellidoDenunciante}" 
+                              required="#{reemplazoSerialRCMCtrl.requeridosCamposDenunciante}"                                                                                        
+                              onkeypress="return !isNumberKey(event);"
+                              requiredMessage="#{i18n['alert.error.declarante.apellido1']}"
+                              readonly="#{reemplazoSerialRCMCtrl.saveOk}"
+                              disabled="#{reemplazoSerialRCMCtrl.rcmNuevo.claseDocDeclarante.claseDoc eq reemplazoSerialRCMCtrl.CEDULA_DE_CIUDADANIA}">
+                    <p:ajax event="change"
+                            update="@this"/>
+                </p:inputText>
+            </p:column>
+            <!--Segundo Apellido Declarante-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelApellidoDosDec" value="#{i18n['label.apellido2']}:" for="segundoApellidoDeclaranteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.segundoApellidoDenunciante}" 
+                             required="false"                             
+                             id="segundoApellidoDeclaranteRCMNuevo"
+                             widgetVar="segundoApellidoDeclaranteRCMNuevo"
+                             onkeypress="return !isNumberKey(event);"
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk}"
+                             disabled="#{reemplazoSerialRCMCtrl.rcmNuevo.claseDocDeclarante.claseDoc eq reemplazoSerialRCMCtrl.CEDULA_DE_CIUDADANIA}">
+                    <p:ajax event="change"
+                            update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!--Primer Nombre Declarante-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelNombreUnoDec" value="#{i18n['label.nombre1']}:"   for="primerNombreDeclaranteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="primerNombreDeclaranteRCMNuevo"
+                              value="#{reemplazoSerialRCMCtrl.rcmNuevo.primerNombreDenunciante}"
+                              required="#{reemplazoSerialRCMCtrl.requeridosCamposDenunciante}"                              
+                              requiredMessage="#{i18n['alert.error.declarante.nombre1']}"
+                              widgetVar="primerNombreDeclaranteRCMNuevo"
+                              onkeypress="return !isNumberKey(event);"
+                              readonly="#{reemplazoSerialRCMCtrl.saveOk}"
+                              disabled="#{reemplazoSerialRCMCtrl.rcmNuevo.claseDocDeclarante.claseDoc eq reemplazoSerialRCMCtrl.CEDULA_DE_CIUDADANIA}">
+                    <p:ajax event="change"
+                            update="@this"/>
+                </p:inputText>
+            </p:column>
+            <!-- Segundo Nombre Declarante -->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelNombreDosDec" value="#{i18n['label.nombre2']}:"  for="segundoNombreDeclaranteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="segundoNombreDeclaranteRCMNuevo"
+                             value="#{reemplazoSerialRCMCtrl.rcmNuevo.segundoNombreDenunciante}" 
+                             required="false"                              
+                             widgetVar="segundoNombreDeclaranteRCMNuevo"
+                             onkeypress="return !isNumberKey(event);"
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk}"
+                             disabled="#{reemplazoSerialRCMCtrl.rcmNuevo.claseDocDeclarante.claseDoc eq reemplazoSerialRCMCtrl.CEDULA_DE_CIUDADANIA}">
+                    <p:ajax event="change"
+                            update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+
+</html>

@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <!--
+    HU-85 
+    Contiene la información de datos de la sentencia judicial y/o orden 
+    judicial para reemplazo RCD.
+    Creado por la HU 85.
+    Autor: Maria Camila Herrera - Nitolo - 2023/10/30
+    -->
+
+    <p:panelGrid id="sentenciaJudicialPanelGrid" style="width:100%;" rendered="#{reemplazoRCDController.mostrarBloqueJudicial}">
+
+        <!--Título-->
+        <f:facet name="header">
+            <p:row rendered="#{reemplazoRCDController.sentenciaJudicialSelected}">
+                <p:column colspan="6">
+                    <h:outputText id="sentenciaJudicial"
+                                  value="#{i18n['label.sentencia.judicial']}"/>
+                </p:column>
+            </p:row>
+            <p:row rendered="#{reemplazoRCDController.ordenJudicialSelected}">
+                <p:column colspan="6">
+                    <h:outputText id="ordenJudicial" 
+                                  value="#{i18n['rercd.label.senjud']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <!--Campo Entidad-->
+            <p:column>
+                <h:outputText value="#{i18n['label.entidad']}:*"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="EntidadSentenciaJudicial"
+                              autocomplete="off"                  
+                              value="#{reemplazoRCDController.rcdNuevo.juzgado}"
+                              maxlength="60"  size="80" 
+                              required="#{reemplazoRCDController.requeridosCamposJudicial}"
+                              requiredMessage="#{i18n['exprcd.val.error.juzgado.juzgado']}"
+                              onkeypress="return !isNumberKey(event);"
+                              readonly="#{empty reemplazoRCDController.editMap['juzgado']}"
+                              disabled="#{empty reemplazoRCDController.editMap['juzgado']}"/>
+            </p:column>
+            <p:column style="width: 50px"></p:column>
+            <!--Campo Fecha de documento-->
+            <p:column>
+                <p:outputLabel id="labelFechaDocSentenciaJudicial"  value="#{i18n['label.fecha.documento']}:*"/> 
+            </p:column>
+            <p:column style="width: 420px">
+                <p:calendar id="campoFechaDocSentenciaJudicial" 
+                            mode="popup" 
+                            showOn="button" 
+                            value="#{reemplazoRCDController.rcdNuevo.fechaSentencia}"
+                            required="#{reemplazoRCDController.requeridosCamposJudicial}"
+                            maxdate="#{reemplazoRCDController.today}"
+                            pattern="dd/MM/yyyy"
+                            requiredMessage="#{i18n['exprcd.val.error.juzgado.fchsentencia']}"
+                            navigator="true"
+                            effect="slideDown"
+                            yearRange="c-100:c+100"
+                            size="12"
+                            maxlength="10"
+                            style="white-space: nowrap; vertical-align: middle;"
+                            onkeyup="this.value = formateafecha(this.value);"
+                            widgetVar="datepickerDefuncion"
+                            autocomplete="on"
+                            readonly="#{empty reemplazoRCDController.editMap['fechaSentencia']}"
+                            disabled="#{empty reemplazoRCDController.editMap['fechaSentencia']}">
+                    <p:ajax event="change" listener="#{reemplazoRCDController.verificarFechaJudicial()}" update="@this" oncomplete="componentUtils.getPFElement('fechaDefuncion').input.next().focus()"/>
+                </p:calendar>
+            </p:column> 
+            <p:column>
+                <p:outputLabel value="#{i18n['irg.label.periodo']}">
+                </p:outputLabel>
+            </p:column> 
+        </p:row> 
+        <p:row>
+            <!--Campo número de certificado/sentencia-->
+            <p:column>
+                <h:outputText value="#{i18n['rercd.label.numcer']}:*"/>
+            </p:column>
+            <p:column>
+                <p:inputText  id="NumeroCertificadoSentenciaJudicial"
+                              autocomplete="off"                  
+                              value="#{reemplazoRCDController.rcdNuevo.numCertificadoDefuncion}"
+                              maxlength="60"  size="80"   
+                              required="#{reemplazoRCDController.requeridosCamposJudicial}"
+                              requiredMessage="#{i18n['rercd.error.faltanumcertificado']}"
+                              onkeypress="return isNumberKey(event);" 
+                              readonly="#{empty reemplazoRCDController.editMap['numCertificadoDefuncion']}"
+                              disabled="#{empty reemplazoRCDController.editMap['numCertificadoDefuncion']}"/>
+            </p:column>
+            <p:column style="width: 100px"></p:column>
+            <!--Campo nombre Completo del funcionario-->
+            <p:column>
+                <h:outputText value="#{i18n['exprcd.label.funcionario.nombre']}:*"/>
+            </p:column>
+            <p:column>
+                <p:inputText  id="NombreFuncionarioSentenciaJudicial"
+                              autocomplete="off"                  
+                              value="#{reemplazoRCDController.rcdNuevo.nombresFuncionario}"
+                              maxlength="60"  size="80" 
+                              required="#{reemplazoRCDController.requeridosCamposJudicial}"
+                              onkeypress="return !isNumberKey(event);"
+                              requiredMessage="#{i18n['exprcd.val.error.funcionario']}"
+                              readonly="#{empty reemplazoRCDController.editMap['nombreFuncionario']}"
+                              disabled="#{empty reemplazoRCDController.editMap['nombreFuncionario']}"/>
+            </p:column>
+        </p:row>
+        <p:row>
+            <!--Campo Cargo del funcionario-->
+            <p:column>
+                <h:outputText value="#{i18n['exprcd.label.funcionario.cargo']}:*"/>
+            </p:column>
+            <p:column>
+                <p:inputText  id="CargoFuncionarioSentenciaJudicial"
+                              autocomplete="off"                  
+                              value="#{reemplazoRCDController.rcdNuevo.cargoFuncionario}"
+                              maxlength="60"  size="80" 
+                              required="#{reemplazoRCDController.requeridosCamposJudicial}"
+                              onkeypress="return !isNumberKey(event);"
+                              readonly="#{empty reemplazoRCDController.editMap['cargoFuncionario']}"
+                              disabled="#{empty reemplazoRCDController.editMap['cargoFuncionario']}"
+                              requiredMessage="#{i18n['exprcd.val.error.cargo']}" />
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

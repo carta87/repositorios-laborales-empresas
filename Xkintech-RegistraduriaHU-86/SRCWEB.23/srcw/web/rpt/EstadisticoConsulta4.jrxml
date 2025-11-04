@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ListaConsultaEstadistico" pageWidth="895" pageHeight="595" orientation="Landscape" columnWidth="855" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b0990d7b-fade-4200-a2ef-fb0416f5a9c2">
+	<property name="ireport.zoom" value="0.9090909090909103"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="fechaInicio" class="java.lang.String"/>
+	<parameter name="informacionConsultada" class="java.lang.String"/>
+	<parameter name="fechaFin" class="java.lang.String"/>
+	<parameter name="numeroPublicas" class="java.lang.Integer"/>
+	<parameter name="numeroPrivadas" class="java.lang.Integer"/>
+	<field name="nombreEntidad" class="java.lang.String"/>
+	<field name="tipoEntidad" class="java.lang.String"/>
+	<field name="fecha" class="java.lang.String"/>
+	<field name="ccDocumento.numeroConsultas" class="java.lang.Integer"/>
+	<field name="ccDocumento.numeroRegistrosConsultados" class="java.lang.Integer"/>
+	<field name="ccDocumento.numeroRegistrosNoEncontrados" class="java.lang.Integer"/>
+	<field name="ccDocumento.numeroRegistrosEncontrados" class="java.lang.Integer"/>
+	<field name="ccNombres.numeroConsultas" class="java.lang.Integer"/>
+	<field name="ccNombres.numeroRegistrosConsultados" class="java.lang.Integer"/>
+	<field name="ccNombres.numeroRegistrosEncontrados" class="java.lang.Integer"/>
+	<field name="ccNombres.numeroRegistrosNoEncontrados" class="java.lang.Integer"/>
+	<field name="tiDocumento.numeroConsultas" class="java.lang.Integer"/>
+	<field name="tiDocumento.numeroRegistrosConsultados" class="java.lang.Integer"/>
+	<field name="tiDocumento.numeroRegistrosEncontrados" class="java.lang.Integer"/>
+	<field name="tiDocumento.numeroRegistrosNoEncontrados" class="java.lang.Integer"/>
+	<field name="tiNombres.numeroConsultas" class="java.lang.Integer"/>
+	<field name="tiNombres.numeroRegistrosConsultados" class="java.lang.Integer"/>
+	<field name="tiNombres.numeroRegistrosEncontrados" class="java.lang.Integer"/>
+	<field name="tiNombres.numeroRegistrosNoEncontrados" class="java.lang.Integer"/>
+	<field name="rcDocumento.numeroConsultas" class="java.lang.Integer"/>
+	<field name="rcDocumento.numeroRegistrosConsultados" class="java.lang.Integer"/>
+	<field name="rcDocumento.numeroRegistrosEncontrados" class="java.lang.Integer"/>
+	<field name="rcDocumento.numeroRegistrosNoEncontrados" class="java.lang.Integer"/>
+	<field name="rcNombres.numeroConsultas" class="java.lang.Integer"/>
+	<field name="rcNombres.numeroRegistrosConsultados" class="java.lang.Integer"/>
+	<field name="rcNombres.numeroRegistrosEncontrados" class="java.lang.Integer"/>
+	<field name="rcNombres.numeroRegistrosNoEncontrados" class="java.lang.Integer"/>
+	<field name="totales.numeroConsultas" class="java.lang.Integer"/>
+	<field name="totales.numeroRegistrosConsultados" class="java.lang.Integer"/>
+	<field name="totales.numeroRegistrosEncontrados" class="java.lang.Integer"/>
+	<field name="totales.numeroRegistrosNoEncontrados" class="java.lang.Integer"/>
+	<variable name="totalesNumeroConsultas" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{totales.numeroConsultas}]]></variableExpression>
+	</variable>
+	<variable name="totalesRegistrosConsultados" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{totales.numeroRegistrosConsultados}]]></variableExpression>
+	</variable>
+	<variable name="totalesRegistrosEncontrados" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{totales.numeroRegistrosEncontrados}]]></variableExpression>
+	</variable>
+	<variable name="totalesRegistrosNoEncontrados" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{totales.numeroRegistrosNoEncontrados}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="50">
+			<image>
+				<reportElement uuid="2470e9f7-3d9f-4d2b-a984-b0c9095c7b46" x="94" y="3" width="66" height="47"/>
+				<imageExpression><![CDATA["../images/logorneclittle.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement uuid="98460397-5d97-492b-a02d-bfaa2a3b8726" x="160" y="16" width="538" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE CONSULTAS EFECTUADAS POR ENTIDADES CON  CONVENIO]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="187" splitType="Stretch">
+			<rectangle>
+				<reportElement uuid="35bccca6-ac6b-48c9-876d-99b9fe44a3f1" x="75" y="0" width="664" height="98"/>
+				<graphicElement>
+					<pen lineWidth="0.25"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="57d3f6b1-46f2-4c5a-ad55-24b66eb88485" x="94" y="13" width="307" height="14"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PERÍODO DE EJECUCIÓN DE LAS CONSULTAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="d6c6b6e8-3885-433a-9df1-9e2ea64a7a1d" x="84" y="66" width="271" height="32"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CONSULTAS EFECTUADAS SOBRE INFORMACIÓN DE: ]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="570d0f85-1c6f-4bc7-99f2-9595c3f53462" x="355" y="66" width="384" height="32"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{informacionConsultada}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="b7732668-4fdd-4010-9a2d-285347182924" stretchType="RelativeToTallestObject" x="75" y="148" width="78" height="39"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[MES Y AÑO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="42b1f054-6a70-4413-a566-37a2dbbca90c" stretchType="RelativeToTallestObject" x="153" y="148" width="84" height="39"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ENTIDAD]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="f545ddf6-c1c5-465f-8a90-822f8f5b0151" x="74" y="65" width="665" height="1"/>
+				<graphicElement>
+					<pen lineWidth="0.25"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement uuid="658a43f9-47aa-43c3-ac4e-32cf9801baa7" stretchType="RelativeToTallestObject" x="625" y="148" width="114" height="39"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N° Reg No Encontrados]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="11133b4d-d605-41cd-ab7b-bb6857fa2f53" stretchType="RelativeToTallestObject" x="416" y="148" width="94" height="39"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N° Reg Consultados]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="0e84d65f-2aa7-4fbf-a776-6a0946c3f8dd" stretchType="RelativeToTallestObject" x="510" y="148" width="115" height="39"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N° Reg Encontrados]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="70a93a8d-e275-4bfa-84c2-e63d733f4f03" stretchType="RelativeToTallestObject" x="328" y="148" width="88" height="39"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N° Consultas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="221155e9-3ac8-440c-b69f-c2e188acc8aa" x="328" y="98" width="411" height="50"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTALES ENTIDAD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="2b5ae83e-a360-4a3a-9972-2acedd988470" stretchType="RelativeToTallestObject" x="237" y="148" width="42" height="39"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Pública]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="47521b20-ac9b-4521-a24d-0717d80f18d0" stretchType="RelativeToTallestObject" x="279" y="148" width="49" height="39"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Privada]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="c97d45ad-b62d-4e43-8435-e18c9eb67eb9" x="237" y="98" width="91" height="50"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TIPO ENTIDAD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="c556ab72-bb4b-43cf-9810-d8f966dd972e" x="75" y="98" width="162" height="50"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="36322556-d131-4162-8ed4-fc1d8a7ad085" x="94" y="36" width="66" height="19"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PERÍODO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="f3bb0339-bf81-4a00-81fc-9dd6b5f5edf6" x="223" y="35" width="10" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[A]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="b37dc33d-9406-4d8f-afac-76d575c06678" x="248" y="35" width="97" height="19"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{fechaFin}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="804157ac-5951-4df5-b005-6ef9bad9fb05" x="156" y="35" width="55" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{fechaInicio}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="bee3300a-44df-4903-b266-eb044fb20144" stretchType="RelativeToTallestObject" x="153" y="0" width="84" height="20" isPrintWhenDetailOverflows="true"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombreEntidad} !=null ? $F{nombreEntidad} : ""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="077b8f64-dd12-4637-bd87-ec2c8b99d9ac" stretchType="RelativeToTallestObject" x="237" y="0" width="42" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipoEntidad}.equals("PU") ? "X": ""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="69d8d550-31fc-4c80-99ad-7378647a8b87" stretchType="RelativeToTallestObject" x="279" y="0" width="49" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipoEntidad}.equals("PR") ? "X":""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="f260f89d-eca3-42a7-be7f-622335056e43" stretchType="RelativeToTallestObject" x="328" y="0" width="88" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""+$F{totales.numeroConsultas}!=null ? $F{totales.numeroConsultas}: "0"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="d833bb94-359b-4380-9062-e95957b5f84c" stretchType="RelativeToTallestObject" x="416" y="0" width="94" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""+$F{totales.numeroRegistrosConsultados}!=null ? $F{totales.numeroRegistrosConsultados}: "0"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="6adebb41-ca1f-4d5c-ac1b-a7ce23e04325" stretchType="RelativeToTallestObject" x="510" y="0" width="115" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""+$F{totales.numeroRegistrosEncontrados}!=null ? $F{totales.numeroRegistrosEncontrados}: "0"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="84c7e4eb-242d-4484-9a40-2cd751458085" stretchType="RelativeToTallestObject" x="625" y="0" width="114" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""+$F{totales.numeroRegistrosNoEncontrados}!=null ? $F{totales.numeroRegistrosNoEncontrados}: "0"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="60a8cc22-b3ee-46a1-b39e-353ddd3d05e5" stretchType="RelativeToTallestObject" x="75" y="0" width="78" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha}!=null ? $F{fecha} : ""]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="21" splitType="Stretch">
+			<textField>
+				<reportElement uuid="94da4eea-0ada-46dc-b0de-769d8ca693b9" stretchType="RelativeToTallestObject" x="328" y="0" width="88" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{totalesNumeroConsultas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="88745835-c4d0-4cf7-9a01-b00028694e32" stretchType="RelativeToTallestObject" x="416" y="0" width="94" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{totalesRegistrosConsultados}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="48fff027-2bef-4c92-b771-07066d5cc8e8" stretchType="RelativeToTallestObject" x="510" y="0" width="115" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{totalesRegistrosEncontrados}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="69f40092-8c7d-4df0-8ca5-9ce27c38be23" stretchType="RelativeToTallestObject" x="625" y="0" width="114" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{totalesRegistrosNoEncontrados}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="9c3ad09f-3474-4d6e-93e1-3e1fe39e7e20" stretchType="RelativeToTallestObject" x="75" y="0" width="162" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL EN EL PERÍODO ]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="75a7bb86-78fb-4118-b8a8-c3e65bef99ed" stretchType="RelativeToTallestObject" x="237" y="0" width="42" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{numeroPublicas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="624fb179-f77a-4faf-ba27-9acda6f922a6" stretchType="RelativeToTallestObject" x="279" y="0" width="49" height="20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{numeroPrivadas}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

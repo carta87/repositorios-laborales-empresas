@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!--
+    Detalle declarante de la pestaña libro de varios con estilos como expedir RCN.
+    Creado por la HU 85.
+    Autor: Daniel Salguero - 2023/10/30.
+    -->  
+
+    <p:panelGrid style="width: 100%">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="2">
+                    <p:outputLabel value="#{i18n['libvar.label.detalleDeclarante']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+        <!--Declarante-->
+        <p:row>
+            <p:column style="width: 30%;">
+                <p:outputLabel 
+                    value="#{i18n['libvar.label.decla']}" 
+                    for="libroVarios_declarante"/>
+            </p:column>
+
+            <p:column>
+                <p:inputText 
+                    id="libroVarios_declarante"
+                    value="#{expedirRCDController.libroVariosDTO.declarante}"
+                    size="80"  
+                    disabled="true"
+                    autocomplete="off"
+                    onkeypress="if (event.keyCode === 13) {
+                                event.preventDefault();
+                            }
+                            ;" />
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column style="width: 30%;">
+                <p:outputLabel 
+                    value="#{i18n['libvar.label.docDeclarante']}" 
+                    for="libroVarios_tipoDoc"/>
+            </p:column>
+            <!--Tipo y Número de Documento del Declarant-->
+            <p:column>
+                <p:inputText 
+                    id="libroVarios_tipoDoc" 
+                    autocomplete="off"
+                    value="#{expedirRCDController.libroVariosDTO.docDeclarante}" 
+                    size="30"  
+                    disabled="true"
+                    onkeypress="if (event.keyCode === 13) {
+                                event.preventDefault();};" />
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

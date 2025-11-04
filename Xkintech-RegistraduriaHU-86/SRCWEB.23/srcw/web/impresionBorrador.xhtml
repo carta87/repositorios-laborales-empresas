@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h1>
+                    <h:outputText value="#{i18n['impresion.titulo.borrador']}"/>
+                </h1>
+                <p:messages id="messages" globalOnly="true"/>
+                <h:form id="imprimirBorradorRCx">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:outputPanel id="botones">
+                        <p:separator styleClass="separador"
+                                     rendered="#{!ctrlImpresionBorrador.fase2}"/>
+                        <h:panelGrid columns="2">
+                            <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O"
+                                             action="#{ctrlImpresionBorrador.buscarRegistrosRCx()}"
+                                             update="tipoRCPanel filtroPanel :messages registros listadoRCD listadoRCM listadoRCN"/>
+                            <p:button id="cancelar" value="#{i18n['boton.cancelar']}" accesskey="c"
+                                      rendered="#{!ctrlImpresionBorrador.fase2}"
+                                      href="index.jsp"/>
+                        </h:panelGrid>
+                    </p:outputPanel>
+
+                    <p:separator styleClass="separador"/>
+                    <h:panelGrid id="tipoRCPanel" columns="1">
+                        <p:outputLabel styleClass="label" value="* #{i18n['impresion.label.tipoRC']}"
+                                       for="tipoRC"/>
+                        <h:panelGrid columns="2">
+                            <p:selectOneMenu id="tipoRC" value="#{ctrlImpresionBorrador.tipoRC}" 
+                                             styleClass="ani-normalgrisdiez tdBackGround" 
+                                             required="true" requiredMessage="#{i18n['impresion.requerido.tipoRC']}">
+                                <f:selectItem itemLabel="#{i18n['notas.label.seleccione']}" itemValue=""/>
+                                <f:selectItems value="#{ctrlImpresionBorrador.tiposRC}" var="tipo"
+                                               itemValue="#{tipo.codTipoRC}" itemLabel="#{tipo.nombre}"/>
+                            </p:selectOneMenu>
+                            <p:message for="tipoRC"/>
+                        </h:panelGrid>
+                    </h:panelGrid>
+                    <h:panelGrid id="filtroPanel" columns="1">
+                        <p:outputLabel styleClass="label" value="* #{i18n['impresion.filtro.titulo']}"
+                                       for="filtro"/>
+                        <h:panelGrid columns="2">
+                            <p:selectOneRadio id="filtro" value="#{ctrlImpresionBorrador.filtro}"
+                                              required="true" requiredMessage="#{i18n['impresion.requerido.filtro']}"
+                                              styleClass="tdBackGround">
+                                <f:selectItem itemValue="U" itemLabel="#{i18n['impresion.filtro.porUsuario']}" />
+                                <f:selectItem itemValue="O" itemLabel="#{i18n['impresion.filtro.oficina']}"/>
+                            </p:selectOneRadio>
+                            <p:message for="filtro"/>
+                        </h:panelGrid>
+                    </h:panelGrid>
+                    <p:separator styleClass="separador"/>
+
+                    <p:outputPanel id="registros">
+                        <p:dataTable id="listadoRCD" rendered="#{ctrlImpresionBorrador.mostrarRCD}" 
+                                     value="#{ctrlImpresionBorrador.listadoRcd}" 
+                                     var="rcd" rowKey="#{rcd.idRCD}" 
+                                     selection="#{ctrlImpresionBorrador.rcdSeleccionado}" 
+                                     selectionMode="single" paginator="true" 
+                                     rows="#{ctrlImpresionBorrador.cantidadDeFilasMostrar}">
+                            <p:ajax event="rowSelect" update=":imprimirBorradorRCx:display" 
+                                    listener="#{ctrlImpresionBorrador.validarFirmaDigital()}" 
+                                    oncomplete="impRC.show()" />
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['impresion.label.registros.imprimir']}"/>
+                            </f:facet>
+                            <p:column headerText="#{i18n['label.fecha.inscripcion']}">
+                                <h:outputText styleClass="label" value="#{rcd.fechaInscripcion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.inscrito']}">
+                                <h:outputText styleClass="label" value="#{rcd.nombre1Fallecido} #{rcd.nombre2Fallecido} #{rcd.apellido1Fallecido} #{rcd.apellido2Fallecido}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.evento']}">
+                                <h:outputText styleClass="label" value="#{rcd.tipoEventoRCx.descripcion}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.estado']}">
+                                <h:outputText styleClass="label" value="#{rcd.estadoProceso.descripcion}"/>
+                            </p:column>
+                        </p:dataTable>
+
+                        <p:dataTable id="listadoRCM" rendered="#{ctrlImpresionBorrador.mostrarRCM}" 
+                                     value="#{ctrlImpresionBorrador.listadoRcm}" 
+                                     var="rcm" rowKey="#{rcm.idRCM}" 
+                                     selection="#{ctrlImpresionBorrador.rcmSeleccionado}" 
+                                     selectionMode="single" paginator="true" 
+                                     rows="#{ctrlImpresionBorrador.cantidadDeFilasMostrar}">
+                            <p:ajax event="rowSelect" update=":imprimirBorradorRCx:display" 
+                                    listener="#{ctrlImpresionBorrador.validarFirmaDigital()}"  
+                                    oncomplete="impRC.show()" />
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['impresion.label.registros.imprimir']}"/>
+                            </f:facet>
+                            <p:column headerText="#{i18n['label.fecha.inscripcion']}">
+                                <h:outputText styleClass="label" value="#{rcm.fechaInscripcion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.contrayentes.el']}">
+                                <h:outputText styleClass="label" value="#{rcm.primerNombreContrayente} #{rcm.segundoNombreContrayente} #{rcm.primerApellidoContrayente} #{rcm.segundoApellidoContrayente}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.contrayentes.la']}">
+                                <h:outputText styleClass="label" value="#{rcm.primerNombreDeLaContrayente} #{rcm.segundoNombreDeLaContrayente} #{rcm.primerApellidoDeLaContrayente} #{rcm.segundoApellidoDeLaContrayente}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.evento']}">
+                                <h:outputText styleClass="label" value="#{rcm.tipoEventoRCx.descripcion}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.estado']}">
+                                <h:outputText styleClass="label" value="#{rcm.estadoProceso.descripcion}"/>
+                            </p:column>
+                        </p:dataTable>
+
+                        <p:dataTable id="listadoRCN" rendered="#{ctrlImpresionBorrador.mostrarRCN}" 
+                                     value="#{ctrlImpresionBorrador.listadoRcn}" 
+                                     var="rcn" rowKey="#{rcn.idRCN}" 
+                                     selection="#{ctrlImpresionBorrador.rcnSeleccionado}" 
+                                     selectionMode="single" paginator="true"  
+                                     rows="#{ctrlImpresionBorrador.cantidadDeFilasMostrar}">
+                            <p:ajax event="rowSelect" update=":imprimirBorradorRCx:display" 
+                                    listener="#{ctrlImpresionBorrador.validarActaComplementaria()}"    
+                                    oncomplete="if (args.requiereActa) { dlgRequireActa.show(); } else {impRC.show();}"
+                                     />
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['impresion.label.registros.imprimir']}"/>
+                            </f:facet>
+                            <p:column headerText="#{i18n['label.fecha.inscripcion']}">
+                                <h:outputText styleClass="label" value="#{rcn.fechaInscripcion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.inscrito']}">
+                                <h:outputText styleClass="label" value="#{rcn.primerNombreInscrito} #{rcn.segundoNombreInscrito} #{rcn.primerApellidoInscrito} #{rcn.segundoApellidoInscrito}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.evento']}">
+                                <h:outputText styleClass="label" value="#{rcn.tipoEventoRCx.descripcion}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.estado']}">
+                                <h:outputText styleClass="label" value="#{rcn.estadoProceso.descripcion}"/>
+                            </p:column>
+                        </p:dataTable>
+
+                        <p:dialog id="imprimirRCDialog" widgetVar="impRC" 
+                                  header="#{i18n['impresion.titulo.borrador']}" 
+                                  resizable="false" closable="false"
+                                  showEffect="fade" modal="true">
+                            <h:panelGrid id="display">
+                                <h:outputText styleClass="label" value="#{i18n['impresion.label.borrador']}"/>
+                                <p:commandButton value="#{i18n['label.imprimir']}"
+                                                 ajax="false"
+                                                 action="#{ctrlImpresionBorrador.imprimir()}"/>
+                                <p:separator styleClass="separador"/>
+                                <h:outputText value="#{i18n['impresion.exitosa']}"/>
+                                <p:selectOneRadio id="imprimioRadio" value="#{ctrlImpresionBorrador.impresionExitoza}">
+                                    <f:selectItem itemValue="S" itemLabel="#{i18n['label.si']}"/>
+                                    <f:selectItem itemValue="N" itemLabel="#{i18n['label.no']}"/>
+                                    <p:ajax update="imprimirBorradorRCx:pgFirmaDigital" process="@this"/>
+                                </p:selectOneRadio>
+                                <p:messages id="msgImprimioRadio"/>
+                                <p:commandButton id="impresionOk" value="Guardar" 
+                                                 update="msgImprimioRadio imprimioRadio :imprimirBorradorRCx:listadoRCD :imprimirBorradorRCx:listadoRCM :imprimirBorradorRCx:listadoRCN"
+                                                 action="#{ctrlImpresionBorrador.actualizarRegistro()}"
+                                                 oncomplete="if (args.actualizado) { impRC.hide(); }"/>
+
+                            </h:panelGrid> 
+                            <h:panelGroup id="pgFirmaDigital"  >
+                                <p:separator styleClass="separador" />
+                                <h:panelGrid columns="3" rendered="#{ctrlImpresionBorrador.mostrarFirma and ctrlImpresionBorrador.impresionExitoza eq 'S'}">
+                                    <h:outputLabel value="¿El Registro Civil será firmado digitalmente?"/>
+                                    <p:selectOneRadio value="#{ctrlImpresionBorrador.opcionSelecionadaFirmaDigital}">
+                                        <f:selectItem itemLabel="Sí" itemValue="S" />
+                                        <f:selectItem itemLabel="No" itemValue="N" />
+                                        <p:ajax process="@this" 
+                                                update="imprimirBorradorRCx:pgFirmaDigital imprimirBorradorRCx:imprimioRadio msgImprimioRadio imprimioRadio :imprimirBorradorRCx:listadoRCD :imprimirBorradorRCx:listadoRCM :imprimirBorradorRCx:listadoRCN"
+                                                listener="#{ctrlImpresionBorrador.funcionFirmaDigital()}"/>
+                                    </p:selectOneRadio>
+                                </h:panelGrid>
+                            </h:panelGroup>
+                        </p:dialog>
+                    </p:outputPanel>
+                    <p:separator styleClass="separador" rendered="#{ctrlImpresionBorrador.fase2}"/>
+                    <p:dialog widgetVar="dlgFirma" modal="true" height="80" closeOnEscape="true" width="580" resizable="false">
+                        <h:panelGroup>
+                            <h:outputText value="¿Le fue presentado el borrador del Registro Civil a quienes van a firmarlo y están de acuerdo con su contenido?" style="font-size: 14px"/>
+                            <br/><br/>
+                            <h:panelGrid columns="2" style="left: 40%;-webkit-transform: translate(-50%);position: absolute;">
+                                <p:commandButton value="Sí"
+                                                 actionListener="#{ctrlImpresionBorrador.aceptarBotonPopup()}"/>
+                                <p:commandButton value="No" onclick="PF('dlgAdvertenciaFirmaDigital').show();"/>
+                            </h:panelGrid>
+                        </h:panelGroup>
+                    </p:dialog>
+                    <p:dialog widgetVar="dlgAdvertenciaFirmaDigital" modal="true" height="100" width="580" closable="false" resizable="false">
+                        <h:panelGrid columns="1">
+                            <h:outputLabel value="Se debe dar a conocer el borrador del Registro Civil a los implicados, antes de registrar su firma y/o huella"/>
+                            <p:commandButton value="Aceptar" style="left: 40%;-webkit-transform: translate(-50%);position: absolute;"
+                                             update="imprimirBorradorRCx:pgFirmaDigital imprimirBorradorRCx:imprimioRadio"
+                                             actionListener="#{ctrlImpresionBorrador.botonAceptarPresentarBorrador()}"/>
+                        </h:panelGrid>
+                    </p:dialog>
+                    
+                    <p:dialog widgetVar="dlgRequireActa" 
+                              modal="true" 
+                              height="100" 
+                              width="580" 
+                              header="Validación" 
+                              closable="false" 
+                              resizable="false">
+                        <h:panelGrid columns="1">
+                            <h:outputLabel value="No existe información de Acta Complementaria para el Registro. No es posible continuar con la impresión"/>
+                            <p:separator></p:separator>
+                            <p:commandButton value="Aceptar" style="left: 40%;-webkit-transform: translate(-50%);position: absolute;"
+                                             onclick="PF('dlgRequireActa').hide();"/>
+                        </h:panelGrid>
+                    </p:dialog>
+                    
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>
+

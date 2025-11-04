@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="system">
+    <system systemId="http://172.20.60.41:8081/WebServiceTIFF/WebServiceTIFF?wsdl" uri="wsdl/172.20.60.41_8081/WebServiceTIFF/WebServiceTIFF.wsdl"/>
+    <system systemId="http://172.20.60.41:8081/WebServiceTIFF/WebServiceTIFF?xsd=1" uri="wsdl/172.20.60.41_8081/WebServiceTIFF/WebServiceTIFF.xsd_1.xsd"/>
+    <system systemId="http://172.20.60.80:8080/WebServiceTIFF/WebServiceTIFF?wsdl" uri="wsdl/172.20.60.80_8080/WebServiceTIFF/WebServiceTIFF.wsdl"/>
+    <system systemId="http://172.20.60.80:8080/WebServiceTIFF/WebServiceTIFF?xsd=1" uri="wsdl/172.20.60.80_8080/WebServiceTIFF/WebServiceTIFF.xsd_1.xsd"/>
+    <system systemId="http://localhost:8081/WebServiceTIFF/WebServiceTIFF?wsdl" uri="wsdl/localhost_8081/WebServiceTIFF/WebServiceTIFF.wsdl"/>
+</catalog>

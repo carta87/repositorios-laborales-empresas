@@ -1,0 +1,192 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--Formulario de datos de los contrayentes-->
+    <h:form rendered="#{postGrabarExpedirRCMBean.renderFormularioPrincipal}" >
+        <p:growl autoUpdate="true" globalOnly="false" widgetVar="fechaGrowl" showDetail="true"/>  
+        <p:outputPanel id="afterVerificacionOutPutPanel">
+            <p:tabView id="tabView">
+                <!--Llama a oficina oficina de registro-->
+                <p:tab title="#{i18n['exprcd.subtitulo.oficina']}"
+                       >
+                    <ui:include src="oficinaRegistro.xhtml"/>
+                </p:tab>
+                <!--Llama a datos del matrimonio-->
+                <p:tab title="#{i18n['postgrabacion.expedir.rcm.datosmatrimonio']}">
+                    <ui:include src="datos.xhtml"/>
+                </p:tab>
+                <p:tab title="#{i18n['postgrabacion.expedir.rcm.motivoreemplazo']}" rendered="#{postGrabarExpedirRCMBean.renderContrayentesReemplazo}">
+                    <ui:include src="../../cuComunes/notasRCMReemplazo.xhtml"/>
+                </p:tab>
+                <!--Llama a datos de los contrayentes-->
+                <p:tab title="#{i18n['datosContrayentes']}"
+                       >
+                    <ui:include src="datosContrayente.xhtml"/>
+                    <ui:include src="datosLaContrayente.xhtml"/>
+                </p:tab>
+                <!--Llama a los datos del denunciante-->
+                <p:tab title="#{i18n['datosDeclarante']}"
+                       >
+                    <ui:include src="datosDenunciante.xhtml"/>
+                </p:tab>
+                <!--Llama a capitulaciones matrimoniales-->
+                <p:tab title="#{i18n['capitulacionesMatrimoniales']}"
+                       >
+                    <ui:include src="capitulacionesMatrimoniales.xhtml"/>
+                </p:tab>
+                <!--Llama a los hijos lejitimos-->
+                <p:tab title="#{i18n['hijosLegitimados']}"
+                       >
+                    <ui:include src="hijosLegitimos.xhtml"/>
+                </p:tab>
+                <!--Llama a las notas nuevas-->
+                <p:tab title="#{i18n['notas']}" rendered="#{postGrabarExpedirRCMBean.renderExpedicion}">
+                    <ui:include src="/cuComunes/notasRCM.xhtml"/>
+                    <!--<ui:include src="notasNuevas.xhtml"/>-->
+                </p:tab>
+                
+                <!--Llama a la pestaña firmas-->
+                <p:tab title="#{i18n['postgrabacion.expedir.rcm.firmas']}">
+                    <ui:include src="firmas.xhtml"/>
+                </p:tab>
+            </p:tabView>
+            <p:separator style="color: green; background-color: green;"/>
+            <h:panelGrid 
+                style="text-align: center; width: 100%;">
+                <h:panelGroup>
+                    <p:commandButton value="#{i18n['exprcn.boton.grabar']}"
+                                     oncomplete="confirmation.show()" 
+                                     update="@form confirmationExpRCM @widgetVar(fechaGrowl)" 
+                                     process="@all"
+                                     accesskey="G"
+                                     action="#{postGrabarExpedirRCMBean.metodoFechaAGrabar()}"
+                                     />
+                    <p:commandButton value="Volver"
+                                     actionListener="#{postGrabarExpedirRCMBean.btVolverASeleccionListener}"
+                                     process="@this"
+                                     update="@all"/>
+                    <p:button href="index.jsp" 
+                              value="#{i18n['reemplazo.serial.rcn.cancelar']}"
+                              accesskey="C"/>
+                </h:panelGroup>
+            </h:panelGrid>
+
+            <p:confirmDialog id="confirmationExpRCM"
+                             widgetVar="confirmation"
+                             severity="alert"
+                             style="width: 50%"
+                             header="#{i18n['confirmacion']}">
+                <f:facet name="message">
+                    <h:panelGrid columns="1" id="confirmationExpRCMMsg">
+                        <h:outputText value="Se va a efectuar la post grabación en el Registro Civil de Matrimonio para:"/>
+                        <p:spacer/>
+                        <h:panelGrid columns="2">
+                            <h:outputText value="Serial: " 
+                                          rendered="#{postGrabarExpedirRCMBean.renderTituloSerial}"/>
+                            <h:outputText value="#{postGrabarExpedirRCMBean.rcmNuevo.serial}"
+                                          rendered="#{postGrabarExpedirRCMBean.renderTituloSerial}"/>
+                            <h:outputText value="Fecha de inscripción: "/>
+                            <h:outputText value="#{postGrabarExpedirRCMBean.fechaInscripcion.getFechaString()}"/>
+                        </h:panelGrid>
+                        <p:fieldset legend="El contrayente:">
+                        <h:panelGrid columns="3"> 
+                            <h:outputText value="Nombres: "/>
+                            <h:outputText value="#{postGrabarExpedirRCMBean.rcmNuevo.primerNombreContrayente}"/>
+                            <h:outputText value="#{postGrabarExpedirRCMBean.rcmNuevo.segundoNombreContrayente}"/>
+                            <h:outputText value="Apellidos: "/>
+                            <h:outputText value="#{postGrabarExpedirRCMBean.rcmNuevo.primerApellidoContrayente}"/>
+                            <h:outputText value="#{postGrabarExpedirRCMBean.rcmNuevo.segundoApellidoContrayente}"/>
+                            <h:outputText value="Fecha de nacimiento: "/>
+                            <h:outputText value="#{postGrabarExpedirRCMBean.rcmNuevo.fechaNacElContrayente}">
+                                <f:convertDateTime pattern="dd/MM/yyyy" locale="es" timeZone="GMT-5"/>
+                            </h:outputText>
+                        </h:panelGrid>
+                        </p:fieldset>
+                        <p:fieldset legend="La contrayente:">
+                        <h:panelGrid columns="3">
+                            <h:outputText value="Nombres: "/>
+                            <h:outputText value="#{postGrabarExpedirRCMBean.rcmNuevo.primerNombreDeLaContrayente}"/>
+                            <h:outputText value="#{postGrabarExpedirRCMBean.rcmNuevo.segundoNombreDeLaContrayente}"/>
+                            <h:outputText value="Apellidos: "/>
+                            <h:outputText value="#{postGrabarExpedirRCMBean.rcmNuevo.primerApellidoDeLaContrayente}"/>
+                            <h:outputText value="#{postGrabarExpedirRCMBean.rcmNuevo.segundoApellidoDeLaContrayente}"/>
+                            <h:outputText value="Fecha de nacimiento: "/>
+                            <h:outputText value="#{postGrabarExpedirRCMBean.rcmNuevo.fechaNacLaContrayente}">
+                                <f:convertDateTime pattern="dd/MM/yyyy" locale="es" timeZone="GMT-5"/>
+                            </h:outputText>
+                        </h:panelGrid>
+                        </p:fieldset>
+                    </h:panelGrid>
+                    <h:outputText value="¿Desea guardar estos datos?"/>
+                </f:facet>
+                <h:panelGrid columns="1" width="100%" style="text-align: center">
+                    <h:panelGroup>
+                        <p:commandButton value="#{i18n['label.si']}"
+                                         actionListener="#{postGrabarExpedirRCMBean.btGuardarRcmListener}"
+                                         oncomplete="confirmation.hide();"
+                                         update="@widgetVar(dlgAvisoGuardar) @widgetVar(dlgImprimirBorrador) @widgetVar(fechaGrowl)"
+                                         rendered="#{postGrabarExpedirRCMBean.renderExpedicion}"/>   
+                        <p:commandButton value="#{i18n['label.si']}"
+                                         actionListener="#{postGrabarExpedirRCMBean.btGuardarRcmReemplazoListener}"
+                                         oncomplete="confirmation.hide();"
+                                         process="@all"
+                                         update="@widgetVar(dlgAvisoGuardar) @widgetVar(dlgImprimirBorrador)"
+                                         rendered="#{postGrabarExpedirRCMBean.renderReemplazo or postGrabarExpedirRCMBean.renderContrayentesReemplazo}"/> 
+                        <p:commandButton value="#{i18n['label.no']}"
+                                         ajax="false"
+                                         immediate="true"
+                                         oncomplete="confirmation.hide();"/>
+                    </h:panelGroup>                
+                </h:panelGrid> 
+            </p:confirmDialog>
+            <p:dialog header="Imprimir Borrador" widgetVar="dlgImprimirBorrador" 
+                      position="top" closable="false"
+                      id="dlgBorr" modal="true" minHeight="40">
+                <p:scrollPanel style="width: 600px; height: 200px" mode="native">
+                    <ui:include src="#{postGrabarExpedirRCMBean.imprimirBorrador()}"/>
+                </p:scrollPanel>
+            </p:dialog>
+            <p:dialog header="Observaciones" widgetVar="dlgObservaciones" 
+                      position="top"
+                      id="dlgObserv" modal="true" minHeight="40">
+
+                <p:scrollPanel style="width: 800px; height: 300px" mode="native">
+                    <ui:include src="../../cuComunes/observacionesRCM.xhtml"/>
+                </p:scrollPanel>
+            </p:dialog>
+        </p:outputPanel>
+    </h:form>
+    <script type="text/javascript">
+        $(".datepicker").datepicker({
+            inline: true,
+            firstDay: 1,
+            yearRange: "c-120:c+10",
+            navigator: "true",
+            changeMonth: true,
+            changeYear: true
+        });
+        $.datepicker.regional['es'] = {
+            closeText: 'Cerrar',
+            prevText: 'Anterior',
+            nextText: 'Siguiente',
+            currentText: 'Hoy',
+            monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+            monthNamesShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+            dayNames: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+            dayNamesShort: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+            dayNamesMin: ['D', 'L', 'M', 'M', 'J', 'V', 'S'],
+            weekHeader: 'Sm',
+            dateFormat: 'dd/mm/yy',
+            firstDay: 1,
+            isRTL: false,
+            showMonthAfterYear: false,
+            yearSuffix: ''
+        };
+        $.datepicker.setDefaults($.datepicker.regional['es']);
+    </script>
+</html>
+

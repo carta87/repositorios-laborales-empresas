@@ -1,0 +1,40 @@
+[
+  {
+    "idFTH": "AA25984",
+    "idModalidadServicio": 2,
+    "idClase" : 43,
+    "fichaTecnicaChasisCarrozado" : "AA27526",
+    "tipoHomologacion" : {
+      "id": 1,
+      "nombre" : "Chasis"
+    },
+    "tipoCarroceria" : {
+      "id": 1,
+      "nombre" : "ESTACAS",
+      "estado" : "A"
+    },
+
+    "nombre": {
+      "nombre" : "GASOLINA"
+    }
+  },
+  {
+    "idFTH": "100-154",
+    "idModalidadServicio": 2,
+
+    "tipoHomologacion" : {
+      "id": 1,
+      "nombre" : "Chasis"
+    },
+    "tipoCarroceria" : {
+      "id": 1,
+      "nombre" : "ESTACAS",
+      "estado" : "A"
+    },
+
+    "nombre": {
+      "nombre" : "GASOLINA"
+    }
+  }
+
+]

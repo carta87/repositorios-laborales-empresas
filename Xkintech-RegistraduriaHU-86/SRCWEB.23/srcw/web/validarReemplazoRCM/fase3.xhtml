@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:tabView id="tabView" 
+               rendered="#{reemplazoSerialRCMCtrl.fase3}">
+        <p:tab title="#{i18nDefuncion['exprcd.subtitulo.oficina']}"
+               rendered="#{reemplazoSerialRCMCtrl.fase3}">
+            <ui:include src="oficinaRegistro.xhtml"/>
+        </p:tab>
+        <p:tab title="#{i18nMatrimonio['datosMatrimonio']}"
+               rendered="#{reemplazoSerialRCMCtrl.fase3}">
+            <ui:include src="datosMatrimonio.xhtml"/>
+        </p:tab>
+        <p:tab title="#{i18nMatrimonio['datosContrayentes']}"
+               rendered="#{reemplazoSerialRCMCtrl.fase3}"
+               id="tab3">
+            <ui:include src="datosContrayente.xhtml"/>
+            <ui:include src="datosLaContrayente.xhtml"/>
+        </p:tab>
+        <p:tab title="#{i18nMatrimonio['datosDeclarante']}"
+               rendered="#{reemplazoSerialRCMCtrl.fase3}">
+            <ui:include src="datosDenunciante.xhtml"/>
+        </p:tab>
+        <p:tab title="#{i18nMatrimonio['capitulacionesMatrimoniales']}"
+               rendered="#{reemplazoSerialRCMCtrl.fase3}">
+            <ui:include src="capitulacionesMatrimoniales.xhtml"/>
+        </p:tab>
+        <p:tab title="#{i18nMatrimonio['hijosLegitimados']}"
+               rendered="#{reemplazoSerialRCMCtrl.fase3}">
+            <ui:include src="hijosLegitimos.xhtml"/>
+        </p:tab>
+        <p:tab title="#{i18nMatrimonio['notas']}"
+               rendered="#{reemplazoSerialRCMCtrl.fase3}">
+            <ui:include src="notasActuales.xhtml"/>
+            <ui:include src="notasNuevas.xhtml"/>
+        </p:tab>
+        
+    </p:tabView>
+
+
+
+
+<!--    
+    <ui:include src="notasActuales.xhtml"/>
+    -->
+
+
+
+    <p:separator style="color: green; background-color: green;"/>
+
+    <h:panelGrid rendered="#{reemplazoSerialRCMCtrl.fase3}"
+                 style="text-align: center; width: 100%;">
+        <h:panelGroup>
+            <!--
+            <p:commandButton value="#{i18nMatrimonio['reemplazo.serial.rcn.modantecedente']}"
+                             oncomplete="dlgAntecedente.show()"
+                             disabled="#{!reemplazoSerialRCMCtrl.permitirGrabar}"
+                             action="#{reemplazoSerialRCMCtrl.modificarAntecedente(true)}"
+                             ajax="false"
+                             accesskey="M">
+            </p:commandButton>
+            -->
+            <p:commandButton value="#{i18nNacimiento['exprcn.boton.grabar']}"
+                             oncomplete="confirmation.show()"
+                             update="confirmartionDialog confirmationrRCMMsg" 
+                             disabled="#{!reemplazoSerialRCMCtrl.permitirGrabar}"
+                             accesskey="G"/>
+            <p:commandButton value="#{i18n['imprimirBorrador']}" 
+                             disabled="#{not reemplazoSerialRCMCtrl.saveOk}"
+                             action="#{reemplazoSerialRCMCtrl.createBorrador}"/>
+            <p:button href="index.jsp" value="#{i18nMatrimonio['reemplazo.serial.rcn.cancelar']}"
+                      accesskey="C"/>
+                </h:panelGroup>                
+            </h:panelGrid> 
+    
+      
+    <p:confirmDialog widgetVar="confirmation"
+                     severity="alert"
+                     style="width: 30%"
+                     header="#{i18nMatrimonio['confirmacion']}"
+                     id="confirmartionDialog">
+        <f:facet name="message">
+            <h:panelGrid columns="1" id="confirmationrRCMMsg">
+                <h:outputText value="#{reemplazoSerialRCMCtrl.correccionDocsContrayentesMessage}"
+                              rendered="#{reemplazoSerialRCMCtrl.fase3 and reemplazoSerialRCMCtrl.notaCorreccionDocsContrayentes}"/>
+                <h:outputText value="#{i18nMatrimonio['realizarCambios']}"/>
+            </h:panelGrid>                
+        </f:facet>
+        <h:panelGrid columns="1" width="100%" style="text-align: center">
+            <h:panelGroup>
+                <p:commandButton value="#{i18n['label.si']}"
+                                 action="#{reemplazoSerialRCMCtrl.save()}"
+                                 update="messages growl mainForm"
+                                 onstart="confirmation.hide();"
+                                 process="@this :mainForm:tabView:oficinaRegistroPanelGrid :mainForm:tabView:datosMatrimonioPanel :mainForm:tabView:datosContrayente :mainForm:tabView:datosLaContrayente :mainForm:tabView:datosDenunciantePanel :mainForm:tabView:capitulacionesMatrimonialesPanelGrid :mainForm:tabView:correccionNotas"/>
+                <p:commandButton value="#{i18n['label.no']}"
+                                 onclick="confirmation.hide();"/>
+            </h:panelGroup>                
+        </h:panelGrid>            
+    </p:confirmDialog>
+</html>

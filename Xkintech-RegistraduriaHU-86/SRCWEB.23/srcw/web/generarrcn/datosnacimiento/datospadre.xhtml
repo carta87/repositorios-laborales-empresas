@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <script type="text/javascript">
+        function goToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>  
+    <p:panelGrid id="datosPadre" style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="5">#{i18nNacimiento['exprcn.subtitulo.detalles_padre']}</p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelTipoDocPadre" value="#{i18nNacimiento['exprcn.label.clasedocIdentidad']}: " for="datosPadre_tipoDocumento"/> </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="datosPadre_tipoDocumento" style="width: 100%;"
+                                 binding="#{datosPadre_tipoDocumento}"
+                                 value="#{ManageBeanRCN.registroRCN.claseDocIdentidadPadre}"
+                                 valueChangeListener="#{ManageBeanRCN.cargarTipoDocumentoPadre}"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18nNacimiento['exprcn.error.padre.clasedoc']}"
+                                 onchange="borrarRequirido('formularioRCN:labelTipoDocPadre')"
+                                 > 
+                    <p:ajax event="valueChange" update="@this datosPadre_numeroDocumento
+                            datosPadre_primerApellido datosPadre_segundoApellido 
+                            datosPadre_primerNombre datosPadre_segundoNombre datosPadre_primeraNacionalidad
+                            datosPadre_segundaNacionalidad labelNumDocPadre labelApellido1Padre labelNombre1Padre labelNacionalidad1Padre formularioRCN:intercambioDeApellidos" 
+                            oncomplete="borrarGrupoRequerido({grupoLabel: 'padre'});componentController.onComplete();
+                                formularioController.nacimiento.padre.claseDoc.deshabilitarCamposOnSeleccione()"
+                            />
+                    <f:converter converterId="claseDocJSFConverter"/>  
+                    <f:selectItem itemLabel="#{i18n['cmb.contenidobase']}" itemValue="" />
+                    <f:selectItems value="#{ManageBeanRCN.tiposDocumentosPadre}" var="docP" itemLabel="#{docP.tipoDoc.descripcion}" itemValue="#{docP.tipoDoc}"/>
+                </p:selectOneMenu>
+            </p:column>
+            <p:column rowspan="4" style="width: 30px;">
+            </p:column>
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelNumDocPadre" value="#{i18nNacimiento['exprcn.label.numerodoc']}:&nbsp;" for="datosPadre_numeroDocumento"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="datosPadre_numeroDocumento"
+                             valueChangeListener="#{ManageBeanRCN.validarOnChange}"
+                             value="#{ManageBeanRCN.registroRCN.numeroDocIdentidadPadre}"
+                             disabled="#{ManageBeanRCN.bloquearNumDocumentoPadre}"
+                             required="#{!ManageBeanRCN.bloquearNumDocumentoPadre}"
+                             requiredMessage="#{i18nNacimiento['exprcn.error.padre.numdoc']}"
+                             type="#{ManageBeanRCN.tipoInputNumeroDocPadre}"
+                             maxlength="20"
+                             autocomplete="off"
+                             onfocus="componentController.sanitizar(this)"
+                             onkeypress="borrarRequirido('formularioRCN:labelNumDocPadre'); 
+                                         if(event.keyCode === 13) {event.preventDefault();};"
+                             onkeyup="this.value = this.value.replace(/[^A-Za-z0-9]/g, '')">
+                    <f:attribute name="claseDocumentoIdentificacion" value="#{datosPadre_tipoDocumento}"/>
+                    <p:ajax event="blur"
+                            update="datosPadre formularioRCN:intercambioDeApellidos"
+                            process="@this labelNumDocPadre labelApellido1Padre labelNombre1Padre labelNacionalidad1Padre"
+                            listener="#{ManageBeanRCN.cargarDatosAni('padre')}"
+                            onstart="controlSiguiente.registrarEvento('datosPadre_numeroDocumento')"
+                            oncomplete="
+                                formularioController.nacimiento.padre.documento.validarVacio();
+                                componentController.onComplete();
+                                controlSiguiente.concluirEvento('datosPadre_numeroDocumento');
+                                validacionCampo('formularioRCN:labelApellido1Padre','formularioRCN:labelNombre1Padre',
+                            'formularioRCN:labelNacionalidad1Padre','formularioRCN:datosPadre_primerApellido',
+                            'formularioRCN:datosPadre_primerNombre','formularioRCN:datosPadre_primeraNacionalidad')"
+                            />
+                    
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column >
+                <p:outputLabel id="labelApellido1Padre" value="#{i18nNacimiento['exprcn.label.apellido1']}: " for="datosPadre_primerApellido"/>
+            </p:column>
+            <p:column >
+                <p:inputText id="datosPadre_primerApellido" 
+                             value="#{ManageBeanRCN.registroRCN.primerApellidoPadre}"
+                             onfocus="componentController.sanitizarString(this);"
+                             maxlength="60"
+                             autocomplete="off"
+                             disabled="#{ManageBeanRCN.bloquearNombresPadre}"
+                             required="#{ManageBeanRCN.requeridoDatosPadre}"
+                             requiredMessage="#{i18n['exprcn.val.error.padre.apellido1']}"
+                             onkeypress="borrarRequirido('formularioRCN:labelApellido1Padre');
+                                 if(event.keyCode === 13) {event.preventDefault();};"
+                                 >
+                    <p:ajax 
+                        event="change" 
+                        update="@this, labelApellido1Padre, intercambioDeApellidos"
+                        listener="#{ManageBeanRCN.isBotonIntercambioApellidosEnabled()}"
+                            oncomplete="componentController.onComplete(); formularioController.nacimiento.padre.primerApellido.deshabilitarIntercambioApellidos()"/>
+                </p:inputText>
+            </p:column>
+
+            <p:column>
+                <p:outputLabel value="#{i18nNacimiento['exprcn.label.apellido2']}: " for="datosPadre_segundoApellido"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="datosPadre_segundoApellido" 
+                             value="#{ManageBeanRCN.registroRCN.segundoApellidoPadre}"
+                             onfocus="componentController.sanitizarString(this);"
+                             maxlength="60"
+                             autocomplete="off"
+                             disabled="#{ManageBeanRCN.bloquearNombresPadre}"
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};"
+                             >
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelNombre1Padre" value="#{i18nNacimiento['exprcn.label.nombre1']}: " for="datosPadre_primerNombre"/>
+            </p:column>
+            <p:column >
+                <p:inputText id="datosPadre_primerNombre" 
+                             value="#{ManageBeanRCN.registroRCN.primerNombrePadre}"
+                             onfocus="componentController.sanitizarString(this);"
+                             maxlength="60"
+                             autocomplete="off"
+                             disabled="#{ManageBeanRCN.bloquearNombresPadre}"
+                             required="#{ManageBeanRCN.requeridoDatosPadre}"
+                             requiredMessage="#{i18n['exprcn.val.error.padre.nombre1']}"
+                             onchange="borrarRequirido('formularioRCN:labelNacionalidad1Madre')"
+                             onkeypress="borrarRequirido('formularioRCN:labelNombre1Padre');if(event.keyCode === 13) {event.preventDefault();};"
+                             >
+                    <p:ajax event="change" update="@this, labelNombre1Padre" oncomplete="componentController.onComplete()"/>
+                </p:inputText>
+            </p:column>
+            <p:column>
+                <p:outputLabel value="#{i18nNacimiento['exprcn.label.nombre2']}: " for="datosPadre_segundoNombre" />
+            </p:column>
+            <p:column>
+                <p:inputText id="datosPadre_segundoNombre" 
+                             value="#{ManageBeanRCN.registroRCN.segundoNombrePadre}"
+                             onfocus="componentController.sanitizarString(this);"
+                             maxlength="60"
+                             autocomplete="off"
+                             disabled="#{ManageBeanRCN.bloquearNombresPadre}"
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};"
+                             >
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column >
+                <p:outputLabel id="labelNacionalidad1Padre" for="datosPadre_primeraNacionalidad" value="#{i18nNacimiento['exprcn.label.nacimiento.nacionalidad1']}:"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="datosPadre_primeraNacionalidad"
+                                 widgetVar="datosPadre_primeraNacionalidad"
+                                 value="#{ManageBeanRCN.registroRCN.primeraNacionalidadPadre}"
+                                 style="width: 100%;"
+                                 disabled="#{ManageBeanRCN.bloquearNacionalidadPadre}"
+                                 required="#{ManageBeanRCN.requeridoDatosPadre}"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['exprcn.val.error.padre.nacionalidad1']}"
+                                 onchange="borrarRequirido(this); 
+                                           borrarRequeridoInput('datosPadre_primeraNacionalidad');"
+                                 >
+                    <p:ajax event="change" update="@this" oncomplete="componentController.onComplete();"/>
+                    <f:converter converterId="paisJSFConverter"/>    
+                    <f:selectItem itemValue="${null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{ManageBeanRCN.listadoPaises}" var="pais" itemLabel="#{pais.descripcion} - #{pais.codPais}" itemValue="#{pais}"  />
+                </p:selectOneMenu>
+            </p:column>
+            <p:column >
+                <p:outputLabel for="datosPadre_segundaNacionalidad" value="#{i18nNacimiento['exprcn.label.nacimiento.nacionalidad2']}:"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="datosPadre_segundaNacionalidad" 
+                                 value="#{ManageBeanRCN.registroRCN.segundaNacionalidadPadre}"
+                                 style="width: 100%;"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 disabled="#{ManageBeanRCN.bloquearNacionalidad2Padre}">
+                    <p:ajax event="change" update="@this"/>
+                    <f:converter converterId="paisJSFConverter"/>    
+                    <f:selectItem itemValue="${null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{ManageBeanRCN.listadoPaises}" var="pais" itemLabel="#{pais.descripcion} - #{pais.codPais}" itemValue="#{pais}"  />
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            
+        </p:row>
+    </p:panelGrid>
+</html>
+

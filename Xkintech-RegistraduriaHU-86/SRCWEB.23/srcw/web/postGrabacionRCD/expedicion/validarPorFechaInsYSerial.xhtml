@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel  value="Datos del Registro a Post Grabar"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid id="pgSerial" columns="4" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+        <h:outputText id="otSerial" value="Serial*"/>
+        <p:inputText id="itSerial" 
+                     value="#{postGrabacionRCDBean.rcd.serial}"
+                     required="true" 
+                     requiredMessage="Campo Requerido"
+                     converterMessage="#{i18n['valorNumerico']}"
+                     styleClass="numbersOnly ani-normalgrisdiez"
+                     onkeypress="return isNumberKey(event)"
+                     maxlength="10">
+            <f:convertNumber pattern="##########"/>
+        </p:inputText>
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_SERIAL)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_SERIAL)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_SERIAL)}"/>
+        <p:message id="itSerialMsg" for="itSerial"/>
+    </p:panelGrid>
+
+    <p:fragment id="frFechaInsDef">
+        <p:panelGrid id="pgFechaIns" columns="4" 
+                     styleClass="panelGridSinBordes"
+                     columnClasses="columnaCentrada">
+            <h:outputText value="Fecha Inscripcion (dd/mm/aaaa)"/>
+            <p:calendar id="calFechaInscripcionInicial"
+                        value="#{postGrabacionRCDBean.fechaInscripcion}"
+                        converter="fechaInvalidaConverter"
+                        navigator="true"
+                        pattern="dd/MM/yyyy"
+                        readonlyInput="false"
+                        yearRange="1900:2030"
+                        maxlength="10"
+                        onkeyup="this.value = agregarSlash(this.value);">
+            </p:calendar>
+            <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_FECHA_INSRIPCION)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_FECHA_INSRIPCION)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_FECHA_INSRIPCION)}"/>
+            <p:message id="calFechaInscripcionInicialMsg" for="calFechaInscripcionInicial"/>
+        </p:panelGrid>
+    </p:fragment>    
+</html>
+

@@ -1,0 +1,208 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <!--
+    HU-85
+    Pestaña padres con estilos como expedir RCN.
+    Autor: David Santana - Nitolo - 2023/10/30
+    -->
+    <script type="text/javascript">
+        function goToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>  
+    <p:panelGrid id="datosPadre" style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="5">#{i18n['exprcn.subtitulo.padre']}</p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelTipoDocPadre" value="#{i18n['exprcn.label.clasedocIdentidad']}: " for="datosPadre_tipoDocumento"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="datosPadre_tipoDocumento" style="width: 100%;"
+                                 binding="#{datosPadre_tipoDocumento}"
+                                 value="#{ManageBeanReemplazoRCN.rcn.claseDocIdentidadPadre}"
+                                 valueChangeListener="#{ManageBeanReemplazoRCN.cargarTipoDocumentoPadre}"
+                                 filter="true" 
+                                 required="true"
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['exprcn.error.padre.clasedoc']}"
+                                 onchange="borrarRequirido('mainForm:labelTipoDocPadre')" > 
+                    <p:ajax event="valueChange" update="@form datosPadre_numeroDocumento
+                            datosPadre_primerApellido datosPadre_segundoApellido 
+                            datosPadre_primerNombre datosPadre_segundoNombre datosPadre_primeraNacionalidad
+                            datosPadre_segundaNacionalidad labelNumDocPadre labelApellido1Padre labelNombre1Padre labelNacionalidad1Padre" 
+                            oncomplete="limpiarDatosPadre();borrarGrupoRequerido({grupoLabel: 'padre'});"/>
+                    <f:converter converterId="claseDocJSFConverter"/>  
+                    <f:selectItem itemLabel="#{i18n['cmb.contenidobase']}" itemValue="" />
+                    <f:selectItems value="#{ManageBeanReemplazoRCN.tiposDocumentosPadre}" var="docP" itemLabel="#{docP.tipoDoc.descripcion}" itemValue="#{docP.tipoDoc}"/>
+                </p:selectOneMenu>
+            </p:column>
+            <p:column rowspan="4" style="width: 30px;">
+            </p:column>
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelNumDocPadre" value="#{i18n['exprcn.label.numerodoc']}:&nbsp;" for="datosPadre_numeroDocumento"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="datosPadre_numeroDocumento"
+                             value="#{ManageBeanReemplazoRCN.rcn.numeroDocIdentidadPadre}"
+                             valueChangeListener="#{ManageBeanReemplazoRCN.validarDocumentoPadre}"
+                             required="#{ManageBeanReemplazoRCN.requeridoDatosPadre}"
+                             requiredMessage="#{i18n['exprcn.error.padre.numdoc']}"
+                             type="#{ManageBeanReemplazoRCN.tipoInputNumeroDocPadre}"
+                             maxlength="20"
+                             autocomplete="off"
+                             onfocus="componentController.sanitizar(this)"
+
+                             onkeyup="this.value = this.value.replace(/[^A-Za-z0-9]/g, '')">
+                    <f:attribute name="claseDocumentoIdentificacion" value="#{datosPadre_tipoDocumento}"/>
+                    <p:ajax event="valueChange" update="@form datosPadre_numeroDocumento
+                            datosPadre_primerApellido datosPadre_segundoApellido 
+                            datosPadre_primerNombre datosPadre_segundoNombre datosPadre_primeraNacionalidad
+                            datosPadre_segundaNacionalidad labelNumDocPadre labelApellido1Padre labelNombre1Padre labelNacionalidad1Padre" />
+                    <p:ajax event="blur"
+                            update="@this labelApellido1Padre datosPadre_primerApellido datosPadre_segundoApellido
+                            labelNombre1Padre datosPadre_primerNombre datosPadre_segundoNombre labelNacionalidad1Padre
+                            datosPadre_primeraNacionalidad datosPadre_segundaNacionalidad" 
+                            onstart="controlSiguiente.registrarEvento('datosPadre_numeroDocumento')"
+                            oncomplete="componentController.onComplete();
+                                controlSiguiente.concluirEvento('datosPadre_numeroDocumento')"
+                            process="@this datosPadre_primerApellido datosPadre_segundoApellido datosPadre_primerNombre datosPadre_segundoNombre"
+                             />
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column >
+                <p:outputLabel id="labelApellido1Padre" value="#{i18n['label.apellido1']}: " for="datosPadre_primerApellido"/>
+            </p:column>
+            <p:column >
+                <p:inputText id="datosPadre_primerApellido" 
+                             value="#{ManageBeanReemplazoRCN.rcn.primerApellidoPadre}"
+                             onfocus="componentController.sanitizarString(this);"
+                             maxlength="60"
+                             autocomplete="off"
+                             required="#{ManageBeanReemplazoRCN.requeridoDatosPadre}"
+                             requiredMessage="#{i18n['exprcn.val.error.padre.apellido1']}"
+                             onkeypress="borrarRequirido('mainForm:labelApellido1Padre');
+                                     if (event.keyCode === 13) { event.preventDefault(); };" >
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+
+            <p:column>
+                <p:outputLabel value="#{i18n['label.apellido2']}: " for="datosPadre_segundoApellido"/>
+            </p:column>
+            <p:column>
+                <p:inputText id="datosPadre_segundoApellido" 
+                             value="#{ManageBeanReemplazoRCN.rcn.segundoApellidoPadre}"
+                             onfocus="componentController.sanitizarString(this);"
+                             maxlength="60"
+                             autocomplete="off"
+                             onkeypress="if (event.keyCode === 13) { event.preventDefault();} ;" >
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelNombre1Padre" value="#{i18n['label.nombre1']}: " for="datosPadre_primerNombre"/>
+            </p:column>
+            <p:column >
+                <p:inputText id="datosPadre_primerNombre" 
+                             value="#{ManageBeanReemplazoRCN.rcn.primerNombrePadre}"
+                             onfocus="componentController.sanitizarString(this);"
+                             maxlength="60"
+                             autocomplete="off"
+                             required="#{ManageBeanReemplazoRCN.requeridoDatosPadre}"
+                             requiredMessage="#{i18n['exprcn.val.error.padre.nombre1']}"
+                             onchange="borrarRequirido('mainForm:labelNacionalidad1Madre')"
+                             onkeypress="borrarRequirido('mainForm:labelNombre1Padre');
+                                     if (event.keyCode === 13) { event.preventDefault(); } ;" >
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+            <p:column>
+                <p:outputLabel value="#{i18n['label.nombre2']}: " for="datosPadre_segundoNombre" />
+            </p:column>
+            <p:column>
+                <p:inputText id="datosPadre_segundoNombre" 
+                             value="#{ManageBeanReemplazoRCN.rcn.segundoNombrePadre}"
+                             onfocus="componentController.sanitizarString(this);"
+                             maxlength="60"
+                             autocomplete="off"
+                             onkeypress="if (event.keyCode === 13) { event.preventDefault();} ;">
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column >
+                <p:outputLabel id="labelNacionalidad1Padre" for="datosPadre_primeraNacionalidad" value="#{i18n['label.nacionalidad.primera']}:"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="datosPadre_primeraNacionalidad" 
+                                 value="#{ManageBeanReemplazoRCN.rcn.primeraNacionalidadPadre}"
+                                 widgetVar="datosPadre_primeraNacionalidad"
+                                 style="width: 100%;"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 required="#{ManageBeanReemplazoRCN.requeridoDatosPadre}"
+                                 disabled="#{!ManageBeanReemplazoRCN.reemplazoRCNServicio.habilitaCampoPrimeraNacionalidadPadre
+                                             and ManageBeanReemplazoRCN.rcn.primeraNacionalidadPadre != null}"
+                                 requiredMessage="#{i18n['exprcn.val.error.padre.nacionalidad1']}"
+                                 onchange="borrarRequirido('mainForm:labelNacionalidad1Padre')">
+                    <f:converter converterId="paisJSFConverter"/>    
+                    <f:selectItem  itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems  value="#{ManageBeanReemplazoRCN.listadoPaises}" var="pais" itemLabel="#{pais.descripcion} - #{pais.codPais}" itemValue="#{pais}"  />
+                    <p:ajax event="change" update="@this "/>
+                </p:selectOneMenu>
+            </p:column>
+            <p:column >
+                <p:outputLabel for="datosPadre_segundaNacionalidad" value="#{i18n['label.nacionalidad.segunda']}:"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="datosPadre_segundaNacionalidad" 
+                                 widgetVar="datosPadre_segundaNacionalidad"
+                                 value="#{ManageBeanReemplazoRCN.rcn.segundaNacionalidadPadre}"
+                                 style="width: 100%;"
+                                 filter="true" 
+                                 disabled="#{empty ManageBeanReemplazoRCN.reemplazoRCNServicio.editMap['hNacionalidadMadreRRCN']
+                                             and !ManageBeanReemplazoRCN.reemplazoRCNServicio.habilitaCampoSegundaNacionalidadPadre}"
+                                 filterMatchMode="contains">
+                    <f:converter converterId="paisJSFConverter"/>    
+                    <f:selectItem  itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{ManageBeanReemplazoRCN.listadoPaises}" var="pais" itemLabel="#{pais.descripcion} - #{pais.codPais}" itemValue="#{pais}"  />
+                    <p:ajax event="change" update="@this"/>
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+        <p:row>
+            <p:column>
+                <p:outputLabel for="idUsarDatosPadre" value="#{i18n['exprcn.label.comodeclarante']} :"/>
+            </p:column>
+            <p:column>
+                <p:commandButton 
+                    value="#{i18n['exprcn.label.usar']}"  
+                    id="idUsarDatosPadre"
+                    action="#{ManageBeanReemplazoRCN.usarDatosPadreDeclarante()}"
+                    ajax="true"
+                    disabled="false"
+                    style="float: left;">
+                </p:commandButton>
+            </p:column>
+        </p:row>
+
+    </p:panelGrid>
+</html>
+

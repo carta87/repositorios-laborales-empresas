@@ -1,0 +1,401 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    
+    <!--    
+    Modificado: Ampliar la longitud del campo ‘itNumeroDeDocumentoAcreditacionNota’’.
+    Autor:      Leidy Rico
+    Fecha:      17-01-2017
+    
+    Modificado: Cambiar la longitud en el campo otraEntidad.
+    Autor:      Leidy Rico
+    Fecha:      27-01-2017 
+    -->
+
+    <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.lugardecelebracion']}:"
+                   styleClass="ani-normal"/>
+    <br />
+    <!--panel que recoje los datos de el matrimonio-->
+    <h:panelGrid columns="4"  id="pgDatosMatrimonio">
+        <p:outputLabel value="#{i18n['label.lugar.pais']}:*"
+                       styleClass="ani-normal"/>
+        <!--apnel que recoje el pais-->
+        <h:panelGrid columns="2" >
+            <p:selectOneMenu value="#{postGrabarExpedirRCMBean.rcmNuevo.paisCelebracion}" 
+                             required="true"
+                             requiredMessage="#{i18n['postgrabacion.expedir.rcm.paisrequerido']}"
+                             id="somPaisDatosMatrimonio"
+                             styleClass="ani-normalgrisdiez"
+                             valueChangeListener="#{postGrabarExpedirRCMBean.paisCelebracionValueChange}"
+                             filter="true">
+                <p:ajax
+                    process="@this"
+                    update="somDepartamentoDatosMatrimonio somMpioDatosMatrimonio"
+                    event="change"/>
+                <!--<p:ajax process="@this" event="change"
+                        listener="{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener(postGrabarExpedirRCMBean.rcmAntiguo.paisCelebracion,postGrabarExpedirRCMBean.rcmNuevo.paisCelebracion,observacionesBean.CAMPO_RCM_PAIS_CELEBRACION)}"/>-->
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{postGrabarExpedirRCMBean.paisList}"
+                               var="paisDatosMatrimonio"
+                               itemValue="#{paisDatosMatrimonio}"
+                               itemLabel="#{paisDatosMatrimonio.descripcion}"/>
+                <f:converter converterId="paisJSFConverter"/>
+            </p:selectOneMenu>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_PAIS_CELEBRACION)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_PAIS_CELEBRACION)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_PAIS_CELEBRACION)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+            <p:message for="somPaisDatosMatrimonio" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18n['label.lugar.departamento']}:*"
+                       styleClass="ani-normal"/>
+        <!--Panel que recoje los datos del departamento-->
+        <h:panelGrid columns="2">
+            <p:selectOneMenu value="#{postGrabarExpedirRCMBean.rcmNuevo.deptoCelebracion}" 
+                             required="true"
+                             requiredMessage="#{i18n['postgrabacion.expedir.rcm.dptorequerido']}"
+                             id="somDepartamentoDatosMatrimonio"
+                             styleClass="ani-normalgrisdiez"
+                             valueChangeListener="#{postGrabarExpedirRCMBean.departamentoCelebracionValueChange}"
+                             filter="true">
+                <p:ajax 
+                    process="@this"
+                    update="somMpioDatosMatrimonio"
+                    event="change"/>
+                <!--<p:ajax process="@this" event="change"
+                        listener="{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener(postGrabarExpedirRCMBean.rcmAntiguo.deptoCelebracion,postGrabarExpedirRCMBean.rcmNuevo.deptoCelebracion,observacionesBean.CAMPO_RCM_DPTO_CELEBRACION)}"/>-->
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{postGrabarExpedirRCMBean.departamentoList}"
+                               var="departamentoDatosMatrimonio"
+                               itemValue="#{departamentoDatosMatrimonio}"
+                               itemLabel="#{departamentoDatosMatrimonio.descripcion}"/>
+                <f:converter converterId="deptoJSFConverter"/>
+            </p:selectOneMenu>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_DPTO_CELEBRACION)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_DPTO_CELEBRACION)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_DPTO_CELEBRACION)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+            <p:message for="somDepartamentoDatosMatrimonio" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18n['label.lugar.municipio']}:*"
+                       styleClass="ani-normal"/>
+        <!--panel que recoje el dato de el mmunicipio-->
+        <h:panelGrid columns="2">
+            <p:selectOneMenu value="#{postGrabarExpedirRCMBean.rcmNuevo.mpioCelebracion}" 
+                             required="true"
+                             requiredMessage="#{i18n['postgrabacion.expedir.rcm.mpiorequerido']}"
+                             id="somMpioDatosMatrimonio"
+                             styleClass="ani-normalgrisdiez"
+                             filter="true">
+                <!--<p:ajax process="@this" event="change"
+                        listener="{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener(postGrabarExpedirRCMBean.rcmAntiguo.mpioCelebracion,postGrabarExpedirRCMBean.rcmNuevo.mpioCelebracion,observacionesBean.CAMPO_RCM_MPIO_CELEBRACION)}"/>-->
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{postGrabarExpedirRCMBean.municipioList}"
+                               var="municipioDatosMatrimonio"
+                               itemValue="#{municipioDatosMatrimonio}"
+                               itemLabel="#{municipioDatosMatrimonio.descripcion}"/>
+                <f:converter converterId="municipioJSFConverter"/>
+            </p:selectOneMenu>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_MPIO_CELEBRACION)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_MPIO_CELEBRACION)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_MPIO_CELEBRACION)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+            <p:message for="somMpioDatosMatrimonio" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.fechacele']}:*"
+                       styleClass="ani-normal"/>
+        <!--Panel que erecoje el dato de la fecha de celebracion-->
+        <h:panelGrid columns="2">
+            <p:calendar id="calFechaDatosDelMatrimonio"
+                        value="#{postGrabarExpedirRCMBean.fechaCelebracionMatrimonio}"
+                        converter="fechaInvalidaConverter"
+                        navigator="true"
+                        maxlength="10"
+                        onkeyup="this.value = agregarSlash(this.value);"
+                        yearRange="1900:2050"
+                        pattern="dd/MM/yyyy"
+                        required="true"
+                        requiredMessage="#{i18n['postgrabacion.expedir.rcm.fechacelebracionrequerida']}"
+                        styleClass="ani-normalgrisdez">
+                <p:ajax process="@this" update="calFechaDatosDelMatrimonioMsg @widgetVar(fechaGrowl)" 
+                        event="change"
+                        listener="#{postGrabarExpedirRCMBean.validarFechaCelebracionMatrimonio()}" />
+                <p:ajax process="@this" update="calFechaDatosDelMatrimonioMsg @widgetVar(fechaGrowl)" 
+                        event="dateSelect"
+                        listener="#{postGrabarExpedirRCMBean.validarFechaCelebracionMatrimonio()}" />
+                <p:ajax process="@this" update="calFechaDatosDelMatrimonioMsg @widgetVar(fechaGrowl)" 
+                        event="blur"
+                        listener="#{postGrabarExpedirRCMBean.validarFechaCelebracionMatrimonio()}" />
+            </p:calendar>
+            <p:commandButton process="@this" 
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FECHA_CELEBRACION_MATRIMONIO)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FECHA_CELEBRACION_MATRIMONIO)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_FECHA_CELEBRACION_MATRIMONIO)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+            <p:message for="calFechaDatosDelMatrimonio" showDetail="true" showSummary="true" id="calFechaDatosDelMatrimonioMsg"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.cmatrimonio']}:*"
+                       styleClass="ani-normal"/>
+        <!--Panel que recoje el dato de la clase de matrimonio-->
+        <h:panelGrid columns="2">
+            <p:selectOneMenu value="#{postGrabarExpedirRCMBean.rcmNuevo.claseMatrimonio}"
+                             required="true"
+                             requiredMessage="#{i18n['postgrabacion.expedir.rcm.clasematrimoniorequerido']}"
+                             id="somClaseMatrimonio"
+                             styleClass="ani-normalgrisdez">
+                <p:ajax  
+                    update="somDocmunetoAcreditacion"
+                    process="@this"
+                    event="change"/>
+                <!--<p:ajax process="@this" event="change"
+                        listener="{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener(postGrabarExpedirRCMBean.rcmAntiguo.claseMatrimonio,postGrabarExpedirRCMBean.rcmNuevo.claseMatrimonio.descripcion,observacionesBean.CAMPO_RCM_CLASE_MATRIMONIO)}"/>-->
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{postGrabarExpedirRCMBean.claseMatrimonioList}"
+                               var="claseMatrimonioDatosMatrimonio"
+                               itemValue="#{claseMatrimonioDatosMatrimonio}"
+                               itemLabel="#{claseMatrimonioDatosMatrimonio.descripcion}"/>
+                <f:converter converterId="claseMatrimonioJSFConverter"/>
+            </p:selectOneMenu>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CLASE_MATRIMONIO)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CLASE_MATRIMONIO)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_CLASE_MATRIMONIO)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+            <p:message for="somClaseMatrimonio" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18n['exprcd.label.fechainscripcion']}"
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <p:calendar id="calFechaDatosIncripcionDelMatrimonio"
+                        value="#{postGrabarExpedirRCMBean.fechaInscripcion}"
+                        converter="fechaInvalidaConverter"
+                        styleClass="ani-normalgrisdiez"
+                        maxlength="10"
+                        onkeyup="this.value = agregarSlash(this.value);"
+                        navigator="true"
+                        yearRange="1900:2050"
+                        pattern="dd/MM/yyyy"
+                        required="false"
+                        requiredMessage="#{i18n['postgrabacion.expedir.rcm.fechainscripcionrequerida']}">
+                <p:ajax process="@this" 
+                        update="calFechaDatosIncripcionDelMatrimonioMsg @widgetVar(fechaGrowl)" 
+                        event="change"
+                        listener="#{postGrabarExpedirRCMBean.validarFechaInscripcion()}"/>
+                <p:ajax process="@this" 
+                        update="calFechaDatosIncripcionDelMatrimonioMsg @widgetVar(fechaGrowl)" 
+                        event="dateSelect"
+                        listener="#{postGrabarExpedirRCMBean.validarFechaInscripcion()}"/>
+                <p:ajax process="@this" 
+                        update="calFechaDatosIncripcionDelMatrimonioMsg @widgetVar(fechaGrowl)" 
+                        event="blur"
+                        listener="#{postGrabarExpedirRCMBean.validarFechaInscripcion()}"/>
+            </p:calendar>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FECHA_INSCRIPCION)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FECHA_INSCRIPCION)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_FECHA_INSCRIPCION)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+            <p:message for="calFechaDatosIncripcionDelMatrimonio" 
+                       showDetail="false" showSummary="true" 
+                       id="calFechaDatosIncripcionDelMatrimonioMsg"/>
+        </h:panelGrid>
+    </h:panelGrid>     
+    <p:separator style="color: green; background-color: green;"/> 
+    <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.documentoacreditacionmatrimonio']}:"/>
+    <br />
+    <br />
+    <!--Panel que recoje el dato de el tipo de docuemnto de acreditacion-->
+    <h:panelGrid columns="5">
+        <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.documentoacreditacion']}:*"
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2" 
+                     rendered="#{postGrabarExpedirRCMBean.renderExpedicion}">
+            <p:selectOneMenu value="#{postGrabarExpedirRCMBean.rcmNuevo.tipoDocAntecedente}"
+                             required="true"
+                             requiredMessage="#{i18n['postgrabacion.expedir.rcm.documentoacreditacionrequerido']}"
+                             id="somDocmunetoAcreditacion"
+                             styleClass="ani-normalgrisdez"
+                             disabled="">
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{postGrabarExpedirRCMBean.antecedentesDocs}"
+                               var="tipoDocumentoAntecedente"
+                               itemValue="#{tipoDocumentoAntecedente.tipoDocumentoAntecedente}"
+                               itemLabel="#{tipoDocumentoAntecedente.tipoDocumentoAntecedente.descripcion}"/>
+                <p:ajax process="@this" event="change" update="@parent:dtNotas itNumeroDeDocumentoAcreditacion itNumeroDeDocumentoAcreditacionNota"
+                        listener="#{postGrabarExpedirRCMBean.metodoCuandoSeleccionoTipoAntecedenteListener}"/>
+                <f:converter converterId="tipoDocAntecedenteJSFConverter"/>                
+            </p:selectOneMenu>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_DOC_ANTEDENTE)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_DOC_ANTEDENTE)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_TIPO_DOC_ANTEDENTE)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+        </h:panelGrid>
+        <h:panelGrid columns="2" 
+                     rendered="#{postGrabarExpedirRCMBean.renderContrayentesReemplazo or postGrabarExpedirRCMBean.renderReemplazo}">
+            <p:selectOneMenu value="#{postGrabarExpedirRCMBean.rcmNuevo.tipoDocAntecedente}"
+                             required="true"
+                             requiredMessage="#{i18n['postgrabacion.expedir.rcm.documentoacreditacionrequerido']}"
+                             id="somDocmunetoAcreditacionReemplazo"
+                             styleClass="ani-normalgrisdez"
+                             disabled="">
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{postGrabarExpedirRCMBean.antecedentesDocsReemplazo}"
+                               var="tipoDocumentoAntecedente"
+                               itemValue="#{tipoDocumentoAntecedente.tipoDocumentoAntecedente}"
+                               itemLabel="#{tipoDocumentoAntecedente.tipoDocumentoAntecedente.descripcion}"/>
+                <p:ajax process="@this" event="change" 
+                        update="@parent:dtNotasReemplazo, itNumeroDeDocumentoAcreditacion, itNumeroDeDocumentoAcreditacionNota"
+                        listener="#{postGrabarExpedirRCMBean.metodoCuandoSeleccionoTipoAntecedenteReemplazoListener}"/>
+                <f:converter converterId="tipoDocAntecedenteJSFConverter"/>                
+            </p:selectOneMenu>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_DOC_ANTEDENTE)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_DOC_ANTEDENTE)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_TIPO_DOC_ANTEDENTE)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+        </h:panelGrid>
+        <p:message for="somDocmunetoAcreditacion" showDetail="false" showSummary="true"
+                   rendered="#{!postGrabarExpedirRCMBean.renderContrayentesReemplazo}" />
+        <p:message for="somDocmunetoAcreditacionReemplazo" showDetail="false" showSummary="true"
+                   rendered="#{postGrabarExpedirRCMBean.renderContrayentesReemplazo}" />
+        <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.numerodocumentoacreditacion']}:*"
+                       styleClass="ani-normal"/>
+        <!--panel que recoje el dato de el numero de documento de acreditacion-->
+        <h:panelGrid columns="2">
+            <p:inputText value="#{postGrabarExpedirRCMBean.rcmNuevo.numeDocAntecedente}"
+                         required="#{!postGrabarExpedirRCMBean.renderNumDocAntecedente}" 
+                         size="30"
+                         requiredMessage="#{i18n['postgrabacion.expedir.rcm.numerodocumentoacreditacionrequerido']}"
+                         id="itNumeroDeDocumentoAcreditacion"
+                         maxlength="20"
+                         readonly="#{postGrabarExpedirRCMBean.renderNumDocAntecedente}"
+                         disabled="#{postGrabarExpedirRCMBean.renderNumDocAntecedente}">
+                <!--<p:ajax process="@this" event="change" 
+                        listener="{postGrabarExpedirRCMBean.cambioDeValorEnCampoListener(postGrabarExpedirRCMBean.rcmAntiguo.numeDocAntecedente,postGrabarExpedirRCMBean.rcmNuevo.numeDocAntecedente,observacionesBean.CAMPO_RCM_NUME_DOC_ANTECEDENTE)}"/>-->
+            </p:inputText>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUME_DOC_ANTECEDENTE)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUME_DOC_ANTECEDENTE)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_NUME_DOC_ANTECEDENTE)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.notaotrocomuento']}"
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <p:inputTextarea value="#{postGrabarExpedirRCMBean.notaOtroDocAntecedente}" 
+                         autoResize="false"
+                         style=" width: 307px; resize:none;"
+                         maxlength="160"
+                         minQueryLength ="2"
+                         requiredMessage="#{i18n['postgrabacion.expedir.rcm.numerodocumentoacreditacionrequerido']}"
+                         id="itNumeroDeDocumentoAcreditacionNota"
+                         readonly="#{postGrabarExpedirRCMBean.renderNumDocAntecedente}"
+                         disabled="#{postGrabarExpedirRCMBean.renderNumDocAntecedente}">
+                <p:ajax process="@this" event="change" 
+                        update="@widgetVar(fechaGrowl) itNumeroDeDocumentoAcreditacionNota"
+                        />
+            </p:inputTextarea>
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUME_DOC_ANTECEDENTE)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUME_DOC_ANTECEDENTE)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_NUME_DOC_ANTECEDENTE)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+        </h:panelGrid>
+        <!--<p:message for="itNumeroDeDocumentoAcreditacion" showDetail="false" showSummary="true"/>-->
+    </h:panelGrid>
+    <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.notaotraacredita']}"/>
+    <p:separator style="color: green; background-color: green;"/>
+    
+    <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.entidad']}:"
+                   styleClass="ani-normal"/>
+    <br/>
+    <h:panelGrid columns="3">
+        <!-- Clase de entidad -->
+        <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.clasenetidadmatrimonio']}:*"
+                           styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <!-- Seleccionar clase-->
+            <p:selectOneMenu value="#{postGrabarExpedirRCMBean.rcmNuevo.claseEntidadQueAcreditaMatrimonio}"
+                             required="true"
+                             requiredMessage="#{i18n['postgrabacion.expedir.rcm.tipoEntidadrequerida']}"
+                             id="somTipoEntidadAcredita"
+                             styleClass="ani-normalgrisdez"
+                             disabled="">
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{postGrabarExpedirRCMBean.tipoOficinas}"
+                               var="iterator"
+                               itemValue="#{iterator}"
+                               itemLabel="#{iterator.descripcion}"/>
+                <f:ajax event="valueChange"
+                        render="oficinaMatrimonio itOtraEntidadMtrimonio labelNombreEntidad pgDatosOtraEntidad @this"
+                        listener="#{postGrabarExpedirRCMBean.claseMatrimonioListener}"
+                        execute="@this"/>
+                <f:converter converterId="tipoOficinaJSFConverter"/>               
+            </p:selectOneMenu>
+            <!-- Boton observaciones del campo-->
+            <p:commandButton process="@this"  
+                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_ENTIDAD_QUE_ACREDITA)}"
+                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_ENTIDAD_QUE_ACREDITA)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_ENTIDAD_QUE_ACREDITA)}"
+                         update="@widgetVar(dlgObservaciones)"/>
+        </h:panelGrid>
+        <!--panel que recoje el nombre de la entidad-->
+        <h:panelGrid columns="2">
+            <p:outputLabel id="labelNombreEntidad"
+                           value="#{postGrabarExpedirRCMBean.rcmNuevo.claseEntidadQueAcreditaMatrimonio.tipoOficina eq 'POI' ? i18n['postgrabacion.expedir.rcm.nombreEntidad'] : i18n['postgrabacion.expedir.rcm.nombreEntidadReq']}" 
+                           styleClass="ani-normal"/>
+            <p:selectOneMenu id="oficinaMatrimonio" 
+                             value="#{postGrabarExpedirRCMBean.oficinaSeleccionada}" 
+                             panelStyle="width:120px"
+                             styleClass="ani-normalgrisdez"
+                             required="true"
+                             requiredMessage="#{i18n['postgrabacion.expedir.rcm.entidadrequerida']}"
+                             disabled="#{postGrabarExpedirRCMBean.rcmNuevo.claseEntidadQueAcreditaMatrimonio.tipoOficina eq 'POI'}"
+                             filter="true">
+
+                <p:ajax update="@this pgDatosOtraEntidad " event="valueChange" process="@this"
+                        immediate="true"/>
+
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{postGrabarExpedirRCMBean.oficinasMatrimonioList}"
+                               var="iterator"
+                               itemValue="#{iterator}"
+                               itemLabel="#{iterator.descripcion}"
+                               />
+                <p:column>
+                    <h:outputText value="#{iterator.descripcion}"/>
+                </p:column>
+                <f:converter converterId="oficinaJSFConverter"/>
+            </p:selectOneMenu> 
+        </h:panelGrid>
+    </h:panelGrid>
+    <!--panel que recoje OTRO tipo de entidad-->
+    <h:panelGrid columns="3" id="pgDatosOtraEntidad">        
+        <!--panel que recoje OTRO tipo de entidad-->
+        <p:outputLabel value="#{postGrabarExpedirRCMBean.rcmNuevo.claseEntidadQueAcreditaMatrimonio.tipoOficina eq 'POI' ? i18n['postgrabacion.expedir.rcm.otraReq'] : i18n['postgrabacion.expedir.rcm.otraentidadmatrimonio']}" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <p:inputText id="itOtraEntidadMtrimonio"
+                         maxlength="60"
+                         size="60"
+                         value="#{postGrabarExpedirRCMBean.rcmNuevo.otra}"
+                         required="#{postGrabarExpedirRCMBean.rcmNuevo.claseEntidadQueAcreditaMatrimonio.tipoOficina eq 'POI' }"
+                         requiredMessage="#{i18n['postgrabacion.expedir.rcm.otraEntidadrequerida']}"
+                         />    
+            <p:commandButton process="@this"  
+                             icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_OTRA)}"
+                             style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_OTRA)}"
+                             actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_OTRA)}"
+                             update="@widgetVar(dlgObservaciones)"/>
+        </h:panelGrid>
+        <p:message for="itOtraEntidadMtrimonio" showDetail="false" showSummary="true"/>
+    </h:panelGrid>
+</html>

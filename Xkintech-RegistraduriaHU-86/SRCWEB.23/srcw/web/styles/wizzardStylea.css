@@ -1,0 +1,242 @@
+body input.ui-state-error {
+    border: 1px solid red !important;
+}
+.btn_cancel {
+    float: right;
+    clear: both;
+    background: #fff;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.btn_cancel:after {
+    content:'X';
+    margin-left: 5px;
+    color:#000;
+    padding-right: 10px;
+    display: inline-block;
+}
+
+.btn_cancel span {
+    display: inline-block !important;
+    padding-right: 0px !important;
+}
+
+.ui-wizard {
+    clear: both;
+    width: 100%;
+    padding-top: 23px;
+}
+
+ul.ui-wizard-step-titles.ui-helper-reset.ui-helper-clearfix {
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.ui-wizard-step-title {
+    font-size: 12px;
+    margin: 0px;
+    float: none;
+    counter-increment: my-awesome-counter;
+    background: #f2f2f2;
+    border: none;
+    padding: 11px 6px;
+    line-height: 22px;
+    text-shadow: none;
+}
+
+ul.ui-wizard-step-titles.ui-helper-reset.ui-helper-clearfix {
+   background: #f2f2f2;
+}
+
+.ui-wizard-step-title.ui-state-highlight {
+    color: #09b2aa;
+    border-top: 2px solid #09b2aa !important;
+    background: white;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.ui-wizard-step-titles.ui-state-highlight li:before{
+    background: #09b2aa;
+}
+
+
+.ui-wizard-step-titles li:before {
+   content: counter(my-awesome-counter);
+    font-weight: bold;
+    font-size: 12px;
+    margin-right: 5px;
+    width: 20px;
+    height: 20px;
+    background: #ccc;
+    display: block;
+    text-align: center;
+    line-height: 22px;
+    border-radius: 100%;
+    text-shadow: none !important;
+    color: #fff;
+    float: left;
+}
+
+.ui-wizard-content .ui-widget-header {
+    text-align: center !important;
+    background: transparent;
+    border: 0px;
+    font-size: 20px;
+    color: #09b2aa;
+    padding: 15px 0;
+}
+
+.ui-wizard-content .ui-separator {
+    border: none;
+    background: #09b2aa;
+    height: 2px !important;
+}
+
+body .ui-wizard-content .ui-panel-content {
+    border: 1px solid #7888b9;
+    padding: 20px !important;
+}
+
+.ui-wizard-content .ui-panelgrid tbody:before, .ui-wizard-content .ui-panelgrid tbody:after {
+    height: 20px;
+    display: block;
+    content: '';
+}
+
+.ui-wizard-content td.ui-widget-header {
+    text-align: left !important;
+    color: #000;
+    font-weight: 400;
+    font-size: 15px;
+    padding: 10px !important;
+    border-top: 1px solid #09b2aa; 
+    border-bottom: 1px solid #09b2aa;
+    /* margin-top: 20px !important; */
+}
+
+.ui-wizard-content .ui-widget-content {
+    font-size: 14px;
+    color: #0d3039;
+}
+
+.ui-wizard-content td {
+    padding: 5px 10px !important;
+}
+
+.ui-wizard-content td input {
+    width: calc(100% - 10px) !important;
+    border: 1px solid #8ba0a6 !important;
+    box-shadow: none !important;
+    border-radius: 0px !important;
+    height: 21px;
+    padding: 5px;
+}
+
+.ui-wizard-content td textarea {
+    width: calc(100% - 10px) !important;
+    border: 1px solid #8ba0a6 !important;
+    box-shadow: none !important;
+    border-radius: 0px !important;
+    height: 21px;
+    padding: 5px;
+}
+
+.ui-wizard-content td .ui-selectonemenu {
+    border: 1px solid #8ba0a6 !important;
+    box-shadow: none !important;
+    border-radius: 0px !important;
+    height: 31px;
+    padding: 0px;
+    background: transparent;
+    line-height: 28px;
+    width: 100% !important;
+        min-width: 200px;
+}
+
+.ui-wizard-content .ui-widget {
+    font-family: roboto;
+}
+
+.ui-selectonemenu .ui-selectonemenu-label{
+    font-family: roboto;
+    font-size: 13px !important;
+}
+
+.ui-wizard-content td.ui-widget-header:before {
+    content: '>';
+    margin-right: 10px;
+}
+
+.ui-wizard-content .ui-inputfield, .ui-widget-content .ui-inputfield, .ui-wizard-content .ui-widget-header .ui-inputfield {
+    box-shadow: none !important;
+}
+
+.ui-wizard-content td input.hasDatepicker {
+    width: calc(100% - 45px) !important;
+    border-right: none !important;
+}
+
+.ui-wizard-content .ui-widget .ui-datepicker-trigger {
+    width: 33px;
+    margin: 0px !important;
+    padding: 0px !important;
+    height: 33px;
+    border-radius: 0px;
+    background: transparent;
+    border: 1px solid #8ba0a6;
+    border-left: none;
+}
+
+.ui-wizard-content .ui-selectonemenu .ui-selectonemenu-trigger {
+    padding-top: 7px;
+    background: #ededed;
+    width: 21px;
+    padding-left: 8px;
+    top: -2px;
+}
+
+.ui-wizard-content button.ui-button-text-only {
+    background: #13b3ad !important;
+    text-shadow: none;
+    border: none;
+    color: #ffff;
+    border-radius: 0px;
+    padding: 5px 10px;
+    margin: 0 auto;
+    display: block;
+}
+
+.ui-wizard-content .ui-panelgrid tbody tbody:before, .ui-wizard-content .ui-panelgrid tbody tbody:after{
+    display:none !important;
+}
+
+.box_5 {
+    width: 100%;
+}
+
+.box_5 input{
+   min-width: 700px;
+}
+
+.ui-wizard-content .ui-chkbox-box.ui-widget {
+    background: transparent;
+}
+
+.ui-wizard-nav-back,  .ui-wizard-nav-next, .ui-wizard-nav-next ,.wizzard_atras, .wizzard_delante {
+    background: #13b3ad !important;
+    text-shadow: none;
+    border: none;
+    color: #ffff;
+    border-radius: 0px;
+    padding: 5px 10px; 
+    font-size: 15px !important;
+}
+
+ .ui-wizard-nav-back .ui-icon, .ui-wizard-nav-next .ui-icon{
+     display:none !important;
+}

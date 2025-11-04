@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h1>
+                    <h:outputText value="#{i18n['manuales.titulo.borrador']}"/>
+                </h1>
+                <h:form id="imprimirBorradorERRCx">
+                    <p:messages id="messages" globalOnly="true"/>
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    
+                    <p:dataTable id="basicDT" var="archivo" value="#{manuales.archivos}" style=" width: 40%;">
+                        <p:column headerText="#{i18n['label.manual']}">
+                            <h:outputText value="#{archivo.name}" />
+                        </p:column>
+                        <p:column style="width:32px;text-align: center">
+                             <p:commandButton title="#{i18n['label.descargar']}"
+                                              value="#{i18n['label.descargar']}"
+                                              ajax="false" 
+                                              onclick="PrimeFaces.monitorDownload(start, stop);" 
+                                              icon="ui-icon-arrowthick-1-s">
+                                 <f:setPropertyActionListener value="#{archivo}" target="#{manuales.archivoSeleccionado}" />
+                                 <p:fileDownload value="#{manuales.manual}" />
+                            </p:commandButton>
+                        </p:column>
+                    </p:dataTable>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

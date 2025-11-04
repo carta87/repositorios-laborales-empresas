@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <!--
+        Modificado: Las fechas se presenten con un calendario que permita 
+                 seleccionar un rango amplio de años en el contedido de los contrayentes.
+        Autor:      Leonardo Herrera Rojas
+        Fecha:      21/04/2015
+
+         Modificado: Ampliar la longitud del campo ‘descripcionAntecedente’.
+         Autor:      Leidy Rico
+         Fecha:      17-01-2017
+    
+         HU-85
+         Realiza el llamado al contenido de los datos del matrimonio 
+         con los estilos de expedir RCN.
+         Autor: Carlos Tafur - Nitolo - 2023/10/30.
+    -->
+    <p:messages id="mesnajesDetallesMatrimonio"
+                autoUpdate="true"
+                showDetail="false"
+                closable="true"/>
+    <script type="text/javascript">componentUtils.setMensaje("mesnajesDetallesMatrimonio");</script>
+    <h:panelGroup id="panelDatosDeMatrimonio">
+        <ui:include src="datosMatrimonio/lugarDeCelebracion.xhtml"/>
+        <ui:include src="datosMatrimonio/documentoQueAcredita.xhtml"/>
+        <ui:include src="datosMatrimonio/detallesEntidad.xhtml"/>
+    </h:panelGroup>
+</html>

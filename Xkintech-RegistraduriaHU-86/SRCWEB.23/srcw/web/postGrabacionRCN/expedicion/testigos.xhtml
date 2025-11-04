@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- 
+ Modificado: Eliminar la opción por defecto "SelectItem" de "SelectOneMenu" para la selección de Partícula.
+ Autor:      Luis Ocampo
+ Fecha:      04-11-2022
+--> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:outputLabel  value="#{i18n['prercn.label.msgtipdoc']}" /><br/><br/>
+
+    <h:panelGrid  columns="8"  cellpadding="3"  >
+
+        <f:facet name="header">
+            <h:outputText value="#{i18n['prercn.label.testigo1']}" style="text-align: left" />
+        </f:facet>
+
+        <p:outputLabel for="claseDocIdentidadTestigo1" value="#{i18n['prercn.label.clasedoc']} " />
+        <p:selectOneMenu 
+            id="claseDocIdentidadTestigo1" 
+            value="#{ctrlPostExpedicionRCN.registro.claseDocIdentidadTestigo1}" 
+            >
+            <p:ajax event="valueChange" 
+                    update="primerApellidoTestigo1 particulaTestigo1 segundoApellidoTestigo1 primerNombreTestigo1 segundoNombreTestigo1" 
+                    listener="#{ctrlPostExpedicionRCN.actualizarDatosTestigo1()}" />
+            <f:converter converterId="claseDocJSFConverter"/>    
+            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+            <f:selectItems value="#{ctrlPostExpedicionRCN.listaClaseDocTestigo1}" var="clasedoc" itemLabel="#{clasedoc.descripcion}" itemValue="#{clasedoc}"  />
+        </p:selectOneMenu>
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('claseDocIdentidadTestigo1')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="claseDocIdentidadTestigo1" />
+
+
+        <p:outputLabel for="numDocIdentidadTestigo1" value="#{i18n['prercn.label.numdoc']} " />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.numDocIdentidadTestigo1}" 
+                     id="numDocIdentidadTestigo1">
+            <p:ajax event="blur" 
+                    update="primerApellidoTestigo1 particulaTestigo1 segundoApellidoTestigo1 primerNombreTestigo1 segundoNombreTestigo1" 
+                    listener="#{ctrlPostExpedicionRCN.actualizarDatosTestigo1()}" />
+        </p:inputText>  
+        <p:commandButton  
+            process="@this" 
+            icon="ui-icon-comment" 
+            actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('numDocIdentidadTestigo1')}"
+            update="@form:dlgObserv"/>
+        <p:message for="numDocIdentidadTestigo1" />
+
+
+        <p:outputLabel for="primerApellidoTestigo1" value="#{i18n['prercn.label.priape']} " />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.primerApellidoTestigo1}" 
+                     id="primerApellidoTestigo1" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('primerApellidoTestigo1')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="primerApellidoTestigo1" />
+
+        <p:outputLabel value="" />
+        <p:outputLabel value="" />
+        <p:outputLabel value="" />
+        <p:outputLabel value="" />
+
+        <p:outputLabel for="particulaTestigo1" value="#{i18n['prercn.label.particula']} " />
+        <p:selectOneMenu 
+            id="particulaTestigo1" 
+            value="#{ctrlPostExpedicionRCN.registro.particulaTestigo1}" 
+
+            >
+            <f:selectItems value="#{ctrlPostExpedicionRCN.listaParticula}" var="dato" itemLabel="#{dato.PARDescr}" itemValue="#{dato.PARId}"  />
+         </p:selectOneMenu>
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('particulaTestigo1')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="particulaTestigo1" />
+
+        <p:outputLabel for="segundoApellidoTestigo1" value="#{i18n['prercn.label.segape']} " />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.segundoApellidoTestigo1}" 
+                     id="segundoApellidoTestigo1" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('segundoApellidoTestigo1')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="segundoApellidoTestigo1" />
+
+        <p:outputLabel for="primerNombreTestigo1" value="#{i18n['prercn.label.prinom']} " />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.primerNombreTestigo1}" 
+                     id="primerNombreTestigo1" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('primerNombreTestigo1')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="primerNombreTestigo1" />
+
+        <p:outputLabel for="segundoNombreTestigo1" value="#{i18n['prercn.label.segnom']} " />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.segundoNombreTestigo1}" 
+                     id="segundoNombreTestigo1" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('segundoNombreTestigo1')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="segundoNombreTestigo1" />
+    </h:panelGrid>
+
+    <p:separator></p:separator>
+
+    <h:panelGrid  columns="8"  cellpadding="3"  >
+        <f:facet name="header">
+            <h:outputText value="#{i18n['prercn.label.testigo2']}" style="text-align: left" />
+        </f:facet>
+        <p:outputLabel for="claseDocIdentidadTestigo2" value="#{i18n['prercn.label.clasedoc']} " />
+        <p:selectOneMenu 
+            id="claseDocIdentidadTestigo2" 
+            value="#{ctrlPostExpedicionRCN.registro.claseDocIdentidadTestigo2}" 
+            >
+            <p:ajax event="valueChange" 
+                    update="primerApellidoTestigo2 particulaTestigo2 segundoApellidoTestigo2 primerNombreTestigo2 segundoNombreTestigo2" 
+                    listener="#{ctrlPostExpedicionRCN.actualizarDatosTestigo2()}" />
+            <f:converter converterId="claseDocJSFConverter"/>    
+            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+            <f:selectItems value="#{ctrlPostExpedicionRCN.listaClaseDocTestigo1}" var="clasedoc" itemLabel="#{clasedoc.descripcion}" itemValue="#{clasedoc}"  />
+        </p:selectOneMenu>
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('claseDocIdentidadTestigo2')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="claseDocIdentidadTestigo2" />
+
+
+        <p:outputLabel for="numDocIdentidadTestigo2" value="#{i18n['prercn.label.numdoc']} " />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.numDocIdentidadTestigo2}" 
+                     id="numDocIdentidadTestigo2">
+            <p:ajax event="blur" 
+                    update="primerApellidoTestigo2 particulaTestigo2 segundoApellidoTestigo2 primerNombreTestigo2 segundoNombreTestigo2" 
+                    listener="#{ctrlPostExpedicionRCN.actualizarDatosTestigo2()}" />
+        </p:inputText>  
+        <p:commandButton  
+            process="@this" 
+            icon="ui-icon-comment" 
+            actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('numDocIdentidadTestigo2')}"
+            update="@form:dlgObserv"/>
+        <p:message for="numDocIdentidadTestigo2" />
+
+
+        <p:outputLabel for="primerApellidoTestigo2" value="#{i18n['prercn.label.priape']} " />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.primerApellidoTestigo2}" 
+                     id="primerApellidoTestigo2" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('primerApellidoTestigo2')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="primerApellidoTestigo2" />
+
+        <p:outputLabel value="" />
+        <p:outputLabel value="" />
+        <p:outputLabel value="" />
+        <p:outputLabel value="" />
+
+        <p:outputLabel for="particulaTestigo2" value="#{i18n['prercn.label.particula']} " />
+        <p:selectOneMenu 
+            id="particulaTestigo2" 
+            value="#{ctrlPostExpedicionRCN.registro.particulaTestigo2}" 
+
+            >
+           <f:selectItems value="#{ctrlPostExpedicionRCN.listaParticula}" var="dato" itemLabel="#{dato.PARDescr}" itemValue="#{dato.PARId}"  />
+         </p:selectOneMenu>
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('particulaTestigo2')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="particulaTestigo2" />
+
+        <p:outputLabel for="segundoApellidoTestigo2" value="#{i18n['prercn.label.segape']} " />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.segundoApellidoTestigo2}" 
+                     id="segundoApellidoTestigo2" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('segundoApellidoTestigo2')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="segundoApellidoTestigo2" />
+
+        <p:outputLabel for="primerNombreTestigo2" value="#{i18n['prercn.label.prinom']} " />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.primerNombreTestigo2}" 
+                     id="primerNombreTestigo2" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('primerNombreTestigo2')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="primerNombreTestigo2" />
+
+        <p:outputLabel for="segundoNombreTestigo2" value="#{i18n['prercn.label.segnom']} " />
+        <p:inputText value="#{ctrlPostExpedicionRCN.registro.segundoNombreTestigo2}" 
+                     id="segundoNombreTestigo2" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+        </p:inputText>  
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostExpedicionRCN.abrirDialogoObservaciones('segundoNombreTestigo2')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="segundoNombreTestigo2" />
+
+
+    </h:panelGrid>
+</html>
+

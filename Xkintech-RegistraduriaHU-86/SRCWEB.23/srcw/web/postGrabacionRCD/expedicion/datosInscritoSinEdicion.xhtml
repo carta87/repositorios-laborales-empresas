@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel value="Datos Basicos Inscrito"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid columns="2" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+
+        <h:outputText value="Primer Apellido*"/>
+        <p:inputText value="#{postGrabacionRCDBean.rcd.apellido1Fallecido}"                     
+                     disabled="true"/>       
+
+        <h:outputText value="Segundo Apellido"/>
+        <p:inputText value="#{postGrabacionRCDBean.rcd.apellido2Fallecido}"
+                     disabled="true"/>                
+
+        <h:outputText value="Primer Nombre*"/>
+        <p:inputText value="#{postGrabacionRCDBean.rcd.nombre1Fallecido}"
+                     disabled="true"/>
+
+        <h:outputText value="Segundo Nombre"/>
+        <p:inputText value="#{postGrabacionRCDBean.rcd.nombre2Fallecido}"
+                     disabled="true"/>                
+
+        <h:outputText value="Sexo*"/>
+        <p:selectOneMenu value="#{postGrabacionRCDBean.rcd.sexo}"
+                         converter="sexoConverter"
+                         disabled="true">            
+            <f:selectItem itemLabel="-Seleccione-" itemValue="#{null}"/>
+            <f:selectItems value="#{postGrabacionRCDBean.sexoList}"
+                           var="sex"
+                           itemLabel="#{sex.codSexo} --- #{sex.descripcion}"/>
+        </p:selectOneMenu>
+        <p:outputPanel style="height: 100px"/>
+    </p:panelGrid>
+</html>
+

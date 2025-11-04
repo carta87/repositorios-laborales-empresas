@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    
+    <h:panelGrid columns="2" rendered="#{expedirRCMController.afterValidation}">
+        <!-- Tipo Denunciante -->
+        <p:outputLabel value="#{i18nDefuncion['exprcd.label.declarante.tipo']}:*" 
+                       styleClass="ani-normal"/>
+        
+        <h:panelGrid columns="2">
+            <h:selectOneMenu value="#{expedirRCMController.rcmNuevo.tipoDeclarante}" 
+                             required="true" 
+                             requiredMessage="#{i18nMatrimonio['reemplazo.serial.rcm.tipoDeclarante.requerido']}"
+                             id="tipoDenuncianteRCMNuevo"
+                             styleClass="ani-normalgrisdiez"
+                             disabled="true">
+                <p:ajax update=":mainForm:growl :mainForm:messages datosDenuncianteOutputPanel"
+                        event="valueChange"/>
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{expedirRCMController.tipoDenunciantes}"/>                                
+            </h:selectOneMenu>
+            <p:message for="tipoDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+    </h:panelGrid>
+    
+    <p:outputPanel rendered="#{(expedirRCMController.afterValidation) and (expedirRCMController.rcmNuevo.tipoDeclarante ne null)}"
+                   id="datosDenuncianteOutputPanel">
+        <h:panelGrid columns="2"
+                     rendered="#{'J' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}">
+            <!--Clase Documento La Contrayente-->
+            <p:outputLabel value="#{i18nMatrimonio['reemplazo.serial.rcm.tipoDeclaranteJuridico']}:*" 
+                           styleClass="ani-normal"
+                           rendered="#{'J' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}"/>
+            
+            <h:panelGrid columns="2"
+                         rendered="#{'J' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}">
+                <h:selectOneMenu value="#{expedirRCMController.rcmNuevo.tipoDeclaranteJuridico}" 
+                                 required="true" 
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosDeclarante']}: #{i18nMatrimonio['reemplazo.serial.rcm.tipoDeclaranteJuridico']}"
+                                 id="tipoDocDenuncianteJuridicoRCMNuevo"
+                                 disabled="#{expedirRCMController.contiuarGrabar}"
+                                 styleClass="ani-normalgrisdiez"
+                                 >
+                    <p:ajax update="datosDenunciantePanelGrid :mainForm:growl :mainForm:messages datosDenunciantePanelGrid"
+                            event="valueChange"
+                            process="@this"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{expedirRCMController.claseDocumentoDenuncianteJuridico}"
+                                   var="claseDocumentoDenuncianteJuridico"
+                                   itemValue="#{claseDocumentoDenuncianteJuridico.tipoDeclaranteJuridico}"
+                                   itemLabel="#{claseDocumentoDenuncianteJuridico.tipoDeclaranteJuridico.descripcion}"/>
+                    <f:converter converterId="tipoDeclaranteJuridicoJSFConverter"/>
+                </h:selectOneMenu>
+                <p:message for="tipoDocDenuncianteJuridicoRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <p:outputLabel for="descripcionDeclarante" value="#{i18nMatrimonio['reemplazo.serial.rcm.descDecJurídico']}" />
+            <h:panelGrid columns="2">
+                <p:inputText value="#{expedirRCMController.descripcionDeclarante}"  style=" width: 400px"
+                         disabled="#{expedirRCMController.contiuarGrabar}"
+                         styleClass="ani-normalgrisdiez"
+                         maxlength="100"
+                         id="descripcionDeclarante">
+                </p:inputText>
+                <p:message for="descripcionDeclarante" />
+            </h:panelGrid>
+        </h:panelGrid>
+        <h:panelGrid columns="6" width="100%" rendered="#{'N' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}"
+                     id="datosDenunciantePanelGrid">
+            <!--Clase Documento La Contrayente-->
+            <p:outputLabel value="#{i18n['label.clasedoc']}:*" 
+                           styleClass="ani-normal"
+                           rendered="#{'N' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}"/>
+            
+            <h:panelGrid columns="2"
+                         rendered="#{'N' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}">
+                <h:selectOneMenu value="#{expedirRCMController.rcmNuevo.claseDocDeclarante.claseDoc}" 
+                                 required="true" 
+                                 requiredMessage="#{i18n['label.clasedoc']} #{i18nMatrimonio['requerido']}"
+                                 id="tipoDocDenuncianteRCMNuevo"
+                                 
+                                 styleClass="ani-normalgrisdiez"
+                                 disabled="true">
+                    <p:ajax update=":mainForm:growl :mainForm:messages datosDenunciantePanelGrid"
+                            event="valueChange"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{expedirRCMController.claseDocumentosDenunciante}"
+                                   var="claseDocumentoElContrayente"
+                                   itemValue="#{claseDocumentoElContrayente.tipoDoc.claseDoc}"
+                                   itemLabel="#{claseDocumentoElContrayente.tipoDoc.descripcion}"/>
+                </h:selectOneMenu>
+                <p:message for="tipoDocDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            
+            <!--Numero Documento Denunciante-->
+            <p:outputLabel value="#{i18n['label.numdoc']}:*" 
+                           styleClass="ani-normal"
+                           rendered="#{'N' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}"/>
+                        
+            <h:panelGrid columns="2"
+                         rendered="#{'N' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}">
+                <h:inputText value="#{expedirRCMController.rcmNuevo.numDocDeclarante}" 
+                             required="true" 
+                             requiredMessage="#{i18n['label.numdoc']} #{i18nMatrimonio['requerido']}"
+                             id="numeroDocDenuncianteRCMNuevo"
+                             styleClass="ani-normalgrisdiez numbersOnly"
+                             readonly="true">
+                    <p:ajax update=":mainForm:growl :mainForm:messages datosDenunciantePanelGrid"
+                            event="valueChange"/>
+                </h:inputText>
+                <p:message for="numeroDocDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!--Primer Apellido Contrayente-->
+            <p:outputLabel value="#{i18n['label.apellido1']}:*" 
+                           styleClass="ani-normal"
+                           rendered="#{'N' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}"
+                           
+                           />
+                                        
+            <h:panelGrid columns="2"
+                         rendered="#{'N' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}">
+                <h:inputText value="#{expedirRCMController.rcmNuevo.primerApellidoDenunciante}" 
+                             required="true" 
+                             label="#{i18nMatrimonio['expedir.rcm.pestaña.datosDeclarante']}: #{i18n['label.apellido1']}"
+                             id="primerApellidoDenuncianteRCMNuevo"
+                             styleClass="ani-normalgrisdiez"
+                             onkeypress="return !isNumberKey(event);"
+                             readonly="#{expedirRCMController.rcmNuevo.claseDocDeclarante.claseDoc eq 'CC'}"/>
+                <p:message for="primerApellidoDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!--Segundo Apellido Contrayente-->
+            <p:outputLabel value="#{i18n['label.apellido2']}:" 
+                           styleClass="ani-normal"
+                           rendered="#{'N' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}"/>
+            
+            <h:panelGrid columns="2"
+                         rendered="#{'N' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}">
+                <h:inputText value="#{expedirRCMController.rcmNuevo.segundoApellidoDenunciante}" 
+                             required="false" 
+                             requiredMessage="#{i18n['label.apellido2']} #{i18nMatrimonio['requerido']}"
+                             id="segundoApellidoDenuncianteRCMNuevo"
+                             styleClass="ani-normalgrisdiez"
+                             onkeypress="return !isNumberKey(event);"
+                             readonly="#{expedirRCMController.rcmNuevo.claseDocDeclarante.claseDoc eq 'CC'}"/>
+                <p:message for="segundoApellidoDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!--Primer Nombre Denunciante-->
+            <p:outputLabel value="#{i18n['label.nombre1']}:*" 
+                           styleClass="ani-normal"
+                           rendered="#{'N' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}"/>
+            
+            <h:panelGrid columns="2"
+                         rendered="#{'N' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}">
+                <h:inputText value="#{expedirRCMController.rcmNuevo.primerNombreDenunciante}" 
+                             required="true" 
+                             label="#{i18nMatrimonio['expedir.rcm.pestaña.datosDeclarante']}: #{i18n['label.nombre1']}"
+                             id="primerNombreDenuncianteRCMNuevo"
+                             styleClass="ani-normalgrisdiez"
+                             onkeypress="return !isNumberKey(event);"
+                             readonly="#{expedirRCMController.rcmNuevo.claseDocDeclarante.claseDoc eq 'CC'}"/>
+                <p:message for="primerNombreDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!-- Segundo Nombre Denunciante -->
+            <p:outputLabel value="#{i18n['label.nombre2']}:" 
+                           styleClass="ani-normal"
+                           rendered="#{'N' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}"/>
+            
+            <h:panelGrid columns="2"
+                         rendered="#{'N' eq expedirRCMController.rcmNuevo.tipoDeclarante.toString()}">
+                <h:inputText value="#{expedirRCMController.rcmNuevo.segundoNombreDenunciante}" 
+                             required="false" 
+                             requiredMessage="#{i18n['valorRequerido']}"
+                             id="segundoNombreDenuncianteRCMNuevo"
+                             styleClass="ani-normalgrisdiez"
+                             onkeypress="return !isNumberKey(event);"
+                             readonly="#{expedirRCMController.rcmNuevo.claseDocDeclarante.claseDoc eq 'CC'}"/>
+                <p:message for="segundoNombreDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+        </h:panelGrid>
+    </p:outputPanel>
+</html>
+

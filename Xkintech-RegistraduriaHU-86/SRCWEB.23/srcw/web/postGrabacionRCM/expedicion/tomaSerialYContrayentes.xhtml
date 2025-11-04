@@ -1,0 +1,537 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <!--Formulario que valida el serial, el tipo y el numero de documento de los ocntrayentes-->
+    <h:form id="frmtomaSerialYContribuyentes" rendered="#{postGrabarExpedirRCMBean.renderFormularioTomaSerialYContrayentes}">
+        <p:growl autoUpdate="true" globalOnly="false" showDetail="true" life="10000" widgetVar="fechaSerial"/>
+        <!--Titulo del formulario-->
+        <h:outputText value="#{i18n['postgrabacion.expedir.rcm.registroSerial']}"
+                      styleClass="ani-normal"
+                      rendered="#{postGrabarExpedirRCMBean.renderExpedicion or postGrabarExpedirRCMBean.renderContrayentesReemplazo}" />
+        <h:outputText value="Datos del Registro a Reemplazar"
+                      styleClass="ani-normal"
+                      rendered="#{postGrabarExpedirRCMBean.renderReemplazo}" />
+        <br/>
+        <br/>
+        <!--Panel donde se solicita el serial y la fecha-->
+        <h:panelGrid columns="2" style="width: 100%">
+            <p:outputLabel 
+                value="#{i18n['postgrabacion.expedir.rcm.serialContrayentes']}*" 
+                styleClass="ani-normal"
+                rendered="#{postGrabarExpedirRCMBean.renderExpedicion}"/>
+            <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.serialContrayentes']}"
+                           styleClass="ani-normal"
+                           rendered="#{postGrabarExpedirRCMBean.renderReemplazo or postGrabarExpedirRCMBean.renderContrayentesReemplazo}"/>
+            <p:outputLabel 
+                value="#{i18n['postgrabacion.expedir.rcm.fechainscripcion']}:" 
+                styleClass="ani-normal"
+                rendered="#{postGrabarExpedirRCMBean.renderExpedicion or postGrabarExpedirRCMBean.renderReemplazo or postGrabarExpedirRCMBean.renderContrayentesReemplazo}"/>
+            <h:panelGrid columns="2" 
+                         rendered="#{postGrabarExpedirRCMBean.renderExpedicion or postGrabarExpedirRCMBean.renderReemplazo or postGrabarExpedirRCMBean.renderContrayentesReemplazo}">
+                <p:inputText value="#{postGrabarExpedirRCMBean.rcmNuevo.serial}"
+                             id="itNumeroSerial" 
+                             required="true"
+                             requiredMessage="#{i18n['postgrabacion.expedir.rcm.numeroserial']}"
+                             styleClass="soloNumeros ani-normalgisdez"
+                             converterMessage="#{i18n['valorNumerico']}"
+                             onkeypress="return isNumberKey(event)" 
+                             readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                             maxlength="10">
+                <f:convertNumber pattern="##########"/>
+                </p:inputText>
+                <p:commandButton process="@this" 
+                                 icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_SERIAL)}"
+                                 style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_SERIAL)}"
+                                 actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_SERIAL)}"
+                                 update="dlgObserv"/>
+            </h:panelGrid>
+            <h:panelGrid columns="2" rendered="#{postGrabarExpedirRCMBean.renderExpedicion or postGrabarExpedirRCMBean.renderReemplazo or postGrabarExpedirRCMBean.renderContrayentesReemplazo}">
+                <p:calendar value="#{postGrabarExpedirRCMBean.fechaInscripcion}"
+                            id="itFechaInscripcionSerial"
+                            converter="fechaInvalidaConverter"
+                            readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                            lang="es" 
+                            pattern="dd/MM/yyyy"
+                            timeZone="GMT-5"
+                            navigator="true"
+                            yearRange="1900:2050"
+                            maxlength="10"
+                            onkeyup="this.value = agregarSlash(this.value);"
+                            styleClass="ani-normalgrisdez">
+                    <p:ajax process="@this" 
+                            update="calFechaInscripcionSerialMsg @widgetVar(fechaSerial)" 
+                            event="change"
+                            listener="#{postGrabarExpedirRCMBean.validarFechaInscripcion()}"/>
+                    <p:ajax process="@this" 
+                            update="calFechaInscripcionSerialMsg @widgetVar(fechaSerial)" 
+                            event="dateSelect"
+                            listener="#{postGrabarExpedirRCMBean.validarFechaInscripcion()}"/>
+                </p:calendar>
+                <p:commandButton process="@this"  
+                                 icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FECHA_INSCRIPCION)}"
+                                 style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FECHA_INSCRIPCION)}"
+                                 actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_FECHA_INSCRIPCION)}"
+                                 update="dlgObserv"/>
+            </h:panelGrid>
+            <p:message for="itNumeroSerial" id="itNumeroSerialmsg" showDetail="false" showSummary="true"/>
+            <p:message for="itFechaInscripcionSerial" showDetail="true" showSummary="false" id="calFechaInscripcionSerialMsg"/>
+        </h:panelGrid>
+        <p:separator style="color: green; background-color: green;"
+                     rendered="#{postGrabarExpedirRCMBean.renderReemplazo}"/>
+        <!--Titulo de los datos de los contrayentes-->
+        <h:outputText value="#{i18n['postgrabacion.expedir.rcm.titulodatoscontrayentesserial']}"
+                      styleClass="ani-normal"
+                      rendered="#{postGrabarExpedirRCMBean.renderExpedicion or postGrabarExpedirRCMBean.renderContrayentesReemplazo}"/>
+        <br/>
+        <br/>
+        <!--Panel donde se solicita el tipo y numero de documento del contrayente-->
+        <p:fieldset legend="#{i18n['label.contrayentes.el']}" id="fsContrayentes"
+                    rendered="#{postGrabarExpedirRCMBean.renderExpedicion or postGrabarExpedirRCMBean.renderContrayentesReemplazo}">
+            <h:panelGrid columns="3" style="width: 100%">  
+                <p:outputLabel value="#{i18n['certificacionese.clasedocumento']}:*" 
+                               styleClass="ani-normal"
+                               id="otClaseDocumentoElContrayente"/>
+                <p:outputLabel value="#{i18n['rd.frm1.label.numdoc']}:"
+                               styleClass="ani-normal"
+                               for="itDocumentoIdentidadContrayente"/>
+                <p:spacer/>
+                <h:panelGrid columns="2">
+                    <p:selectOneMenu value="#{postGrabarExpedirRCMBean.rcmNuevo.claseDocContrayente}" 
+                                     required="true" 
+                                     requiredMessage="#{i18n['postgrabacion.expedir.rcm.tipodocumentorequerido']}"
+                                     label="#{i18n['expedir.rcm.pestaña.datosContrayentes']}: #{i18n['label.clasedoc']}"
+                                     id="somTipoDocumentoElContrayenteSerial"
+                                     styleClass="ani-normalgrisdiez"
+                                     disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                     >
+                        <p:ajax process="@this"
+                                update="fsContrayentes" 
+                                event="change"
+                                listener="#{postGrabarExpedirRCMBean.somTipoDocumentoElContrayenteSerialListener}"/>
+                        <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                        <f:selectItems value="#{postGrabarExpedirRCMBean.claseDocumentosElContrayente}"
+                                       var="claseDocumentoElContrayente"
+                                       itemValue="#{claseDocumentoElContrayente.tipoDoc}"
+                                       itemLabel="#{claseDocumentoElContrayente.tipoDoc.descripcion}"/>
+                        <f:converter converterId="claseDocJSFConverter"/>                    
+                    </p:selectOneMenu> 
+                    <p:commandButton process="@this"  
+                                     icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CLASE_DOC_CONTRAYENTE)}"
+                                     style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CLASE_DOC_CONTRAYENTE)}"
+                                     actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_CLASE_DOC_CONTRAYENTE)}"
+                                     update="dlgObserv"/>
+                </h:panelGrid>
+                <h:panelGrid columns="2">
+                    <p:inputText value="#{postGrabarExpedirRCMBean.rcmNuevo.numDocContrayente}"
+                                 required="#{postGrabarExpedirRCMBean.numeroDocumentoElContrayenteObligatorio}"
+                                 requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}"
+                                 id="itDocumentoIdentidadContrayente"
+                                 styleClass="ani-normalgisdez"
+                                 readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                 disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                 rendered="#{!postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioElContrayente}"
+                                 maxlength="20">
+                        <!--<p:ajax process="@this" event="change"
+                                listener="#{postGrabarExpedirRCMBean.notaTipoDocumentoContrayente}"/>-->
+                    </p:inputText>
+                    <p:commandButton process="@this"  
+                                     icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUM_DOC_CONTRAYENTE)}"
+                                     style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUM_DOC_CONTRAYENTE)}"
+                                     actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_NUM_DOC_CONTRAYENTE)}"
+                                     update="dlgObserv"
+                                     rendered="#{!postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioElContrayente}"/>
+                </h:panelGrid>
+                <p:spacer/>
+                <p:message for="somTipoDocumentoElContrayenteSerial" showDetail="false" showSummary="true"
+                           rendered="#{!postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioElContrayente}"/>
+                <p:message for="itDocumentoIdentidadContrayente" showDetail="false" showSummary="true"
+                           id="itDocumentoIdentidadContrayenteMsg"
+                           rendered="#{!postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioElContrayente}"/>
+                <p:tooltip for="somTipoDocumentoElContrayenteSerial" value="#{i18n['postgrabacion.expedir.rcm.textoayudatipodocumento']}"/>
+                <h:panelGrid columns="4" rendered="#{postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioElContrayente}">
+                    <p:outputLabel id="otTomoElContrayente" for="itTomoElContrayente" 
+                                   value="#{i18n['postgrabacion.expedir.rcm.numerodocumentotomo']}"/>
+                    <p:outputLabel id="otFolioElContrayente" for="itFolioElContrayente"
+                                   value="#{i18n['postgrabacion.expedir.rcm.numerodocumentofolio']}"/>
+                    <p:outputLabel id="otCodOficinaElContrayente" for="itCodOficinaElContrayente" 
+                                   value="#{i18n['postgrabacion.expedir.rcm.codigooficina']}"/>
+                    <p:outputLabel id="otTipoRegistroElContrayente" for="itTipoRegistroElContrayente"
+                                   value="#{i18n['postgrabacion.expedir.rcm.tiporegistro']}"/>
+                    <h:panelGrid columns="2">
+                        <p:inputText id="itTomoElContrayente" 
+                                     value="#{postGrabarExpedirRCMBean.numeroTomoDocumentoElContrayente}"
+                                     required="true"
+                                     requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}" maxlength="4"
+                                     disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                     readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}">
+                            <f:validateLongRange maximum="9999"/>
+                        </p:inputText>
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TOMO)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TOMO)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_TOMO)}"
+                                         update="dlgObserv"/>
+                    </h:panelGrid>
+                    <h:panelGrid columns="2">
+                        <p:inputText id="itFolioElContrayente" 
+                                     value="#{postGrabarExpedirRCMBean.numeroFolioDocumentoElContrayente}"
+                                     required="true"
+                                     requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}"
+                                     maxlength="4"
+                                     disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                     readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}">
+                            <f:validateLongRange maximum="9999"/>
+                        </p:inputText>
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FOLIO)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FOLIO)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_FOLIO)}"
+                                         update="dlgObserv"/>
+                    </h:panelGrid>
+                    <h:panelGrid columns="2">
+                        <p:inputText id="itCodOficinaElContrayente" 
+                                     value="#{postGrabarExpedirRCMBean.codigoOficinaElContrayente}"
+                                     required="true"
+                                     requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}" 
+                                     maxlength="3"
+                                     disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                     readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}">
+                        </p:inputText>
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CODIGO_OFICINA_EL_CONTRAYENTE)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CODIGO_OFICINA_EL_CONTRAYENTE)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_CODIGO_OFICINA_EL_CONTRAYENTE)}"
+                                         update="dlgObserv"/>
+                    </h:panelGrid>
+                    <h:panelGrid columns="2">
+                        <p:inputText id="itTipoRegistroElContrayente" 
+                                     value="#{postGrabarExpedirRCMBean.tipoRegistroElContrayente}"
+                                     required="true"
+                                     requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}" maxlength="3"
+                                     disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                     readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}">
+                        </p:inputText>
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_REGISTRO_EL_CONTRAYENTE)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_REGISTRO_EL_CONTRAYENTE)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_TIPO_REGISTRO_EL_CONTRAYENTE)}"
+                                         update="dlgObserv"/>
+                    </h:panelGrid>
+                    <p:message for="itFolioElContrayente" id="itFolioElContrayenteMsg"/>
+                    <p:message for="itTomoElContrayente" id="itTomoElContrayenteMsg"/>
+                    <p:message for="itCodOficinaElContrayente" id="itCodOficinaElContrayenteMsg"/>
+                    <p:message for="itTipoRegistroElContrayente" id="itTipoRegistroElContrayenteMsg"/>
+                </h:panelGrid>
+            </h:panelGrid>
+            <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.notaotracontrayentes']}"/>
+        </p:fieldset>
+        <!--Panel donde se solicitan el tipo y numero de documento de la contrayente-->
+        <p:fieldset legend="#{i18n['label.contrayentes.la']}" id="fsLaContrayente" 
+                    rendered="#{postGrabarExpedirRCMBean.renderExpedicion or postGrabarExpedirRCMBean.renderContrayentesReemplazo}">
+            <h:panelGrid columns="3" style="width: 100%"> 
+                <p:outputLabel value="#{i18n['certificacionese.clasedocumento']}:*"
+                               styleClass="ani-normal"
+                               id="otClaseDocumentoLaContrayente"/>
+                <p:outputLabel value="#{i18n['rd.frm1.label.numdoc']}:"
+                               styleClass="ani-normal"
+                               for="itDocumentoIdentidadLaContrayente"/>
+                <p:spacer/>
+                <h:panelGrid columns="2">
+                    <p:selectOneMenu value="#{postGrabarExpedirRCMBean.rcmNuevo.claseDocDeLaContrayente}" 
+                                     required="true" 
+                                     id="somTipoDocumentoLaContrayenteSerial"
+                                     requiredMessage="#{i18n['postgrabacion.expedir.rcm.tipodocumentorequerido']}"
+                                     styleClass="ani-normalgrisdiez"
+                                     disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                     >
+                        <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                        <f:selectItems value="#{postGrabarExpedirRCMBean.claseDocumentosLaContrayente}"
+                                       var="claseDocumentoLaContrayente"
+                                       itemValue="#{claseDocumentoLaContrayente.tipoDoc}"
+                                       itemLabel="#{claseDocumentoLaContrayente.tipoDoc.descripcion}"/>
+                        <p:ajax 
+                            process="@this"
+                            update="fsLaContrayente" 
+                            event="change" 
+                            listener="#{postGrabarExpedirRCMBean.somtipoDocumentoLaContrayenteSerialListener}"/>
+                        <f:converter converterId="claseDocJSFConverter"/>
+                    </p:selectOneMenu> 
+                    <p:commandButton process="@this"  
+                                     icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CLASE_DOC_DE_LA_CONTRAYENTE)}"
+                                     style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CLASE_DOC_DE_LA_CONTRAYENTE)}"
+                                     actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_CLASE_DOC_DE_LA_CONTRAYENTE)}"
+                                     update="dlgObserv"/>
+                </h:panelGrid>
+                <h:panelGrid columns="2">
+                    <p:inputText value="#{postGrabarExpedirRCMBean.rcmNuevo.numDocDeLaContrayente}"
+                                 required="#{postGrabarExpedirRCMBean.numeroDocumentoLaContrayenteObligatorio}" 
+                                 requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}"
+                                 id="itDocumentoIdentidadLaContrayente"
+                                 styleClass="ani-normalgrisdez"
+                                 readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                 disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                 rendered="#{!postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioLaContrayente}"
+                                 maxlength="20"/>
+                    <p:commandButton process="@this"  
+                                     icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUM_DOC_DE_LA_CONTRAYENTE)}"
+                                     style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_NUM_DOC_DE_LA_CONTRAYENTE)}"
+                                     actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_NUM_DOC_DE_LA_CONTRAYENTE)}"
+                                     update="dlgObserv"
+                                     rendered="#{!postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioLaContrayente}"/>
+                </h:panelGrid>
+                <p:spacer/>
+                <p:message for="somTipoDocumentoLaContrayenteSerial" showDetail="flase" showSummary="true"
+                           rendered="#{!postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioLaContrayente}"/>
+                <p:message for="itDocumentoIdentidadLaContrayente" showDetail="false" showSummary="true"
+                           id="itDocumentoIdentidadLaContrayenteMsg"
+                           rendered="#{!postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioLaContrayente}"/>
+                <p:tooltip for="somTipoDocumentoLaContrayenteSerial" value="#{i18n['postgrabacion.expedir.rcm.textoayudatipodocumento']}"/>
+                <h:panelGrid columns="4" rendered="#{postGrabarExpedirRCMBean.renderNumeroDocumentoTomoFolioLaContrayente}">
+                    <p:outputLabel id="otTomoLaContrayente" for="itTomoLaContrayente" 
+                                   value="#{i18n['postgrabacion.expedir.rcm.numerodocumentotomo']}"/>
+                    <p:outputLabel id="otFolioLaContrayente" for="itFolioLaContrayente"
+                                   value="#{i18n['postgrabacion.expedir.rcm.numerodocumentofolio']}"/>
+                    <p:outputLabel id="otCodOficinaLaContrayente" for="itCodOficinaLaContrayente" 
+                                   value="#{i18n['postgrabacion.expedir.rcm.codigooficina']}"/>
+                    <p:outputLabel id="otTipoRegistroLaContrayente" for="itTipoRegistroLaContrayente"
+                                   value="#{i18n['postgrabacion.expedir.rcm.tiporegistro']}"/>
+                    <h:panelGrid columns="2">
+                        <p:inputText id="itTomoLaContrayente" 
+                                     value="#{postGrabarExpedirRCMBean.numeroTomoDocumentoLaContrayente}"
+                                     required="true"
+                                     requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}" maxlength="4"
+                                     disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                     readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}">
+                            <f:validateLongRange maximum="9999"/>
+                        </p:inputText> 
+                        <p:commandButton process="@this"
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TOMO)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TOMO)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_TOMO)}"
+                                         update="dlgObserv"/>
+                    </h:panelGrid>
+                    <h:panelGrid columns="2">
+                        <p:inputText id="itFolioLaContrayente" 
+                                     value="#{postGrabarExpedirRCMBean.numeroFolioDocumentoLaContrayente}"
+                                     required="true"
+                                     requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}" maxlength="4"
+                                     disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                     readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}">
+                            <f:validateLongRange maximum="9999"/>
+                        </p:inputText>
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FOLIO)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_FOLIO)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_FOLIO)}"
+                                         update="dlgObserv"/>
+                    </h:panelGrid>
+                    <h:panelGrid columns="2">
+                        <p:inputText id="itCodOficinaLaContrayente" 
+                                     value="#{postGrabarExpedirRCMBean.codigoOficinaLaContrayente}"
+                                     required="true"
+                                     requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}" 
+                                     maxlength="3"
+                                     disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                     readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}">
+                        </p:inputText> 
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CODIGO_OFICINA_LA_CONTRAYENTE)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_CODIGO_OFICINA_LA_CONTRAYENTE)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_CODIGO_OFICINA_LA_CONTRAYENTE)}"
+                                         update="dlgObserv"/>
+                    </h:panelGrid>
+                    <h:panelGrid columns="2">
+                        <p:inputText id="itTipoRegistroLaContrayente" 
+                                     value="#{postGrabarExpedirRCMBean.tipoRegistroLaContrayente}"
+                                     required="true"
+                                     requiredMessage="#{i18n['rd.error.faltaNumeroDocumento']}" 
+                                     maxlength="3"
+                                     disabled="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}"
+                                     readonly="#{postGrabarExpedirRCMBean.deshabilitarCamposSerial}">
+                        </p:inputText>
+                        <p:commandButton process="@this"  
+                                         icon="#{observacionesBean.obtenerIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_REGISTRO_LA_CONTRAYENTE)}"
+                                         style="#{observacionesBean.obtenerColorIconoObservacionesRCM(observacionesBean.CAMPO_RCM_TIPO_REGISTRO_LA_CONTRAYENTE)}"
+                                         actionListener="#{observacionesBean.abrirDialogoRCMObservaciones(observacionesBean.CAMPO_RCM_TIPO_REGISTRO_LA_CONTRAYENTE)}"
+                                         update="dlgObserv"/>
+                    </h:panelGrid>
+                    <p:message for="itFolioLaContrayente" id="itFolioLaContrayenteMsg"/>
+                    <p:message for="itTomoLaContrayente" id="itTomoLaContrayenteMsg"/>
+                    <p:message for="itCodOficinaLaContrayente" id="itCodOficinaLaContrayenteMsg"/>
+                    <p:message for="itTipoRegistroLaContrayente" id="itTipoRegistroLaContrayenteMsg"/>
+                </h:panelGrid>
+            </h:panelGrid>
+            <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.notaotracontrayentes']}"/>
+        </p:fieldset>  
+        <p:panelGrid columns="2" rendered="#{postGrabarExpedirRCMBean.renderTableSirc or postGrabarExpedirRCMBean.renderDataTable}">
+            <p:outputLabel value="#{i18n['certificacionese.oficinaregistro']}"/> 
+            <p:outputLabel value="#{especificarOficinaBean.oficinaDeRegistro.descripcion}"/>
+        </p:panelGrid>
+        <p:dataTable id="dtRegistros" value="#{postGrabarExpedirRCMBean.registrosEncontrados}"
+                     selection="#{postGrabarExpedirRCMBean.rcmSeleccionadoReemplazo}"
+                     var="rcmLst" rowKey="#{rcmLst.idRCM}"
+                     rendered="#{postGrabarExpedirRCMBean.registrosEncontrados!=null and postGrabarExpedirRCMBean.registrosEncontrados.size()>0}">
+            <p:ajax event="rowSelectRadio" process="@this" update="@all" 
+                    listener="#{postGrabarExpedirRCMBean.dtRegistrosEncontradosSeleccionListener}"/>          
+            <p:columnGroup type="header">
+                <p:row>
+                    <p:column rowspan="3" headerText="Selección" rendered="#{postGrabarExpedirRCMBean.renderDataTable}"/>
+                    <p:column colspan="4" headerText="Datos de los Contrayentes" />                    
+                    <p:column rowspan="3" headerText="#{i18n['postgrabacion.expedir.rcm.titulotablalugarcelebracion']}"/>                    
+                    <p:column rowspan="3" headerText="#{i18n['postgrabacion.expedir.rcm.fechacele']}"/>
+                    <p:column rowspan="3" headerText="#{i18n['postgrabacion.expedir.rcm.titulotablaevento']}"/>
+                    <p:column rowspan="3" headerText="#{i18n['postgrabacion.expedir.rcm.titulotablatomo']}"/>
+                    <p:column rowspan="3" headerText="#{i18n['postgrabacion.expedir.rcm.titulotablafolio']}"/>
+                    <p:column rowspan="3" headerText="#{i18n['postgrabacion.expedir.rcm.titulotablafuente']}"/>
+                </p:row>
+                <p:row>
+                    <p:column colspan="2" headerText="El Contrayente" />
+                    <p:column colspan="2" headerText="La Contrayente" />
+                </p:row>
+                <p:row>
+                    <p:column headerText="Identificación" />
+                    <p:column headerText="Apellidos y Nombres" />
+                    <p:column headerText="Identificación" />
+                    <p:column headerText="Apellidos y Nombres" />                    
+                </p:row>
+            </p:columnGroup>
+            <p:column selectionMode="single" style="width: 30px" rendered="#{postGrabarExpedirRCMBean.renderDataTable}"/>
+            <p:column>
+                <h:outputText value="#{rcmLst.claseDocContrayente.descripcion} #{rcmLst.numDocContrayente}"/>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{rcmLst.primerApellidoContrayente} #{rcmLst.segundoApellidoContrayente} #{rcmLst.primerNombreContrayente} #{rcmLst.segundoNombreContrayente}"/>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{rcmLst.claseDocDeLaContrayente.descripcion} #{rcmLst.numDocDeLaContrayente}"/>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{rcmLst.primerApellidoDeLaContrayente} #{rcmLst.segundoApellidoDeLaContrayente} #{rcmLst.primerNombreDeLaContrayente} #{rcmLst.segundoNombreDeLaContrayente}"/>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{rcmLst.mpioCelebracion.descripcion}"/>
+            </p:column>
+            <p:column>
+                <h:outputText id="otFechaInscripcion" value="#{rcmLst.fechaCelebracionMatrimonio!=null?rcmLst.fechaCelebracionMatrimonio:rcmLst.fechaCelebracionMatrimonioINV}">
+                    <f:convertDateTime rendered="#{rcmLst.fechaCelebracionMatrimonio!=null}" timeZone="GMT-5"
+                                       pattern="dd/MM/yyyy"/>
+                </h:outputText>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{rcmLst.tipoEventoRCx.descripcion}"/>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{rcmLst.tomo}"/>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{rcmLst.folio}"/>
+            </p:column>
+            <p:column>
+                <h:outputText value="SRCW"/>
+            </p:column>
+        </p:dataTable>
+        <p:dataTable id="dtRegistrosSirc" value="#{postGrabarExpedirRCMBean.registrosEncontradosSirc}"
+                     var="SircRCMLst" rowKey="#{SircRCMLst.serial}"
+                     rendered="#{postGrabarExpedirRCMBean.registrosEncontradosSirc!=null and postGrabarExpedirRCMBean.registrosEncontradosSirc.size()>0}">
+            <p:ajax event="rowSelectRadio" process="@this" update="@all" 
+                    listener="#{postGrabarExpedirRCMBean.dtRegistrosEncontradosSeleccionListener}"/>            
+            <p:columnGroup type="header">
+                <p:row>
+                    <p:column rowspan="3" headerText="Selección" rendered="#{postGrabarExpedirRCMBean.renderTableSirc}"/>
+                    <p:column colspan="4" headerText="Datos de los Contrayentes" />                    
+                    <p:column rowspan="3" headerText="#{i18n['postgrabacion.expedir.rcm.titulotablalugarcelebracion']}"/>
+                    <p:column rowspan="3" headerText="#{i18n['postgrabacion.expedir.rcm.fechacele']}"/>
+                    <p:column rowspan="3" headerText="#{i18n['postgrabacion.expedir.rcm.titulotablaevento']}"/>
+                    <p:column rowspan="3" headerText="#{i18n['postgrabacion.expedir.rcm.titulotablatomo']}"/>
+                    <p:column rowspan="3" headerText="#{i18n['postgrabacion.expedir.rcm.titulotablafolio']}"/>
+                    <p:column rowspan="3" headerText="#{i18n['postgrabacion.expedir.rcm.titulotablafuente']}"/>
+                </p:row>
+                <p:row>
+                    <p:column colspan="2" headerText="El Contrayente" />
+                    <p:column colspan="2" headerText="La Contrayente" />
+                </p:row>
+                <p:row>
+                    <p:column headerText="Identificación" />
+                    <p:column headerText="Apellidos y Nombres" />
+                    <p:column headerText="Identificación" />
+                    <p:column headerText="Apellidos y Nombres" />                    
+                </p:row>
+            </p:columnGroup>
+            <p:column selectionMode="single" style="width: 30px" rendered="#{postGrabarExpedirRCMBean.renderTableSirc}"/>
+            <p:column>
+                <h:outputText value="#{SircRCMLst.claseDocContrayente} #{SircRCMLst.numDocContrayente}"/>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{SircRCMLst.primerApellidoContrayente} #{SircRCMLst.segundoApellidoContrayente} #{SircRCMLst.primerNombreContrayente} #{SircRCMLst.segundoNombreContrayente}"/>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{SircRCMLst.claseDocDeLaContrayente} #{SircRCMLst.numDocDeLaContrayente}"/>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{SircRCMLst.primerApellidoDeLaContrayente} #{SircRCMLst.segundoApellidoDeLaContrayente} #{SircRCMLst.primerNombreDeLaContrayente} #{SircRCMLst.segundoNombreDeLaContrayente}"/>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{localizacionBean.getMpioPorPaisDeptoYCodMpio(SircRCMLst.paisCelebracion, SircRCMLst.departamentoCelebracion, SircRCMLst.mpioCelebracion).descripcion}"/>
+            </p:column>
+            <p:column>
+                <h:outputText id="otFechaInscripcion" value="#{SircRCMLst.fechaCelebracionMatrimonio}">
+                    <f:convertDateTime rendered="#{SircRCMLst.fechaCelebracionMatrimonio!=null}" timeZone="GMT-5"
+                                       pattern="dd/MM/yyyy"/>
+                </h:outputText>
+            </p:column>
+            <p:column>
+            </p:column>
+            <p:column>
+            </p:column>
+            <p:column>
+            </p:column>
+            <p:column>
+                <h:outputText value="SIRC"/>
+            </p:column>
+        </p:dataTable>
+        <p:separator style="color: green; background-color: green;"
+                     rendered="#{postGrabarExpedirRCMBean.renderExpedicion}"/>
+        <!--Botones de aceptar y cancelar-->
+        <p:commandButton value="#{i18n['postgrabacion.expedir.rcm.aceptaropcion']}"
+                         update="@all" process="@form @widgetVar(fechaSerialVacia) @widgetVar(fechaSerial)"
+                         disabled="#{postGrabarExpedirRCMBean.renderBotonAceptarTomaSerial}"
+                         actionListener="#{postGrabarExpedirRCMBean.btnAceptarFormularioTomaSerialListener}" 
+                         rendered="#{postGrabarExpedirRCMBean.renderExpedicion or postGrabarExpedirRCMBean.renderContrayentesReemplazo}"/>
+        <p:commandButton value="#{i18n['postgrabacion.expedir.rcm.aceptaropcion']}"
+                         update="@form" process="@form"
+                         id="cbtnReemplazoSerial"
+                         rendered="#{postGrabarExpedirRCMBean.renderReemplazo}"
+                         actionListener="#{postGrabarExpedirRCMBean.btnAceptarFormularioTomaSerialReemplazoListener}"/>
+        <p:commandButton value="#{i18n['postgrabacion.expedir.rcm.volver']}"
+                         process="@this" update="@all"
+                         actionListener="#{postGrabarExpedirRCMBean.volverASeleccionOpcion}"
+                         rendered="#{postGrabarExpedirRCMBean.renderExpedicion or postGrabarExpedirRCMBean.renderReemplazo or postGrabarExpedirRCMBean.renderContrayentesReemplazo}"/>
+        <p:commandButton 
+            value="#{i18n['postgrabacion.expedir.rcm.cancelaropcion']}" 
+            process="@this" 
+            update="@all"
+            actionListener="#{postGrabarExpedirRCMBean.btnCancelarSerialYTomo}"
+            rendered="#{postGrabarExpedirRCMBean.renderExpedicion or postGrabarExpedirRCMBean.renderReemplazo or postGrabarExpedirRCMBean.renderContrayentesReemplazo}"/>  
+        <!--<p:dialog header="Imprimir Borrador" widgetVar="dlgImprimirBorrador" 
+                  position="top" closable="false"
+                  id="dlgBorr" modal="true" minHeight="40">
+            <p:scrollPanel style="width: 600px; height: 200px" mode="native">
+                <ui:include src="#{postGrabarExpedirRCMBean.imprimirBorrador()}"/>
+            </p:scrollPanel>
+        </p:dialog>-->
+        <p:dialog header="Observaciones" widgetVar="dlgObservaciones" 
+                  position="top"
+                  id="dlgObserv" modal="true" minHeight="40">
+
+            <p:scrollPanel style="width: 800px; height: 300px" mode="native">
+                <ui:include src="../../cuComunes/observacionesRCM.xhtml"/>
+            </p:scrollPanel>
+
+        </p:dialog> 
+    </h:form>
+</html>
+

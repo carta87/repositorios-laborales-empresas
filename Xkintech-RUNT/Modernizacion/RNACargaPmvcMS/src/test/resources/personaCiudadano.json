@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "tipoDoc": "C",
+    "numeroDoc": "79883927",
+    "celular" : "32150002925",
+    "primerNombre" : "RICARDO",
+    "segundoNombre"  : "ALONSO",
+    "primerApellido" : "CHICANGANA",
+    "segundoApellido" : "VIDAL",
+    "email" : "rchicangana@gmail.com",
+    "telefono" : "3002093658",
+    "departamento"  : 11,
+    "municipio"  : 11001000,
+    "direccion" : "Cll 150 #53-28 apto 304"
+  }
+]

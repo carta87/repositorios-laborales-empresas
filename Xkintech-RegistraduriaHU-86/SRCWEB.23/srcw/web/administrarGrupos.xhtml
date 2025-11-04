@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="./mainTemplate.xhtml">
+        <ui:define name="content">
+
+            <h:form id="administrarGrupos">
+
+
+                <p:outputPanel id = "principal" rendered="#{administrarGrupos.vistaPrincipal}">
+
+                    <h1>
+                        <h:outputText value="#{i18n['admingrupos.label.consultarGrupo']}"/>
+                    </h1>        
+                    <p:outputPanel id="botones">
+                        <h:panelGrid  columns="3">
+                            <p:commandButton id="botonConsultarGrupo"
+                                             value="#{i18n['admingrupos.boton.consultarGrupo']}"                                                                                                 
+                                             style="margin-left:50px"
+                                             action="#{administrarGrupos.listenerBtnConsultarGrupo()}"
+                                             update=":administrarGrupos"
+                                             widgetVar="botonConsulta"
+                                             accesskey="C"
+                                             oncomplete="botonConsulta.enable();"
+                                             onclick="botonConsulta.disable();"
+                                             >
+                            </p:commandButton>
+
+                            <p:commandButton id="botonInsertarGrupo"
+                                             value="#{i18n['admingrupos.boton.insertarGrupo']}"                                                                                                 
+                                             style="margin-left:50px"
+                                             accesskey="I"
+                                             action="#{administrarGrupos.listenerBtnInsertarGrupo()}"
+                                             update=":administrarGrupos"
+
+                                             >
+                            </p:commandButton>
+
+                        </h:panelGrid>
+
+                    </p:outputPanel>   
+                    <p:separator styleClass="separador" style=""/>
+                    <br/>
+
+                    <h:panelGrid columns="2">
+                        <p:column>
+                            <h:outputLabel value="#{i18n['admingrupos.label.nombreGrupo']}" 
+                                           style="margin-left:50px"
+                                           styleClass="label"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="listGrupos" 
+                                             style="width:500px"
+                                             value="#{administrarGrupos.grupoSeleccionado}"
+                                             >
+                                <f:converter converterId="sgrGrupoJSFConverter"/>
+                                <f:selectItem itemValue="#{null}" 
+                                              itemLabel="#{i18n['cmb.contenidobase']}" />
+                                <f:selectItems value="#{administrarGrupos.obtenerGrupos()}" 
+                                               var="grupo"
+                                               itemValue="#{grupo}"
+                                               itemLabel="#{grupo.nombre}"
+                                               />
+                            </p:selectOneMenu>
+                        </p:column>
+                    </h:panelGrid>
+                    <p:separator styleClass="separador" style=""/>
+                    <br/>
+
+
+                    <ui:include src="admin/grupos/consultarGrupos.xhtml" />
+                </p:outputPanel>                        
+                <ui:include src="admin/grupos/consultaDetalle.xhtml" />                        
+                <ui:include src="admin/grupos/editarGrupos.xhtml" />
+                <ui:include src="admin/grupos/insertarGrupos.xhtml" />                    
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>

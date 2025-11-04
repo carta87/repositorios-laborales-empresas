@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!--
+    Modificado: Las fechas se presenten con un calendario que permita 
+                seleccionar un rango amplio de años.
+    Auto:       Leonardo Herrera Rojas
+    Fecha:      21-04-2015
+    
+    Modificación: Se cambio el máximo número de caracteres para el serial.
+    Autor:        Leonardo Reyes
+    Fecha:        31-08-2016
+    
+    Modificado: Ampliar la longitud del campo descripcionAntecedente.
+    Autor:      Leidy Rico
+    Fecha:      17-01-2017
+    -->
+    
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h1>
+                    <h:outputText value="#{i18nMatrimonio['reemplazo.serial.rcn.titulo']}"/>
+                </h1>
+                
+                <h:form id="mainForm">
+                    <input type="hidden" name="modulo" id="modulo"
+                           value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item"
+                           value="${param.item}"/>
+                    <p:growl id="growl" sticky="true" showDetail="true" showSummary="false"/>
+                    <p:messages id="messages" globalOnly="true"/>
+                    <p:outputPanel id="zeroToUpdate">
+                        <p:separator style="color: rgb(51, 102, 103); background-color: rgb(51, 102, 103);" rendered="#{!reemplazoSerialRCMCtrl.fase2}"/>
+                        <h:panelGrid columns="2" id="zeroGrid">
+                            <p:commandButton value="#{i18nMatrimonio['reemplazo.serial.rcn.iniciarVerificacion']}" 
+                                             update="zeroToUpdate firstGrid messages toUpdate secondToUpdate growl"
+                                             action="#{reemplazoSerialRCMCtrl.findRCM()}" rendered="#{!reemplazoSerialRCMCtrl.fase2}"
+                                             accesskey="V"/>
+                            <p:button href="index.jsp" value="#{i18nMatrimonio['reemplazo.serial.rcn.cancelar']}"
+                                      rendered="#{!reemplazoSerialRCMCtrl.fase2}"
+                                      id="cancelButton"
+                                      accesskey="C"/>
+                        </h:panelGrid>
+                    </p:outputPanel>
+                    <p:separator id="zeroSeparator"/>
+                    <h:panelGrid columns="6" id="firstGrid">
+                        <p:outputLabel value="#{i18nMatrimonio['reemplazo.serial.rcn.noSerialAReemplazar']}*" 
+                                       styleClass="ani-normal"/> 
+                        <p:inputText label="#{i18nMatrimonio['reemplazo.serial.rcn.noSerialAReemplazar']}" 
+                                     required="true" maxlength="10" id="noSerialAReemplazar"
+                                     requiredMessage="#{i18nMatrimonio['reemplazo.serial.rcm.numeroSerial.requerido']}"
+                                     value="#{reemplazoSerialRCMCtrl.noSerial}"
+                                     converterMessage="#{i18n['valorNumerico']}"
+                                     readonly="#{reemplazoSerialRCMCtrl.fase2}"
+                                     styleClass="soloNumeros ani-normalgrisdiez"
+                                     onkeypress="return isNumberKey(event)">
+                            <f:convertNumber pattern="########"/>
+                        </p:inputText>
+                        <p:message for="noSerialAReemplazar" showDetail="false" showSummary="true"/>
+                        <p:outputLabel value="#{i18nMatrimonio['reemplazo.serial.rcm.label.fechainscripcion']}:*" 
+                                       styleClass="ani-normal"
+                                       rendered="#{not reemplazoSerialRCMCtrl.fase3}"/>
+                        <p:calendar label="#{i18nMatrimonio['reemplazo.serial.rcm.label.fechainscripcion']}:" 
+                                    required="true"
+                                    requiredMessage="#{i18nMatrimonio['reemplazo.serial.rcm.fechaSerial.requerido']}" 
+                                    id="fechainscripcion"
+                                    value="#{reemplazoSerialRCMCtrl.fechaInscripcion}"
+                                    pattern="dd/MM/yyyy"
+                                    styleClass="ani-normalgrisdiez"
+                                    rendered="#{!reemplazoSerialRCMCtrl.fase2}"
+                                    maxdate="#{reemplazoSerialRCMCtrl.today}"
+                                    locale="es"
+                                    yearRange="c-60:c+5"
+                                    navigator="true"
+                                    onkeyup="this.value=formateafecha(this.value);">
+                            <f:converter converterId="dateJSFConverter"/>
+                            <f:validator validatorId="maxTodayJSFValidator" />                            
+                        </p:calendar>
+                        <p:inputText readonly="#{reemplazoSerialRCMCtrl.fase2}"
+                                     value="#{reemplazoSerialRCMCtrl.fechaInscripcion}"
+                                     rendered="#{reemplazoSerialRCMCtrl.fase2 and not reemplazoSerialRCMCtrl.fase3}"
+                                     styleClass="ani-normalgrisdiez">
+                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+                        </p:inputText>
+                        <p:message for="fechainscripcion" showDetail="false" showSummary="true"/>
+                    </h:panelGrid>
+                    <p:separator/>
+                    <p:outputPanel id="toUpdate">
+                        <h:panelGrid columns="1" 
+                                     rendered="#{reemplazoSerialRCMCtrl.fase2 and !reemplazoSerialRCMCtrl.fase3}"
+                                     id="secondGrid">
+                            <p:outputLabel value="#{i18nMatrimonio['reemplazo.serial.rcn.seleccioneAntecedente']}" 
+                                           styleClass="ani-normal"
+                                           style="font-weight: bold;"/>
+                        </h:panelGrid>                
+                        <p:separator rendered="#{reemplazoSerialRCMCtrl.fase2 and !reemplazoSerialRCMCtrl.fase3}" id="firstSeparator"/>
+                        <f:subview id="antecedente1">
+                            <h:panelGrid columns="2" rendered="#{reemplazoSerialRCMCtrl.fase2 and !reemplazoSerialRCMCtrl.fase3}"
+                                         id="thirdGrid">
+                                <p:outputLabel value="#{i18nMatrimonio['reemplazo.serial.rcn.documentoAntecedente']}*" 
+                                               styleClass="ani-normal"/>
+                                <h:panelGrid columns="2">
+                                    <h:selectOneMenu value="#{reemplazoSerialRCMCtrl.tipoAntedenteSelected}" 
+                                                     required="true" 
+                                                     requiredMessage="#{i18nMatrimonio['reemplazo.serial.rcm.documentoAntecedente.requerido']}"
+                                                     id="tipoAntedenteSelected"
+                                                     styleClass="ani-normalgrisdiez">
+                                        <p:ajax update="@form:toUpdate @form:messages @form:growl" 
+                                                listener="#{reemplazoSerialRCMCtrl.changeDocAntecedente}"/>
+                                        <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                        <f:selectItems value="#{reemplazoSerialRCMCtrl.antecedentesDocs}"
+                                                       var="antecedenteDoc"
+                                                       itemValue="#{antecedenteDoc.tipoDocumentoAntecedente.codTipoDocAntecedente}"
+                                                       itemLabel="#{antecedenteDoc.tipoDocumentoAntecedente.descripcion}"/>
+                                    </h:selectOneMenu>
+                                    <p:message for="tipoAntedenteSelected" showDetail="false" showSummary="true"/>
+                                </h:panelGrid>
+                                <p:outputLabel for="descripcionAntecedente" value="#{i18nMatrimonio['reemplazo.serial.rcm.descAntecedente']}" />
+                                <h:panelGrid columns="2">
+                                    <p:inputTextarea autoResize="false" value="#{reemplazoSerialRCMCtrl.descripcionAntecedente}"  style=" width: 400px; resize:none;"
+                                                 maxlength="160"
+                                                 id="descripcionAntecedente"/>
+                                    <p:message for="descripcionAntecedente" />
+                                </h:panelGrid>
+                                <p:outputLabel value="#{i18n['label.motivo.reemplazo']}*" 
+                                               styleClass="ani-normal" 
+                                               rendered="#{not empty reemplazoSerialRCMCtrl.tipoAntedenteSelected}"/>
+                                <h:panelGrid columns="2" rendered="#{not empty reemplazoSerialRCMCtrl.tipoAntedenteSelected}">
+                                    <p:selectManyMenu id="motivosRemplazo" 
+                                                      value="#{reemplazoSerialRCMCtrl.motivosReemplazoSelected}" 
+                                                      style="width:500px;height:200px" showCheckbox="true"
+                                                      required="true"
+                                                      requiredMessage="#{i18nMatrimonio['reemplazo.serial.rcm.motivoReemplazo.requerido']}" 
+                                                      converter="javax.faces.Integer"
+                                                      styleClass="ani-normalgrisdiez">  
+                                        <f:selectItems value="#{reemplazoSerialRCMCtrl.motivosReemplazo}" 
+                                                       var="motRem" itemLabel="#{motRem.codNota.descripcionNota}" 
+                                                       itemValue="#{motRem.idAntecedenteNota}" />
+                                    </p:selectManyMenu>
+                                    <p:message for="motivosRemplazo" showDetail="false" showSummary="true"/>
+                                </h:panelGrid>                         
+                            </h:panelGrid>
+                        </f:subview>
+                        <p:separator rendered="#{reemplazoSerialRCMCtrl.fase2 and !reemplazoSerialRCMCtrl.fase3}" id="thirdSeparator"/>                        
+                    </p:outputPanel>
+                    <p:outputPanel id="secondToUpdate" style="width: 100%">
+                        <h:panelGrid width="100%" columns="1" style="text-align: center;" 
+                                     rendered="#{(reemplazoSerialRCMCtrl.fase2) and (!reemplazoSerialRCMCtrl.fase3)}">
+                            <h:panelGroup style="text-align: center; width: 100%">
+                                <p:commandButton value="#{i18n['boton.continuar']}"
+                                                 action="#{reemplazoSerialRCMCtrl.goToFase3}"
+                                                 id="continuarButton" ajax="false"
+                                                 accesskey="O"/>
+                                <!-- update="toUpdate secondToUpdate :thirdToUpdate :messages :growl" -->
+                                <p:button href="index.jsp" 
+                                          value="#{i18nMatrimonio['reemplazo.serial.rcn.cancelar']}"
+                                          accesskey="C"/>
+                            </h:panelGroup>                        
+                        </h:panelGrid>
+                    </p:outputPanel>
+                    
+                    <ui:include src="validarReemplazoRCM/fase3.xhtml"/>
+                    
+                    <p:dialog header="#{i18n['prercn.label.confirmacion']}" widgetVar="dlgAntecedente" id="dlgAntecedente" modal="true" visible="#{reemplazoSerialRCMCtrl.modAntecedente==true}" >
+                        <p:outputPanel id="toUpdateDlg">
+                        <f:subview id="antecedente2">
+                            <h:panelGrid columns="2" rendered="#{reemplazoSerialRCMCtrl.modAntecedente}"
+                                         id="thirdGrid">
+                                <p:outputLabel value="#{i18nMatrimonio['reemplazo.serial.rcn.documentoAntecedente']}*" 
+                                               styleClass="ani-normal"/>
+                                <h:panelGrid columns="2">
+                                    <h:selectOneMenu value="#{reemplazoSerialRCMCtrl.tipoAntedenteSelected}" 
+                                                     required="true" 
+                                                     requiredMessage="#{i18nMatrimonio['reemplazo.serial.rcm.documentoAntecedente.requerido']}"
+                                                     id="tipoAntedenteSelected"
+                                                     styleClass="ani-normalgrisdiez">
+                                        <p:ajax update="@form:toUpdateDlg @form:messages @form:growl" 
+                                                listener="#{reemplazoSerialRCMCtrl.changeDocAntecedente}"/>
+                                        <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                        <f:selectItems value="#{reemplazoSerialRCMCtrl.antecedentesDocs}"
+                                                       var="antecedenteDoc"
+                                                       itemValue="#{antecedenteDoc.tipoDocumentoAntecedente.codTipoDocAntecedente}"
+                                                       itemLabel="#{antecedenteDoc.tipoDocumentoAntecedente.descripcion}"/>
+                                    </h:selectOneMenu>
+                                    <p:message for="tipoAntedenteSelected" showDetail="false" showSummary="true"/>
+                                </h:panelGrid>
+                                <p:outputLabel for="descripcionAntecedente" value="#{i18nMatrimonio['reemplazo.serial.rcm.descAntecedente']}" />
+                                <h:panelGrid columns="2">
+                                    <p:inputText value="#{reemplazoSerialRCMCtrl.descripcionAntecedente}"  style=" width: 400px"
+                                                 id="descripcionAntecedente">
+                                    </p:inputText>  
+                                    <p:message for="descripcionAntecedente" />
+                                </h:panelGrid>
+                                <p:outputLabel value="#{i18n['label.motivo.reemplazo']}*" 
+                                               styleClass="ani-normal" 
+                                               rendered="#{not empty reemplazoSerialRCMCtrl.tipoAntedenteSelected}"/>
+                                <h:panelGrid columns="2" rendered="#{not empty reemplazoSerialRCMCtrl.tipoAntedenteSelected}">
+                                    <p:selectManyMenu id="motivosRemplazo" 
+                                                      value="#{reemplazoSerialRCMCtrl.motivosReemplazoSelected}" 
+                                                      style="width:500px;height:200px" showCheckbox="true"
+                                                      required="true"
+                                                      requiredMessage="#{i18nMatrimonio['reemplazo.serial.rcm.motivoReemplazo.requerido']}" 
+                                                      converter="javax.faces.Integer"
+                                                      styleClass="ani-normalgrisdiez">  
+                                        <f:selectItems value="#{reemplazoSerialRCMCtrl.motivosReemplazo}" 
+                                                       var="motRem" itemLabel="#{motRem.codNota.descripcionNota}" 
+                                                       itemValue="#{motRem.idAntecedenteNota}" />
+                                    </p:selectManyMenu>
+                                    <p:message for="motivosRemplazo" showDetail="false" showSummary="true"/>
+                                </h:panelGrid>
+                            </h:panelGrid>
+                        </f:subview>
+                        
+                        
+                        <p:commandButton value="#{i18nMatrimonio['reemplazo.serial.rcn.aceptar']}"
+                             rendered="#{reemplazoSerialRCMCtrl.modAntecedente}"            
+                             action="#{reemplazoSerialRCMCtrl.modificarAntecedente(false)}"
+                             ajax="false"
+                             accesskey="A">
+                        </p:commandButton>
+                        </p:outputPanel>
+                    </p:dialog>
+                </h:form>
+                <!--<ui:include src="validarReemplazoRCM/index.xhtml" />-->
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

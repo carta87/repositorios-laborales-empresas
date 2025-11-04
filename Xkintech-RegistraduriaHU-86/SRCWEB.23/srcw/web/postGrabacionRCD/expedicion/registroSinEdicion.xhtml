@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel value="Datos del Registro"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid id="pgSerialFechaInsSinEdicion" columns="4" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+        <h:outputText value="Serial*"/>
+        <p:inputText value="#{postGrabacionRCDBean.rcd.serial}"
+                     disabled="true">
+            <f:validateDoubleRange minimum="0" maximum="9999999999"/>
+        </p:inputText>        
+        <h:outputText value="Fecha Inscripcion (dd/mm/aaaa)"/>
+        <p:calendar value="#{postGrabacionRCDBean.fechaInscripcion}"
+                    converter="fechaInvalidaConverter"
+                    navigator="true"
+                    pattern="dd/MM/yyyy"
+                    readonlyInput="false"
+                    yearRange="1900:2030"
+                    disabled="true">
+        </p:calendar>        
+    </p:panelGrid>
+
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel value="Oficina de Registro"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid columns="6" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+        <h:outputText value="Codigo"/>
+        <p:inputText value="#{postGrabacionRCDBean.especificarOficinaBean.oficinaDeRegistro.codOficina}"
+                     disabled="true">
+        </p:inputText>
+        <h:outputText value="Clase"/>
+        <p:inputText value="#{postGrabacionRCDBean.especificarOficinaBean.oficinaDeRegistro.tipoOficina.descripcion}"
+                     disabled="true">
+        </p:inputText>
+        <h:outputText value="Nombre"/>
+        <p:inputText value="#{postGrabacionRCDBean.especificarOficinaBean.oficinaDeRegistro.descripcion}"
+                     disabled="true">
+        </p:inputText>
+        <h:outputText value="Pais"/>
+        <p:inputText value="#{postGrabacionRCDBean.especificarOficinaBean.oficinaDeRegistro.pais.descripcion}"
+                     disabled="true">
+        </p:inputText>
+        <h:outputText value="Departamento"/>
+        <p:inputText value="#{postGrabacionRCDBean.especificarOficinaBean.oficinaDeRegistro.depto.descripcion}"
+                     disabled="true">
+        </p:inputText>
+        <h:outputText value="Municipio"/>
+        <p:inputText value="#{postGrabacionRCDConsultasBean.obtenerNombreMunicipioOficina(
+                              postGrabacionRCDBean.especificarOficinaBean.oficinaDeRegistro)}"
+                     disabled="true">
+        </p:inputText>
+    </p:panelGrid>   
+
+</html>
+

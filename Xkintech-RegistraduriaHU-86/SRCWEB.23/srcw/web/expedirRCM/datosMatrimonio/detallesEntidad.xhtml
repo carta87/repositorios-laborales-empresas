@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Pestaña detalles de entidad con estilos como expedir RCN.
+    Autor: Carlos Tafur - Nitolo - 2023/10/30.
+    -->
+    <p:panelGrid id="entidadQueReporta" style="width:100%;">
+        <!-- Entidad que reporta -->
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6"><h:outputText value="#{i18n['label.entidad']}"/>
+                </p:column>
+            </p:row>
+        </f:facet> 
+        <p:row>
+            <!-- Clase -->
+            <p:column>
+                <p:outputLabel id="labelTipoOficinaAntecedenteRcmNew" 
+                               value="#{i18n['label.clase']}:"
+                               for="tipoOficinaAntecedenteRcmNew"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="tipoOficinaAntecedenteRcmNew"                                 
+                                 value="#{expedirRCMController.rcmNuevo.claseEntidadQueAcreditaMatrimonio}"
+                                 valueChangeListener="#{expedirRCMController.claseOficinaMatrimonioValueChange}"
+                                 style="width: 100%;"
+                                 required="#{empty expedirRCMController.rcmNuevo.otra}" 
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['alert.error.clase.entidad']}"
+                                 widgetVar="tipoOficinaAntecedenteRcmNew"                                
+                                 disabled="#{expedirRCMController.contiuarGrabar}">
+                    <p:ajax event="valueChange"
+                            ignoreAutoUpdate="true" 
+                            process="@this" 
+                            update="mainForm:entidadQueReporta"  
+                            listener="#{expedirRCMController.claseMatrimonioListener}" />
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{expedirRCMController.tipoOficinas}"
+                                   var="iterator"
+                                   itemValue="#{iterator}"
+                                   itemLabel="#{iterator.descripcion}"/>
+                    <f:converter converterId="tipoOficinaJSFConverter"/>
+                </p:selectOneMenu>              
+            </p:column>
+            <!-- nombre -->
+            <p:column>
+                <p:outputLabel id="labelNombreOficina"  for="oficinaMatrimonio"
+                               value="#{ expedirRCMController.rcmNuevo.claseEntidadQueAcreditaMatrimonio.tipoOficina eq expedirRCMController.TIPO_OFICINA_PARROQUIA_O_IGLESIA ? i18nMatrimonio['nombre'] : i18nMatrimonio['nombre']}"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="oficinaMatrimonio" 
+                                 panelStyle="width:180px"
+                                 value="#{expedirRCMController.entidadAcredita}" 
+                                 disabled="#{(expedirRCMController.contiuarGrabar) || (expedirRCMController.rcmNuevo.claseEntidadQueAcreditaMatrimonio.tipoOficina eq expedirRCMController.TIPO_OFICINA_PARROQUIA_O_IGLESIA)}"
+                                 requiredMessage="#{i18n['alert.error.nombre.entidad']}"                               
+                                 effect="fade" 
+                                 var="iterator"
+                                 style="width:160px" 
+                                 filter="true" 
+                                 filterMatchMode="startsWith">                    
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{expedirRCMController.oficinasMatrimonioList}"
+                                   var="iterator"
+                                   itemValue="#{iterator}"
+                                   itemLabel="#{iterator.descripcion}"/>
+                    <p:column>
+                        <h:outputText value="#{iterator.descripcion}"/>
+                    </p:column>
+                    <f:converter converterId="oficinaJSFConverter"/>
+                    <p:ajax event="change"
+                            update="@this @form"/>
+                </p:selectOneMenu>              
+            </p:column>
+        </p:row>
+        <!-- Otra Entidad -->
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelOtraEntidad" for="descripcionAntecedente"
+                               value="#{ expedirRCMController.rcmNuevo.claseEntidadQueAcreditaMatrimonio.tipoOficina eq expedirRCMController.TIPO_OFICINA_PARROQUIA_O_IGLESIA ? i18nMatrimonio['otra'] : i18nMatrimonio['otra']}" />
+            </p:column>
+            <p:column colspan="6">
+                <h:inputText value="#{expedirRCMController.rcmNuevo.otra}"
+                             maxlength="60"
+                             size="70"
+                             id="otraOficina"
+                             readonly="#{expedirRCMController.contiuarGrabar}"
+                             requiredMessage="#{i18n['alert.error.nombre.otra.entidad']}"
+                             required="#{expedirRCMController.rcmNuevo.claseEntidadQueAcreditaMatrimonio.tipoOficina eq expedirRCMController.TIPO_OFICINA_PARROQUIA_O_IGLESIA }">
+                    <p:ajax update="@this" process="@this"/>
+                </h:inputText>            
+            </p:column>
+        </p:row>
+    </p:panelGrid>   
+</html>

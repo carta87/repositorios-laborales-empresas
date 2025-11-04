@@ -1,0 +1,71 @@
+[
+  {
+    "id": 492159,
+    "tipoProceso": {
+      "id": 15,
+      "nombre": "IVA CREI Exención Carga Exceptuada",
+      "requierePago": 0,
+      "estado": 1,
+      "codigo": "IVACREI_EXC"
+    },
+    "placa": "BPF401",
+    "estado": "RECHAZADA"
+  },
+  {
+    "id": 546022,
+    "tipoProceso": {
+      "id": 15,
+      "nombre": "IVA CREI Exención Carga Exceptuada",
+      "requierePago": 0,
+      "estado": 1,
+      "codigo": "IVACREI_EXC"
+    },
+    "placa": "SNJ902",
+    "estado": "EN TRAMITE"
+  },
+  {
+    "id": 490614,
+    "tipoProceso": {
+      "id": 12,
+      "nombre": "IVA CREI Exención Pasajeros",
+      "requierePago": 0,
+      "estado": 1,
+      "codigo": "IVACREI"
+    },
+    "placa": "SMM072",
+    "estado": "RECHAZADA",
+    "personaCrei": {
+      "id":12,
+      "tipoDoc": "C",
+      "numeroDoc": "123456"
+    }
+  },
+
+  {
+    "id": 490610,
+    "tipoProceso": {
+      "id": 12,
+      "nombre": "IVA CREI Exención Pasajeros",
+      "requierePago": 0,
+      "estado": 1,
+      "codigo": "IVACREI"
+    },
+    "placa": "SMM072",
+    "estado": "RECHAZADA",
+    "personaCrei": {
+      "id":12,
+      "numeroDoc": "123456"
+    }
+  },
+  {
+    "id": 100,
+    "tipoProceso": {
+      "id": 12,
+      "nombre": "IVA CREI Exención Pasajeros",
+      "requierePago": 0,
+      "estado": 1,
+      "codigo": "IVACREI"
+    },
+    "estado": "RECHAZADA"
+  }
+]

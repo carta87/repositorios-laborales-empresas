@@ -1,0 +1,289 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    Modificado: Las fechas se presenten con un calendario que permita 
+                seleccionar un rango amplio de años.
+    Auto:       Leonardo Herrera Rojas
+    Fecha:      21-04-2015
+    
+    Modificación: Se cambio el máximo número de caracteres para el serial.
+    Autor:        Leonardo Reyes
+    Fecha:        31-08-2016
+    
+    Modificado: Ampliar la longitud del campo descripcionAntecedente.
+    Autor:      Leidy Rico
+    Fecha:      17-01-2017
+    
+    HU-85
+    Vista principal donde se presentan las pestañas del formulario,
+    llamado de los mensajes y botones con estilos como expedir RCN.
+    Autor:  Carlos Tafur  - 2023/10/30.
+    -->
+    <ui:composition template="./mainTemplate.xhtml">
+        <ui:define name="jsCssAdicionales" >
+            <script type="text/javascript" src="js/matrimonio/RCMWizard.js"></script>
+        </ui:define>
+
+        <ui:define name="content">
+            <h:form id="mainForm">
+                <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                <input type="hidden" name="item" id="item" value="${param.item}"/>
+
+                <!--Modal de carga cuando sucede un ajax-->
+                <p:ajaxStatus 
+                    onstart="PF('statusDialog').show(); habilitarFinalizar({enable: false});" 
+                    onsuccess="ajaxStatusCtrl.onSuccess()" />
+                <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+                    <p:graphicImage value="/images/ajax-loader.gif" />
+                </p:dialog> 
+
+                <!--Encabezado del formulario-->
+                <h:panelGroup id="header" layout="block" style="height:50px;">
+                    <!--Titulo del formulario-->
+                    <h:outputText value="#{i18n['reemplazo.serial.rcn.titulo']}" style="font-weight:900;font-size: x-large;"/>
+                    <h:panelGroup id="buttonHeaderDiv" layout="block" style="float: right;">
+
+                        <!--Boton posponer-->
+                        <p:commandButton
+                            id="botonPosponerLibroVarios" 
+                            value="#{i18n['libvar.label.posponer']}" 
+                            styleClass="wizzard_posponer"  
+                            type="button"
+                            accesskey="P"
+                            rendered="#{reemplazoSerialRCMCtrl.activaLibroVarios and (reemplazoSerialRCMCtrl.numeroPestanias-1 eq reemplazoSerialRCMCtrl.numeroActual)}">
+                            <p:ajax update="modalDialogpos" listener="#{reemplazoSerialRCMCtrl.setPosponerLibroVarios(true)}"></p:ajax>
+                        </p:commandButton>
+
+                        <!---Botton Cancelar-->
+                        <p:commandButton 
+                            id="cancelarSL"
+                            value="#{i18n['boton.cancelar']}"            
+                            styleClass="wizzard_cancelar" 
+                            type="reset" 
+                            accesskey="C" 
+                            icon="ui-icon-close"
+                            iconPos="right"              
+                            onclick="controlSiguiente.cancelar()"
+                            rendered="#{!(reemplazoSerialRCMCtrl.activaLibroVarios and reemplazoSerialRCMCtrl.numeroActual eq reemplazoSerialRCMCtrl.numeroPestanias-1)}"/>
+                    </h:panelGroup>
+                </h:panelGroup>
+
+                <div style="display: flex; justify-content: center;">
+                    <!--Boton anterior arriba-->
+                    <h:panelGroup id="anteriorButtonArriba">
+                        <p:commandButton  id="anteriorArriba"
+                                          value="#{i18n['boton.anterior']}" 
+                                          styleClass="wizzard_atras"                                         
+                                          type="button"
+                                          onclick="PF('wiz').back();"
+                                          accesskey="A"
+                                          rendered="#{(reemplazoSerialRCMCtrl.numeroActual gt 1) and (reemplazoSerialRCMCtrl.numeroActual lt 10) }">
+                            <p:ajax update="wizard"/>
+                        </p:commandButton>
+                    </h:panelGroup>
+
+                    <!--Muestro los pasos en el cual se encuentra y el total de pasos-->
+                    <p:outputLabel 
+                        id="pasos1"   
+                        value="#{i18n['label.paso']} #{reemplazoSerialRCMCtrl.numeroActual} #{i18n['label.de']} #{reemplazoSerialRCMCtrl.numeroPestanias}" 
+                        style="text-align: center; color: #CCCCCC; font-size: medium; font-weight: 500; align-self: center; flex: 1;"/>
+
+                    <h:panelGroup id="siguienteButtonGroupArriba">
+                        <p:commandButton  id="siguienteArriba" 
+                                          value="#{reemplazoSerialRCMCtrl.textoBotonSiguiente}"                                            
+                                          styleClass="wizzard_delante" 
+                                          type="button"                                  
+                                          onclick="controlSiguiente.siguiente(event)"                   
+                                          style="float:right;"
+                                          accesskey="#{reemplazoSerialRCMCtrl.teclaAccesoBotonSiguiente}"
+                                          rendered="#{(not (reemplazoSerialRCMCtrl.numeroPestanias eq reemplazoSerialRCMCtrl.numeroActual))or reemplazoSerialRCMCtrl.numeroPestanias eq 1 }">
+                        </p:commandButton>
+
+                        <!--Actualiza el wizard completo al llegar a notas, siempre que no haya mensajes de error-->
+                        <p:remoteCommand
+                            id="updateWizard"
+                            onstart="console.log('updateWizard')"
+                            name="updateWizard"
+                            update="wizard" />
+                    </h:panelGroup>
+                </div>
+
+                <!--Contiene formulario de consulta en dialogo  para agregar hijos-->
+                <ui:include src="reemplazoSerialRCM/dialogosHijos.xhtml"/>  
+
+                <h:panelGroup id="wizard" >
+                    <h:panelGroup >
+                        <h:inputText 
+                            id="noSerialAReemplazarEncabezado" 
+                            styleClass="wizzard_atras"  
+                            style="text-align: center" 
+                            value="#{i18n['label.numero.serial.reemplazar']}:  #{reemplazoSerialRCMCtrl.noSerial}"                                 
+                            maxlength="10"
+                            disabled="true"
+                            readonly="true"
+                            size="30"
+                            rendered="#{(reemplazoSerialRCMCtrl.numeroActual gt 1) and (reemplazoSerialRCMCtrl.numeroActual lt 9) }">                        
+                        </h:inputText>
+                    </h:panelGroup>                  
+                    <p:wizard backLabel="Anterior"  
+                              nextLabel="Siguiente"
+                              showNavBar="false"  
+                              showStepStatus="true" 
+                              widgetVar="wiz" 
+                              flowListener="#{reemplazoSerialRCMCtrl.handleFlow}" >
+
+                        <p:tab id="busqueda"
+                               titletip="busqueda" 
+                               title="#{i18n['label.busqueda']}" 
+                               titleStyle="text-transform: uppercase;">
+                            <p:panel  header="#{i18n['label.verificacion.reemplazo.rcm']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="reemplazoSerialRCM/busqueda.xhtml"/>
+                            </p:panel>
+                        </p:tab>
+                        <p:tab id="oficinaRegistro"
+                               titletip="oficinaRegistro" 
+                               title="#{i18n['comunes.seleccionoficina.titulo']}" 
+                               titleStyle="text-transform: uppercase;"
+                               rendered="#{reemplazoSerialRCMCtrl.mostrarPestanias}">
+                            <p:panel  header="#{i18n['label.oficina.registro']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="reemplazoSerialRCM/oficinaRegistro.xhtml"/>
+                            </p:panel>
+                        </p:tab>
+                        <p:tab  id="datosContrayentes"  
+                                titletip="datosContrayentes"  
+                                title="#{i18n['datosContrayentes']}" 
+                                titleStyle="text-transform: uppercase;"
+                                rendered="#{reemplazoSerialRCMCtrl.mostrarPestanias}">
+                            <p:panel header="#{i18nMatrimonio['datosContrayentes']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="reemplazoSerialRCM/datosContrayentes.xhtml"/>         
+                            </p:panel>
+                        </p:tab>
+                        <p:tab id="datosMatrimonio" 
+                               titletip="datosMatrimonio"  
+                               title="#{i18n['datosMatrimonio']}" 
+                               titleStyle="text-transform: uppercase;"
+                               rendered="#{reemplazoSerialRCMCtrl.mostrarPestanias}">
+                            <p:panel header="#{i18nMatrimonio['datosMatrimonio']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="reemplazoSerialRCM/datosMatrimonio.xhtml"/>
+                            </p:panel>
+                        </p:tab>
+                        <p:tab id="datosDeclarante"   
+                               titletip="datosDeclarante"  
+                               title="#{i18n['datosDeclarante']}"  
+                               titleStyle="text-transform: uppercase;"
+                               rendered="#{reemplazoSerialRCMCtrl.mostrarPestanias}">
+                            <p:panel header="#{i18n['datosDeclarante']}">
+                                 <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="reemplazoSerialRCM/datosDeclarante.xhtml"/>
+                            </p:panel>
+                        </p:tab>
+                        <p:tab id="capitulacionesMatrimoniales" 
+                               titletip="capitulacionesMatrimoniales" 
+                               title="#{i18n['capitulacionesMatrimoniales']}"
+                               titleStyle="text-transform: uppercase;"
+                               rendered="#{reemplazoSerialRCMCtrl.mostrarPestanias}">
+                            <p:panel  header="#{i18nMatrimonio['capitulacionesMatrimoniales']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="reemplazoSerialRCM/capitulacionesMatrimoniales.xhtml"/>
+                            </p:panel>
+                        </p:tab>
+                        <p:tab id="hijosLegitimados" 
+                               titletip="hijosLegitimados" 
+                               title="#{i18n['hijosLegitimados']}"
+                               titleStyle="text-transform: uppercase;"
+                               rendered="#{reemplazoSerialRCMCtrl.mostrarPestanias}">
+                            <p:panel  header="#{i18n['subtitulo.datos.hijos.legitimados']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="reemplazoSerialRCM/hijosLegitimos.xhtml"/>
+                            </p:panel>
+                        </p:tab>
+                        <p:tab id="notas"
+                               titletip="notas"
+                               title="#{i18n['notas']}" 
+                               titleStyle="text-transform: uppercase;"
+                               rendered="#{reemplazoSerialRCMCtrl.mostrarPestanias}">
+                            <p:panel header="#{i18n['subtitulo.datos.notas']}">
+                                <ui:include src="reemplazoSerialRCM/notas.xhtml"/>
+                            </p:panel>
+                        </p:tab>                       
+                        <p:tab id="borrador"
+                               titletip="borrador"
+                               title="#{i18n['rcx.pestaña.ver.borrador']}"
+                               titleStyle="text-transform: uppercase;"
+                               rendered="#{reemplazoSerialRCMCtrl.mostrarPestanias}">
+                            <p:panel header="#{i18n['subtitulo.borrador.rcm']}">
+                                <script type="text/javascript">initializeData({});</script>
+                                <ui:include src="reemplazoSerialRCM/vistaPreviaRCM.xhtml" />
+                            </p:panel>
+                        </p:tab>  
+                        <p:tab id="libroVarios"
+                               titletip="libroVarios" 
+                               title="#{i18n['libvar.label.titulo']}"    
+                               titleStyle="text-transform: uppercase;"
+                               rendered="#{reemplazoSerialRCMCtrl.activaLibroVarios}">
+                            <p:panel header="#{i18n['subtitulo.datosLibroVarios']}">     
+                                <script type="text/javascript">componentUtils.controlTabkey(); initializeData({navigate: false});</script>
+                                <ui:include src="reemplazoSerialRCM/libroVarios.xhtml"/>
+                            </p:panel>
+                        </p:tab>
+                        <p:tab id="imprimirBorrador"
+                               titletip="imprimirBorrador" 
+                               title="#{i18n['imprimirBorrador']}"
+                               titleStyle="text-transform: uppercase;"
+                               rendered="#{reemplazoSerialRCMCtrl.mostrarPestanias}">
+                            <p:panel header="#{i18n['imprimirBorrador']}">
+                                <script type="text/javascript">initializeData({navigate: false}); habilitarFinalizar({enable: ($("div.ui-wizard").find("li").length !== 10)});</script>
+                                <ui:include src="reemplazoSerialRCM/imprimirBorrador.xhtml"/>
+                            </p:panel>
+                        </p:tab>
+                    </p:wizard> 
+                </h:panelGroup>    
+
+                <div style="display: flex; justify-content: center;">
+                    <h:panelGroup id="anteriorButtonAbajo">
+                        <p:commandButton id="anteriorAbajo"
+                                         value="#{i18n['boton.anterior']}" 
+                                         styleClass="wizzard_atras"  
+                                         type="button" 
+                                         onclick="PF('wiz').back()" 
+                                         rendered="#{(reemplazoSerialRCMCtrl.numeroActual gt 1) and (reemplazoSerialRCMCtrl.numeroActual lt 10)}">
+                            <p:ajax update="wizard" process="@form"/>
+                        </p:commandButton>
+                    </h:panelGroup>
+
+                    <!--Muestro los pasos en el cual se encuentra y el total de pasos-->
+                    <p:outputLabel 
+                        id="pasos2" 
+                        value="#{i18n['label.paso']} #{reemplazoSerialRCMCtrl.numeroActual} #{i18n['label.de']} #{reemplazoSerialRCMCtrl.numeroPestanias}" 
+                        style="text-align: center; color: #CCCCCC; font-size: medium; font-weight: 500; align-self: center; flex: 1;"/>
+
+                    <h:panelGroup id="siguienteButtonGroupAbajo">
+                        <p:commandButton  id="siguienteAbajo"
+                                          value="#{reemplazoSerialRCMCtrl.textoBotonSiguiente}" 
+                                          styleClass="wizzard_delante"                                           
+                                          type="button"                                      
+                                          style="float:right;" ajax="true" 
+                                          onclick="controlSiguiente.siguiente(event);
+                                                  componentUtils.getPFElement('siguienteArriba').getJQ().focus()"
+                                          rendered="#{(not (reemplazoSerialRCMCtrl.numeroPestanias eq reemplazoSerialRCMCtrl.numeroActual))or reemplazoSerialRCMCtrl.numeroPestanias eq 1 }"/>
+                    </h:panelGroup>
+                    <input id="finalFocus" style="height: 0px; border: 0px; width: 0px;"></input>
+                </div>
+
+                <!--Contiene los mensajes que se muestran en el formulario-->
+                <ui:include src="reemplazoSerialRCM/dialogos.xhtml" />
+                
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

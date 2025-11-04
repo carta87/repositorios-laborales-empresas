@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+    <style type="text/css">
+        .ui-widget,.ui-widget .ui-widget {
+            font-size: 90% !important;
+        }
+    </style>
+    </h:head>
+    <h:body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h1>#{i18n['irg.titulo.titulo']}</h1>
+                <p:separator id="separator" />
+                <p:spacer width="400" height="40" />
+                <h:form id="formulario-IRG" style="margin: 0 auto;width: 800px " >
+                    <p:messages id="messages" showDetail="false" autoUpdate="true" closable="true" />
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <h:outputText  value="#{i18n['irg.subtitulo.tipos']}" styleClass="label" />
+                    <p:spacer width="500" height="50" />
+                    <h:panelGrid  columns="2" border="0" style="font-family: Arial ;font-size:8px; margin: 0 auto;width: 500px;border: solid #336669 ;border-width:1px;border-style:outset">
+                    <p:selectManyCheckbox id="selecciona" value="#{irg.tipoOficinaSeleccionado}" 
+                                          layout="pageDirection" required="true" 
+                                          requiredMessage="#{i18n['irg.error.tipooficina']}" >
+                        <f:selectItems value="#{irg.tiposOficinasIRG}" var="tipo"
+                                              itemValue="#{tipo.codTipoOficina}" itemLabel="#{tipo.descripcion}"/>
+                    </p:selectManyCheckbox>
+                    <p:message for="selecciona"  display="icon"/>
+                    </h:panelGrid>
+                    <p:spacer width="500" height="50" />
+                    <h:panelGrid  columns="1" styleClass="label">
+                    <h:outputText  value="#{i18n['irg.filtro.periodo']} " />
+                    </h:panelGrid>
+                    <p:spacer width="500" height="50" />
+                    <h:panelGrid  columns="10">
+                        <h:outputScript name="calendar_es.js" library="js"  ></h:outputScript>
+                        <h:outputText value="#{i18n['irg.label.fechainicial']} " />
+                        <p:calendar value="#{irg.fechaentrada}" id="FechaInicial" navigator="true" 
+                                    size="10" locale="es"  pattern="dd/MM/yyyy" maxdate="#{irg.fechaActual}"
+                                    onkeyup="this.value=formateafecha(this.value);"
+                                    onblur="valFechaMenorActual('', this.id, '');validafecha(this.value, this.id);"
+                                    styleClass="rightText" required="true" 
+                                    requiredMessage="#{i18n['irg.error.fecha.inicial']}" />
+                        <h:outputText value="#{i18n['irg.label.periodo']}" styleClass="label" />
+                        <p:message for="FechaInicial" display="icon" showDetail="false"/>
+                        <h:outputText value="#{i18n['irg.label.fechafinal']}"/>
+                        <p:calendar value="#{irg.fechafinal}" id="FechaFinal" size="10" navigator="true" 
+                                    locale="es" pattern="dd/MM/yyyy" maxdate="#{irg.fechaActual}" 
+                                    onkeyup="this.value=formateafecha(this.value);"
+                                    onblur="valFechaMenorActual('', this.id, '');validafecha(this.value, this.id);"
+                                    required="true" 
+                                    requiredMessage="#{i18n['irg.error.fecha.final']}" />
+                        <h:outputText value="#{i18n['irg.label.periodo']}"/>
+                        <p:message for="FechaFinal" display="icon" showDetail="false"/>
+                    </h:panelGrid>
+                    <p:spacer width="400" height="40" />
+                    <p:separator id="separator2"/>
+                    <h:panelGrid  columns="2"  style="margin: 0 auto;width: 500px">
+                        <h:commandButton id="ejecuta" value="#{i18n['boton.continuar']}" action="#{irg.genera}" accesskey="O" />
+                        <h:button id="ejecuta1" value="#{i18n['boton.cancelar']}" outcome="index.jsp" accesskey="C"/>
+                    </h:panelGrid>
+                </h:form>
+                <p:separator id="separator3"/>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+ </html>

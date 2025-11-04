@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"> 
+    <p:messages id="mensajesOficina"
+                autoUpdate="true"
+                showDetail="false"
+                closable="true"/>
+    <script type="text/javascript">componentUtils.setMensaje("mensajesOficina");componentUtils.inicioTab('inputFuncionarioAutoriza')</script>
+    
+    <p:panelGrid style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="2">#{i18nNacimiento['exprcn.pestanaOficina.detallesFuncionario']}</p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <p:column style="width:21%;">
+                <h:outputText value="#{i18nNacimiento['exprcn.label.autoriza.funcionario']}:* "></h:outputText>
+            </p:column>
+            <p:column>
+                <p:inputText 
+                    autocomplete="off"
+                    label="#{i18nNacimiento['exprcn.label.autoriza.funcionario']}" id="inputFuncionarioAutoriza"  
+                             value="#{ManageBeanRCN.registroRCN.nombreFuncionarioAutoriza}"
+                             required="true" requiredMessage="#{i18nNacimiento['exprcn.val.error.autoriza.funcionario']}" 
+                             maxlength="60" onkeyup="#{ManageBeanRCN.expresionRegularSinNumeros}"
+                             onmousemove="#{ManageBeanRCN.expresionRegularSinNumeros}"
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};"
+                             >
+                </p:inputText>
+            </p:column>
+        </p:row>
+        <p:row>
+            <p:column>
+                <h:outputText value="#{i18nNacimiento['exprcn.label.fechainscripcion']} "></h:outputText>
+            </p:column>
+            <p:column>
+                <h:outputText value="#{ManageBeanRCN.fechaFormateada}" ></h:outputText>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+
+    <p:panelGrid style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">#{i18nNacimiento['exprcn.pestanaOficina.detallesOficinaAut']}</p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <p:column style="width: 5%">
+                <h:outputText value="#{i18nNacimiento['exprcn.label.oficina.codigo']}:  "></h:outputText>
+            </p:column>
+             <p:column style="width: 25%">
+                <h:outputText value='#{ManageBeanRCN.datosOficina.oficinaAutoriza.codOficina}'></h:outputText>
+            </p:column >
+            <p:column style="width: 5%">
+                <h:outputText value="#{i18nNacimiento['exprcn.label.oficina.nom']}: "></h:outputText>
+            </p:column>
+            <p:column style="width: 25%">
+                <h:outputText value='#{ManageBeanRCN.datosOficina.oficinaAutoriza.descripcion}'></h:outputText>
+            </p:column>
+            <p:column style="width: 37%" colspan="2">
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+
+    <p:panelGrid style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">#{i18nNacimiento['exprcn.pestanaOficina.detallesOficinaReg']}</p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+            <p:column style="width: 5%"><h:outputText value="#{i18nNacimiento['exprcn.label.oficina.clase']}: "/></p:column>
+            <p:column style="width: 25%;"><h:outputText value='#{ManageBeanRCN.datosOficina.TOdescripcion}'/></p:column>
+            <p:column style="width: 5%;"><h:outputText value="#{i18nNacimiento['exprcn.label.oficina.codigo']}: "/></p:column>
+            <p:column style="width: 25%;"><h:outputText value='#{ManageBeanRCN.datosOficina.codOficina}'/></p:column>
+            <p:column style="width: 5%;"><h:outputText value="#{i18nNacimiento['exprcn.label.oficina.nom']}: "/></p:column>
+            <p:column style="width: 25%;"><h:outputText value='#{ManageBeanRCN.datosOficina.descripcion}'/></p:column>
+        </p:row>
+
+        <p:row>
+            <p:column><h:outputText value="#{i18nNacimiento['exprcn.label.oficina.pais']}: "/></p:column>
+            <p:column><h:outputText value='#{ManageBeanRCN.datosOficina.descPais}'/></p:column>
+            <p:column><h:outputText value="#{i18nNacimiento['exprcn.label.oficina.dpto']}: "/></p:column>
+            <p:column><h:outputText value='#{ManageBeanRCN.datosOficina.descDpto}'/></p:column>
+            <p:column><h:outputText value="#{i18nNacimiento['exprcn.label.oficina.mpio']}: "/></p:column>
+            <p:column><h:outputText value='#{ManageBeanRCN.datosOficina.descMunicipio}'/></p:column>
+        </p:row>
+
+    </p:panelGrid>
+
+</html>

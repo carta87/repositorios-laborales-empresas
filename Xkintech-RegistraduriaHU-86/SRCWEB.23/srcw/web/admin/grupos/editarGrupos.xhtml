@@ -1,0 +1,493 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <style>
+        .ui-datatable-scrollable table, .ui-datatable-sticky table {
+            position: relative;
+        }
+    </style>
+    <p:outputPanel id="panelEditarGrupos" rendered="#{administrarGrupos.btnEditarGrupo}" >
+        <h1>
+            <h:outputText  value="#{i18n['admingrupos.label.editarGrupo']}"/>
+        </h1>
+
+        <p:messages id="validaciones" 
+                    closable="true" />
+
+        <p:separator styleClass="separador"/>
+
+        <h:panelGrid columns="2" >
+            <h:outputLabel  value="#{i18n['admingrupos.label.nombreGrupo']}"/>
+            <p:inputText value="#{administrarGrupos.grupoSeleccionado.nombre}"
+                         readonly="true"
+                         style="width: 750px;"
+                         />
+
+            <h:outputLabel  value="#{i18n['admingrupos.label.detalleDescripcion']}"/>
+            <p:inputTextarea value='#{administrarGrupos.grupoSeleccionado.descripcion}'
+                             maxlength="200"
+                             onblur="limitText(this, 200);
+                                     value = value.replace(/ *(?= )/g, '');
+                                     value = value.trim();"
+                             onmouseover="limitText(this, 200)"
+                             rows="10"
+                             cols="22"
+                             style="width: 750px;height: 40px;"                             
+                             validatorMessage="#{i18n['admingrupos.mensaje.maxLongDescripcion']}">
+                <f:validateLength maximum="200" />
+            </p:inputTextarea>
+
+            <h:outputLabel  value="#{i18n['admingrupos.label.detalleHorario']}"/>
+            <p:selectOneMenu id="horarioIngreso" 
+                             style="width: 310px"
+                             value="#{administrarGrupos.hrSeleccionado}">
+                <f:converter converterId="horarioIngresoJSFConverter"/> 
+                <f:selectItems value="#{administrarGrupos.obtenerHorarios()}" 
+                               var="horario"
+                               itemValue="#{horario}"
+                               itemLabel="#{horario.HOIDescripcion}"/>
+            </p:selectOneMenu>
+
+            <h:outputLabel value="#{i18n['admingrupos.label.copiarGrupos']}"></h:outputLabel>
+            <h:selectOneRadio value = "#{administrarGrupos.radioCopiarRoles}"> 
+                <f:selectItem itemValue = "true" itemLabel = "#{i18n['admingrupos.mensaje.si']}" /> 
+                <f:selectItem itemValue = "false" itemLabel = "#{i18n['admingrupos.mensaje.no']}" />
+                <p:ajax listener="#{administrarGrupos.limpiarTablas()}" 
+                        update="grillaGrupos panelTituloGrupos" 
+                        ></p:ajax>
+            </h:selectOneRadio>
+
+            <br></br><br></br>
+
+        </h:panelGrid>
+
+        <p:outputPanel id="panelTituloGrupos">
+            <h:outputLabel value="#{i18n['admingrupos.label.seleccioneGruposCopiar']}"
+                           style="margin-left: 15px"
+                           rendered="#{administrarGrupos.radioCopiarRoles}"></h:outputLabel>
+        </p:outputPanel>
+        <p:outputPanel id="grillaGrupos">
+            <p:panelGrid columns="2" 
+                         rendered="#{administrarGrupos.radioCopiarRoles}">
+
+                <p:column>
+                    <p:dataTable var="grupos" 
+                                 value="#{administrarGrupos.gruposAct}"  
+                                 selection="#{administrarGrupos.gruposSeleccionados}"
+                                 rowKey="#{grupos.id}"  
+                                 sortBy="nombre.toUpperCase()"
+                                 scrollable="true"
+                                 scrollHeight="150"
+                                 style="width: 600px"
+                                 selectionMode="checkbox"
+                                 id="tablaGrupos"
+                                 emptyMessage=""
+                                 widgetVar="gruposDis"
+                                 >
+                        <p:ajax event="rowSelectCheckbox" update="botonSeleccionarG" listener="#{administrarGrupos.onRowSelect}" />
+                        <p:ajax event='toggleSelect' update="botonSeleccionarG" />
+                        <p:ajax event='rowUnselectCheckbox' update='botonSeleccionarG' listener='#{administrarGrupos.onRowUnselect}'/>
+                        <p:ajax event="rowSelect" update="botonSeleccionarG" listener="#{administrarGrupos.onRowSelect}" />
+
+                        <p:column selectionMode="multiple" 
+                                  style="width: 15px; text-align:center"
+                                  />
+
+                        <p:column headerText="#{i18n['admingrupos.label.nombreDelGrupo']}" 
+                                  filterBy="nombre" 
+                                  style="width: 450px;"
+                                  filterMatchMode="contains"
+                                  filterStyle="width: 100%;">  
+
+                            #{grupos.nombre}
+                        </p:column>  
+
+                        <p:column style="text-align: center; width: 20px;" >  
+                            <p:commandButton update=":administrarGrupos:panelEditarGrupos" 
+                                             oncomplete="PF('dialogoGrupos').show()" 
+                                             icon="ui-icon-search" 
+                                             immediate="true"
+                                             action="#{administrarGrupos.detalleRolesGrupo(administrarGrupos.grupoCopiarRoles)}">
+                                <f:setPropertyActionListener value="#{grupos}" target="#{administrarGrupos.grupoCopiarRoles}" />
+                            </p:commandButton>
+                        </p:column>
+
+
+                        <f:facet name="footer">
+                            <p:commandButton id="botonSeleccionarG"
+                                             accesskey="t"
+                                             value="#{i18n['admingrupos.boton.seleccionarGrupo']}"
+                                             action="#{administrarGrupos.copiarRolesGrupo(null)}"
+                                             immediate="true"
+                                             update=":administrarGrupos"
+                                             disabled="#{administrarGrupos.gruposSeleccionados.size()==0}"
+                                             />
+                        </f:facet>
+                    </p:dataTable>
+
+                </p:column>
+
+                <p:column>
+                    <p:dataTable var="gruposSelect" 
+                                 id="tablaGruposSeleccionados"
+                                 value="#{administrarGrupos.mostrarGruposRolSelec}"  
+                                 selection="#{administrarGrupos.gruposRetirados}"
+                                 rowKey="#{gruposSelect.id}"  
+                                 sortBy="nombre.toUpperCase()"
+                                 scrollable="true"
+                                 scrollHeight="150"
+                                 style="width: 600px"
+                                 emptyMessage=""
+                                 widgetVar="tablaGruposSelect"
+                                 >
+                        <p:ajax event="rowSelectCheckbox" update="tablaGruposSeleccionados" listener="#{administrarGrupos.onRowSelect}" />
+                        <p:ajax event='toggleSelect' update="tablaGruposSeleccionados" />
+                        <p:ajax event='rowUnselectCheckbox' update='tablaGruposSeleccionados' listener='#{administrarGrupos.onRowUnselect}'/>
+                        <p:ajax event="rowSelect" update="tablaGruposSeleccionados" listener="#{administrarGrupos.onRowSelect}" />
+
+                        <p:column selectionMode="multiple" 
+                                  style="width: 15px; text-align:center"
+                                  />
+
+                        <p:column headerText="#{i18n['admingrupos.label.grupoSeleccionado']}"
+                                  filterBy="nombre" 
+                                  style="width: 450px;"
+                                  filterMatchMode="contains"
+                                  filterStyle="width: 100%;">  
+
+                            #{gruposSelect.nombre}
+                        </p:column>  
+
+                        <p:column style="width:20px; 
+                                  text-align: center" >  
+                            <p:commandButton update=":administrarGrupos:panelEditarGrupos" 
+                                             oncomplete="PF('dialogoGrupos').show()" 
+                                             icon="ui-icon-search" 
+                                             immediate="true"
+                                             action="#{administrarGrupos.detalleRolesGrupo(administrarGrupos.grupoCopiarRoles)}">
+
+                                <f:setPropertyActionListener value="#{gruposSelect}" target="#{administrarGrupos.grupoCopiarRoles}" />
+                            </p:commandButton>
+                        </p:column>                           
+
+                        <f:facet name="footer">
+                            <p:commandButton id="botonRetirarG"
+                                             accesskey="g"
+                                             value="#{i18n['admingrupos.boton.retirarGrupo']}"
+                                             action="#{administrarGrupos.devolverGrupos()}"
+                                             immediate="true"
+                                             disabled="#{administrarGrupos.gruposRetirados.size()==0}"
+                                             >
+
+                                <p:confirm header="#{i18n['aimg.label.advertencia']}"
+                                           id="confirmaRetirar"
+                                           message="#{i18n['admingrupos.mensaje.retirarGrupo']}"
+                                           icon="ui-icon-alert"
+                                           />
+
+                            </p:commandButton>
+                            <p:confirmDialog id="confirmaCambios">
+                                <p:commandButton id="botonAceptarG"
+                                                 value="#{i18n['admingrupos.mensaje.aceptar']}"
+                                                 styleClass="ui-confirmdialog-yes"
+                                                 />
+                                <p:commandButton id="botonCancelarG"
+                                                 value="#{i18n['admingrupos.mensaje.cancelar']}"
+                                                 styleClass="ui-confirmdialog-no" 
+                                                 />
+                            </p:confirmDialog>                            
+
+                        </f:facet>
+                    </p:dataTable>
+
+                </p:column>    
+            </p:panelGrid>    
+
+
+            <p:dialog widgetVar="dialogoGrupos" 
+                      resizable="false" 
+                      closable="false"
+                      header="#{i18n['admingrupos.mensaje.rolesAsociados']} #{administrarGrupos.grupoCopiarRoles.nombre}">
+                <p:outputPanel id="detalleGrupoRol" 
+                               style="text-align:center;">
+                    <p:dataTable var="roles"
+                                 id="rolesGrupos" 
+                                 value="#{administrarGrupos.rolesAsigGrupo}"
+                                 scrollable="true"
+                                 scrollHeight="#{administrarGrupos.rolesAsigGrupo.size() >= 15 ? 300 : ''}"
+                                 scrollWidth="100%"
+                                 rowKey="#{roles.id}"
+                                 sortBy="nombre.toUpperCase()"
+                                 style="width:730px; text-align:left; border-top: none; 
+                                 margin-top: -15px; margin-left: -11px;"
+                                 emptyMessage="#{i18n['admingrupos.mensaje.noHayRoles']}">
+                        <p:column style="align-content: center; border: none; font-size: 14px">
+                            <h:outputText value="#{roles.nombre}" />
+                        </p:column>
+                    </p:dataTable>                    
+                    <p:commandButton id="botonAceptarDetalle"
+                                     value="#{i18n['admingrupos.boton.aceptar']}"
+                                     accesskey="a"
+                                     styleClass="ui-confirmdialog-yes"
+                                     oncomplete="PF('dialogoGrupos').hide()" 
+                                     />
+                </p:outputPanel>
+            </p:dialog>
+        </p:outputPanel>
+        <br></br><br></br>
+
+
+        <h:outputLabel value="#{i18n['admingrupos.label.seleccionarRoles']}"
+                       style="margin-left: 15px"
+                       ></h:outputLabel> 
+        <p:panelGrid id="grillaRoles"
+                     columns="2">
+
+            <p:column style="padding-left: 0px">
+                <p:dataTable var="roles" 
+                             id="tablaRoles"
+                             value="#{administrarGrupos.roles}"  
+                             selection="#{administrarGrupos.rolesSeleccionados}"
+                             rowKey="#{roles.id}"  
+                             sortBy="nombre.toUpperCase()"
+                             scrollable="true"
+                             scrollHeight="150"
+                             style="width: 600px"
+                             rowSelectMode="checkbox" 
+                             widgetVar="tablaRolesDis"
+                             emptyMessage=""
+                             >
+                    <p:ajax event="rowSelectCheckbox" update="tablaRoles" listener="#{administrarGrupos.onRowSelect}" />
+                    <p:ajax event="rowSelect" update="tablaRoles" listener="#{administrarGrupos.onRowSelect}" />
+
+                    <p:ajax event='toggleSelect' update="tablaRoles" />
+                    <p:ajax event='rowUnselectCheckbox' update='tablaRoles' listener='#{administrarGrupos.onRowUnselect}'/>
+
+                    <p:column selectionMode="multiple"   
+                              style="width:15px;text-align:center"
+                              >
+
+                    </p:column>
+
+                    <p:column headerText="#{i18n['admingrupos.label.nombreRoles']}" 
+                              style="width:450px" 
+                              filterBy="nombre" 
+                              filterMatchMode="contains"
+                              filterStyle="width: 100%;">  
+
+                        #{roles.nombre}
+                    </p:column>  
+
+                    <f:facet name="footer">
+                        <p:commandButton id="botonSeleccionar"
+                                         accesskey="s"
+                                         update=":administrarGrupos"
+                                         value="#{i18n['admingrupos.boton.seleccionarRol']}"
+                                         action="#{administrarGrupos.seleccionarRoles(null)}"
+                                         disabled="#{administrarGrupos.rolesSeleccionados.size()==0}"
+                                         />
+                    </f:facet>
+                </p:dataTable>
+            </p:column>
+
+            <p:column width="50%">
+                <p:dataTable var="rolesSeleccionados" 
+                             id="tablaRolesSelect"
+                             value="#{administrarGrupos.mostrarRolesSeleccionados}"  
+                             selection="#{administrarGrupos.rolesRetirados}"
+                             rowKey="#{rolesSeleccionados.id}"  
+                             sortBy="nombre.toUpperCase()"
+                             scrollable="true"
+                             scrollHeight="150"
+                             style="width: 600px"
+                             rowSelectMode="checkbox" 
+                             emptyMessage=""
+                             widgetVar="tablaRolesSeleccionados"
+                             >
+                    <p:ajax event="rowSelectCheckbox" update="tablaRolesSelect" listener="#{administrarGrupos.onRowSelect}" />
+                    <p:ajax event="rowSelect" update="tablaRolesSelect" listener="#{administrarGrupos.onRowSelect}" />
+
+                    <p:ajax event='toggleSelect' update="tablaRolesSelect" />
+                    <p:ajax event='rowUnselectCheckbox' update='tablaRolesSelect' listener='#{administrarGrupos.onRowUnselect}'/>
+
+                    <p:column selectionMode="multiple" 
+                              style="width:15px;text-align:center"
+                              >
+
+                    </p:column>
+
+                    <p:column headerText="#{i18n['admingrupos.label.rolSeleccionado']}" 
+                              style="width:450px" 
+                              filterBy="nombre" 
+                              filterMatchMode="contains"
+                              filterStyle="width: 100%;">  
+
+                        #{rolesSeleccionados.nombre}
+                    </p:column>  
+
+                    <f:facet name="footer">
+                        <p:commandButton id="botonRetirarRol"
+                                         accesskey="l"
+                                         value="#{i18n['admingrupos.boton.retirarRol']}"
+                                         action="#{administrarGrupos.retirarRoles(null)}"
+                                         disabled="#{administrarGrupos.rolesRetirados.size()==0}"
+                                         update=":administrarGrupos"
+                                         >
+                            <p:confirm header="#{i18n['aimg.label.advertencia']}"
+                                       id="confirmaRetiraRol"
+                                       message="#{i18n['admingrupos.mensaje.retirarRol']}"
+                                       icon="ui-icon-alert"
+                                       />                            
+                        </p:commandButton>
+                    </f:facet>
+                </p:dataTable>
+
+
+            </p:column>
+        </p:panelGrid> 
+        <br></br><br></br>
+
+        <h:outputLabel value="Estado: #{administrarGrupos.grupoCompleto.idEstado.descripcion}"                               
+                       style="margin-left: 15px"></h:outputLabel>
+
+        <p:separator styleClass="separador" style=""/>
+        <p:outputPanel id="botonesEditar">
+            <h:panelGrid  columns="4" 
+                          styleClass="panelGridCentrado">
+                <p:row>
+                    <p:commandButton id="botonActualizar"
+                                     value="#{i18n['admingrupos.boton.actualizar']}"
+                                     accesskey="u"
+                                     actionListener="#{administrarGrupos.validaEditarGrupos()}"
+                                     update="validaciones"
+                                     widgetVar="btnActualizar"
+                                     onclick="btnActualizar.disable();"
+                                     oncomplete="btnActualizar.enable();"
+                                     >
+                    </p:commandButton>    
+
+                    <p:confirmDialog header="#{i18n['aimg.label.advertencia']}"
+                                     message="#{i18n['admingrupos.mensaje.guardarCambios']}"
+                                     severity="alert"
+                                     widgetVar="actualizarGrupoConfirma"
+                                     id="confirmaActualizar"
+                                     >      
+                        <p:commandButton id="botonAceptaCambios"
+                                         value="Aceptar"
+                                         styleClass="ui-confirmdialog-yes"
+                                         actionListener="#{administrarGrupos.listenerBtnActualizarGrupo()}"
+                                         >
+
+                        </p:commandButton>
+
+                        <p:commandButton id="botonCancelarCambio"
+                                         value="#{i18n['admingrupos.mensaje.cancelar']}"
+                                         styleClass="ui-confirmdialog-no" 
+                                         onclick="PF('actualizarGrupoConfirma').hide();"
+                                         />
+                    </p:confirmDialog>
+
+                    <p:dialog widgetVar="dlgActualizacionExitosa"
+                              closable="false"
+                              >
+                        <h:outputText value="#{i18n['admingrupos.mensaje.cambioExitoso']}"/>
+                        <br></br><br></br>
+                        <p:commandButton value="#{i18n['admingrupos.mensaje.aceptar']}" 
+                                         actionListener="#{administrarGrupos.listenerBtnVerDetalleGrupo()}"
+                                         update=":administrarGrupos"/>
+                    </p:dialog>
+
+                    <p:commandButton id="botonEliminar"
+                                     actionListener="#{administrarGrupos.validaUsuariosActivos()}"
+                                     value="#{i18n['admingrupos.boton.eliminar']}"                                                                                               
+                                     accesskey="x"
+                                     update="validaciones"
+                                     oncomplete="goToTop()"                                     
+                                     style="margin-left:50px"
+                                     >
+                    </p:commandButton>   
+                    <p:dialog widgetVar="dlgEliminarGrupo"
+                              closable='false'
+                              resizable="false">
+                        <h:outputText value="#{i18n['admingrupos.mensaje.confirmarEliminar']}"/>
+                        <br></br><br></br>
+
+                        <p:commandButton id="botonAceptarEliminar"
+                                         actionListener="#{administrarGrupos.listenerBtnEliminarGrupo()}"
+                                         value="#{i18n['admingrupos.mensaje.aceptar']}"
+                                         styleClass="ui-confirmdialog-yes"
+                                         oncomplete="PF('dlgEliminarGrupo').hide();"
+                                         >
+
+                        </p:commandButton>
+
+                        <p:commandButton id="botonCancelarEliminar"
+                                         oncomplete="PF('dlgEliminarGrupo').hide();"
+                                         value="#{i18n['admingrupos.mensaje.cancelar']}"
+                                         styleClass="ui-confirmdialog-no" 
+                                         />
+                    </p:dialog>            
+
+                    <p:dialog widgetVar="dlgEliminacionExitosa"
+                              closable="false"
+                              resizable="false"
+                              >
+                        <h:outputText value="#{i18n['admingrupos.mensaje.eliminacionExitosa1']} #{administrarGrupos.grupoSeleccionado.nombre} #{i18n['admingrupos.mensaje.eliminacionExitosa2']}"/>
+                        <br></br><br></br>
+                        <p:commandButton value="#{i18n['admingrupos.mensaje.aceptar']}" 
+                                         actionListener="#{administrarGrupos.listenerBtnRegresar()}"
+                                         update=":administrarGrupos"/>
+                    </p:dialog>
+
+                    <p:commandButton id="botonEdRegresar"
+                                     value="#{i18n['admingrupos.boton.regresar']}"                                                                                                 
+                                     accesskey="r"
+                                     action="#{administrarGrupos.listenerBtnSiRegresa()}"
+                                     style="margin-left:50px"
+                                     update=":administrarGrupos"
+                                     >
+
+                        <p:confirm header="#{i18n['aimg.label.advertencia']}"
+                                   message="#{i18n['admingrupos.mensaje.confirmarRegresar']}"
+                                   icon="ui-icon-alert"
+                                   />
+
+                    </p:commandButton>
+                    <p:confirmDialog global="true">
+                        <p:commandButton id="botonSiRegresa"
+                                         value="#{i18n['admingrupos.mensaje.aceptar']}"
+                                         styleClass="ui-confirmdialog-yes"
+                                         />
+                        <p:commandButton id="botonNoRegresa"
+                                         value="#{i18n['admingrupos.mensaje.cancelar']}"
+                                         styleClass="ui-confirmdialog-no" 
+                                         />
+                    </p:confirmDialog>
+                    <p:commandButton id="botonEdCancelar"
+                                     accesskey="c"
+                                     value="#{i18n['admingrupos.boton.cancelar']}"   
+                                     action="#{administrarGrupos.listenerBtnCancelar()}"
+                                     style="margin-left:50px"
+                                     ></p:commandButton>
+
+                </p:row>
+            </h:panelGrid>
+        </p:outputPanel>                     
+    </p:outputPanel>
+    <script type="text/javascript">
+        function goToTop() {
+            window.scrollTo(0, 0);
+        }
+    </script>        
+    <script>
+        function limitText(limitField, limitNum) {
+            if (limitField.value.length > limitNum) {
+                limitField.value = limitField.value.substring(0, limitNum);
+            }
+        }
+    </script>
+</html>

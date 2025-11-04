@@ -1,0 +1,496 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <style type="text/css">
+            .ui-widget,.ui-widget .ui-widget {
+                font-size: 100% !important;
+            }
+        </style>
+    </h:head>
+    <h:body>               
+        <ui:composition template="./WEB-INF/templates/template.xhtml">
+            <ui:define name="content">
+                <h:form id="formCapturaHuellas">
+                    <p:growl id="growl" showDetail="true" sticky="true"/> 
+                    <p:ajaxStatus onstart="PF('statusDialog').show()" onsuccess="PF('statusDialog').hide()" />
+                    <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+                        <p:graphicImage value="/images/ajax-loader.gif" />
+                    </p:dialog>
+                    <h:panelGrid columns="2" >
+                        <p:commandButton value="Continuar" process="@all" update="@form" actionListener="#{capturaFirmaHuellaImplicados.continuar()}"
+                                         rendered="#{capturaFirmaHuellaImplicados.flujoInicioImpresionBorrador}"/>
+                        <p:commandButton value="C-Cancelar" actionListener="#{capturaFirmaHuellaImplicados.cancelarBoton()}"
+                                         process="@this" update="@form"/>
+                    </h:panelGrid>
+                    <p:separator />
+                    <h:panelGrid columns="2" style="width: 400px" rendered="#{capturaFirmaHuellaImplicados.flujoInicioImpresionBorrador}">
+                        <h:outputText value="Tipo de registro" style="width: 5%"/>
+                        <p:selectOneMenu id="somTipoRegistro" value="#{capturaFirmaHuellaImplicados.tipoRcx}" style="width: 100%">
+                            <f:selectItem itemValue="RCN" itemLabel="RCN"/>
+                            <f:selectItem itemValue="RCM" itemLabel="RCM"/>
+                            <f:selectItem itemValue="RCD" itemLabel="RCD"/>
+                        </p:selectOneMenu>
+                    </h:panelGrid>
+                    <p:separator rendered="#{capturaFirmaHuellaImplicados.flujoInicioImpresionBorrador}"/>
+                    <p:dataTable id="dtConsulta" paginator="true" paginatorAlwaysVisible="false" rows="10" 
+                                 selectionMode="single" selection="#{capturaFirmaHuellaImplicados.filaSeleccionada}" rowKey="#{tabla.id}"
+                                 paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 value="#{capturaFirmaHuellaImplicados.tabla}" var="tabla" emptyMessage="No hay registros"
+                                 rendered="#{capturaFirmaHuellaImplicados.flujoInicioImpresionBorrador}">
+                        <p:ajax event="rowSelect" update=":formCapturaHuellas:pgDatos :formCapturaHuellas:pgTablaRelacion" 
+                                listener="#{capturaFirmaHuellaImplicados.listenerPopupFirmaDigital()}" process="@this"/>
+                        <f:facet name="header">
+                            Regisgtros
+                        </f:facet>
+                        <p:column headerText="Oficina">
+                            <h:outputText value="#{tabla.ofinica}"/>
+                        </p:column>
+                        <p:column headerText="Fecha inscripción">
+                            <h:outputText value="#{tabla.fechaInscripcion}"/>
+                        </p:column>
+                        <p:column headerText="Nombres">
+                            <h:outputText value="#{tabla.nombres}"/>
+                        </p:column>
+                        <p:column headerText="Evento">
+                            <h:outputText value="#{capturaFirmaHuellaImplicados.castingNombreEvento(tabla.evento)}"/>
+                        </p:column>                        
+                    </p:dataTable>
+                    <br/>
+                    <h:panelGroup id="pgDatos">
+                        <h:outputLabel value="El RCX seleccionado es Jurídico" 
+                                       rendered="#{capturaFirmaHuellaImplicados.renderMensajePersonaJuriduca}"/>
+                        <h:panelGroup id="pgDatosRender" rendered="#{capturaFirmaHuellaImplicados.renderFormulario}">
+                            <strong>
+                                <h:outputLabel value="Marque o seleccione si presenta dificultad técnica para la captura de huellas del inscrito" 
+                                               style="font-size: 17px"
+                                               rendered="#{capturaFirmaHuellaImplicados.filaSeleccionada.evento eq 'IN' and capturaFirmaHuellaImplicados.tipoRcx eq 'RCN'}"/>
+                            </strong>
+                            <br/>
+                            <br/>
+                            <p:fieldset legend="INSCRITO" rendered="#{(capturaFirmaHuellaImplicados.filaSeleccionada.evento eq 'IN' or capturaFirmaHuellaImplicados.filaSeleccionada.evento eq 'RS' )
+                                                                      and capturaFirmaHuellaImplicados.tipoRcx eq 'RCN'}">
+                                <p:panelGrid columns="9" style="width: 100%">
+                                    <h:outputLabel value="Clase Doc" />
+                                    <h:outputLabel value="Número Doc"/>
+                                    <h:outputLabel value="Nombres"/>
+                                    <h:outputLabel value="Huellas Plantares"/>
+                                    <h:outputLabel value="Observaciones Dificultad"/>
+                                    <h:outputLabel value="Huella Digital Izq."/>
+                                    <h:outputLabel value="Observaciones Dificultad"/>
+                                    <h:outputLabel value="Huella Digital Der."/>
+                                    <h:outputLabel value="Observaciones Dificultad"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.inscritoImplicado.claseDoc}"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.inscritoImplicado.numeroDocumento}"/>
+                                    <p:inputText style="width: 200px" disabled="true" value="#{capturaFirmaHuellaImplicados.inscritoImplicado.nombres}"/>
+                                    <p:selectBooleanCheckbox value="#{capturaFirmaHuellaImplicados.inscritoImplicado.huellaPlantar}"
+                                                             disabled="#{!capturaFirmaHuellaImplicados.inscritoImplicado.menorAnio}">
+                                        <p:ajax process="@this" update="formCapturaHuellas:itinsHuellaImplicado" 
+                                                listener="#{capturaFirmaHuellaImplicados.resetCampoHuellaPlantar()}"/>
+                                    </p:selectBooleanCheckbox>
+                                    <h:panelGroup>
+                                        <p:inputText id="itinsHuellaImplicado" style="width: 95%" value="#{capturaFirmaHuellaImplicados.inscritoImplicado.dificultadTecnicaPlantarDescripcion}"
+                                                     disabled="#{!capturaFirmaHuellaImplicados.inscritoImplicado.menorAnio
+                                                                 or !capturaFirmaHuellaImplicados.inscritoImplicado.huellaPlantar}" 
+                                                     required="#{capturaFirmaHuellaImplicados.inscritoImplicado.huellaPlantar}"
+                                                     requiredMessage="Campo requerido"/>
+                                        <p:message for="itinsHuellaImplicado"/>
+                                    </h:panelGroup>
+                                    <p:selectBooleanCheckbox value="#{capturaFirmaHuellaImplicados.inscritoImplicado.huellaDigitalIzquierda}">
+                                        <p:ajax process="@this" update="formCapturaHuellas:itinsHuellaIzquierda"
+                                                listener="#{capturaFirmaHuellaImplicados.resetCampoHuellaIzquierda()}"/>
+                                    </p:selectBooleanCheckbox>
+                                    <h:panelGroup> 
+                                        <p:inputText id="itinsHuellaIzquierda" style="width: 95%" value="#{capturaFirmaHuellaImplicados.inscritoImplicado.dificultadTecnicaHuellaIzqDescripcion}"
+                                                     required="#{capturaFirmaHuellaImplicados.inscritoImplicado.huellaDigitalIzquierda}"
+                                                     disabled="#{!capturaFirmaHuellaImplicados.inscritoImplicado.huellaDigitalIzquierda}"
+                                                     requiredMessage="Campo requerido"/>
+                                        <p:message for="itinsHuellaIzquierda"/>
+                                    </h:panelGroup>
+                                    <p:selectBooleanCheckbox value="#{capturaFirmaHuellaImplicados.inscritoImplicado.huellaDigitalDerecha}">
+                                        <p:ajax process="@this" update="formCapturaHuellas:itInsHuellaDerecha"
+                                                listener="#{capturaFirmaHuellaImplicados.resetCampoHuellaDerecha()}"/>
+                                    </p:selectBooleanCheckbox>
+                                    <h:panelGroup>
+                                        <p:inputText id="itInsHuellaDerecha" style="width: 95%" value="#{capturaFirmaHuellaImplicados.inscritoImplicado.dificultadTecnicaHuellaDerDescripcion}"
+                                                     required="#{capturaFirmaHuellaImplicados.inscritoImplicado.huellaDigitalDerecha}"
+                                                     disabled="#{!capturaFirmaHuellaImplicados.inscritoImplicado.huellaDigitalDerecha}"
+                                                     requiredMessage="Campo requerido"/>
+                                        <p:message for="itInsHuellaDerecha"/>
+                                    </h:panelGroup>
+                                </p:panelGrid>
+                            </p:fieldset>
+                            <br/>
+                            <strong>
+                                <h:outputLabel value="Marque o seleccione si presenta dificultad técnica para la captura de firma o huellas de los implicados en el Registro civil" 
+                                               style="font-size: 17px"
+                                               rendered="#{capturaFirmaHuellaImplicados.filaSeleccionada.tipoDeclarante eq 'N'}"/>
+                            </strong>
+                            <br/>
+                            <br/>
+                            <p:fieldset legend="DECLARANTE" rendered="#{capturaFirmaHuellaImplicados.filaSeleccionada.tipoDeclarante eq 'N'}">
+                                <p:panelGrid columns="7" style="width: 100%">
+                                    <h:outputLabel value="Clase Doc"/>
+                                    <h:outputLabel value="Número Doc"/>
+                                    <h:outputLabel value="Nombres"/>
+                                    <h:outputLabel value="Firma"/>
+                                    <h:outputLabel value="Observaciones"/>
+                                    <h:outputLabel value="Huella"/>
+                                    <h:outputLabel value="Observaciones"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.declaranteImplicado.claseDoc}"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.declaranteImplicado.numeroDocumento}"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.declaranteImplicado.nombres}"/>
+                                    <p:selectBooleanCheckbox value="#{capturaFirmaHuellaImplicados.declaranteImplicado.firma}">
+                                        <p:ajax process="@this" update="formCapturaHuellas:fsFirmanteRuego formCapturaHuellas:itDeclaranteFirma formCapturaHuellas:sbchPadreFirma
+                                                formCapturaHuellas:itpadrefirma formCapturaHuellas:sbchDeclaranteHuella formCapturaHuellas:itDeclaranteHuellla" 
+                                                listener="#{capturaFirmaHuellaImplicados.resetCampoFirmaDeclarante()}"/>
+
+                                    </p:selectBooleanCheckbox>
+                                    <h:panelGroup>
+                                        <p:inputText id="itDeclaranteFirma" style="width: 95%" value="#{capturaFirmaHuellaImplicados.declaranteImplicado.observacionesFirma}" 
+                                                     required="#{capturaFirmaHuellaImplicados.declaranteImplicado.firma}" requiredMessage="Campo requerido"
+                                                     disabled="#{!capturaFirmaHuellaImplicados.declaranteImplicado.firma}"/>
+                                        <p:message for="itDeclaranteFirma"/>
+                                    </h:panelGroup>                                    
+                                    <p:selectBooleanCheckbox id="sbchDeclaranteHuella" value="#{capturaFirmaHuellaImplicados.declaranteImplicado.huella}"
+                                                             disabled="#{capturaFirmaHuellaImplicados.declaranteImplicado.firma}">
+                                        <p:ajax process="@this" update="formCapturaHuellas:fsFirmanteRuego formCapturaHuellas:itDeclaranteHuellla formCapturaHuellas:sbchPadreHuella 
+                                                formCapturaHuellas:itpadrehuella" 
+                                                listener="#{capturaFirmaHuellaImplicados.resetCampoHuellaDeclarante()}"/>
+                                    </p:selectBooleanCheckbox>
+                                    <h:panelGroup>
+                                        <p:inputText id="itDeclaranteHuellla" style="width: 95%" value="#{capturaFirmaHuellaImplicados.declaranteImplicado.observacionesHuella}"
+                                                     required="#{capturaFirmaHuellaImplicados.declaranteImplicado.huella}" requiredMessage="Campo requerido"
+                                                     disabled="#{capturaFirmaHuellaImplicados.declaranteImplicado.firma
+                                                                 or !capturaFirmaHuellaImplicados.declaranteImplicado.huella}"/>
+                                        <p:message for="itDeclaranteHuellla"/>
+                                    </h:panelGroup>
+                                </p:panelGrid>
+                            </p:fieldset>
+                            <p:fieldset legend="PRIMER TESTIGO" rendered="#{capturaFirmaHuellaImplicados.renderImplicadoTestigos and capturaFirmaHuellaImplicados.filaSeleccionada.tipoDeclarante eq 'N'}">
+                                <p:panelGrid columns="7" style="width: 100%">
+                                    <h:outputLabel value="Clase Doc"/>
+                                    <h:outputLabel value="Número Doc"/>
+                                    <h:outputLabel value="Nombres"/>
+                                    <h:outputLabel value="Firma"/>
+                                    <h:outputLabel value="Observaciones"/>
+                                    <h:outputLabel value="Huella"/>
+                                    <h:outputLabel value="Observaciones"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.primerTestigoImplicado.claseDoc}"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.primerTestigoImplicado.numeroDocumento}"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.primerTestigoImplicado.nombres}"/>
+                                    <p:selectBooleanCheckbox value="#{capturaFirmaHuellaImplicados.primerTestigoImplicado.firma}"
+                                                             disabled="#{capturaFirmaHuellaImplicados.primerTestigoImplicado.claseDoc eq null
+                                                                         or capturaFirmaHuellaImplicados.primerTestigoImplicado.claseDoc eq 'ST'}">
+                                        <p:ajax process="@this" update="formCapturaHuellas:fsFirmanteRuego formCapturaHuellas:itptfirma
+                                                formCapturaHuellas:sbchTestigo1Huella formCapturaHuellas:itpthuella" 
+                                                listener="#{capturaFirmaHuellaImplicados.resetCampoFirmaPrimerTestigo()}"/>
+                                    </p:selectBooleanCheckbox>
+                                    <h:panelGroup>
+                                        <p:inputText id="itptfirma" style="width: 95%" value="#{capturaFirmaHuellaImplicados.primerTestigoImplicado.observacionesFirma}"
+                                                     disabled="#{capturaFirmaHuellaImplicados.primerTestigoImplicado.claseDoc eq null
+                                                                 or capturaFirmaHuellaImplicados.primerTestigoImplicado.claseDoc eq 'ST'
+                                                                 or !capturaFirmaHuellaImplicados.primerTestigoImplicado.firma}"
+                                                     required="#{capturaFirmaHuellaImplicados.primerTestigoImplicado.firma}"
+                                                     requiredMessage="Campo requerido"/>
+                                        <p:message for="itptfirma"/>
+                                    </h:panelGroup>
+                                    <p:selectBooleanCheckbox id="sbchTestigo1Huella" value="#{capturaFirmaHuellaImplicados.primerTestigoImplicado.huella}"
+                                                             disabled="#{capturaFirmaHuellaImplicados.primerTestigoImplicado.claseDoc eq null
+                                                                         or capturaFirmaHuellaImplicados.primerTestigoImplicado.claseDoc eq 'ST'
+                                                                         or capturaFirmaHuellaImplicados.primerTestigoImplicado.firma}">
+                                        <p:ajax process="@this" update="formCapturaHuellas:fsFirmanteRuego formCapturaHuellas:itpthuella" 
+                                                listener="#{capturaFirmaHuellaImplicados.resetCampoHuellaPrimerTestigo()}"/>
+                                    </p:selectBooleanCheckbox>
+                                    <h:panelGroup>
+                                        <p:inputText id="itpthuella" style="width: 95%" value="#{capturaFirmaHuellaImplicados.primerTestigoImplicado.observacionesHuella}"
+                                                     disabled="#{capturaFirmaHuellaImplicados.primerTestigoImplicado.claseDoc eq null
+                                                                 or capturaFirmaHuellaImplicados.primerTestigoImplicado.claseDoc eq 'ST'
+                                                                 or capturaFirmaHuellaImplicados.primerTestigoImplicado.firma
+                                                                 or !capturaFirmaHuellaImplicados.primerTestigoImplicado.huella}"
+                                                     requiredMessage="Campo requerido"
+                                                     required="#{capturaFirmaHuellaImplicados.primerTestigoImplicado.huella}"/>
+                                        <p:message for="itpthuella"/>
+                                    </h:panelGroup>
+                                </p:panelGrid>
+                            </p:fieldset>
+                            <p:fieldset legend="SEGUNDO TESTIGO" rendered="#{capturaFirmaHuellaImplicados.renderImplicadoTestigos and capturaFirmaHuellaImplicados.filaSeleccionada.tipoDeclarante eq 'N'}">
+                                <p:panelGrid columns="7" style="width: 100%">
+                                    <h:outputLabel value="Clase Doc"/>
+                                    <h:outputLabel value="Número Doc"/>
+                                    <h:outputLabel value="Nombres"/>
+                                    <h:outputLabel value="Firma"/>
+                                    <h:outputLabel value="Observaciones"/>
+                                    <h:outputLabel value="Huella"/>
+                                    <h:outputLabel value="Observaciones"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.segundoTestigoImplicado.claseDoc}"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.segundoTestigoImplicado.numeroDocumento}"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.segundoTestigoImplicado.nombres}"/>
+                                    <p:selectBooleanCheckbox value="#{capturaFirmaHuellaImplicados.segundoTestigoImplicado.firma}"
+                                                             disabled="#{capturaFirmaHuellaImplicados.segundoTestigoImplicado.claseDoc eq null
+                                                                         or capturaFirmaHuellaImplicados.segundoTestigoImplicado.claseDoc eq 'ST'}">
+                                        <p:ajax process="@this" update="formCapturaHuellas:fsFirmanteRuego formCapturaHuellas:itstfirma
+                                                formCapturaHuellas:sbchTestigo2Huella formCapturaHuellas:itsthuella" 
+                                                listener="#{capturaFirmaHuellaImplicados.resetCampoFirmaSegundoTestigo()}"/>
+                                    </p:selectBooleanCheckbox>
+                                    <h:panelGroup>
+                                        <p:inputText id="itstfirma" style="width: 95%" value="#{capturaFirmaHuellaImplicados.segundoTestigoImplicado.observacionesFirma}"
+                                                     disabled="#{capturaFirmaHuellaImplicados.segundoTestigoImplicado.claseDoc eq null
+                                                                 or capturaFirmaHuellaImplicados.segundoTestigoImplicado.claseDoc eq 'ST'
+                                                                 or !capturaFirmaHuellaImplicados.segundoTestigoImplicado.firma}"
+                                                     required="#{capturaFirmaHuellaImplicados.segundoTestigoImplicado.firma}"
+                                                     requiredMessage="Campo requerido"/>
+                                        <p:message for="itstfirma"/>
+                                    </h:panelGroup>
+                                    <p:selectBooleanCheckbox id="sbchTestigo2Huella" value="#{capturaFirmaHuellaImplicados.segundoTestigoImplicado.huella}"
+                                                             disabled="#{capturaFirmaHuellaImplicados.segundoTestigoImplicado.claseDoc eq null
+                                                                         or capturaFirmaHuellaImplicados.segundoTestigoImplicado.claseDoc eq 'ST'
+                                                                         or capturaFirmaHuellaImplicados.segundoTestigoImplicado.firma}">
+                                        <p:ajax process="@this" update="formCapturaHuellas:fsFirmanteRuego formCapturaHuellas:itsthuella" 
+                                                listener="#{capturaFirmaHuellaImplicados.resetCampoHuellaSegundoTestigo()}"/>
+                                    </p:selectBooleanCheckbox>
+                                    <h:panelGroup>
+                                        <p:inputText id="itsthuella" style="width: 95%" value="#{capturaFirmaHuellaImplicados.segundoTestigoImplicado.observacionesHuella}"
+                                                     disabled="#{capturaFirmaHuellaImplicados.segundoTestigoImplicado.claseDoc eq null
+                                                                 or capturaFirmaHuellaImplicados.segundoTestigoImplicado.claseDoc eq 'ST'
+                                                                 or capturaFirmaHuellaImplicados.segundoTestigoImplicado.firma
+                                                                 or !capturaFirmaHuellaImplicados.segundoTestigoImplicado.huella}"
+                                                     required="#{capturaFirmaHuellaImplicados.segundoTestigoImplicado.huella}"
+                                                     requiredMessage="Campo requerido"/>
+                                        <p:message for="itsthuella"/>
+                                    </h:panelGroup>
+                                </p:panelGrid>
+                            </p:fieldset>
+                            <p:fieldset legend="PADRE" rendered="#{capturaFirmaHuellaImplicados.renderImplicadoPadre and capturaFirmaHuellaImplicados.filaSeleccionada.tipoDeclarante eq 'N'}">
+                                <p:panelGrid columns="7" style="width: 100%">                                   
+                                    <h:outputLabel value="Clase Doc"/>
+                                    <h:outputLabel value="Número Doc"/>
+                                    <h:outputLabel value="Nombres"/>
+                                    <h:outputLabel value="Firma"/>
+                                    <h:outputLabel value="Observaciones"/>
+                                    <h:outputLabel value="Huella"/>
+                                    <h:outputLabel value="Observaciones"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.padreImplicado.claseDoc}"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.padreImplicado.numeroDocumento}"/>
+                                    <p:inputText style="width: 95%" disabled="true" value="#{capturaFirmaHuellaImplicados.padreImplicado.nombres}"/>
+                                    <p:selectBooleanCheckbox id="sbchPadreFirma" value="#{capturaFirmaHuellaImplicados.padreImplicado.firma}"
+                                                             disabled="#{capturaFirmaHuellaImplicados.padreImplicado.habilitaPadreFirma 
+                                                                         or capturaFirmaHuellaImplicados.padreIgualDeclarante}">
+                                        <p:ajax process="@this" update="formCapturaHuellas:fsFirmanteRuego formCapturaHuellas:itpadrefirma
+                                                formCapturaHuellas:itpadrehuella formCapturaHuellas:sbchPadreHuella" 
+                                                listener="#{capturaFirmaHuellaImplicados.resetCampoFirmaPadre()}"/>                                        
+                                    </p:selectBooleanCheckbox>
+                                    <h:panelGroup>
+                                        <p:inputText id="itpadrefirma" style="width: 95%" value="#{capturaFirmaHuellaImplicados.padreImplicado.observacionesFirma}"
+                                                     disabled="#{capturaFirmaHuellaImplicados.padreImplicado.habilitaPadreFirma
+                                                                 or capturaFirmaHuellaImplicados.padreIgualDeclarante
+                                                                 or !capturaFirmaHuellaImplicados.padreImplicado.firma}"
+                                                     required="#{capturaFirmaHuellaImplicados.padreImplicado.firma}"
+                                                     requiredMessage="Campo requerido"/>
+                                        <p:message for="itpadrefirma"/>
+                                    </h:panelGroup>
+                                    <p:selectBooleanCheckbox id="sbchPadreHuella" value="#{capturaFirmaHuellaImplicados.padreImplicado.huella}"
+                                                             disabled="#{capturaFirmaHuellaImplicados.padreImplicado.habilitaPadreFirma
+                                                                         or capturaFirmaHuellaImplicados.padreIgualDeclarante
+                                                                         or capturaFirmaHuellaImplicados.padreImplicado.firma}">
+                                        <p:ajax process="@this" update="formCapturaHuellas:fsFirmanteRuego formCapturaHuellas:itpadrehuella" 
+                                                listener="#{capturaFirmaHuellaImplicados.resetCampoHuellaPadre()}"/>
+                                    </p:selectBooleanCheckbox>
+                                    <h:panelGroup>
+                                        <p:inputText id="itpadrehuella" style="width: 95%" value="#{capturaFirmaHuellaImplicados.padreImplicado.observacionesHuella}"
+                                                     disabled="#{capturaFirmaHuellaImplicados.padreImplicado.habilitaPadreFirma
+                                                                 or capturaFirmaHuellaImplicados.padreIgualDeclarante
+                                                                 or capturaFirmaHuellaImplicados.padreImplicado.firma
+                                                                 or !capturaFirmaHuellaImplicados.padreImplicado.huella}"
+                                                     required="#{capturaFirmaHuellaImplicados.padreImplicado.huella}"
+                                                     requiredMessage="Campo requerido"/>
+                                        <p:message for="itpadrehuella"/>
+                                    </h:panelGroup>
+                                </p:panelGrid>
+                            </p:fieldset>
+                            <h:panelGroup id="fsFirmanteRuego">
+                                <p:fieldset legend="FIRMANTE A RUEGO" rendered="#{capturaFirmaHuellaImplicados.filaSeleccionada.tipoDeclarante eq 'N' and capturaFirmaHuellaImplicados.renderFirmanteRuego}">
+                                    <p:panelGrid columns="7" style="width: 100%">
+                                        <h:outputLabel value="Tipo Doc"/>
+                                        <h:outputLabel value="Número Doc"/>
+                                        <h:outputLabel value="Primer Nombre"/>
+                                        <h:outputLabel value="Segundo Nombre"/>
+                                        <h:outputLabel value="Primer Apellido"/>
+                                        <h:outputLabel value="Segundo Apellido"/>
+                                        <h:outputLabel value="Domicilio"/>
+                                        <p:selectOneMenu id="somTipoDoc" value="#{capturaFirmaHuellaImplicados.firmanteRuego.tipoDocumento}" style="width: 150px">
+                                            <f:selectItem itemValue="CC" itemLabel="CEDULA DE CIUDADANIA"/>
+                                            <f:selectItem itemValue="CE" itemLabel="CEDULA DE EXTRANJERIA"/>
+                                            <f:selectItem itemValue="DE" itemLabel="DOCUMENTO EXTRANJERO"/>
+                                            <f:selectItem itemValue="PP" itemLabel="PASAPORTE"/>
+                                            <p:ajax process="@this" update="formCapturaHuellas:itNombreFirmanteRuego formCapturaHuellas:itNombre2FirmanteRuego formCapturaHuellas:itApellidoFirmanteRuego formCapturaHuellas:itAPellido2FirmanteRuego"/>
+                                        </p:selectOneMenu>
+                                        <h:panelGroup>
+                                            <p:inputText id="itNumeroDocumentoFirmante" style="width: 95%" value="#{capturaFirmaHuellaImplicados.firmanteRuego.numeroDocumento}" 
+                                                         label="Numero documento firmante a ruego"
+                                                         required="false" requiredMessage="Campo requerido">
+                                                <p:ajax listener="#{capturaFirmaHuellaImplicados.consultarFirmanteRuegoAni()}" process="@this formCapturaHuellas:somTipoDoc"
+                                                        update="formCapturaHuellas:itNombreFirmanteRuego formCapturaHuellas:itNombre2FirmanteRuego formCapturaHuellas:itApellidoFirmanteRuego formCapturaHuellas:itAPellido2FirmanteRuego formCapturaHuellas:olMensajeFirmanteRuego"/>
+                                            </p:inputText>
+                                            <p:message for="itNumeroDocumentoFirmante"/>
+                                        </h:panelGroup>
+                                        <p:inputText id="itNombreFirmanteRuego" style="width: 95%" value="#{capturaFirmaHuellaImplicados.firmanteRuego.nombres}"
+                                                     disabled="#{capturaFirmaHuellaImplicados.firmanteRuego.tipoDocumento eq 'CC'}"/>
+                                        <p:inputText id="itNombre2FirmanteRuego" style="width: 95%" value="#{capturaFirmaHuellaImplicados.firmanteRuego.segundoNombre}"
+                                                     disabled="#{capturaFirmaHuellaImplicados.firmanteRuego.tipoDocumento eq 'CC'}"/>
+                                        <p:inputText id="itApellidoFirmanteRuego" style="width: 95%" value="#{capturaFirmaHuellaImplicados.firmanteRuego.primerApellido}"
+                                                     disabled="#{capturaFirmaHuellaImplicados.firmanteRuego.tipoDocumento eq 'CC'}"/>
+                                        <p:inputText id="itAPellido2FirmanteRuego" style="width: 95%" value="#{capturaFirmaHuellaImplicados.firmanteRuego.segundoApellido}"
+                                                     disabled="#{capturaFirmaHuellaImplicados.firmanteRuego.tipoDocumento eq 'CC'}"/>
+                                        <p:inputText maxlength="50" style="width: 95%" value="#{capturaFirmaHuellaImplicados.firmanteRuego.domicilio}"/>
+                                    </p:panelGrid>
+                                </p:fieldset>
+                            </h:panelGroup>
+                            <br/>
+                            <p:commandButton value="Guardar" style="width: 10%"
+                                             process="formCapturaHuellas:pgDatos formCapturaHuellas:fsFirmanteRuego" 
+                                             update="formCapturaHuellas:growl formCapturaHuellas:pgTablaRelacion formCapturaHuellas:pgDatos formCapturaHuellas:itpadrefirma formCapturaHuellas:itpadrehuella" 
+                                             actionListener="#{capturaFirmaHuellaImplicados.botonInterfazGuardarCambios()}"
+                                             rendered="#{capturaFirmaHuellaImplicados.filaSeleccionada.tipoDeclarante eq 'N' or capturaFirmaHuellaImplicados.tipoRcx eq 'RCN'}"/>
+                            <p:commandButton value="Mostrar Relación" style="width: 10%" update="formCapturaHuellas:pgTablaRelacion" process="@this"
+                                             rendered="#{capturaFirmaHuellaImplicados.filaSeleccionada.tipoDeclarante eq 'N' or capturaFirmaHuellaImplicados.tipoRcx eq 'RCN'}"
+                                             actionListener="#{capturaFirmaHuellaImplicados.renderTablaRelacionImagenesImplicados()}"/>                            
+                            <br/><br/>
+                        </h:panelGroup>
+                    </h:panelGroup>
+
+                    <p:dialog widgetVar="dlgFirma" modal="true" height="80" closeOnEscape="true" width="250">
+                        <h:panelGroup>
+                            <h:outputText value="¿El Registro Civil será firmado digitalmente?" style="font-size: 14px"/>
+                            <br/><br/>
+                            <h:panelGrid columns="2" style="left: 25%;-webkit-transform: translate(-50%);position: absolute;">
+                                <p:commandButton value="Aceptar"
+                                                 actionListener="#{capturaFirmaHuellaImplicados.listenerFilaSeleccionada()}" update="formCapturaHuellas:pgDatos"/>
+                                <!--p:commandButton value="Cancelar" actionListener="#{capturaFirmaHuellaImplicados.cancelarBoton()}"/-->
+                                <p:commandButton value="Cancelar" onclick="PF('dlgFirma').hide();" type="button"/>
+                            </h:panelGrid>
+                        </h:panelGroup>
+                    </p:dialog> 
+                    <p:dialog header="Mensaje" widgetVar="dlgMensajeFirmanteruego" modal="true" closeOnEscape="true">
+                        <h:panelGrid columns="1">
+                            <h:outputLabel id="olMensajeFirmanteRuego" value="#{capturaFirmaHuellaImplicados.mensajeConsultaCedulaFirmanteRuego}"/>
+                            <br/>
+                            <p:commandButton value="Aceptar" actionListener="#{capturaFirmaHuellaImplicados.condicionNoCumple()}"
+                                             update="formCapturaHuellas:itNumeroDocumentoFirmante" process="@this"/>
+                        </h:panelGrid>
+                    </p:dialog>
+                    <br/>
+                    <br/>
+                    <h:panelGroup id="pgTablaRelacion">
+                        <p:dataTable id="dt" value="#{capturaFirmaHuellaImplicados.listaImplicadosRelacionarImagenes}" var="relacion"
+                                     rendered="#{capturaFirmaHuellaImplicados.renderTablaRelacion}" style="height: 500px">
+                            <p:column headerText="Actor en el regisro">                                
+                                <h:outputLabel value="#{capturaFirmaHuellaImplicados.nombreImplicado(relacion.tipoImplicado)}"/>
+                            </p:column>
+                            <p:column headerText="Clase doc">
+                                <h:outputLabel value="#{relacion.claseDocumento}"/>
+                            </p:column>
+                            <p:column headerText="Número Documento">
+                                <h:outputLabel value="#{relacion.documentoIdentidad}"/>
+                            </p:column>
+                            <p:column headerText="Nombres">
+                                <h:outputLabel value="#{relacion.primerNombre} #{relacion.primerApellido}"/>
+                            </p:column>
+                            <p:column headerText="Firma">
+                                <p:commandButton id="imageBtnFirma" value="Mostrar" process="@this"
+                                                 update=":formImage"
+                                                 rendered="#{relacion.tipoImplicado eq 'EI' ? false : 
+                                                             relacion.firmaImagen ne null 
+                                                             and(relacion.dificultadFirma eq null or relacion.dificultadFirma eq '')}"
+                                                 actionListener="#{capturaFirmaHuellaImplicados.capturarImagen(relacion.firmaImagen)}"/>   
+                                <b>
+                                    <h:outputLabel value="Pendiente por transferir"
+                                                   style="font-size: 10px;color:red"
+                                                   rendered="#{relacion.tipoImplicado eq 'EI' ? false :
+                                                               capturaFirmaHuellaImplicados.renderHuellaMensaje(relacion,'F')
+                                                               }"/>
+                                </b>
+                            </p:column>
+                            <p:column headerText="Huella">
+                                <p:commandButton id="imageBtnHuella" value="Mostrar"  
+                                                 update=":formImage"
+                                                 process="@this"
+                                                 rendered="#{relacion.tipoImplicado eq 'EI' ? false :
+                                                             capturaFirmaHuellaImplicados.renderHuellaMensaje(relacion,'BH')}"
+                                                 actionListener="#{capturaFirmaHuellaImplicados.capturarImagen(relacion.huellaImagen)}"/>
+                                <b>
+                                    <h:outputLabel value="Pendiente por transferir"
+                                                   style="font-size: 10px;color:red"
+                                                   rendered="#{relacion.tipoImplicado eq 'EI' ? false :
+                                                               capturaFirmaHuellaImplicados.renderHuellaMensaje(relacion,'HD')}"/>
+                                </b>
+                            </p:column>
+                            <p:column headerText="Huella Plantares" rendered="#{capturaFirmaHuellaImplicados.tipoRcx eq 'RCN'}">
+                                <p:commandButton id="imageBtnHuellaPlantar" value="Mostrar" 
+                                                 update=":formImage"
+                                                 process="@this"
+                                                 rendered="#{relacion.tipoImplicado eq 'EI' and capturaFirmaHuellaImplicados.edad le 1 ?
+                                                             relacion.plantarImagen ne null 
+                                                             and capturaFirmaHuellaImplicados.edad le 1 
+                                                             and (relacion.dificultadPlantar eq null or relacion.dificultadPlantar eq ''):false}"
+                                                 actionListener="#{capturaFirmaHuellaImplicados.capturarImagen(relacion.plantarImagen)}"/>
+                                <b>
+                                    <h:outputLabel value="Pendiente por transferir"
+                                                   style="font-size: 10px;color:red"
+                                                   rendered="#{relacion.tipoImplicado eq 'EI' and capturaFirmaHuellaImplicados.edad le 1 ?
+                                                               capturaFirmaHuellaImplicados.renderHuellaMensaje(relacion,'P')
+                                                               :false}"/>
+                                </b>
+                            </p:column>
+                            <p:column headerText="Huella Digital Izq" rendered="#{capturaFirmaHuellaImplicados.tipoRcx eq 'RCN'}">
+                                <p:commandButton id="imageBtnHuellaIzq" value="Mostrar"
+                                                 update=":formImage"
+                                                 process="@this"
+                                                 rendered="#{relacion.tipoImplicado eq 'EI' ?relacion.tipoImplicado eq 'EI' and relacion.huellaImagenIzq ne null and 
+                                                             (relacion.dificultadHuellaIzq eq null or relacion.dificultadHuellaIzq eq ''):false}"
+                                                 actionListener="#{capturaFirmaHuellaImplicados.capturarImagen(relacion.huellaImagenIzq)}"/>    
+                                <b>
+                                    <h:outputLabel value="Pendiente por transferir"
+                                                   style="font-size: 10px;color:red"
+                                                   rendered="#{relacion.tipoImplicado eq 'EI' ?
+                                                               capturaFirmaHuellaImplicados.renderHuellaMensaje(relacion,'HI')
+                                                               :false}"/>
+                                </b>
+                            </p:column>
+                            <p:column headerText="Huella Digital Der" rendered="#{capturaFirmaHuellaImplicados.tipoRcx eq 'RCN'}">
+                                <p:commandButton id="imageBtnHuellaDer" value="Mostrar" 
+                                                 update=":formImage"
+                                                 process="@this"
+                                                 rendered="#{relacion.tipoImplicado eq 'EI' ? relacion.huellaImagen ne null
+                                                             and (relacion.dificultadHuella eq null or relacion.dificultadHuella eq ''):false}"
+                                                 actionListener="#{capturaFirmaHuellaImplicados.capturarImagen(relacion.huellaImagen)}"/>
+                                <b>
+                                    <h:outputLabel value="Pendiente por transferir"
+                                                   style="font-size: 10px;color:red"
+                                                   rendered="#{relacion.tipoImplicado eq 'EI' ? 
+                                                               capturaFirmaHuellaImplicados.renderHuellaMensaje(relacion,'HD')
+                                                               :false}"/>
+                                </b>
+                            </p:column>
+                            <p:column headerText="Observaciones">
+                                <h:outputLabel value="#{relacion.comentarios}" style="font-size: 11px" escape="false"/>
+                            </p:column>
+                        </p:dataTable>
+                    </h:panelGroup>
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                </h:form>      
+                <h:form id="formImage">
+                    <p:dialog id="iddlgMostrarImagen" widgetVar="dlgMostrarImagen" modal="true" closeOnEscape="false"
+                              height="200" width="200" >
+                        <h:graphicImage value="/CargarImagenServlet?idImagen=#{capturaFirmaHuellaImplicados.imagenSeleccionada}" width="150" height="150"/>
+                    </p:dialog>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

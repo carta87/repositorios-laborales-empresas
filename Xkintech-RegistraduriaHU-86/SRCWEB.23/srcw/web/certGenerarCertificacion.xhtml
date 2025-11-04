@@ -1,0 +1,277 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['gencer.label.titulo']}"/>
+                    </h1>
+                </p:outputPanel>
+
+                <h:form id="form">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:messages id="messages"  autoUpdate="true"  />  
+
+                    <p:separator  styleClass="separador"/><br/>
+
+                    <!-- Seleccionar modo de búsqueda --> 
+                    <p:outputPanel id="panelOficinas" rendered="#{generarCertificacion.proceso=='VL-1'}">
+                        <h:outputText value="#{i18n['gencer.label.tipofiltro']}" />  
+                        <br></br>
+
+                        <p:selectOneRadio id="options" value="#{generarCertificacion.tipoFiltro}">  
+                            <f:selectItem itemLabel="#{i18n['gencer.label.poroficina']}" itemValue="1" />         
+                            <f:selectItem itemLabel="#{i18n['gencer.label.porusuario']}" itemValue="2" />  
+                        </p:selectOneRadio>  
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['gencer.label.continuar']}"  id="continuar1"  
+                                             action="#{generarCertificacion.listarPendientes()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button id="cancelar1"  value="#{i18n['gencer.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <!-- Presentar certificados disponible -->
+                    <p:outputPanel id="panel" rendered="#{generarCertificacion.proceso=='VL-2'}">
+
+                        <p:outputLabel  rendered="#{generarCertificacion.tipoFiltro ==1}" value="#{i18n['gencer.label.cerpendofi']}"/>
+                        <p:outputLabel  rendered="#{generarCertificacion.tipoFiltro ==2}" value="#{i18n['gencer.label.cerpendusu']}"/>
+                        <p:separator  styleClass="separador"/><br/>
+                        <p:outputLabel   value="#{i18n['gencer.label.marque']}"/>
+
+                        <p:dataTable id="tabla-filtro" 
+                                     var="certificacion" 
+                                     value="#{generarCertificacion.certificadosDisponibles}"  
+                                     selection="#{generarCertificacion.certificadosSeleccionados}"
+                                     rowKey="#{certificacion.id}"  
+                                     paginator="true" 
+                                     rows="20" 
+                                     sortBy="fechaInscripcion"
+                                     sortOrder="ascending"
+                                     >
+
+                            <p:column selectionMode="multiple" style="width:5%; text-align:  center"  headerText="#{i18n['gencer.label.seleccione']}"  />
+
+                            <p:column headerText="#{i18n['gencer.label.tiporeg']}" style="width:10%" >  
+                                #{certificacion.tipoRegistro}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['gencer.label.serial']}" style="width:10%" >  
+                                #{certificacion.serial}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['gencer.label.fechains']}" style="width:20%"  >  
+
+                                <h:outputText value="#{certificacion.fechaInscripcion}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['gencer.label.numdoc']}" style="width:20%"  >  
+                                #{certificacion.numeroDocumento}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['gencer.label.fecsol']}" style="width:20%"  >  
+                                <h:outputText value="#{certificacion.fechaSolicitud}" >
+                                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                                </h:outputText>
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['gencer.label.solicitante']}" style="width:25%"  >  
+                                #{certificacion.nombreSolicitante}
+                            </p:column> 
+
+                        </p:dataTable>
+                        <p:separator></p:separator>
+
+                        <p:outputPanel >
+                            <p:commandButton value="#{i18n['certaut.label.continuar']}"  id="continuar2"  
+                                             action="#{generarCertificacion.validarSelecion()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button id="cancelar2"  value="#{i18n['certaut.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+
+                    </p:outputPanel>
+
+                    <!-- Presentar certificado para impresion -->
+                    <p:outputPanel id="panelCerimp" rendered="#{generarCertificacion.proceso=='VL-3'}">
+                        <p:dataTable id="tabla-actual" 
+                                     var="certificacion" 
+                                     value="#{generarCertificacion.certificadoActual}"  
+                                     rowKey="#{certificacion.id}"  
+                                     >
+
+                            <p:column headerText="#{i18n['gencer.label.tiporeg']}" style="width:10%" >  
+                                #{certificacion.tipoRegistro}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['gencer.label.serial']}" style="width:10%" >  
+                                #{certificacion.serial}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['gencer.label.fechains']}" style="width:10%"  >  
+                                #{certificacion.fechaInscripcion}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['gencer.label.numdoc']}" style="width:10%"  >  
+                                <h:outputText value="#{certificacion.numeroDocumento}" >
+                                    <f:convertNumber type="number" minFractionDigits="0"/>
+                                </h:outputText>
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['gencer.label.fecsol']}" style="width:10%"  >  
+                                #{certificacion.fechaSolicitud}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['gencer.label.solicitante']}" style="width:30%"  >  
+                                #{certificacion.nombreSolicitante}
+                            </p:column> 
+
+                            <p:column headerText="#{i18n['gencer.label.numcopias']}" style="width:15%"  >  
+                                #{certificacion.numeroCopias}
+                            </p:column> 
+
+                            <p:column headerText="#{i18n['gencer.label.copiasimp']}" style="width:15%"  >  
+                                #{certificacion.copiaImpresa}
+                            </p:column> 
+
+                        </p:dataTable>
+
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['gencer.label.imprimir']}"  id="continuar3"  
+                                             action="#{generarCertificacion.imprimirCertificado()}" 
+                                             accesskey="i"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button id="cancelar3"  value="#{i18n['gencer.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <p:dialog modal="true" widgetVar="statusDialog" header="Descargando" draggable="false" closable="false" resizable="false">  
+                        <p:graphicImage value="/images/show_loader.gif" />  
+                    </p:dialog>
+
+                    <p:dialog id="modalDdescargar"  
+                              visible="#{generarCertificacion.descargarArchivo}" 
+                              header="#{i18n['gencer.label.descarga']}"  
+                              modal="true"  
+                              widgetVar="modalDdescargar" 
+                              closable="false" 
+                              resizable="false"  >  
+                        <h:outputText rendered="#{generarCertificacion.certificadoActual.tipoRegistro == 'RCD'}" value="#{i18n['gencer.label.msgdescarga1']}" />  
+                        <h:outputText rendered="#{generarCertificacion.certificadoActual.tipoRegistro == 'RCM'}" value="#{i18n['gencer.label.msgdescarga2']}" />  
+                        <h:outputText rendered="#{generarCertificacion.certificadoActual.tipoRegistro == 'RCN'}" value="#{i18n['gencer.label.msgdescarga3']}" />  
+
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+
+                            <p:commandButton id="downloadLink" 
+                                             value="#{i18n['gencer.label.descarga']}" 
+                                             ajax="false" 
+                                             onclick="PrimeFaces.monitorDownload(start, stop)"   
+                                             icon="ui-icon-arrowthichk-s"
+                                             update="downloadLink modalDialog"
+                                             actionListener="#{generarCertificacion.descargarArchivo()}">  
+
+                                <p:fileDownload value="#{generarCertificacion.file}" />  
+                            </p:commandButton> 
+
+                            <p:remoteCommand name="borrarArchivoTempDescarga" action="#{generarCertificacion.borrarArchivoTempDescarga()}"/>
+                        </p>
+                    </p:dialog> 
+
+
+                    <p:dialog id="modalDialog"  
+                              visible="#{generarCertificacion.validarResultado}" 
+                              header="#{i18n['gencer.label.validacion']}"  
+                              modal="true"  
+                              widgetVar="modalDialog" 
+                              closable="false" 
+                              resizable="false"  >  
+                        <h:outputText value="#{i18n['gencer.label.preguntarok']}" />  
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+
+                            <p:commandButton value="#{i18n['gencer.label.si']}"  id="botonsi"  
+                                             action="#{generarCertificacion.actualizarCertificado(true)}" 
+                                             accesskey="s"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['gencer.label.no']}"  id="botonno"  
+                                             action="#{generarCertificacion.actualizarCertificado(false)}" 
+                                             accesskey="n"
+                                             ajax="false" 
+                                             />  
+                        </p>
+                    </p:dialog> 
+
+                    <p:dialog id="modalDialogok"  
+                              visible="#{generarCertificacion.proceso=='VL-4'}" 
+                              header="#{i18n['gencer.label.validacion']}"  
+                              modal="true"  
+                              widgetVar="modalDialogok" 
+                              closable="false" 
+                              resizable="false"  >  
+                        <h:outputText value="#{i18n['gencer.label.gardadook']}" />  
+                        <br></br>
+                        <br></br>
+                        <p  align="center">
+
+                            <p:button  id="aceptar"  value="#{i18n['gencer.label.aceptar']}" accesskey="c"   href="index.jsp"/>
+                        </p>
+                    </p:dialog> 
+
+                </h:form>
+
+                <script type="text/javascript">
+                    function start() {
+                        statusDialog.show();
+                    }
+
+                    function stop() {
+                        borrarArchivoTempDescarga();
+                        modalDdescargar.hide();
+                        modalDialog.show();
+                        statusDialog.hide();
+
+
+                    }
+                </script> 
+            </ui:define>
+        </ui:composition>
+
+
+    </body>
+</html>
+

@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <!--
+    Pestaña datos de autorización judicial con estilos como expedir RCN.
+    Creado por la HU 85.
+    Autor: Daniel Salguero - 2023/10/30.
+    --> 
+
+    <p:panelGrid id="autorizacionJudicialPanelGrid" style="width:100%;"
+                 rendered="#{expedirRCDController.activaAutorizacionJudicial}">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="5">#{i18n['subtitulo.docPresentado.autorizacionJudicial']}</p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <p:column style="width: 220px">
+                <h:outputText value="#{i18n['exprcd.label.inspector.nombre']}: *"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="nombreInspector"
+                              autocomplete="off"                  
+                              value="#{expedirRCDController.rcdNuevo.nombresInspector}"
+                              maxlength="60"  size="30"
+                              required="true"                   
+                              onkeypress="return !isNumberKey(event);"
+                              readonly="#{expedirRCDController.continuarGrabar}"
+                              onkeydown="if (event.keyCode === 13) {event.preventDefault();};"
+                              requiredMessage="#{i18n['exprcd.val.error.inspector.nombre']}" >
+                    <p:ajax event="blur" update="@this" />
+                </p:inputText>                      
+            </p:column>
+            <p:column style="width: 220px">
+                <h:outputText value="#{i18n['exprcd.label.inspector.cargo']}: *"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="cargoInspector"
+                              autocomplete="off"                  
+                              value="#{expedirRCDController.rcdNuevo.cargoInspector}"
+                              maxlength="60"  size="80"
+                              required="true"                   
+                              onkeypress="return !isNumberKey(event);"
+                              onkeydown="if (event.keyCode === 13) {event.preventDefault();};"
+                              readonly="#{expedirRCDController.continuarGrabar}"
+                              requiredMessage="#{i18n['exprcd.val.error.inspector.cargo']}" >
+                    <p:ajax event="blur" update="@this" />
+                </p:inputText>                      
+            </p:column>           
+        </p:row>
+        <p:row>
+            <p:column style="width: 220px">
+                <h:outputText value="#{i18n['exprcd.label.certificado.numero']}: *"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="NumeroCertificadoAutorizacionJudicial"
+                              autocomplete="off"                  
+                              value="#{expedirRCDController.rcdNuevo.numCertificadoDefuncion}"
+                              maxlength="60"  size="80"
+                              required="true"                   
+                              onkeypress="return isNumberKey(event);"
+                              onkeydown="if (event.keyCode === 13) {event.preventDefault();};"
+                              readonly="#{expedirRCDController.continuarGrabar}"
+                              requiredMessage="#{i18n['exprcd.val.error.entidadlc.numero']}" >
+                    <p:ajax event="blur" update="@this" />
+                </p:inputText>                      
+            </p:column>
+            <p:column style="width: 220px">
+                <h:outputText value="#{i18n['exprcd.label.funcionario.nombre']}: *"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="NombreFuncionarioAutorizacionJudicial"
+                              autocomplete="off"                  
+                              value="#{expedirRCDController.rcdNuevo.nombresFuncionario}"
+                              maxlength="60"  size="80"
+                              required="true"                   
+                              onkeypress="return !isNumberKey(event);"
+                              onkeydown="if (event.keyCode === 13) {event.preventDefault();};"
+                              readonly="#{expedirRCDController.continuarGrabar}"
+                              requiredMessage="#{i18n['alert.error.autoriza.funcionario']}" >
+                    <p:ajax event="blur" update="@this" />
+                </p:inputText>                      
+            </p:column>            
+        </p:row>
+        <p:row>
+            <p:column style="width: 220px">
+                <h:outputText value="#{i18n['exprcd.label.funcionario.cargo']}: *"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="CargoFuncionarioAutorizacionJudicial"
+                              autocomplete="off"                  
+                              value="#{expedirRCDController.rcdNuevo.cargoFuncionario}"
+                              maxlength="60"  size="80"
+                              required="true"                   
+                              onkeypress="return !isNumberKey(event);"
+                              onkeydown="if (event.keyCode === 13) {event.preventDefault();};"
+                              readonly="#{expedirRCDController.continuarGrabar}"
+                              requiredMessage="#{i18n['alert.error.autoriza.funcionario']}" >
+                    <p:ajax event="blur" update="@this" />
+                </p:inputText>                      
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>
+
+
+

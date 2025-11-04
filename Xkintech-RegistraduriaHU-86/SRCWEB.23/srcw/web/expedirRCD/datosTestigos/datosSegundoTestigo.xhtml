@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <!--
+    Pestaña datos del segundo testigo con estilos como expedir RCN.
+    Creado por la HU 85.
+    Autor: Daniel Salguero  - 2023/10/30.
+    --> 
+
+    <p:panelGrid style="width:100%;"  id="datosTestigoDos">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">#{i18n['exprcn.subtitulo.testigodos']}</p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+            <!--Clase Documento Testigo-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.clasedoc']}:" for="tipoDocTestigoDosRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="tipoDocTestigoDosRCDNuevo"
+                                 value="#{expedirRCDController.rcdNuevo.claseDocIdentidadTestigo2}" 
+                                 valueChangeListener="#{expedirRCDController.cargarTipoDocumentoTestigoDos}"  
+                                 requiredMessage="#{i18n['alert.rcd.clasedocTestigo']}"
+                                 widgetVar="tipoDocTestigoDosRCDNuevo" 
+                                 required="true" 
+                                 filter="true"
+                                 disabled="#{expedirRCDController.habilitaDeshabilitaListaClaseDocumentoTestigos}"
+                                 filterMatchMode="contains">
+                    <p:ajax event="valueChange" process="@this"
+                            update="@this datosTestigoDos" />
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{expedirRCDController.claseDocumentosTestigoDos}"
+                                   var="claseDocumentoTestigoDos"
+                                   itemValue="#{claseDocumentoTestigoDos.tipoDoc}"
+                                   itemLabel="#{claseDocumentoTestigoDos.tipoDoc.descripcion}"/>
+                    <f:converter converterId="claseDocJSFConverter"/>
+                </p:selectOneMenu>
+            </p:column>
+
+            <!--Numero Documento Testigo2-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.numdoc']}:"  for="numeroDocTestigoDosRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="numeroDocTestigoDosRCDNuevo"
+                             value="#{expedirRCDController.rcdNuevo.numDocIdentidadTestigo2}" 
+                             valueChangeListener="#{expedirRCDController.numeroTestigoDosValueChange}"  
+                             requiredMessage="#{i18n['alert.rcd.numdocTestigo']}"
+                             widgetVar="numeroDocTestigoDosRCDNuevo" 
+                             onkeypress="#{expedirRCDController.soloNumeroDocumentoIdentidad ? 'return isNumberKey(event)' : 'return isNumberText(event)'}"
+                             required="true"
+                             disabled="#{expedirRCDController.deshabilitaCamposTestigoDos}"
+                             readonly="#{expedirRCDController.deshabilitaCamposTestigoDos}"
+                             immediate="true"
+                             maxlength="20">
+                     <p:ajax event="change" process="@this"
+                            update="@this datosTestigoDos"/>
+                    <p:ajax event="blur"
+                            update="formularioRCX:datosTestigoDos"
+                            process="@this segundoApellidoTestigoDosRCDNuevo segundoNombreTestigoDosRCDNuevo primerApellidoTestigoDosRCDNuevo primerNombreTestigoDosRCDNuevo particulaTestigoDosRCDNuevo"
+                            oncomplete="componentController.onComplete()"/>                 
+                </p:inputText>
+            </p:column>
+        </p:row>
+        <p:row>
+            <!--Primer Apellido Testigo2-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.apellido1']}:" for="primerApellidoTestigoDosRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <h:panelGroup id="TestigoDos_datosApellido" style="display: flex;">
+                    <p:inputText  id="primerApellidoTestigoDosRCDNuevo"
+                                  widgetVar="primerApellidoTestigoDosRCDNuevo"                                  
+                                  value="#{expedirRCDController.rcdNuevo.apellido1Testigo2}" 
+                                  onkeypress="return !isNumberKey(event);"
+                                  requiredMessage="#{i18n['exprcd.val.error.testigo2.apellido1']}"
+                                  required="true"
+                                  disabled="#{expedirRCDController.deshabilitaCamposTestigoDos}"
+                                  readonly="#{expedirRCDController.deshabilitaCamposTestigoDos}">
+                        <p:ajax event="valueChange" update="@this primerApellidoTestigoDosRCDNuevo "/>   
+                    </p:inputText>
+                    <!--Particula Testigo2-->
+                    <p:selectOneMenu id="particulaTestigoDosRCDNuevo"
+                                     value="#{expedirRCDController.rcdNuevo.particulaTestigo2}" 
+                                     filter="true"
+                                     valueChangeListener="#{reemplazoRCDController.particulaTestigoDosValueChange}"
+                                     widgetVar="particulaTestigoDosRCDNuevo"
+                                     filterMatchMode="contains"
+                                     style="width: 60% !important; min-width: 0%; top: 1px; left: 2%; margin-right: 6px;"
+                                     disabled="#{expedirRCDController.deshabilitaCamposTestigoDos}">
+                        <p:ajax event="valueChange" process="@this" update="@this datosTestigoDos" />
+                        <f:selectItems value="#{expedirRCDController.listaParticulas}"
+                                       var="particula"
+                                       itemValue="#{particula.PARId}"
+                                       itemLabel="#{particula.PARDescr}"/>
+                    </p:selectOneMenu>
+                </h:panelGroup>
+            </p:column>
+            <!--Segundo Apellido Testigo2-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.apellido2']}:" for="segundoApellidoTestigoDosRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText value="#{expedirRCDController.rcdNuevo.apellido2Testigo2}" 
+                             required="false"                             
+                             id="segundoApellidoTestigoDosRCDNuevo"
+                             widgetVar="segundoApellidoTestigoDosRCDNuevo"                             
+                             onkeypress="return !isNumberKey(event);"
+                             disabled="#{expedirRCDController.deshabilitaCamposTestigoDos}"
+                             readonly="#{expedirRCDController.deshabilitaCamposTestigoDos}">
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>                    
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!--Primer Nombre Testigo2-->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.nombre1']}:"   for="primerNombreTestigoDosRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="primerNombreTestigoDosRCDNuevo"
+                              onchange="borrarRequirido('primerNombreTestigoDosRCDNuevo')"
+                              value="#{expedirRCDController.rcdNuevo.nombre1Testigo2}" 
+                              requiredMessage="#{i18n['exprcd.val.error.testigo2.nombre1']}"
+                              widgetVar="primerNombreTestigoDosRCDNuevo"
+                              onkeypress="return !isNumberKey(event);"
+                              required="true"
+                              disabled="#{expedirRCDController.deshabilitaCamposTestigoDos}"
+                              readonly="#{expedirRCDController.deshabilitaCamposTestigoDos}"/>
+            </p:column>
+            <!-- Segundo Nombre Testigo2 -->
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['label.nombre2']}:"  for="segundoNombreTestigoDosRCDNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="segundoNombreTestigoDosRCDNuevo"
+                             value="#{expedirRCDController.rcdNuevo.nombre2Testigo2}" 
+                             required="false"                              
+                             widgetVar="segundoNombreTestigoDosRCDNuevo"
+                             onkeypress="return !isNumberKey(event);"
+                             disabled="#{expedirRCDController.deshabilitaCamposTestigoDos}"
+                             readonly="#{expedirRCDController.deshabilitaCamposTestigoDos}"/>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>
+

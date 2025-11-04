@@ -1,0 +1,111 @@
+/* 
+    Document   : menu
+    Description:
+    Purpose of the stylesheet follows.
+*/
+
+a.linkMenu:link { text-decoration: none; color: #EEEEEE; }
+a.linkMenu:active { text-decoration: none; color: #FFCC00; }
+a.linkMenu:visited { text-decoration: none; color: #EEEEEE; }
+a.linkMenu:hover { text-decoration: none; color: #FFCC00; }
+/* Links for titles */
+a.linkMenu.white:link { text-decoration: none; color: #EEEEEE; }
+a.linkMenu.white:active { text-decoration: none; color: #FFCC00; }
+a.linkMenu.white:visited { text-decoration: none; color: #EEEEEE; }
+a.linkMenu.white:hover { text-decoration: none; color: #FFCC00; }
+
+.menu {
+    width: 100%;
+    padding: 0;
+    border-spacing: 0;
+    border-color: #336667;
+    background-color: #336667;
+    vertical-align: middle;
+}
+
+ul.menu {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    float: left;
+    list-style: none;
+    color: #000000;
+}
+
+ul.menu li {
+    float: left;
+    line-height: 1.3em;
+    vertical-align: middle;
+    padding: 5px 10px;
+}
+
+.tdsubmenu {
+    border-color: menu;
+    background-color: menu;
+}
+
+.hrMenu {
+    color: #FFFFFF;
+    background-color: #FFFFFF;
+    height: 1px;
+}
+
+/*---- CROSS BROWSER DROPDOWN MENU ----*/
+ul.drop a {
+    display: block;
+    color: #000000;
+    font-family: Verdana;
+    font-size: 10px;
+    text-decoration: none;
+}
+
+ul.drop, ul.drop li, ul.drop ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: #000000;
+}
+
+ul.drop {
+    position: relative;
+    z-index: 597;
+    float: left;
+}
+
+ul.drop li {
+    float: left;
+    line-height: 1.3em;
+    vertical-align: middle;
+    padding: 3px 10px;
+}
+
+ul.drop li.hover, ul.drop li:hover {
+    position: relative;
+    z-index: 599;
+    cursor: default;
+    background: #D0D0D0;
+}
+
+ul.drop ul {
+    visibility: hidden;
+    position: absolute;
+    top: 100%;
+	left: 0;
+    z-index: 598;
+    width: 195px;
+    background: #FFFFFF;
+    border: 1px solid #000000;
+}
+
+ul.drop ul li {
+    float: none;
+}
+
+ul.drop ul ul {
+    top: -2px;
+    left: 100%;
+}
+
+ul.drop li:hover > ul {
+    visibility: visible;
+}

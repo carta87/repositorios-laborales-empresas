@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='iso-8859-1' ?> 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <f:loadBundle var="i18n" basename="co.gov.rnec.srcw.languages.Mensajes"/>
+    <h:head>       
+        <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+        <link href="styles/styles_ani.css" rel="stylesheet" type="text/css"/>
+        <link href="styles/form_styles.css" rel="stylesheet" type="text/css"/>
+        <link href="styles/menu.css" rel="stylesheet" type="text/css"/>
+        <title>#{i18n['srcw.titulo']}</title>
+        <script type="text/javascript" src="js/general/general.js"></script>
+        <script type="text/javascript" src="js/general/frmvalidaciones.js"/>
+        <script>
+            function agregarSlash(fecha) {
+                var longitud = fecha.length;
+                if (longitud === 2 || longitud === 5) {
+                    fecha = fecha + "/";
+                }
+                return fecha;
+            }
+        </script>
+        <h:outputScript library="js" name="calendar_es.js" />
+        <style>        
+            .companyHeaderGrid.ui-panelgrid>*>tr,
+            .companyHeaderGrid.ui-panelgrid .ui-panelgrid-cell {
+                border: none;
+            }
+            .ui-widget-content {
+                border: 1px solid #fff;
+            }
+            .ui-panelgrid td {
+                border-width: 0px;
+            }            
+        </style>
+    </h:head>
+
+    <ui:composition template="./mainTemplate.xhtml">
+        <ui:define name="content">
+
+                <h1>
+                    <h:outputText value="#{i18n['cc.titulo']}"/>
+                </h1>
+                <h:form id="frmCambioClave">
+                    <p:messages id="messages" autoUpdate="true"/>
+                    <p:outputPanel id="botones">
+                        <p:separator styleClass="separador"/>
+                        <h:panelGrid columns="2">
+                            <p:commandButton id="cambiarClave"
+                                             value="#{i18n['cc.boton.cambiar']}"
+                                             accesskey="C" 
+                                             action="#{ctrlCambiarClave.cambiarClave()}"
+                                             update="messages botones display"/>
+                            <p:button id="cancelar" value="#{i18n['cc.boton.ir.menu']}" 
+                                      accesskey="I" href="index.jsp"
+                                      rendered="#{!cambiaclave}"/>
+                        </h:panelGrid>
+                    </p:outputPanel>
+                    <p:separator styleClass="separador"/>
+                    <h:outputText styleClass="ani-normal" value="#{i18n['cc.label.indicaciones']}"/>
+                    <h:panelGrid id="display" columns="3">
+                        <h:outputText styleClass="label" value="#{i18n['cc.label.clave.anterior']}"/>
+                        <p:password id="claveActual" feedback="true" 
+                                    value="${ctrlCambiarClave.claveActual}"
+                                    maxlength="20" required="true" 
+                                    label="#{i18n['cc.label.clave.anterior']}"
+                                    autocomplete="false"
+                                    requiredMessage="#{i18n['cc.error.val.falta.clave']}">
+                            <f:validateLength minimum="8" maximum="16"/>
+                        </p:password>
+                        <p:message for="claveActual"/>
+
+                        <h:outputText styleClass="label" value="#{i18n['cc.label.clave.nueva']}"/>
+                        <p:password id="nuevaClave" match="confirmacion" feedback="true" 
+                                    value="${ctrlCambiarClave.nuevaClave}"
+                                    label="#{i18n['cc.label.clave.nueva']}"
+                                    autocomplete="false"
+                                    required="true" requiredMessage="#{i18n['cc.error.val.falta.clave.nueva']}">
+                            <f:validateLength minimum="8" maximum="16"/>
+                        </p:password>
+                        <p:message for="nuevaClave"/>
+
+                        <h:outputText styleClass="label" value="#{i18n['cc.label.clave.confirmacion']}"/>
+                        <p:password id="confirmacion" feedback="true" 
+                                    value="${ctrlCambiarClave.nuevaClave}"
+                                    label="#{i18n['cc.label.clave.confirmacion']}"
+                                    autocomplete="false"
+                                    required="true" requiredMessage="#{i18n['cc.error.val.falta.confirmacion']}">
+                            <f:validateLength minimum="8" maximum="16"/>
+                        </p:password>
+                        <p:message for="confirmacion"/>
+                    </h:panelGrid>
+                    <p:separator styleClass="separador"/>
+                    <h:outputText styleClass="ani-normal" value="#{i18n['cc.label.nota']}"/>
+                </h:form>
+            </ui:define>
+    </ui:composition>
+
+</html>

@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"> 
+    <!--
+    HU-85
+    Modificado: Se incluye botón para realizar el llamado al diálogo
+            el id  hijosDlg y se encuentra en el archivo dialogosHijos.
+    Autor: Carlos Tafur - Nitolo - 2023/10/30.
+    -->
+    <p:confirmDialog id="idHijosDlg" 
+                     widgetVar="idHijosDlg"        
+                     styleClass="dialogoHeader" 
+                     header="#{i18nMatrimonio['expedir.rcm.informacionHijoLegitimado']}"
+                     showEffect="fade"
+                     hideEffect="fade">
+        <p:messages id="hijosDlgMessages" globalOnly="true"/>
+        <h:panelGrid columns="3"
+                     id="gridSon">
+            <p:outputLabel value="#{i18n['tiporc.label.rcn']} *" for="serialHijo" />
+            <p:inputText  id="serialHijo"
+                          value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.serial}" 
+                          style="width:225px;"                         
+                          valueChangeListener="#{reemplazoSerialRCMCtrl.sonSerialValueChange}"                  
+                          onkeypress="return isNumberKey(event);"
+                          onblur="isNumberText(this);"                          
+                          maxlength="10" 
+                          size="10">
+                <p:ajax update="hijosDlgMessages gridSon"
+                        event="valueChange"/>
+            </p:inputText>
+            <p:message for="serialHijo" showDetail="false" showSummary="true"/>
+            
+            <p:outputLabel value="#{i18n['label.fecha.inscripcion']} *"/>
+            <p:calendar  id="fechaInscripcionHijo"
+                         mode="popup" 
+                         showOn="button"
+                         effect="slideDown"                                  
+                         value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.fechaInscripcion}"
+                         pattern="dd/MM/yyyy"
+                         maxdate="#{reemplazoSerialRCMCtrl.today}"
+                         size="21" 
+                         maxlength="200"
+                         yearRange="c-60:c+5"
+                         navigator="true"
+                         autocomplete="off"
+                         onkeyup="this.value = formateafecha(this.value);"                        
+                         style=" white-space: nowrap;">
+                <p:ajax update="hijosDlgMessages gridSon"
+                        event="valueChange"
+                        listener="#{reemplazoSerialRCMCtrl.sonFechaValueChange}"/>
+                <p:ajax event="dateSelect" 
+                        listener="#{reemplazoSerialRCMCtrl.handleDateSelect}" update="gridSon" />              
+                <f:converter converterId="dateJSFConverter"/>
+                <f:validator validatorId="maxTodayJSFValidator" />
+            </p:calendar>
+            <p:message for="fechaInscripcionHijo" showDetail="false" showSummary="true"/>
+
+            <p:outputLabel value="#{i18n['label.clasedoc']}"/>
+            <p:selectOneMenu   id="tipoDocumentoIdentificacionHijo"  
+                               style="width:235px;"
+                               value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.claseDocIdentidadInscrito.claseDoc}"
+                               requiredMessage="#{i18n['valorRequerido']}"                        
+                               disabled="true">
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{reemplazoSerialRCMCtrl.claseDocList}"
+                               var="iterator"
+                               itemValue="#{iterator.claseDoc}"
+                               itemLabel="#{iterator.descripcion}"/>
+            </p:selectOneMenu>
+            <p:message for="tipoDocumentoIdentificacionHijo" showDetail="false" showSummary="true"/>
+
+            <p:outputLabel value="#{i18n['label.numdoc']}" />
+            <p:inputText   id="numDocHijo"
+                           value="#{reemplazoSerialRCMCtrl.restoreNumDoc(reemplazoSerialRCMCtrl.hijoLegitimoTarget.claseDocIdentidadInscrito.claseDoc, reemplazoSerialRCMCtrl.hijoLegitimoTarget.numeroDocIdentidadInscrito)}" 
+                           requiredMessage="#{i18n['valorRequerido']}"
+                           style="width:225px;"
+                           maxlength="20"
+                           size="10"                   
+                           disabled="true"/>
+            <p:message for="numDocHijo"  showDetail="false" showSummary="true"/>
+
+            <p:outputLabel value="#{i18n['label.apellido1']}"/>
+            <p:inputText id="hijoPrimerApellido"
+                         value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.primerApellido}" 
+                         requiredMessage="#{i18n['valorRequerido']}"
+                         style="width:225px;"
+                         maxlength="60"
+                         size="10"               
+                         disabled="true"/>
+            <p:message for="hijoPrimerApellido" showDetail="false" showSummary="true"/>
+
+            <p:outputLabel value="#{i18n['label.apellido2']}"/>
+            <p:inputText  id="segundoApellidoHijo"
+                          value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.segundoApellido}" 
+                          requiredMessage="#{i18n['valorRequerido']}"
+                          style="width:225px;"
+                          maxlength="60"
+                          size="10"
+                          disabled="true"/>
+            <p:message for="segundoApellidoHijo" showDetail="false" showSummary="true"/>
+
+            <p:outputLabel value="#{i18n['label.nombre1']}"/>
+            <p:inputText value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.primerNombre}" 
+                         requiredMessage="#{i18n['valorRequerido']}"
+                         style="width:225px;"
+                         maxlength="60"
+                         size="10"
+                         id="hijoPrimerNombre"
+                         disabled="true"/>
+            <p:message for="hijoPrimerNombre" showDetail="false" showSummary="true"/>
+
+            <p:outputLabel value="#{i18n['label.nombre2']}"/>
+            <p:inputText value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.segundoNombre}" 
+                         requiredMessage="#{i18n['valorRequerido']}"
+                         style="width:225px;"
+                         maxlength="60"
+                         size="10"
+                         id="HijoSegundoNombre"
+                         disabled="true"/>
+            <p:message for="HijoSegundoNombre" showDetail="false" showSummary="true"/>   
+        </h:panelGrid>
+        <h:panelGrid columns="3">
+            <p:commandButton value="Consultar"
+                             update="hijosDlgMessages gridSon"
+                             action="#{reemplazoSerialRCMCtrl.buscarHijo}"
+                             process="@this hijosDlgMessages idHijosDlg"
+                             styleClass="confimarDialogoBotones"
+                             style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+            </p:commandButton>
+            <p:commandButton value="#{i18nMatrimonio['aceptar']}"
+                             actionListener="#{reemplazoSerialRCMCtrl.showAddSon}"
+                             update="@this hijosDlgMessages hijosTable gridSon"
+                             process="idHijosDlg "
+                             styleClass="confimarDialogoBotones"
+                             style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;">
+            </p:commandButton>
+            <p:commandButton value="#{i18nMatrimonio['expedir.rcm.cancelar']}"                             
+                             onclick="PF('idHijosDlg').hide(); habilitarFinalizar({enable: true});"
+                             immediate="true"
+                             styleClass="confimarDialogoBotones"
+                             style="float:left;color:white;border: none;font-weight: normal;text-shadow: none;right: 0px;"/>
+        </h:panelGrid>
+
+    </p:confirmDialog>
+</html>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<faces-config version="2.2"
+              xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd">
+    <application>
+        <message-bundle>
+            co.gov.rnec.srcw.languages.Mensajes
+        </message-bundle>
+    </application>
+    <render-kit>
+        <renderer>
+            <component-family>javax.faces.Form</component-family>
+            <renderer-type>javax.faces.Form</renderer-type>
+            <renderer-class>co.gov.rnec.srcw.config.FormWithCSRFRenderer</renderer-class>
+        </renderer>
+    </render-kit>
+</faces-config>

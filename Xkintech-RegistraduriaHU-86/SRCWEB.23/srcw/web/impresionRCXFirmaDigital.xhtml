@@ -1,0 +1,781 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+    
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h1>
+                    <h:outputText value="#{i18n['impresion.firma.digital.titulo']}"/>
+                </h1>
+                <p:messages id="messages" globalOnly="true"/>
+                <h:form id="impresionFirma">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:separator styleClass="separador"/>
+                    
+                    <p:outputPanel id="opcionesConsulta"
+                                   rendered="#{impresionFirmaDigital.opcional}">
+                        <h:panelGrid columns="1">
+                            <p:outputLabel styleClass="label" value="* #{i18n['impresion.filtro.titulo']}"
+                                       for="opcionImpresion"/>
+                            <h:panelGrid columns="2">
+                                <p:selectOneRadio id="opcionImpresion" value="#{impresionFirmaDigital.opcion}"
+                                                  required="true" requiredMessage="#{i18n['impresion.firma.digital.requerido.opcion.consulta']}"
+                                                  styleClass="tdBackGround">
+                                    <p:ajax listener="#{impresionFirmaDigital.seleccionTipoConsulta}"
+                                            update="impresionFirma consultaRegistro registrosPrimeraVez"/>
+                                    <f:selectItem itemValue="L" itemLabel="#{i18n['impresion.firma.digital.opcion.primera.vez']}" />
+                                    <f:selectItem itemValue="C" itemLabel="#{i18n['impresion.firma.digital.opcion.buscar.rcx']}"/>
+                                    <f:selectItem itemValue="R"  itemDisabled="#{!impresionFirmaDigital.perfilFirmaDigital}" itemLabel="#{i18n['impresion.firma.digital.opcion.copa.regis']}"/>
+                                </p:selectOneRadio>
+                                <p:message for="opcionImpresion"/>
+                            </h:panelGrid>
+                        </h:panelGrid>
+                        <p:separator styleClass="separador"/>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="consultaRegistro"
+                                   rendered="#{impresionFirmaDigital.consultaRegistro}">
+                        <h:panelGrid>
+                            <h:outputText value="#{i18n['impresion.firma.digital.subtitulo.busqueda.registro']}"
+                                          styleClass="ani-verdanaverdequince"/>
+                        </h:panelGrid>
+                        
+                        <p:separator styleClass="separador"/>
+                        
+                        <h:panelGrid columns="3">
+                            <p:outputLabel styleClass="label" value="* #{i18n['impresion.label.tipoRC']}"
+                                       for="tipoRC"/>
+                            <p:selectOneMenu id="tipoRC" value="#{impresionFirmaDigital.tipoRegistroCivil}" 
+                                            styleClass="ani-normalgrisdiez tdBackGround" >
+                               <f:selectItem itemLabel="#{i18n['notas.label.seleccione']}" itemValue=""/>
+                               <f:selectItems value="#{impresionFirmaDigital.tiposRC}" var="tipo"
+                                              itemValue="#{tipo.codTipoRC}" itemLabel="#{tipo.nombre}"/>
+                            </p:selectOneMenu>
+                        </h:panelGrid>
+                        
+                        <h:panelGrid columns="2">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.serial']}"
+                                           for="serial"/>
+                            
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.fecha.inscripcion']}"
+                                           for="fechaInscripcion"/>
+                            
+                            <p:inputText id="serial" maxlength="10"
+                                         styleClass="ani-normalgrisdiez numbersOnly"
+                                         value="#{impresionFirmaDigital.serial}"
+                                         label="#{i18n['label.serial']}">
+                                <f:convertNumber />
+                            </p:inputText>
+                            
+                            <p:calendar id="fechaInscripcion"
+                                        label="#{i18n['label.fecha.inscripcion']}"
+                                        value="#{impresionFirmaDigital.fechaInscripcion}"
+                                        pattern="dd/MM/yyyy"
+                                        styleClass="ani-normalgrisdiez"
+                                        locale="es" lang="es"
+                                        timeZone="GTM-5"
+                                        navigator="true"
+                                        yearRange="c-60:c+10"
+                                        maxdate="#{impresionFirmaDigital.today}"
+                                        onkeyup="this.value = formateafecha(this.value);">
+                                <f:converter converterId="dateJSFConverter"/>
+                                <f:validator validatorId="maxTodayJSFValidator" />
+                            </p:calendar>
+                        </h:panelGrid>
+                        
+                        <p:message for="serial"/>
+                        <p:message for="fechaInscripcion"/>
+                        
+                        <h:panelGrid>
+                            <h:outputText value="#{i18n['label.nombres.apellidos.inscrito.constrayentes']}"
+                                          styleClass="ani-normal"/>
+                        </h:panelGrid>
+                        <h:panelGrid columns="6">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.apellido1']}"
+                                           for="apellido1"/>
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.apellido2']}"
+                                           for="apellido2"/>
+                            
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.nombre1']}"
+                                           for="nombre1"/>
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.nombre2']}"
+                                           for="nombre2"/>
+                            
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.fecha.acto.hecho']}"
+                                           for="fechaActo"/>
+                            
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.sexo']}"
+                                           for="sexo"/>
+                            
+                            <p:inputText id="apellido1" maxlength="60"
+                                         styleClass="ani-normalgrisdiez"
+                                         value="#{impresionFirmaDigital.apellido1}"
+                                         label="#{i18n['label.apellido1']}">
+                            </p:inputText>
+                            
+                            <p:inputText id="apellido2" maxlength="60"
+                                         styleClass="ani-normalgrisdiez"
+                                         value="#{impresionFirmaDigital.apellido2}"
+                                         label="#{i18n['label.apellido2']}">
+                            </p:inputText>
+                            
+                            <p:inputText id="nombre1" maxlength="60"
+                                         styleClass="ani-normalgrisdiez"
+                                         value="#{impresionFirmaDigital.nombre1}"
+                                         label="#{i18n['label.nombre1']}">
+                            </p:inputText>
+                            
+                            <p:inputText id="nombre2" maxlength="60"
+                                         styleClass="ani-normalgrisdiez"
+                                         value="#{impresionFirmaDigital.nombre2}"
+                                         label="#{i18n['label.nombre2']}">
+                            </p:inputText>
+                            
+                            <p:calendar id="fechaActo"
+                                        styleClass="ani-normalgrisdiez"
+                                        label="#{i18n['label.fecha.acto.hecho']}"
+                                        value="#{impresionFirmaDigital.fechaActo}"
+                                        pattern="dd/MM/yyyy" locale="es" lang="es"
+                                        timeZone="GTM-5" navigator="true"
+                                        yearRange="c-100:c+10"
+                                        maxdate="#{impresionFirmaDigital.today}"
+                                        onkeyup="this.value = formateafecha(this.value);">
+                                <f:converter converterId="dateJSFConverter"/>
+                                <f:validator validatorId="maxTodayJSFValidator" />
+                            </p:calendar>
+                            
+                            <p:selectOneMenu id="sexo" value="#{impresionFirmaDigital.sexo}" 
+                                             styleClass="ani-normalgrisdiez tdBackGround" >
+                                <f:selectItem itemLabel="#{i18n['notas.label.seleccione']}" itemValue=""/>
+                                <f:selectItems value="#{impresionFirmaDigital.sexos}" var="s"
+                                               itemValue="#{s.codSexo}" itemLabel="#{s.descripcion}"/>
+                            </p:selectOneMenu>
+                        </h:panelGrid>
+                        
+                        <p:message for="fechaActo"/>
+                        
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="seleccionRegistroImprimir"
+                                   rendered="#{impresionFirmaDigital.faseSeleccionInvidual}">
+                        <p:dataTable id="registroUnico" paginator="true" 
+                                     value="#{impresionFirmaDigital.registros}" 
+                                     var="rc" rowKey="#{rc.idRC}"
+                                     selection="#{impresionFirmaDigital.registroAImprimir}"
+                                     rows="#{impresionFirmaDigital.cantidadDeFilasMostrar}"
+                                     emptyMessage="#{i18n['impresion.error.sin.registros']}"
+                                     >
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['impresion.firma.digital.seleccion.registros']}"/>
+                            </f:facet>
+                            <p:column headerText="#{i18n['label.oficina.codigo']}">
+                                <h:outputText styleClass="label" value="#{rc.codOficinaRegistro}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.oficina']}">
+                                <h:outputText styleClass="label" value="#{rc.descripcionOficinaRegistro}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.tipo.rcx']}">
+                                <h:outputText styleClass="label" value="#{rc.tipoRegistro}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.serial']}">
+                                <h:outputText styleClass="label" value="#{rc.serial}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.fecha.inscripcion']}">
+                                <h:outputText styleClass="label" value="#{rc.fechaInscripcion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.fecha.firma.digital']}">
+                                <h:outputText styleClass="label" value="#{rc.fechaFirma}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.inscrito.contrayentes']}">
+                                <h:outputText styleClass="label" value="#{rc.inscritoOContrayentes}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.fecha.acto.hecho']}">
+                                <h:outputText styleClass="label" value="#{rc.fechaActoHecho}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.sexo']}">
+                                <h:outputText styleClass="label" value="#{rc.sexo}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.evento']}">
+                                <h:outputText styleClass="label" value="#{rc.descripcionEvento}"/>
+                            </p:column>
+                            
+                            <p:column headerText="#{i18n['label.seleccion']}"
+                                      selectionMode="single" style="width:16px;text-align:center"/>
+                            
+                            <f:facet name="footer">
+                                <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O"
+                                                 process="registroUnico"
+                                                 action="#{impresionFirmaDigital.continuarAccion()}"
+                                                 update=":messages :impresionFirma :impresionFirma:opcionesConsulta :impresionFirma:consultaRegistro :impresionFirma:seleccionRegistroImprimir :impresionFirma:registrosPrimeraVez :impresionFirma:datosSolicitud :impresionFirma:impresionRegistro :impresionFirma:resultadoImpresion :impresionFirma:botones"/>
+                                <p:commandButton value="#{i18n['boton.cancelar2']}" accesskey="A"
+                                                 immediate="true"
+                                                 action="#{impresionFirmaDigital.cancelar()}"
+                                                 update=":messages :impresionFirma :impresionFirma:opcionesConsulta :impresionFirma:consultaRegistro :impresionFirma:seleccionRegistroImprimir :impresionFirma:registrosPrimeraVez :impresionFirma:datosSolicitud :impresionFirma:impresionRegistro :impresionFirma:resultadoImpresion :impresionFirma:botones"/>
+                            </f:facet>
+                        </p:dataTable>
+                        <p:separator styleClass="separador"/>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="registrosPrimeraVez"
+                                   rendered="#{impresionFirmaDigital.listarRegistros}">
+                        <p:dataTable id="registros" paginator="true" 
+                                     value="#{impresionFirmaDigital.registros}" 
+                                     selection="#{impresionFirmaDigital.registrosSeleccionados}"
+                                     filteredValue="#{impresionFirmaDigital.registrosFiltrados}"
+                                     var="rc" rowKey="#{rc.idRC}"
+                                     rows="#{impresionFirmaDigital.cantidadDeFilasMostrar}"
+                                     emptyMessage="#{i18n['impresion.error.sin.registros']}"
+                                     >
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['impresion.firma.digital.seleccion.registros']}"/>
+                            </f:facet>
+                            <p:column headerText="#{i18n['label.oficina.codigo']}" 
+                                      filterBy="#{rc.codOficinaRegistro}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{rc.codOficinaRegistro}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.oficina']}" 
+                                      filterBy="#{rc.descripcionOficinaRegistro}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{rc.descripcionOficinaRegistro}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.tipo.rcx']}" 
+                                      filterBy="#{rc.tipoRegistro}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{rc.tipoRegistro}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.serial']}" 
+                                      filterBy="#{rc.serial}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{rc.serial}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.fecha.inscripcion']}">
+                                <h:outputText styleClass="label" value="#{rc.fechaInscripcion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.fecha.firma.digital']}">
+                                <h:outputText styleClass="label" value="#{rc.fechaFirma}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.inscrito.contrayentes']}" 
+                                      filterBy="#{rc.inscritoOContrayentes}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{rc.inscritoOContrayentes}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.evento']}" 
+                                      filterBy="#{rc.descripcionEvento}" filterMatchMode="startsWith">
+                                <h:outputText styleClass="label" value="#{rc.descripcionEvento}"/>
+                            </p:column>
+                            
+                            <p:column headerText="#{i18n['label.seleccion']}"
+                                      selectionMode="multiple" style="width:16px;text-align:center"/>
+                            
+                            <f:facet name="footer">
+                                <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O"
+                                                 process="registros"
+                                                 action="#{impresionFirmaDigital.continuarAccion()}"
+                                                 update=":messages :impresionFirma :impresionFirma:opcionesConsulta :impresionFirma:consultaRegistro :impresionFirma:seleccionRegistroImprimir :impresionFirma:registrosPrimeraVez :impresionFirma:datosSolicitud :impresionFirma:impresionRegistro :impresionFirma:resultadoImpresion :impresionFirma:botones"/>
+                                <p:commandButton value="#{i18n['boton.cancelar2']}" accesskey="A"
+                                                 immediate="true"
+                                                 action="#{impresionFirmaDigital.cancelar()}"
+                                                 update=":messages :impresionFirma :impresionFirma:opcionesConsulta :impresionFirma:consultaRegistro :impresionFirma:seleccionRegistroImprimir :impresionFirma:registrosPrimeraVez :impresionFirma:datosSolicitud :impresionFirma:impresionRegistro :impresionFirma:resultadoImpresion :impresionFirma:botones"/>
+                            </f:facet>
+                        </p:dataTable>
+                        <p:separator styleClass="separador"/>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="datosSolicitud"
+                                   rendered="#{impresionFirmaDigital.faseSolicitud}">
+                        <h:outputText value="#{i18n['impresion.firma.digital.subtitulo.datos.solicitud']}"
+                                      styleClass="ani-verdanaverdequince"/>
+                        
+                        <h:panelGrid columns="1">
+                            <p:outputLabel styleClass="label" value="* #{i18n['solicitante.datos']}"
+                                           for="tipoSolicitante"/>
+                            
+                            <p:selectOneRadio id="tipoSolicitante" value="#{impresionFirmaDigital.tipoSolicitante}"
+                                              styleClass="ani-normalgrisdiez tdBackGround"
+                                              valueChangeListener="#{impresionFirmaDigital.tipoSolicitanteValueChange}">
+                                <p:ajax update="datosSolicitud" process="@this, motivo" event="valueChange"/>
+                                <f:selectItem itemValue="J" itemLabel="#{i18n['cmb.declarante.label.juridico']}" />
+                                <f:selectItem itemValue="N" itemLabel="#{i18n['cmb.declarante.label.natural']}"/>
+                            </p:selectOneRadio>
+                        </h:panelGrid>
+                        <p:separator styleClass="separador"/>
+                        
+                        <p:outputLabel styleClass="label" value="* #{i18n['label.titulo.documento.identidad']}"/>
+                        <h:panelGrid columns="4" id="d">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.clase.doc']}"
+                                           for="claseDoc"/>
+                            <p:selectOneMenu id="claseDoc" value="#{impresionFirmaDigital.claseDocSolitante}" 
+                                             styleClass="ani-normalgrisdiez tdBackGround"
+                                             valueChangeListener="#{impresionFirmaDigital.claseDocSolicitanteValueChange}"
+                                             disabled="#{!impresionFirmaDigital.solicitanteNatural}"
+                                             >
+                                <p:ajax update=":messages :impresionFirma:datosSolicitud" event="valueChange"/>
+                                <f:selectItem itemLabel="#{i18n['notas.label.seleccione']}" itemValue=""/>
+                                <f:selectItems value="#{impresionFirmaDigital.clasesDoc}" var="clase"
+                                               itemValue="#{clase.claseDoc}" itemLabel="#{clase.descripcion}"/>
+                            </p:selectOneMenu>
+                            
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.numero']}"
+                                           for="numDoc"/>
+                            <p:inputText id="numDoc" maxlength="30"
+                                         styleClass="ani-normalgrisdiez"
+                                         value="#{impresionFirmaDigital.numDocSolicitante}"
+                                         label="#{i18n['label.numdoc']}"
+                                         readonly="#{!impresionFirmaDigital.solicitanteNatural}"
+                                         valueChangeListener="#{impresionFirmaDigital.numDocSolicitanteValueChange}">
+                                <p:ajax update=":messages :impresionFirma:datosSolicitud" event="valueChange"/>
+                            </p:inputText>
+                        </h:panelGrid>
+                        
+                        <p:outputLabel styleClass="label" value="* #{i18n['label.nombres.apellidos']}"/>
+                        <h:panelGrid columns="4">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.nombre1']}"
+                                           for="nombre1Soliciante"/>
+                            <p:inputText id="nombre1Soliciante" maxlength="60"
+                                         styleClass="ani-normalgrisdiez"
+                                         label="#{i18n['label.nombre1']}"
+                                         readonly="#{!impresionFirmaDigital.solicitanteNatural}"
+                                         value="#{impresionFirmaDigital.nombre1Solicitante}">
+                            </p:inputText>
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.nombre2']}"
+                                           for="nombre2Soliciante"/>
+                            <p:inputText id="nombre2Soliciante" maxlength="60"
+                                         styleClass="ani-normalgrisdiez"
+                                         label="#{i18n['label.nombre2']}"
+                                         readonly="#{!impresionFirmaDigital.solicitanteNatural}"
+                                         value="#{impresionFirmaDigital.nombre2Solicitante}">
+                            </p:inputText>
+                            
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.apellido1']}"
+                                           for="apellido1Soliciante"/>
+                            <p:inputText id="apellido1Soliciante" maxlength="60"
+                                         styleClass="ani-normalgrisdiez"
+                                         label="#{i18n['label.apellido1']}"
+                                         readonly="#{!impresionFirmaDigital.solicitanteNatural}"
+                                         value="#{impresionFirmaDigital.apellido1Solicitante}">
+                            </p:inputText>
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.apellido2']}"
+                                           for="apellido2Soliciante"/>
+                            <p:inputText id="apellido2Soliciante" maxlength="60"
+                                         styleClass="ani-normalgrisdiez"
+                                         label="#{i18n['label.apellido2']}"
+                                         readonly="#{!impresionFirmaDigital.solicitanteNatural}"
+                                         value="#{impresionFirmaDigital.apellido2Solicitante}">
+                            </p:inputText>
+                        </h:panelGrid>
+                        
+                        <p:separator styleClass="separador"/>
+                        <h:panelGrid columns="2">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.nombre.empresa']}"
+                                           for="nombreEmpresa"/>
+                            <p:inputText id="nombreEmpresa" maxlength="100" size="60"
+                                         styleClass="ani-normalgrisdiez"
+                                         label="#{i18n['label.nombre.empresa']}"
+                                         readonly="#{impresionFirmaDigital.solicitanteNatural}"
+                                         value="#{impresionFirmaDigital.empresaSolicitante}">
+                            </p:inputText>
+                        </h:panelGrid>
+                        
+                        <p:separator styleClass="separador"/>
+                        <h:panelGrid columns="2">
+                            <p:outputLabel styleClass="label" value="* #{i18n['label.motivo.solicitud']}"
+                                           for="motivo"/>
+                            <p:inputText id="motivo" maxlength="200" size="100"
+                                         styleClass="ani-normalgrisdiez"
+                                         label="#{i18n['label.motivo.solicitud']}"
+                                         value="#{impresionFirmaDigital.motivoSolicitud}">
+                            </p:inputText>
+                        </h:panelGrid>
+                        
+                        <p:separator styleClass="separador"/>
+                        <h:panelGrid columns="2">
+                            <p:outputLabel styleClass="label" value="* #{i18n['solcer.label.costo']}"
+                                           for="costo"/>
+                            <p:selectOneRadio value="#{impresionFirmaDigital.costo}" id="costo">
+                                <f:selectItem itemLabel="#{i18n['solcer.label.concosto']}" itemValue="C" />
+                                <f:selectItem itemLabel="#{i18n['label.exento']}" itemValue="G" />
+                            </p:selectOneRadio>
+                        </h:panelGrid>
+                        
+                        <p:separator styleClass="separador"/>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="resultadoImpresion"
+                                   rendered="#{impresionFirmaDigital.faseResultado}">
+                        <p:dataTable id="resultado" paginator="true" 
+                                     value="#{impresionFirmaDigital.registrosImprimir}" 
+                                     var="rc"
+                                     rows="#{impresionFirmaDigital.cantidadDeFilasMostrar}">
+                            <f:facet name="header">
+                                <h:outputText styleClass="label" value="#{i18n['label.resultado.impresion']}"/>
+                            </f:facet>
+                            <p:column headerText="#{i18n['label.oficina']}">
+                                <h:outputText styleClass="label" value="#{rc.codOficinaRegistro} - #{rc.descripcionOficinaRegistro}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.tipo.rcx']}">
+                                <h:outputText styleClass="label" value="#{rc.tipoRegistro}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.serial']}">
+                                <h:outputText styleClass="label" value="#{rc.serial}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.fecha.inscripcion']}">
+                                <h:outputText styleClass="label" value="#{rc.fechaInscripcion}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.fecha.firma.digital']}">
+                                <h:outputText styleClass="label" value="#{rc.fechaFirma}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.inscrito.contrayentes']}">
+                                <h:outputText styleClass="label" value="#{rc.inscritoOContrayentes}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.evento']}">
+                                <h:outputText styleClass="label" value="#{rc.descripcionEvento}"/>
+                            </p:column>
+                            <p:column headerText="#{i18n['label.resultado.impresion']}">
+                                <h:outputText styleClass="label" value="#{rc.resultado}"/>
+                            </p:column>
+                        </p:dataTable>
+                        <p:separator styleClass="separador"/>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="impresionRegistro"
+                                   rendered="#{impresionFirmaDigital.faseValidacion}">
+                        <h:outputText value="#{i18n['impresion.firma.digital.subtitulo.impresion']}" />
+                        
+                        <h:panelGrid columns="2">
+                            <p:outputLabel value="#{i18n['label.oficina.codigo']}"/>
+                            <h:outputText styleClass="label" value="#{impresionFirmaDigital.registroAImprimir.codOficinaRegistro}"/>
+                            
+                            <p:outputLabel value="#{i18n['label.oficina']}"/>
+                            <h:outputText styleClass="label" value="#{impresionFirmaDigital.registroAImprimir.descripcionOficinaRegistro}"/>
+                            
+                            <p:outputLabel value="#{i18n['label.tipo.rcx']}" />
+                            <h:outputText styleClass="label" value="#{impresionFirmaDigital.registroAImprimir.tipoRegistro}"/>
+                            
+                            <p:outputLabel value="#{i18n['label.serial']}"/>
+                            <h:outputText styleClass="label" value="#{impresionFirmaDigital.registroAImprimir.serial}"/>
+                            
+                            <p:outputLabel value="#{i18n['label.fecha.inscripcion']}"/>
+                            <h:outputText styleClass="label" value="#{impresionFirmaDigital.registroAImprimir.fechaInscripcion}">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                            
+                            <p:outputLabel value="#{i18n['label.fecha.firma.digital']}"/>
+                            <h:outputText styleClass="label" value="#{impresionFirmaDigital.registroAImprimir.fechaFirma}">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                            
+                            <p:outputLabel value="#{i18n['label.inscrito.contrayentes']}"/>
+                            <h:outputText styleClass="label" value="#{impresionFirmaDigital.registroAImprimir.inscritoOContrayentes}"/>
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.adhesivo']}" 
+                                           rendered="#{impresionFirmaDigital.mostrarAdhesivoImpresion}"
+                                           for="adhesivo"/>
+                            <p:inputText id="adhesivo" value="#{impresionFirmaDigital.adhesivo}" 
+                                         maxlength="#{impresionFirmaDigital.maxDigAdhesivo}"
+                                         onkeypress="return isNumberKey(event)" 
+                                         rendered="#{impresionFirmaDigital.mostrarAdhesivoImpresion}"/>
+                            
+                        </h:panelGrid>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="datosAdhesivoSol" rendered="#{impresionFirmaDigital.mostrarAdhesivo}">
+                        <p:panelGrid columns="2">
+                            <p:outputLabel styleClass="label" value="#{i18n['label.adhesivo']}" 
+                                           for="adhesivo3"/>
+                            <p:inputText id="adhesivo3" value="#{impresionFirmaDigital.adhesivo}" 
+                                         maxlength="#{impresionFirmaDigital.maxDigAdhesivo}"
+                                         onkeypress="return isNumberKey(event)"/>
+                        </p:panelGrid>
+                        
+                        <p:separator styleClass="separador"/>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="panelInfoPago" rendered="#{impresionFirmaDigital.faseInformacionPago}">
+                        <h:outputText value="#{i18n['impresion.firma.subtitulo.informacion.pago']}" />
+                        <p:separator styleClass="separador"/>
+                        
+                        <p:panelGrid columns="4">
+                            <p:outputLabel styleClass="label"  value="" />
+                            <p:outputLabel styleClass="label" value="#{i18n['label.pago.uno']}" />
+                            <p:outputLabel styleClass="label" value="#{i18n['label.pago.dos']}" />
+                            <p:outputLabel styleClass="label" value="#{i18n['label.pago.tres']}" />
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.tipo.pago']}" />
+                            <p:selectOneMenu value="#{impresionFirmaDigital.tipoPago1}" 
+                                             styleClass="ani-normalgrisdiez tdBackGround">
+                                <c:if test="#{not impresionFirmaDigital.soloUnPago}">
+                                    <f:selectItem itemLabel="#{i18n['label.seleccione']}" itemValue=""/>
+                                </c:if>
+                                <f:selectItem itemLabel="#{i18n['label.efectivo']}" itemValue="E" />
+                                <c:if test="#{not impresionFirmaDigital.soloUnPago}">
+                                    <f:selectItem itemLabel="#{i18n['label.otro.tipo.pago']}" itemValue="O"
+                                                  rendered="#{not impresionFirmaDigital.soloUnPago}"/>
+                                </c:if>
+                                <p:ajax listener="#{impresionFirmaDigital.tipoPago1OnChange}"
+                                        update=":messages :impresionFirma:banco1 :impresionFirma:pin1 :impresionFirma:sucursal1"/>
+                            </p:selectOneMenu>
+                            <p:selectOneMenu value="#{impresionFirmaDigital.tipoPago2}"
+                                             styleClass="ani-normalgrisdiez tdBackGround"
+                                             disabled="#{impresionFirmaDigital.soloUnPago}" >
+                                <f:selectItem itemLabel="#{i18n['label.seleccione']}" itemValue="" />
+                                <f:selectItem itemLabel="#{i18n['label.efectivo']}" itemValue="E" />
+                                <f:selectItem itemLabel="#{i18n['label.otro.tipo.pago']}" itemValue="O" />
+                                
+                                <p:ajax listener="#{impresionFirmaDigital.tipoPago2OnChange}"
+                                        update=":messages :impresionFirma:banco2 :impresionFirma:pin2 :impresionFirma:sucursal2"/>
+                            </p:selectOneMenu>
+                            <p:selectOneMenu value="#{impresionFirmaDigital.tipoPago3}"
+                                             styleClass="ani-normalgrisdiez tdBackGround"
+                                             disabled="#{impresionFirmaDigital.soloUnPago}" >
+                                <f:selectItem itemLabel="#{i18n['label.seleccione']}" itemValue="" />
+                                <f:selectItem itemLabel="#{i18n['label.efectivo']}" itemValue="E" />
+                                <f:selectItem itemLabel="#{i18n['label.otro.tipo.pago']}" itemValue="O" />
+                                
+                                <p:ajax listener="#{impresionFirmaDigital.tipoPago3OnChange}"
+                                        update=":messages :impresionFirma:banco3 :impresionFirma:pin3 :impresionFirma:sucursal3"/>
+                            </p:selectOneMenu>
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.banco']}" />
+                            <p:selectOneMenu id="banco1" value="#{impresionFirmaDigital.banco1}"
+                                             disabled="#{not impresionFirmaDigital.habilitarBanco1}">
+                                <p:ajax event="change" update=":impresionFirma:pin1 :impresionFirma:sucursal1"/>
+                                
+                                <f:selectItem itemLabel="#{i18n['label.seleccione']}" itemValue="" />
+                                
+                                <f:selectItems value="#{impresionFirmaDigital.bancos}" var="banco" 
+                                               itemValue="#{banco}" itemLabel="#{banco.nombre}"/>
+                                
+                                <f:converter converterId="bancoJSFConverter"/>
+                            </p:selectOneMenu>
+                            <p:selectOneMenu id="banco2" value="#{impresionFirmaDigital.banco2}" 
+                                             disabled="#{not impresionFirmaDigital.habilitarBanco2 or impresionFirmaDigital.soloUnPago}">
+                                <p:ajax event="change" update=":impresionFirma:pin2 :impresionFirma:sucursal2"/>
+                                
+                                <f:selectItem itemLabel="#{i18n['label.seleccione']}" itemValue="" />
+                                
+                                <f:selectItems value="#{impresionFirmaDigital.bancos}" var="banco2" 
+                                               itemValue="#{banco2}" itemLabel="#{banco2.nombre}"/>
+                                
+                                <f:converter converterId="bancoJSFConverter"/>
+                            </p:selectOneMenu>
+                            <p:selectOneMenu id="banco3" value="#{impresionFirmaDigital.banco3}" 
+                                             disabled="#{not impresionFirmaDigital.habilitarBanco3 or impresionFirmaDigital.soloUnPago}">
+                                <p:ajax event="change" update=":impresionFirma:pin3 :impresionFirma:sucursal3"/>
+                                
+                                <f:selectItem itemLabel="#{i18n['label.seleccione']}" itemValue="" />
+                                
+                                <f:selectItems value="#{impresionFirmaDigital.bancos}" var="banco3" 
+                                               itemValue="#{banco3}" itemLabel="#{banco3.nombre}"/>
+                                
+                                <f:converter converterId="bancoJSFConverter"/>
+                            </p:selectOneMenu>
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.pin.consignacion']}" />
+                            <p:inputText id="pin1" value="#{impresionFirmaDigital.pin1}"
+                                         styleClass="numbersOnly ani-normalgrisdiez"
+                                         onkeypress="return isNumberKey(event)"
+                                         disabled="#{not impresionFirmaDigital.habilitarBanco1}"
+                                         label="#{i18n['info.pago.form.label.pin.pago1']}">
+                                <p:ajax event="change" 
+                                        listener="#{impresionFirmaDigital.validarPIN1}"
+                                        update=":messages @this"/>
+                            </p:inputText>
+                            <p:inputText id="pin2" value="#{impresionFirmaDigital.pin2}"
+                                         styleClass="numbersOnly ani-normalgrisdiez"
+                                         onkeypress="return isNumberKey(event)"
+                                         disabled="#{not impresionFirmaDigital.habilitarBanco2 or impresionFirmaDigital.soloUnPago}"
+                                         label="#{i18n['info.pago.form.label.pin.pago2']}">
+                                <p:ajax event="change" 
+                                        listener="#{impresionFirmaDigital.validarPIN2}"
+                                        update=":messages @this"/>
+                            </p:inputText>
+                            <p:inputText id="pin3" value="#{impresionFirmaDigital.pin3}"
+                                         styleClass="numbersOnly ani-normalgrisdiez"
+                                         onkeypress="return isNumberKey(event)"
+                                         disabled="#{not impresionFirmaDigital.habilitarBanco3 or impresionFirmaDigital.soloUnPago}"
+                                         label="#{i18n['info.pago.form.label.pin.pago3']}">
+                                <p:ajax event="change" 
+                                        listener="#{impresionFirmaDigital.validarPIN3}"
+                                        update=":messages @this"/>
+                            </p:inputText>
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.sucursal.transaccion']}" />
+                            <p:inputText id="sucursal1" value="#{impresionFirmaDigital.sucursal1}"
+                                         styleClass="numbersOnly ani-normalgrisdiez"
+                                         onkeypress="return isNumberKey(event)"
+                                         maxlength="20"
+                                         disabled="#{not impresionFirmaDigital.habilitarBanco1}"/>
+                            <p:inputText id="sucursal2" value="#{impresionFirmaDigital.sucursal2}"
+                                         styleClass="numbersOnly ani-normalgrisdiez"
+                                         onkeypress="return isNumberKey(event)"
+                                         maxlength="20"
+                                         disabled="#{not impresionFirmaDigital.habilitarBanco2 or impresionFirmaDigital.soloUnPago}"/>
+                            <p:inputText id="sucursal3" value="#{impresionFirmaDigital.sucursal3}"
+                                         styleClass="numbersOnly ani-normalgrisdiez"
+                                         onkeypress="return isNumberKey(event)"
+                                         maxlength="20"
+                                         disabled="#{not impresionFirmaDigital.habilitarBanco3 or impresionFirmaDigital.soloUnPago}"/>
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.fecha.pago']}" />
+                            <p:calendar value="#{impresionFirmaDigital.fechaPago1}" 
+                                        id="fechaPago1" 
+                                        pattern="dd/MM/yyyy"
+                                        locale="es"
+                                        onkeyup="this.value = formateafecha(this.value);"
+                                        maxdate="#{impresionFirmaDigital.today}"
+                                        >  
+                                <f:converter converterId="dateJSFConverter"/>
+                                <f:validator validatorId="maxTodayJSFValidator" /> 
+                            </p:calendar>
+                            <p:calendar value="#{impresionFirmaDigital.fechaPago2}" 
+                                        id="fechaPago2" 
+                                        pattern="dd/MM/yyyy"
+                                        locale="es"
+                                        onkeyup="this.value = formateafecha(this.value);"
+                                        maxdate="#{impresionFirmaDigital.today}"
+                                        disabled="#{impresionFirmaDigital.soloUnPago}"
+                                        >  
+                                <f:converter converterId="dateJSFConverter"/>
+                                <f:validator validatorId="maxTodayJSFValidator" /> 
+                            </p:calendar>
+                            <p:calendar value="#{impresionFirmaDigital.fechaPago3}" 
+                                        id="fechaPago3" 
+                                        pattern="dd/MM/yyyy"
+                                        locale="es"
+                                        onkeyup="this.value = formateafecha(this.value);"
+                                        maxdate="#{impresionFirmaDigital.today}"
+                                        disabled="#{impresionFirmaDigital.soloUnPago}"
+                                        >  
+                                <f:converter converterId="dateJSFConverter"/>
+                                <f:validator validatorId="maxTodayJSFValidator" /> 
+                            </p:calendar>
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.valor.transaccion']} #{i18n['label.separador.decimal.punto']}" />
+                            <p:inputText id="valorPago1" value="#{impresionFirmaDigital.valorPago1Str}"
+                                         label="#{i18n['info.pago.form.label.valor.pago1']}"
+                                         maxlength="12">
+                                <p:ajax event="change" 
+                                        listener="#{impresionFirmaDigital.validarPago1OnChange()}" 
+                                        update=":messages :impresionFirma:valorPago1 :impresionFirma:totalPago"/>
+                            </p:inputText>
+                            <p:inputText id="valorPago2" value="#{impresionFirmaDigital.valorPago2Str}"
+                                         disabled="#{impresionFirmaDigital.soloUnPago}"
+                                         label="#{i18n['info.pago.form.label.valor.pago2']}"
+                                         maxlength="12">
+                                <p:ajax event="change" 
+                                        listener="#{impresionFirmaDigital.validarPago2OnChange()}" 
+                                        update=":messages :impresionFirma:valorPago2 :impresionFirma:totalPago"/>
+                            </p:inputText>
+                            <p:inputText id="valorPago3" value="#{impresionFirmaDigital.valorPago3Str}"
+                                         disabled="#{impresionFirmaDigital.soloUnPago}"
+                                         label="#{i18n['info.pago.form.label.valor.pago2']}"
+                                         maxlength="12">
+                                <p:ajax event="change" 
+                                        listener="#{impresionFirmaDigital.validarPago3OnChange()}" 
+                                        update=":messages :impresionFirma:valorPago3 :impresionFirma:totalPago"/>
+                            </p:inputText>
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.total.pago.registrado']}" 
+                                           for="totalPago"/>
+                            <p:inputText id="totalPago" value="#{impresionFirmaDigital.totalPago}"
+                                         readonly="true"/>
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.adhesivo']}" 
+                                           for="adhesivo2"/>
+                            <p:inputText id="adhesivo2" value="#{impresionFirmaDigital.adhesivo}"
+                                         onkeypress="return isNumberKey(event)" 
+                                         disabled="#{impresionFirmaDigital.soloUnPago || not impresionFirmaDigital.habilitarAdhesivo}">
+                                <p:ajax event="change" update="@this"/>
+                                <f:validateLength minimum="#{impresionFirmaDigital.minDigAdhesivo}"
+                                                  maximum="#{impresionFirmaDigital.maxDigAdhesivo}"/>
+                            </p:inputText>
+                        </p:panelGrid>
+                        
+                        <p:separator styleClass="separador"/>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="imprimirRCDialog"
+                                   rendered="#{impresionFirmaDigital.renderedPanelVisualizarPDF}">
+                        <h:panelGrid id="display" columns="2" rendered="#{impresionFirmaDigital.opcion != 'R'}">
+                            <p:outputLabel styleClass="label" value="#{i18n['impresion.pregunta.exitosa']}"/>
+                            <p:selectOneRadio id="imprimioRadio" value="#{impresionFirmaDigital.impresionExitoza}">
+                                <p:ajax listener="#{impresionFirmaDigital.impresionSatisfactoria()}"
+                                        update=":messages display"/>
+                                <f:selectItem itemValue="S" itemLabel="#{i18n['label.si']}"/>
+                                <f:selectItem itemValue="N" itemLabel="#{i18n['label.no']}"/>
+                            </p:selectOneRadio>
+                            
+                            <p:outputLabel styleClass="label" value="#{i18n['label.motivo']}"
+                                          rendered="#{impresionFirmaDigital.mostrarMotivo}"
+                                          id="motivoFalloImpresionLabel"/>
+                            <p:inputText id="motivoFalloImpresion" 
+                                         size="100" maxlength="200"
+                                         styleClass="ani-normalgrisdiez"
+                                         value="#{impresionFirmaDigital.motivoFalloImpresion}"
+                                         label="#{i18n['label.motivo']}"
+                                         rendered="#{impresionFirmaDigital.mostrarMotivo}">
+                            </p:inputText>
+                        </h:panelGrid>
+                        
+                        <h:panelGrid id="displayPDF">
+                            <p:panel id="opVisualizarPDF" header="Visualizar PDF">
+                                <p:media value="/pdf/dynamic/report.pdf" width="800" height="300"/>
+                            </p:panel>
+                        </h:panelGrid>
+                        
+                        <p:separator styleClass="separador"/>
+                    </p:outputPanel>
+                    
+                    <p:outputPanel id="botones"
+                                   rendered="#{impresionFirmaDigital.faseConsulta or impresionFirmaDigital.faseResultado 
+                                               or impresionFirmaDigital.faseValidacion or impresionFirmaDigital.renderedPanelVisualizarPDF
+                                               or impresionFirmaDigital.mostrarAdhesivo or impresionFirmaDigital.faseInformacionPago
+                                               or impresionFirmaDigital.faseSolicitud}">
+                        <h:panelGrid columns="4">
+                            <p:commandButton value="#{i18n['boton.imprimir']}" accesskey="I"
+                                             rendered="#{impresionFirmaDigital.imprimir}"
+                                             action="#{impresionFirmaDigital.impresion}"
+                                             update=":messages impresionFirma opcionesConsulta consultaRegistro seleccionRegistroImprimir registrosPrimeraVez datosSolicitud datosAdhesivoSol impresionRegistro imprimirRCDialog panelInfoPago resultadoImpresion botones"/>
+                            <p:commandButton value="#{i18n['boton.consultar']}" accesskey="C"
+                                             rendered="#{impresionFirmaDigital.consultaRegistro}"
+                                             action="#{impresionFirmaDigital.consultarRegistroCivil()}"
+                                             update=":messages impresionFirma opcionesConsulta consultaRegistro seleccionRegistroImprimir registrosPrimeraVez datosSolicitud impresionRegistro imprimirRCDialog panelInfoPago resultadoImpresion botones"/>
+                            <p:commandButton value="#{i18n['boton.continuar']}" accesskey="O"
+                                             rendered="#{impresionFirmaDigital.continuar}"
+                                             action="#{impresionFirmaDigital.continuarAccion()}"
+                                             update=":messages impresionFirma opcionesConsulta consultaRegistro seleccionRegistroImprimir registrosPrimeraVez datosSolicitud datosAdhesivoSol impresionRegistro imprimirRCDialog panelInfoPago resultadoImpresion botones"/>
+                            <p:commandButton value="#{i18n['boton.cancelar2']}" accesskey="A"
+                                             action="#{impresionFirmaDigital.cancelar()}"
+                                             rendered="#{impresionFirmaDigital.puedeCancelar}"
+                                             immediate="true"
+                                             update=":messages impresionFirma opcionesConsulta consultaRegistro seleccionRegistroImprimir registrosPrimeraVez datosSolicitud datosAdhesivoSol impresionRegistro imprimirRCDialog panelInfoPago resultadoImpresion botones"/>
+                        </h:panelGrid>
+                        <p:separator styleClass="separador"/>
+                    </p:outputPanel>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>
+

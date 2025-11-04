@@ -1,0 +1,10 @@
+[
+  {
+    "capacidadCarga" : 2500,
+    "ejes": 3,
+    "configuracion": "3S",
+    "tipoCombustibleDescrip": "DIESEL",
+    "puertas" : 2,
+    "peso" : 500
+  }
+]

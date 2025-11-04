@@ -1,0 +1,246 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    
+    <!--
+    Modificado: Las fechas se presenten con un calendario que permita 
+                seleccionar un rango amplio de años.
+    Auto:       Leonardo Herrera Rojas
+    Fecha:      21/04/2015
+    
+    -->
+    
+    <p:dataTable id="hijosTable" var="hijo" value="#{reemplazoSerialRCMCtrl.rcmNuevo.hijosLegitimos}"
+                 style="width: 100%"
+                 emptyMessage="#{i18nMatrimonio['datatable.empty']}">
+
+        <p:column headerText="#{i18nNacimiento['exprcn.titulo.titulo']}"
+                  width="10px">
+            <h:outputText value="#{hijo.serial}" 
+                          rendered="#{not hijo.selected}"/>
+        </p:column>
+        <p:column headerText="#{i18nDefuncion['exprcd.label.fechainscripcion']}">
+            <h:outputText value="#{hijo.fechaInscripcion}"
+                          rendered="#{not hijo.selected}">
+                <f:convertDateTime pattern="dd/MM/yyyy"/>
+            </h:outputText>            
+        </p:column>
+        <p:column headerText="#{i18n['label.clasedoc']}">
+            <h:outputText value="#{hijo.claseDocIdentidadInscrito.descripcion}"/>
+        </p:column>
+        <p:column headerText="#{i18n['label.numdoc']}">
+            <h:outputText value="#{reemplazoSerialRCMCtrl.restoreNumDoc(hijo.claseDocIdentidadInscrito.claseDoc, hijo.numeroDocIdentidadInscrito)}"/>
+        </p:column>
+        <p:column headerText="#{i18n['label.apellido1']}">
+            <h:outputText value="#{hijo.primerApellido}"
+                          rendered="#{not hijo.selected}"/>
+        </p:column>
+        <p:column headerText="#{i18n['label.apellido2']}">
+            <h:outputText value="#{hijo.segundoApellido}"/>
+        </p:column>
+        <p:column headerText="#{i18n['label.nombre1']}">
+            <h:outputText value="#{hijo.primerNombre}"/>            
+        </p:column>
+        <p:column headerText="#{i18n['label.nombre2']}">
+            <h:outputText value="#{hijo.segundoNombre}"/>
+        </p:column>
+<!--        <p:column style="width:4%">
+            <p:commandButton update=":mainForm:tabView:hijosDlg"
+                             value="#{i18nMatrimonio['correccionHijoLegitimo']}"
+                             disabled="#{!(not empty reemplazoSerialRCMCtrl.editMap['hijosLegitimados'])}"
+                             oncomplete="PF('hijosDlg').show();"
+                             action="#{reemplazoSerialRCMCtrl.editSon(hijo)}">
+                <f:setPropertyActionListener target="#{reemplazoSerialRCMCtrl.sonEditable}"
+                                             value="#{true}"/>
+            </p:commandButton>
+
+
+        </p:column>-->
+        <p:column>
+            <p:commandButton update="hijosTable"
+                             value="#{i18nMatrimonio['eliminar']}"
+                             disabled="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['hijosLegitimados']}"
+                             action="#{reemplazoSerialRCMCtrl.deleteSon(hijo)}"
+                             process="hijosTable">
+                <f:setPropertyActionListener target="#{hijo.selected}"
+                                             value="#{true}"/>
+            </p:commandButton>
+        </p:column>
+
+    </p:dataTable>
+    <p:commandButton value="#{i18nMatrimonio['adicionHijoLegitimo']}"
+                     update="hijosDlg"
+                     action="#{reemplazoSerialRCMCtrl.addEmptySon}"
+                     disabled="#{reemplazoSerialRCMCtrl.saveOk or empty reemplazoSerialRCMCtrl.editMap['hijosLegitimados']}"
+                     immediate="true"
+                     oncomplete="PF('hijosDlg').show();">
+        <f:setPropertyActionListener target="#{reemplazoSerialRCMCtrl.sonEditable}"
+                                     value="#{false}"/>
+    </p:commandButton>
+    
+    <p:separator rendered="#{not empty reemplazoSerialRCMCtrl.rcmNuevo.errorHijoLegitimado}"/>
+    
+    <p:dataTable id="errorHijosTable" var="hijo" 
+                 value="#{reemplazoSerialRCMCtrl.rcmNuevo.errorHijoLegitimado}"
+                 rendered="#{not empty reemplazoSerialRCMCtrl.rcmNuevo.errorHijoLegitimado}">
+        <p:column headerText="#{i18n['error.label.hijolegitimo']}">
+            <h:outputText value="#{hijo}"/>
+        </p:column>
+    </p:dataTable>
+    
+    <p:dialog widgetVar="hijosDlg"
+              dynamic="true"
+              modal="true"
+              header="#{i18nMatrimonio['expedir.rcm.informacionHijoLegitimado']}"
+              id="hijosDlg"
+              closable="false">
+        <p:messages id="hijosDlgMessages" globalOnly="true"/>
+        <h:panelGrid columns="3"
+                     id="gridSon">
+            <h:outputText value="#{i18nNacimiento['exprcn.titulo.titulo']}"/>
+            <h:inputText value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.serial}" 
+                         requiredMessage="#{i18n['valorRequerido']}"
+                         styleClass="ani-normalgrisdiez numbersOnly"
+                         required="true"
+                         id="serialHijo"
+                         valueChangeListener="#{reemplazoSerialRCMCtrl.sonSerialValueChange}"
+                         maxlength="20"
+                         size="10">
+                <p:ajax update="hijosDlgMessages gridSon"
+                        event="valueChange"/>
+            </h:inputText>
+            <p:message for="serialHijo" showDetail="false" showSummary="true"/>
+            
+            <h:outputLabel value="#{i18nDefuncion['exprcd.label.fechainscripcion']}"/>
+            <p:calendar required="true"
+                        requiredMessage="#{i18n['valorRequerido']}" 
+                        id="fechaInscripcionHijo"
+                        value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.fechaInscripcion}"
+                        pattern="dd/MM/yyyy"
+                        styleClass="ani-normalgrisdiez"
+                        maxdate="#{reemplazoSerialRCMCtrl.today}"
+                        size="10"
+                        maxlength="20"
+                        yearRange="c-60:c+5"
+                        navigator="true"
+                        onkeyup="this.value = formateafecha(this.value);">
+                <p:ajax update="hijosDlgMessages gridSon"
+                        event="valueChange"
+                        listener="#{reemplazoSerialRCMCtrl.sonFechaValueChange}"/>
+                <p:ajax event="dateSelect" 
+                        listener="#{reemplazoSerialRCMCtrl.handleDateSelect}" update="hijosDlgMessages gridSon" />
+                <!-- <p:ajax event="blur" 
+                        listener="#{reemplazoSerialRCMCtrl.sonFechaValueChange}" update="hijosDlgMessages gridSon" />  -->
+                <f:converter converterId="dateJSFConverter"/>
+                <f:validator validatorId="maxTodayJSFValidator" />
+            </p:calendar>
+            <p:message for="fechaInscripcionHijo" showDetail="false" showSummary="true"/>
+
+
+            <h:outputText value="#{i18n['label.clasedoc']}"/>
+            <h:selectOneMenu value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.claseDocIdentidadInscrito.claseDoc}"
+                             requiredMessage="#{i18n['valorRequerido']}"
+                             id="tipoDocumentoIdentificacionHijo"
+                             required="true"
+                             disabled="true">
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{reemplazoSerialRCMCtrl.claseDocList}"
+                               var="iterator"
+                               itemValue="#{iterator.claseDoc}"
+                               itemLabel="#{iterator.descripcion}"/>
+            </h:selectOneMenu>
+            <p:message for="tipoDocumentoIdentificacionHijo" showDetail="false" showSummary="true"/>
+            
+            <h:outputText value="#{i18n['label.numdoc']}"/>
+            <h:inputText value="#{reemplazoSerialRCMCtrl.restoreNumDoc(reemplazoSerialRCMCtrl.hijoLegitimoTarget.claseDocIdentidadInscrito.claseDoc, reemplazoSerialRCMCtrl.hijoLegitimoTarget.numeroDocIdentidadInscrito)}" 
+                         requiredMessage="#{i18n['valorRequerido']}"
+                         styleClass="ani-normalgrisdiez numbersOnly" maxlength="20"
+                         size="10"
+                         required="true"
+                         id="numDocHijo"
+                         readonly="true"/>
+            <p:message for="numDocHijo" 
+                       showDetail="false" 
+                       showSummary="true"/>
+            
+            <h:outputText value="#{i18n['label.apellido1']}"/>
+            <h:inputText value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.primerApellido}" 
+                         requiredMessage="#{i18n['valorRequerido']}"
+                         styleClass="ani-normalgrisdiez" maxlength="60"
+                         size="10"
+                         required="true"
+                         id="hijoPrimerApellido"
+                         readonly="true"/>
+            <p:message for="hijoPrimerApellido" 
+                       showDetail="false" 
+                       showSummary="true"/>
+            
+            <h:outputText value="#{i18n['label.apellido2']}"/>
+            <h:inputText value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.segundoApellido}" 
+                         requiredMessage="#{i18n['valorRequerido']}"
+                         styleClass="ani-normalgrisdiez" maxlength="60"
+                         size="10"
+                         id="segundoApellidoHijo"
+                         readonly="true"/>
+            <p:message for="segundoApellidoHijo" 
+                       showDetail="false" 
+                       showSummary="true"/>
+
+            <h:outputText value="#{i18n['label.nombre1']}"/>
+            <h:inputText value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.primerNombre}" 
+                         requiredMessage="#{i18n['valorRequerido']}"
+                         styleClass="ani-normalgrisdiez" maxlength="60"
+                         size="10"
+                         required="true"
+                         id="hijoPrimerNombre"
+                         readonly="true"/>
+            <p:message for="hijoPrimerNombre" 
+                       showDetail="false" 
+                       showSummary="true"/>
+
+            <h:outputText value="#{i18n['label.nombre2']}"/>
+            <h:inputText value="#{reemplazoSerialRCMCtrl.hijoLegitimoTarget.segundoNombre}" 
+                         requiredMessage="#{i18n['valorRequerido']}"
+                         styleClass="ani-normalgrisdiez" maxlength="60"
+                         size="10"
+                         id="HijoSegundoNombre"
+                         readonly="true"/>
+            <p:message for="HijoSegundoNombre" 
+                       showDetail="false" 
+                       showSummary="true"/>
+        </h:panelGrid>
+        <h:panelGrid columns="3">
+            <p:commandButton value="Consultar"
+                             update="hijosDlgMessages gridSon"
+                             action="#{reemplazoSerialRCMCtrl.buscarHijo}"
+                             process="@this hijosDlg">
+            </p:commandButton>
+            <p:commandButton value="#{i18nMatrimonio['aceptar']}"
+                             update="hijosTable hijosDlgMessages gridSon"
+                             actionListener="#{reemplazoSerialRCMCtrl.showAddSon}"
+                             oncomplete="handleAddSonRequest(xhr, status, args)"
+                             process="hijosDlg">
+            </p:commandButton>
+            <p:commandButton value="#{i18nMatrimonio['expedir.rcm.cancelar']}"
+                             onclick="PF('dlgHijoLegitimado').hide();"
+                             immediate="true"/>
+        </h:panelGrid>
+    </p:dialog>
+
+    <h:outputScript target="head">
+        function handleAddSonRequest(xhr, status, args) {  
+        if(args.validationFailed || args.invalidSon) {  
+        PF('hijosDlg').jq.effect("shake", { times:5 }, 100);
+        }   
+        else {
+        PF('hijosDlg').hide();
+        }  
+        } 
+    </h:outputScript>
+
+</html>
+

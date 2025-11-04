@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="mainTemplate.xhtml">
+        <ui:define name="content">
+            <h:form id="formPrincipal">                
+                <p:growl autoUpdate="true" showSummary="true" showDetail="true" globalOnly="true"/>
+                <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                <input type="hidden" name="item" id="item" value="${param.item}"/>
+                <p:outputPanel>
+                    <h1>Edición Registro Civil Postgrabado</h1>
+                    <p:separator styleClass="separador"/><br/>
+                    <p:panelGrid columns="3" styleClass="panelGridSinBordes"
+                                 columnClasses="columnaCentrada">
+                        <h:outputText value="Especifique las condiciones del 
+                                      registro a editar o corregir"/>
+                        <p:selectOneMenu id="somTipoRegistro"
+                                         value="#{editarRegistroCivilBean.opcionTipoRegistro}"
+                                         required="true"
+                                         requiredMessage="Campo Requerido">
+                            <f:selectItem itemLabel="-Seleccione-" itemValue="#{null}"/>
+                            <f:selectItem itemLabel="RCD" 
+                                          itemValue="#{editarRegistroCivilBean.TIPO_REGISTRO_RCD}"/>
+                            <f:selectItem itemLabel="RCM" 
+                                          itemValue="#{editarRegistroCivilBean.TIPO_REGISTRO_RCM}"/>
+                            <f:selectItem itemLabel="RCN" 
+                                          itemValue="#{editarRegistroCivilBean.TIPO_REGISTRO_RCN}"/>
+                        </p:selectOneMenu>
+                        <p:message id="somTipoRegistroMsg" for="somTipoRegistro"/>
+                    </p:panelGrid>
+                    <p:separator styleClass="separador"/><br/>
+
+                    <p:panelGrid columns="2" styleClass="panelGridSinBordes">
+                        <p:selectOneRadio id="sorOpcionEditarRegistro" 
+                                          value="#{editarRegistroCivilBean.opcionEditarRegistro}"
+                                          required="true"
+                                          requiredMessage="Campo Requerido">
+                            <f:selectItem itemLabel="Editar registro en origen"
+                                          itemValue="#{editarRegistroCivilBean.EDITAR_REGISTRO_EN_ORIGEN}"/>
+                            <f:selectItem itemLabel="Editar registro en post grabacion"
+                                          itemValue="#{editarRegistroCivilBean.EDITAR_REGISTRO_EN_POSTGRABACION}"/>                        
+                        </p:selectOneRadio>
+                        <p:message id="sorOpcionEditarRegistroMsg" 
+                                   for="sorOpcionEditarRegistro"/>
+                    </p:panelGrid>
+
+                    <p:separator styleClass="separador"/><br/>   
+                    <p:commandButton value="Cancelar" process="@this"
+                                     action="#{editarRegistroCivilBean.listenerBtCancelarEditarRegistro()}"
+                                     update="@form"/>
+                    <p:commandButton value="Aceptar" process="@form"
+                                     action="#{editarRegistroCivilBean.listenerBtAceptarEditarRegistro()}"
+                                     update="@form"/>
+                </p:outputPanel>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>

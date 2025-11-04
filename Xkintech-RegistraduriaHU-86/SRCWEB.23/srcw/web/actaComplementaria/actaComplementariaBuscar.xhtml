@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:panel header="Buscar Acta Complementaria" 
+             rendered="#{actaComplementariaBean.renderedActaComplementariaBuscar}">
+
+        <p:outputPanel rendered="#{actaComplementariaBean.paramBuscar}">
+
+            <p:selectOneRadio id="buscarSerial" value="#{actaComplementariaBean.buscaPorSerial}" layout="custom" >
+                <p:ajax event="valueChange"
+                        update="areaBuscar"/>
+                <f:selectItem itemValue="true"  />
+                <f:selectItem itemValue="false" />
+
+            </p:selectOneRadio>
+
+            <h:panelGrid columns="4"   cellpadding="5">
+                <p:radioButton id="optMod1" for="buscarSerial" itemIndex="0"  />
+                <h:outputLabel for="optMod1" value="Buscar por serial y fecha de inscripción" />
+                <p:radioButton id="optMod2" for="buscarSerial" itemIndex="1" />
+                <h:outputLabel for="optMod2" value="Buscar por información del inscrito" />
+            </h:panelGrid>
+
+            <p:separator></p:separator>
+            <p:outputPanel  id="areaBuscar"  >
+                <p:panelGrid columns="6" rendered="#{actaComplementariaBean.buscaPorSerial}">
+                    <h:outputText value="Serial *"/>
+                    <p:inputText id="itSerial" value="#{actaComplementariaBean.itSerial}" 
+                                 maxlength="10"
+                                 onkeypress="return isNumberKey(event)"/>
+                    <p:message for="itSerial"/>
+                    <h:outputText value="Fecha Inscripción *"/>
+                    <p:calendar id="calFechaInscripcion" 
+                                value="#{actaComplementariaBean.calFechaInscripcion}"
+                                converter="fechaInvalidaConverter"
+                                navigator="true"
+                                pattern="dd/MM/yyyy"
+                                readonlyInput="false"
+                                yearRange="1900:2030"
+                                maxlength="10"
+                                onkeyup="tthis.value = formateafecha(this.value);">
+                    </p:calendar>
+                    <p:message for="calFechaInscripcion"/>
+                </p:panelGrid>
+
+                <p:panelGrid  columns="2"  rendered="#{!actaComplementariaBean.buscaPorSerial}">
+                    <h:outputLabel for="tfPrimerApellido" value="Primer Apellido *" />
+                    <p:inputText id="tfPrimerApellido" value="#{actaComplementariaBean.apellido1}"  maxlength="60" onkeypress="return !isNumberKey(event);" />
+
+                    <h:outputLabel for="tfSegundoApellido" value="Segundo Apellido" />
+                    <p:inputText id="tfSegundoApellido" value="#{actaComplementariaBean.apellido2}"  maxlength="60" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+
+                    <h:outputLabel for="tfPrimerNombre" value="Primer Nombre *" />
+                    <p:inputText id="tfPrimerNombre" value="#{actaComplementariaBean.nombre1}"  maxlength="60" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+
+                    <h:outputLabel for="tfSegundoNombre" value="Segundo Nombre" />
+                    <p:inputText id="tfSegundoNombre" value="#{actaComplementariaBean.nombre2}"  maxlength="60" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+
+                    <h:outputLabel for="tfFecNacimiento" value="Fecha Nacimiento *" />
+                    <p:calendar value="#{actaComplementariaBean.fechaActo}" 
+                                id="tfFecNacimiento" 
+                                pattern="dd/MM/yyyy"
+                                locale="es"
+                                yearRange="c-120:c+10"
+                                size="8"
+                                navigator="true"
+                                onkeyup="this.value = formateafecha(this.value);"
+                                maxdate="#{actaComplementariaBean.today}"
+                                >
+                        <f:converter converterId="dateJSFConverter"/>
+                        <f:validator validatorId="maxTodayJSFValidator" /> 
+                    </p:calendar>
+
+                    <h:outputLabel for="tfSexo" value="Sexo *" />
+                    <p:selectOneMenu 
+                        id="tfSexo" 
+                        value="#{actaComplementariaBean.sexo}" 
+                        style="width: 150px"
+                        >
+                        <f:converter converterId="sexoJSFConverter"/>    
+                        <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                        <f:selectItems value="#{actaComplementariaBean.listaSexo}" var="sexo" itemLabel="#{sexo.descripcion}" itemValue="#{sexo}"  />
+                    </p:selectOneMenu>
+                </p:panelGrid>
+
+            </p:outputPanel>
+
+            <p:separator></p:separator>
+
+            <p:outputPanel>
+                <p:commandButton value="O-Continuar" 
+                                 accesskey="o"
+                                 actionListener="#{actaComplementariaBean.buscarRegistros()}"
+                                 style="margin-right:20px"
+                                 update="@form"/>
+
+                <p:commandButton value="C-Cancelar" process="@this"
+                                 accesskey="c" 
+                                 actionListener="#{actaComplementariaBean.listenerBtCancelar()}"/>
+            </p:outputPanel>
+        </p:outputPanel>
+
+        <p:outputPanel id="panelRegistro" rendered="#{!actaComplementariaBean.paramBuscar}">
+
+            <p:outputPanel autoUpdate="true">
+                <p:separator  styleClass="separador"/><br/>
+                <p:outputLabel  value="Seleccione el registro para el cual desea grabar el Acta Complementaria"/><br/>
+                <p:separator  styleClass="separador"/><br/>
+            </p:outputPanel>
+
+            <p:dataTable id="tablarcn" 
+                         var="registro" 
+                         value="#{actaComplementariaBean.listaRcn}"  
+                         selection="#{actaComplementariaBean.rcn}"
+                         rowKey="#{registro.idRCN}"  
+                         paginator="true" 
+                         rows="20" 
+                         sortOrder="descending"
+                         >
+
+                <p:column selectionMode="single" style="width:5%; text-align:  center"  headerText="Seleccione"  />
+
+                <p:column headerText="Serial" style="width:10%"  sortBy="#{registro.serial}">  
+                    #{registro.serial}
+                </p:column>  
+
+                <p:column headerText="Fecha de inscripción (dd/mm/aaaa)" style="width:10%"  sortBy="#{registro.fechaInscripcion}">  
+                    <h:outputText value="#{registro.fechaInscripcion}" >
+                        <f:convertDateTime pattern="dd/MM/yyyy" />
+                    </h:outputText>
+                </p:column>
+                
+                <p:column headerText="Oficina" style="width:5%"  >  
+                    #{registro.codOficina.codOficina} 
+                </p:column>  
+
+                <p:column headerText="Nombre Oficina" style="width:20%" >  
+                    #{registro.codOficina.descripcion}
+                </p:column>  
+
+                <p:column headerText="Fecha Nacimiento (dd/mm/aaaa)" style="width:10%"  >  
+                    <h:outputText value="#{registro.fechaNacimientoInscrito}" >
+                        <f:convertDateTime pattern="dd/MM/yyyy" />
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Nombre Inscrito" style="width:20%" >  
+                    #{registro.primerNombreInscrito} #{registro.segundoNombreInscrito} #{registro.primerApellidoInscrito} #{registro.segundoApellidoInscrito}
+                </p:column> 
+
+            </p:dataTable>
+
+            <p:separator></p:separator>
+            <p:outputPanel >
+
+                <p:commandButton value="#{i18n['libvar.label.continuar']}"  
+                                 action="#{actaComplementariaBean.listenerBtContinuarActaCompBuscar}" 
+                                 accesskey="o"
+                                 ajax="false" 
+                                 style="margin-right:20px"
+                                 />  
+
+                <p:button  value="#{i18n['libvar.label.cancelar']}" accesskey="p"   href="index.jsp"/>
+            </p:outputPanel>
+        </p:outputPanel>
+    </p:panel>
+</html>
+

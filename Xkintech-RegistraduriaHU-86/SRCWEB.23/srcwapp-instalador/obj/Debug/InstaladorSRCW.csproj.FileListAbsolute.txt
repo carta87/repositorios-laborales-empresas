@@ -1,0 +1,135 @@
+C:\data\srcweb\instalador\InstaladorSRCW\bin\Debug\InstaladorSRCW.exe.config
+C:\data\srcweb\instalador\InstaladorSRCW\bin\Debug\InstaladorSRCW.exe
+C:\data\srcweb\instalador\InstaladorSRCW\bin\Debug\InstaladorSRCW.pdb
+C:\data\srcweb\instalador\InstaladorSRCW\obj\Debug\InstaladorSRCW.Bienvenida.resources
+C:\data\srcweb\instalador\InstaladorSRCW\obj\Debug\InstaladorSRCW.FrmProgreso.resources
+C:\data\srcweb\instalador\InstaladorSRCW\obj\Debug\InstaladorSRCW.Properties.Resources.resources
+C:\data\srcweb\instalador\InstaladorSRCW\obj\Debug\InstaladorSRCW.csproj.GenerateResource.cache
+C:\data\srcweb\instalador\InstaladorSRCW\obj\Debug\InstaladorSRCW.csproj.CoreCompileInputs.cache
+C:\data\srcweb\instalador\InstaladorSRCW\obj\Debug\InstaladorSRCW.exe
+C:\data\srcweb\instalador\InstaladorSRCW\obj\Debug\InstaladorSRCW.pdb
+C:\data\srcweb\instalador\InstaladorSRCW\obj\Debug\InstaladorSRCW.csprojAssemblyReference.cache
+C:\data\srcweb\instalador\InstaladorSRCW\obj\Debug\InstaladorSRCW.FrmInstalacion.resources
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.Vista.FrmBienvenida.resources
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.FrmInstalacion.resources
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.FrmProgreso.resources
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.Properties.Resources.resources
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.csproj.GenerateResource.cache
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.csproj.CoreCompileInputs.cache
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\bin\Debug\InstaladorSRCW.exe.config
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\bin\Debug\InstaladorSRCW.exe
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\bin\Debug\InstaladorSRCW.pdb
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\bin\Debug\Renci.SshNet.xml
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.csproj.CopyComplete
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.exe
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.pdb
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.Vista.FrmEspera.resources
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\Interop.IWshRuntimeLibrary.dll
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.csproj.ResolveComReference.cache
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\Interop.Shell32.dll
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\bin\Debug\InstaladorSRCW.xml
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.csprojAssemblyReference.cache
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\bin\Debug\InstaladorSRCW.exe.manifest
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\bin\Debug\InstaladorSRCW.application
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.exe.manifest
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.application
+E:\Documents\FAEs asignadas\SRCW\InstaladorSRCW\obj\Debug\InstaladorSRCW.csproj.Fody.CopyLocal.cache
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\InstaladorSRCW.exe.config
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\InstaladorSRCW.exe.manifest
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\InstaladorSRCW.application
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\InstaladorSRCW.xml
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\InstaladorSRCW.exe
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\InstaladorSRCW.pdb
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\Renci.SshNet.xml
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csprojAssemblyReference.cache
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\Interop.IWshRuntimeLibrary.dll
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\Interop.Shell32.dll
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.ResolveComReference.cache
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.Vista.FrmBienvenida.resources
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.Vista.FrmEspera.resources
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.FrmInstalacion.resources
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.FrmProgreso.resources
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.Properties.Resources.resources
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.GenerateResource.cache
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.CoreCompileInputs.cache
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.Fody.CopyLocal.cache
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.exe.manifest
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.application
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.CopyComplete
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.exe
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.pdb
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\InstaladorSRCW.exe.config
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\InstaladorSRCW.exe.manifest
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\InstaladorSRCW.application
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\InstaladorSRCW.xml
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\InstaladorSRCW.exe
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\InstaladorSRCW.pdb
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\bin\Debug\Renci.SshNet.xml
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csprojAssemblyReference.cache
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\Interop.IWshRuntimeLibrary.dll
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\Interop.Shell32.dll
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.ResolveComReference.cache
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.Vista.FrmBienvenida.resources
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.Vista.FrmEspera.resources
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.FrmInstalacion.resources
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.FrmProgreso.resources
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.Properties.Resources.resources
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.GenerateResource.cache
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.CoreCompileInputs.cache
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.Fody.CopyLocal.cache
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.exe.manifest
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.application
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.CopyComplete
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.exe
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.pdb
+E:\GitLab\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.TrustInfo.xml
+C:\merges\SrcwApp\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.TrustInfo.xml
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\bin\Debug\InstaladorSRCW.xml
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csprojAssemblyReference.cache
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\Interop.IWshRuntimeLibrary.dll
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\Interop.Shell32.dll
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.ResolveComReference.cache
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.Vista.FrmBienvenida.resources
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.Vista.FrmEspera.resources
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.FrmInstalacion.resources
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.FrmProgreso.resources
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.Properties.Resources.resources
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.GenerateResource.cache
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.CoreCompileInputs.cache
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.csproj.Fody.CopyLocal.cache
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.TrustInfo.xml
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.exe.manifest
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.exe
+C:\Users\ljreyes\Documents\Fuentes\srcw\SrcwApp-pre-produccion_020_2019\InstaladorSRCWApp2_dotnet\obj\Debug\InstaladorSRCW.pdb
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\InstaladorSRCW.xml
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\Interop.IWshRuntimeLibrary.dll
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\Interop.Shell32.dll
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.csproj.ResolveComReference.cache
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.Vista.FrmBienvenida.resources
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.Vista.FrmEspera.resources
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.FrmInstalacion.resources
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.FrmProgreso.resources
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.Properties.Resources.resources
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.csproj.GenerateResource.cache
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.csproj.CoreCompileInputs.cache
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.csproj.Fody.CopyLocal.cache
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.TrustInfo.xml
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.exe.manifest
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.exe
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.pdb
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\InstaladorSRCW.exe.config
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\InstaladorSRCW.exe.manifest
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\InstaladorSRCW.application
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\InstaladorSRCW.exe
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\InstaladorSRCW.pdb
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\Renci.SshNet.xml
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.application
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.csproj.CopyComplete
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\Newtonsoft.Json.xml
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\System.Management.Automation.xml
+C:\Users\NLO2\Downloads\srcwapp-instalador\obj\Debug\InstaladorSRCW.csproj.Fody.RuntimeCopyLocal.cache
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\System.Buffers.xml
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\System.Memory.xml
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\System.Numerics.Vectors.xml
+C:\Users\NLO2\Downloads\srcwapp-instalador\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml

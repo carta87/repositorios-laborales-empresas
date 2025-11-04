@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:outputPanel id="buscarFechaInsSerial">
+        <p:tabView id="tbBuscarFechaInsSerial" 
+                   rendered="#{postGrabacionRCDBean.renderedBuscarFechaInsSerial}">            
+            <p:tab title="Registro Serial a reemplazar">
+                <ui:include src="buscarPorFechaInsYSerial.xhtml"/>                
+            </p:tab>
+        </p:tabView>
+        <p:outputPanel rendered="#{postGrabacionRCDBean.renderedBuscarFechaInsSerial}">
+            <p:commandButton value="Cancelar" process="@this"
+                             update="@form"
+                             actionListener="#{postGrabacionRCDBean.listenerBtCancelar()}"/>
+            <p:commandButton value="Volver"
+                             process="@this"  
+                             immediate="true"
+                             actionListener="#{postGrabacionRCDBean.buscarRegistroAReemplazarBtVolver()}"                             
+                             update="@form"/>             
+            <p:commandButton value="Continuar"
+                             process="@this, @parent:buscarFechaInsSerial"                             
+                             actionListener="#{postGrabacionRCDBean.buscarRegistroAReemplazarBtContinuar()}"                             
+                             update="buscarFechaInsSerial, registrosAReemplazar"/>            
+        </p:outputPanel>
+    </p:outputPanel>
+
+    <p:outputPanel id="registrosAReemplazar">
+        <p:tabView rendered="#{postGrabacionRCDBean.renderedRegistrosAReemplazar}">            
+            <p:tab title="Registro Serial a reemplazar">
+                <ui:include src="registrosCoincidentes.xhtml"/>                
+            </p:tab>
+        </p:tabView>
+        <p:outputPanel rendered="#{postGrabacionRCDBean.renderedRegistrosAReemplazar}">
+            <p:commandButton value="Cancelar" process="@this"
+                             update="@form"
+                             actionListener="#{postGrabacionRCDBean.listenerBtCancelar()}"/>
+            <p:commandButton value="Volver"
+                             process="@this"
+                             immediate="true"
+                             actionListener="#{postGrabacionRCDBean.registrosAReemplazarBtVolver()}"
+                             update="registrosAReemplazar, buscarFechaInsSerial"/>
+            <p:commandButton value="Continuar"
+                             disabled="#{postGrabacionRCDBean.registroCoincidenteSeleccionado eq null}"
+                             process="@this, registrosAReemplazar"
+                             actionListener="#{postGrabacionRCDBean.registrosAReemplazarBtContinuar()}"
+                             update="registrosAReemplazar, buscarRegistrosCoincidentes"/>
+        </p:outputPanel>
+    </p:outputPanel>
+
+    <p:outputPanel id="buscarRegistrosCoincidentes">
+        <p:panel rendered="#{postGrabacionRCDBean.renderedBuscarRegistrosCoincidentes}">
+            <ui:include src="../expedicion/validarPorFechaInsYSerial.xhtml"/>            
+            <ui:include src="../expedicion/documentoInscrito.xhtml"/>
+            <ui:include src="../expedicion/oficina.xhtml"/>
+            <p:separator></p:separator>
+            <p:outputPanel rendered="#{postGrabacionRCDBean.renderedBuscarRegistrosCoincidentes}">
+                <p:commandButton value="Cancelar" process="@this"
+                                 update="@form"
+                                 actionListener="#{postGrabacionRCDBean.listenerBtCancelar()}"/>
+                <p:commandButton value="Volver"
+                                 process="@this"
+                                 actionListener="#{postGrabacionRCDBean.buscarRegistrosCoincidentesBtVolver()}"                             
+                                 update="@form"/>        
+                <p:commandButton value="Continuar"
+                                 process="@this, @parent:buscarRegistrosCoincidentes"
+                                 actionListener="#{postGrabacionRCDBean.buscarRegistrosCoincidentesBtContinuar()}"                             
+                                 update="buscarRegistrosCoincidentes, registrosCoincidentes, documentosImplicados"/> 
+            </p:outputPanel>
+        </p:panel>
+    </p:outputPanel>
+
+    <p:outputPanel id="registrosCoincidentes">   
+        <p:panel rendered="#{postGrabacionRCDBean.renderedRegistrosCoincidentes}">
+            <ui:include src="../expedicion/registrosCoincidentes.xhtml"/>
+            <p:separator></p:separator>
+            <p:outputPanel>
+                <p:commandButton value="Cancelar" process="@this"
+                                 update="@form"
+                                 actionListener="#{postGrabacionRCDBean.listenerBtCancelar()}"/>
+                <p:commandButton value="Volver"
+                                 process="@this"
+                                 immediate="true"
+                                 actionListener="#{postGrabacionRCDBean.registrosCoincidentesBtVolver()}"
+                                 update="registrosCoincidentes, buscarRegistrosCoincidentes"/>               
+            </p:outputPanel>
+        </p:panel>
+    </p:outputPanel>
+
+    <p:outputPanel id="documentosImplicados">        
+        <p:panel rendered="#{postGrabacionRCDBean.renderedDocumentosImplicados}">
+            <f:subview id="regSinEdicion1">
+                <ui:include src="../expedicion/registroSinEdicion.xhtml"/>
+            </f:subview>
+            <p:tabView id="tbDocumentosImplicados">
+                <p:tab title="Documento Presentado">
+                    <ui:include src="documentoPresentado.xhtml"/>                   
+                </p:tab>                
+                <p:tab title="Motivos de reemplazo">
+                    <ui:include src="../../cuComunes/notasRCDReemplazo.xhtml"/>
+                </p:tab>
+                <p:tab title="Denunciante">
+                    <ui:include src="../expedicion/documentoDenunciante.xhtml"/>
+                </p:tab>               
+            </p:tabView>
+            <p:outputPanel>
+                <p:commandButton value="Cancelar" process="@this"
+                                 update="@form"
+                                 actionListener="#{postGrabacionRCDBean.listenerBtCancelar()}"/>
+                <p:commandButton value="Volver"
+                                 process="@this"
+                                 immediate="true"
+                                 actionListener="#{postGrabacionRCDBean.documentosBtVolver()}"
+                                 update="documentosImplicados, buscarRegistrosCoincidentes"/>
+                <p:commandButton value="Continuar"
+                                 process="@this, documentosImplicados"
+                                 actionListener="#{postGrabacionRCDBean.documentosBtContinuar()}"
+                                 update="documentosImplicados, datosImplicados"/>
+            </p:outputPanel>
+        </p:panel>        
+    </p:outputPanel>
+
+    <p:outputPanel id="datosImplicados">
+        <p:panel rendered="#{postGrabacionRCDBean.renderedDatosImplicados}">
+            <f:subview id="regSinEdicion2">
+                <ui:include src="../expedicion/registroSinEdicion.xhtml"/>
+            </f:subview>
+            <p:tabView id="tbDatosImplicados">
+                <p:tab title="Datos Inscrito">
+                    <ui:include src="../expedicion/datosInscrito.xhtml"/>                            
+                </p:tab>
+                <p:tab title="Datos Denunciante">
+                    <ui:include src="../expedicion/datosDenunciante.xhtml"/>                            
+                </p:tab>                
+                <p:tab title="Defuncion">
+                    <ui:include src="../expedicion/defuncion.xhtml"/>
+                </p:tab>               
+                <p:tab title="Firmas">
+                    <ui:include src="firmas.xhtml"/>
+                </p:tab>
+            </p:tabView>
+            <p:outputPanel>
+                <p:commandButton value="Cancelar" process="@this"
+                                 update="@form"
+                                 actionListener="#{postGrabacionRCDBean.listenerBtCancelar()}"/>
+                <p:commandButton value="Volver"
+                                 actionListener="#{postGrabacionRCDBean.datosBtVolver()}"
+                                 process="@this"
+                                 immediate="true"
+                                 update="datosImplicados, documentosImplicados"/>
+                <p:commandButton value="Grabar"
+                                 actionListener="#{postGrabacionRCDBean.datosBtGuardar()}"
+                                 process="@this, datosImplicados"
+                                 update="@form"/>
+            </p:outputPanel>            
+        </p:panel>
+    </p:outputPanel>
+</html>
+

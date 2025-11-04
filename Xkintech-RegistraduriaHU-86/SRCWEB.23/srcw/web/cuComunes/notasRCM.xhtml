@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:outputLabel value="#{i18n['postgrabacion.expedir.rcm.mensajenotas']}"/>
+    <br />
+    <br />
+    <p:dataTable id="dtNotas"
+                 value="#{notasBean.notasConInfoAdicionalRCMList}"
+                 var="nota"                 
+                 selection="#{notasBean.notasConInfoAdicionalRCMSeleccionadasList}"
+                 rowKey="#{nota.codigo}">
+        <p:ajax event="rowSelectCheckbox" process="@this" />
+        <p:ajax event="rowUnselectCheckbox" process="@this" />
+        <f:facet name="header">
+            <h:outputText value="Notas"/>
+        </f:facet>
+        <p:column selectionMode="multiple" style="width:16px;text-align:center"/>
+        <p:column headerText="Codigo">
+            <h:outputText value="#{nota.codigo}"/>
+        </p:column>
+        <p:column headerText="Nombre">
+            <h:outputText value="#{nota.nombre}"/>
+        </p:column>
+        <p:column headerText="Descripcion Adicional">
+            <p:inputText size="50" value="#{nota.descripcionAdicional}" maxlength="100"/>
+        </p:column>
+        <p:column headerText="Tiene Firma">
+            <p:selectBooleanCheckbox value="#{nota.tieneFirma}"/>             
+        </p:column>
+    </p:dataTable>
+</html>

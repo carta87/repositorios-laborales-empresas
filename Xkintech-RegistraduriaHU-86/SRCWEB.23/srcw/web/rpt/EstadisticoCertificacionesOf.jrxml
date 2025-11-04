@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="EstadisticoCertificacionesOf" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="0f5f5bd6-1b9d-4e8c-822d-b652fe642f9c">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="anualInicial" class="java.lang.String">
+		<defaultValueExpression><![CDATA[2013]]></defaultValueExpression>
+	</parameter>
+	<parameter name="anualFinal" class="java.lang.String">
+		<defaultValueExpression><![CDATA[2014]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mesInicial" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA["Septiembre"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mesFinal" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA["Septiembre"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="listaOficinas" class="java.lang.String"/>
+	<parameter name="queryParameter" class="java.lang.String">
+		<defaultValueExpression><![CDATA[" SELECT  e.anual,e.mes,e.tipoRegistro,e.tipoSolicitante,e.tipoCertificacion, SUM( IF( e.tieneCosto=1 , 1,0) ) AS conCosto, SUM( IF( e.tieneCosto=0 , 1,0) ) AS sinCosto, SUM(e.numCopias), p.descripcion as pais, d.descripcion as departamento, m.descripcion as municipio,  o.descripcion as oficina FROM estadisticoCertificaciones e, oficina o , pais p, depto d, mpio m"+
+" WHERE o.codOficina = e.oficinaExpide "+
+" AND o.pais= p.codPais " +
+" AND o.depto = d.codDepto "+
+" AND o.mpio = m.mpio " +
+" AND d.codDepto = m.depto "+
+" AND e.anual>="+$P{anualInicial}+" AND e.anual<="+$P{anualFinal}+" "+
+" AND ( e.mes>="+$P{mesInicial}+"   "+($P{anualInicial}==$P{anualFinal} ? " AND " : " OR" )+" e.mes<="+$P{mesFinal}+")"+
+" AND e.oficinaExpide  IN ( "+$P{listaOficinas}+" )  "+
+" GROUP BY  e.anual,e.mes,e.tipoRegistro,e.tipoCertificacion,e.tipoSolicitante,e.tipoSolicitante"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["/home/cristian/Dropbox/devel/web/rpt/"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fechaInicial" class="java.util.Date"/>
+	<parameter name="fechaFinal" class="java.util.Date"/>
+	<queryString>
+		<![CDATA[$P!{queryParameter}]]>
+	</queryString>
+	<field name="anual" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="mes" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tipoRegistro" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tipoSolicitante" class="java.lang.String">
+		<fieldDescription><![CDATA[Puede ser  “0” o “1”, si es persona natural o jurídica respectivamente]]></fieldDescription>
+	</field>
+	<field name="tipoCertificacion" class="java.lang.String">
+		<fieldDescription><![CDATA[Puede ser “encabezado” o “parentesco”]]></fieldDescription>
+	</field>
+	<field name="conCosto" class="java.math.BigDecimal"/>
+	<field name="sinCosto" class="java.math.BigDecimal"/>
+	<field name="SUM(e.numCopias)" class="java.math.BigDecimal"/>
+	<field name="pais" class="java.lang.String"/>
+	<field name="departamento" class="java.lang.String"/>
+	<field name="municipio" class="java.lang.String"/>
+	<field name="oficina" class="java.lang.String"/>
+	<variable name="conCosto_1" class="java.math.BigDecimal" resetType="Group" resetGroup="anual_mes" calculation="Sum">
+		<variableExpression><![CDATA[$F{conCosto}]]></variableExpression>
+	</variable>
+	<variable name="sinCosto_1" class="java.math.BigDecimal" resetType="Group" resetGroup="anual_mes" calculation="Sum">
+		<variableExpression><![CDATA[$F{sinCosto}]]></variableExpression>
+	</variable>
+	<variable name="SUM(e.numCopias)_1" class="java.math.BigDecimal" resetType="Group" resetGroup="anual_mes" calculation="Sum">
+		<variableExpression><![CDATA[$F{SUM(e.numCopias)}]]></variableExpression>
+	</variable>
+	<group name="anual_mes">
+		<groupExpression><![CDATA[$F{anual}+$F{mes}]]></groupExpression>
+		<groupHeader>
+			<band height="39">
+				<staticText>
+					<reportElement uuid="de18b6dc-bc3a-4ad4-9722-af9ede844ac4" x="362" y="20" width="65" height="19"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="9" isBold="true"/>
+					</textElement>
+					<text><![CDATA[con costo]]></text>
+				</staticText>
+				<staticText>
+					<reportElement uuid="8778fc69-f7ac-4118-bac1-cdf4e44d1ef1" x="286" y="0" width="76" height="39"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="9" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Tipo Certificación]]></text>
+				</staticText>
+				<staticText>
+					<reportElement uuid="f605915f-e578-494b-906d-e83e06e8323e" x="127" y="0" width="50" height="39"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="9" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Tipo Registro]]></text>
+				</staticText>
+				<staticText>
+					<reportElement uuid="295e87f3-9efa-42af-a097-b87aee8c76a6" x="362" y="0" width="138" height="20"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="9" isBold="true"/>
+					</textElement>
+					<text><![CDATA[N° Certificaciones]]></text>
+				</staticText>
+				<staticText>
+					<reportElement uuid="e3ad0b11-c21d-41c9-8ac2-331fe86dbcfb" x="52" y="0" width="75" height="39"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="9" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Mes]]></text>
+				</staticText>
+				<staticText>
+					<reportElement uuid="870260ad-a221-4402-80f2-9ac258896ca0" x="427" y="20" width="73" height="19"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="9" isBold="true"/>
+					</textElement>
+					<text><![CDATA[sin costo]]></text>
+				</staticText>
+				<staticText>
+					<reportElement uuid="318cfe46-23be-48fc-9188-ba2d38313cdf" x="177" y="0" width="109" height="39"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="9" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Tipo Solicitante]]></text>
+				</staticText>
+				<staticText>
+					<reportElement uuid="5d101407-6f66-4f53-ae9e-327aa26354e4" x="500" y="0" width="72" height="39"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="9" isBold="true"/>
+					</textElement>
+					<text><![CDATA[N° Copias  solicitadas]]></text>
+				</staticText>
+				<staticText>
+					<reportElement uuid="305dc131-cc04-4c32-ab73-9052aadb6ced" x="0" y="0" width="52" height="39"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="9" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Anual]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="18">
+				<textField>
+					<reportElement uuid="767f8314-674e-450d-a43e-acefe6af163e" x="362" y="0" width="65" height="18"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{conCosto_1}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement uuid="573ac078-2f3f-48cc-a942-528d063e0704" x="427" y="0" width="73" height="18"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{sinCosto_1}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement uuid="66341448-77e6-45c4-b06f-087b1990ec49" x="500" y="0" width="72" height="18"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{SUM(e.numCopias)_1}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement uuid="aff045ab-3c23-4b44-a3ce-5f5060a0ffb5" x="0" y="0" width="362" height="18"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5"/>
+						<leftPen lineWidth="0.5"/>
+						<bottomPen lineWidth="0.5"/>
+						<rightPen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Total en el mes]]></text>
+				</staticText>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<rectangle radius="10">
+				<reportElement uuid="0789d38f-94db-40e7-a922-297dee92a89f" x="0" y="0" width="572" height="79"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="e37b74a6-20cb-40ce-ba2d-64e401f612e6" x="123" y="25" width="352" height="20"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE ESTADISTICO DE CERTIFICACIONES EXPEDIDAS]]></text>
+			</staticText>
+			<image>
+				<reportElement uuid="93df7b6f-f117-4695-bf9f-9b5aced63920" x="35" y="23" width="66" height="47"/>
+				<imageExpression><![CDATA["../images/logorneclittle.jpg"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="84" splitType="Stretch">
+			<rectangle radius="10">
+				<reportElement uuid="bbca2f36-9a45-461e-8dbe-360bc8217728" x="0" y="4" width="572" height="75"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="32ca17f4-a563-4241-a4e5-8f9ff1de89d5" x="153" y="53" width="12" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[A]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="a6459e16-388c-4a1d-bf53-26462c762b25" x="31" y="53" width="46" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Periodo:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="fbb8dc90-a002-492b-ab8a-966ebde321b5" x="31" y="13" width="316" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reporte estadístico de certificaciones expedidas en la oficina: ]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="32660aa6-95dd-41b2-b77e-274a406ad5f2" stretchType="RelativeToTallestObject" x="52" y="33" width="504" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{oficina}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement uuid="a84caaaa-48c5-47a3-afed-9803a2d9543f" stretchType="RelativeToTallestObject" x="77" y="53" width="76" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{fechaInicial}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement uuid="385e2578-67ed-4b3b-bf2a-cbfa5a35127c" stretchType="RelativeToTallestObject" x="184" y="53" width="100" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{fechaFinal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement uuid="f82faf3c-34b2-4237-b61f-a9653f02a950" stretchType="RelativeToTallestObject" x="500" y="0" width="72" height="20"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{SUM(e.numCopias)}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="35cba31f-1d0a-48fc-99fc-a76182e41e03" stretchType="RelativeToTallestObject" x="127" y="0" width="50" height="20"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipoRegistro}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="e86929da-6152-4a6b-8aa1-35b80b42c4d2" stretchType="RelativeToTallestObject" x="362" y="0" width="65" height="20"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{conCosto}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="04f38a3d-4253-45bf-80d1-ba43771f33e7" stretchType="RelativeToTallestObject" x="427" y="0" width="73" height="20"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sinCosto}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="961e301a-542c-41ef-93ce-fc65dd2f611d" stretchType="RelativeToTallestObject" x="52" y="0" width="75" height="20"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mes}.equals("1") ? "Enero" :
+($F{mes}.equals("2") ? "Febrero" :
+($F{mes}.equals("3") ? "Marzo":
+($F{mes}.equals("4") ? "Abril" :
+($F{mes}.equals("5") ? "Mayo" :
+($F{mes}.equals("6") ? "Junio" :
+($F{mes}.equals("7") ? "Julio" :
+($F{mes}.equals("8") ? "Agosto"  :
+($F{mes}.equals("9") ? "Septiembre" :
+($F{mes}.equals("10") ? "Octubre" :
+($F{mes}.equals("11") ? "Noviembre" :
+($F{mes}.equals("12") ? "Diciembre" : $F{mes} )))))))))) )]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="90fb6ed8-d016-4671-8e4e-5c58f721c6f6" stretchType="RelativeToTallestObject" x="177" y="0" width="109" height="20"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipoSolicitante} == "0" ? "PERSONA NATURAL" : "PERSONA JURIDICA"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="53125176-70ce-4e65-beda-e39fc10e4b3c" stretchType="RelativeToTallestObject" x="286" y="0" width="76" height="20"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipoRegistro}.equals("RCM") || $F{tipoRegistro}.equals("RCD") ? "N/A" :
+$F{tipoRegistro}.equals("RCN") ? $F{tipoCertificacion} :""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="88a0e731-8079-4a0f-aa21-9240a2cafd0e" stretchType="RelativeToTallestObject" x="0" y="0" width="52" height="20"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{anual}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="98">
+			<staticText>
+				<reportElement uuid="0beeadc8-6acd-4f08-a9a4-6fec7aa1de1b" x="31" y="14" width="122" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Resumen del  periodo]]></text>
+			</staticText>
+			<subreport>
+				<reportElement uuid="7ebc5273-1249-40dd-b94e-512d20dc4f31" stretchType="RelativeToTallestObject" x="0" y="34" width="572" height="64"/>
+				<subreportParameter name="mesInicial">
+					<subreportParameterExpression><![CDATA[$P{mesInicial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="listaOficinas">
+					<subreportParameterExpression><![CDATA[$P{listaOficinas}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="REPORT_CONNECTION">
+					<subreportParameterExpression><![CDATA[$P{REPORT_CONNECTION}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anualFinal">
+					<subreportParameterExpression><![CDATA[$P{anualFinal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anualInicial">
+					<subreportParameterExpression><![CDATA[$P{anualInicial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mesFinal">
+					<subreportParameterExpression><![CDATA[$P{mesFinal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["./" + "EstadisticoCertificacionesOf_resumen.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</summary>
+</jasperReport>

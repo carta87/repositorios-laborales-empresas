@@ -1,0 +1,398 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+          <style>
+              .panelGridCSS tr, .panelGridCSS td{
+                  border: none;
+              }
+          </style>
+    </h:head>
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+                <p:outputPanel id="contenido-pagina">
+                    <p:outputPanel autoUpdate="true">
+                        <h1>
+                            <h:outputText rendered="#{listadoCotejoController.usuarioValido}"
+                                          value="#{i18n['reporterd.listadocotejo.titulo']}"/>
+                        </h1>
+                    </p:outputPanel>
+                    <h:form>
+                        <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                        <input type="hidden" name="item" id="item" value="${param.item}"/>
+                        <!--|
+                            |Filtro Fecha 
+                            -->
+                        <p:messages id="mensajes" autoUpdate="true"/>
+                        <p:outputPanel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseFecha or listadoCotejoController.faseMostrarOficinas}"
+                                       id="panel-fecha"
+                        >
+                            <h:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseFecha}" 
+                                           value="#{i18n['reporterd.listadocotejo.enunciado']}"/>
+                            
+                            <h:outputLabel rendered="#{listadoCotejoController.usuarioValido and !listadoCotejoController.faseFecha}" 
+                                           value="#{i18n['reporterd.listadocotejo.senunciado']}"/>
+                            
+                            <p:panelGrid styleClass="panelGridCSS" columns="8">
+                                <!--|
+                                    | Label  para la fecha inicial. 
+                                    -->
+                                <h:outputLabel rendered="#{listadoCotejoController.usuarioValido }" 
+                                               value="*#{i18n['reporterd.gui.fechaInicial']}"/>
+                                <!--|
+                                    | Calendario  para la fecha inicial. 
+                                -->
+                                <p:calendar value="#{listadoCotejoController.fechaInicial}" 
+                                            rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseFecha or listadoCotejoController.faseMostrarOficinas}"
+                                            showOn="button"
+                                            locale="es"
+                                            pattern="dd/MM/yyyy"
+                                            disabled="#{!listadoCotejoController.faseFecha}"
+                                            required="true"
+                                            requiredMessage="#{i18n['reporterd.error.seleccioneFechaInicial']}"
+                                            onkeyup="this.value = formateafecha(this.value);"
+                                            maxdate="#{listadoCotejoController.today}"
+                                            mindate="#{listadoCotejoController.minDate}"
+                                >
+                                    <f:converter converterId="dateJSFConverter"/>
+                                    <f:validator validatorId="maxTodayJSFValidator" />
+                                    <p:ajax event="dateSelect" listener="#{listadoCotejoController.controladorFechaInicial}" 
+                                            update="mensajes" />
+                                </p:calendar>
+                                <h:outputLabel rendered="#{listadoCotejoController.usuarioValido }" 
+                                               value="#{i18n['reporterd.ddmmaaaa']}"/>
+                                <!--|
+                                    | Label  para la fecha Final. 
+                                     -->
+                                <h:outputLabel value="*#{i18n['reporterd.gui.fechaFinal']}"/>
+                                
+                                <!--|
+                                    | Calendario  para la fecha Final. 
+                                    -->
+                                <p:calendar value="#{listadoCotejoController.fechaFinal}" 
+                                            rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseFecha or listadoCotejoController.faseMostrarOficinas}"
+                                            showOn="button"
+                                            locale="es"
+                                            pattern="dd/MM/yyyy"
+                                            disabled="#{!listadoCotejoController.faseFecha}"
+                                            required="true"
+                                            requiredMessage="#{i18n['reporterd.error.seleccioneFechaFinal']}"
+                                            onkeyup="this.value = formateafecha(this.value);"
+                                            maxdate="#{listadoCotejoController.today}"
+                                            mindate="#{listadoCotejoController.minDate}"
+                                >
+                                    <f:converter converterId="dateJSFConverter"/>
+                                    <f:validator validatorId="maxTodayJSFValidator" /> 
+                                    <p:ajax event="dateSelect" listener="#{listadoCotejoController.controladorFechaFinal}"
+                                            update="mensajes" />  
+                                </p:calendar>
+                                <h:outputLabel value="#{i18n['reporterd.ddmmaaaa']}"/>
+                            </p:panelGrid>
+                        </p:outputPanel><!--Fin output panel-fecha -->
+                        
+                        <!--|
+                            | PANEL DE OFICINAS
+                            |-->
+                        <p:outputPanel id="panel-oficinas" >
+                            <p:outputLabel style="margin: 20px;" value="#{i18n['reporterd.listadocotejo.sentidadEfectuo']}" 
+                                           rendered="#{listadoCotejoController.faseSeleccionOficina}"/>
+                            <p:dataTable id="dataTable" 
+                                         var="oficina"
+                                         value="#{listadoCotejoController.oficinas}"
+                                         widgetVar="oficinasTable"
+                                         emptyMessage="#{i18n['reporterd.info.noFiltro']}"
+                                         filteredValue="#{listadoCotejoController.oficinasFiltradas}"
+                                         rendered="#{listadoCotejoController.faseSeleccionOficina}"
+                                         style="margin: 20px; width: 80%;"
+                                         rowKey="#{oficina.codOficina}"
+                                         rows="#{listadoCotejoController.NUMERO_REGISTROS_PAGINADOR}"
+                                         paginator="true"
+                                         paginatorAlwaysVisible="false"
+                                         selection="#{listadoCotejoController.oficinaSeleccionada}"
+                                         >
+                                <p:column filterBy="descripcion" filterMatchMode="contains" headerText="#{i18n['reporterd.gui.oficina']}">
+                                    <h:outputText  value="#{oficina.descripcion}"/>
+                                </p:column>
+                                <p:column selectionMode="single" style="width:20px;"/>
+                            </p:dataTable>
+                        </p:outputPanel>
+                        
+                        <!--|
+                            |Panel de resultados de cotejo. 
+                            -->
+                        <p:outputPanel id="panel-resultados-cotejo">
+                            <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseResultadosCotejo}">
+                                <h2> #{i18n['reporterd.listadocotejo.resultados.enunciado']}</h2>
+                            </p:outputLabel>
+                            
+                            <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseResultadosCotejo}" style="margin: 40px; font-size: 15px !important" value="#{i18n['reporterd.gui.reportecotejo.entidad']}"/>
+                            <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseResultadosCotejo}" value="#{listadoCotejoController.oficinaSeleccionada.descripcion}"/>
+                            <h:outputText  rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseResultadosCotejo}" value="&lt;br /&gt;" escape="false" />
+                            <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseResultadosCotejo}" style="margin:40px;margin-right: 61px; font-size: 15px!important;" value="#{i18n['reporterd.gui.reportecotejo.tipo']}"/>
+                            <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseResultadosCotejo}" value="#{listadoCotejoController.oficinaSeleccionada.tipoOficina.descripcion}"/>
+                            
+                            <p:panelGrid style="margin-top:10px; " styleClass="panelGridCSS" columns="4">
+                                <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseResultadosCotejo}" style="margin:30px;" value="#{i18n['reporterd.gui.reportecotejo.periodo']}"/>
+                                <p:calendar rendered="#{listadoCotejoController.usuarioValido and  listadoCotejoController.faseResultadosCotejo}"
+                                            value="#{listadoCotejoController.fechaInicial}"
+                                            disabled="true"
+                                            pattern="dd/MM/yyyy"/>
+                                
+                                <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseResultadosCotejo}" value="#{i18n['reporterd.gui.reportecotejo.a']}"/>
+                                <p:calendar rendered="#{listadoCotejoController.usuarioValido and  listadoCotejoController.faseResultadosCotejo}"
+                                            value="#{listadoCotejoController.fechaFinal}"
+                                            disabled="true"
+                                            pattern="dd/MM/yyyy"/>
+                            </p:panelGrid>
+                            
+                            <p:separator rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseResultadosCotejo}"/>
+                            
+                            <p:dataTable id="tabla-resultados-cotejo"
+                                         rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseResultadosCotejo and !listadoCotejoController.faseCotejoManual}"
+                                         paginator="true"
+                                         rows="#{listadoCotejoController.NUMERO_REGISTROS_PAGINADOR}"
+                                         paginatorAlwaysVisible="false"
+                                         value="#{listadoCotejoController.reportesDefuncion}"
+                                         var="reporteDefuncion"
+                                         style="width:70%; margin: 40px;"
+                                         widgetVar="dataTableCotejo"
+                                         filteredValue="#{listadoCotejoController.filtrosRD}"
+                                         rowKey="#{reporteDefuncion.idRD}"
+                                         >
+                                <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.claseDocumento']}">
+                                    <h:outputText value="#{reporteDefuncion.claseDocIdentidadFallecido}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.numeroDocumento']}">
+                                    <h:outputText value="#{reporteDefuncion.numDocIdentidadFallecido}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" 
+                                          id="primerNombreColumn"
+                                          filterBy="#{reporteDefuncion.nombre1Fallecido}"
+                                          headerText="#{i18n['reporterd.gui.reportecotejo.primerNombre']}"
+                                          filterMatchMode="contains"
+                                          >
+                                    <h:outputText value="#{reporteDefuncion.nombre1Fallecido}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" 
+                                          id="segundoNombreColumn"
+                                          filterBy="#{reporteDefuncion.nombre2Fallecido}"
+                                          headerText="#{i18n['reporterd.gui.reportecotejo.segundoNombre']}"
+                                          filterMatchMode="contains"
+                                          >
+                                    <h:outputText value="#{reporteDefuncion.nombre2Fallecido}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" 
+                                          id="primerApellidoColumn"
+                                          filterBy="#{reporteDefuncion.apellido1Fallecido}"
+                                          headerText="#{i18n['reporterd.gui.reportecotejo.primerApellido']}"
+                                          filterMatchMode="contains"
+                                          >
+                                    <h:outputText value="#{reporteDefuncion.apellido1Fallecido}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.particula']}">
+                                    #{listadoCotejoController.getParticula(reporteDefuncion.particulaFallecido)}
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" 
+                                           id="segundoApellidoColumn"
+                                           filterBy="#{reporteDefuncion.apellido2Fallecido}"
+                                           headerText="#{i18n['reporterd.gui.reportecotejo.segundoApellido']}"
+                                           filterMatchMode="contains"
+                                           >
+                                    <h:outputText value="#{reporteDefuncion.apellido2Fallecido}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.sexo']}">
+                                    <h:outputText value="#{listadoCotejoController.getGenero(reporteDefuncion.sexo)}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.fechaGrabacion']}">
+                                    <h:outputText value="#{listadoCotejoController.getFormatoFecha(reporteDefuncion.fechaYHoraGrabacion)}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.fechaCotejo']}">
+                                    <h:outputText value="#{listadoCotejoController.getFormatoFecha(reporteDefuncion.fechaYHoraCotejo)}"/>
+                                </p:column>
+                            </p:dataTable>
+                        </p:outputPanel>
+                        
+                        <!--|
+                            | Panel de cotejo manual
+                            |-->
+                        <p:outputPanel id="panel-cotejo-manual">
+                            <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseCotejoManual}">
+                                <h2> #{i18n['reporterd.listadocotejo.nocotejo.enunciado']}</h2>
+                            </p:outputLabel>
+                            
+                            <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseCotejoManual}" 
+                                           style="margin: 40px; font-size: 15px !important" 
+                                           value="#{i18n['reporterd.gui.reportecotejo.entidad']}"/>
+                            <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseCotejoManual}" 
+                                           value="#{listadoCotejoController.oficinaSeleccionada.descripcion}"/>
+                            
+                            <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseCotejoManual}" 
+                                           style="margin:40px;margin-right: 61px; font-size: 15px!important;" 
+                                           value="#{i18n['reporterd.gui.reportecotejo.tipo']}"/>
+                            <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseCotejoManual}"
+                                           value="#{listadoCotejoController.oficinaSeleccionada.tipoOficina.descripcion}"/>
+                            
+                            <p:panelGrid style="margin-top:10px; " styleClass="panelGridCSS" columns="4">
+                                <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseCotejoManual}" 
+                                               style="margin:30px;" value="#{i18n['reporterd.gui.reportecotejo.periodo']}"/>
+                                
+                                <p:calendar rendered="#{listadoCotejoController.usuarioValido and  listadoCotejoController.faseCotejoManual}"
+                                            value="#{listadoCotejoController.fechaInicial}"
+                                            disabled="true"
+                                            pattern="dd/MM/yyyy"/>
+                                
+                                <p:outputLabel rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseCotejoManual}" 
+                                               value="#{i18n['reporterd.gui.reportecotejo.a']}"/>
+                                <p:calendar rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseCotejoManual}"
+                                            value="#{listadoCotejoController.fechaFinal}"
+                                            disabled="true"
+                                            pattern="dd/MM/yyyy"/>
+                            </p:panelGrid>
+                            
+                            <p:separator rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseCotejoManual}"/>
+                            
+                            <p:dataTable id="tabla-cotejo-manual" 
+                                         paginator="true"
+                                         rows="#{listadoCotejoController.NUMERO_REGISTROS_PAGINADOR}"
+                                         paginatorAlwaysVisible="false"
+                                         value="#{listadoCotejoController.reportesDefuncionSinCotejo}"
+                                         var="reporteDefuncion"
+                                         style="width:70%; margin: 40px;"
+                                         widgetVar="dataTableCotejo"
+                                         filteredValue="#{listadoCotejoController.filtrosRD}"
+                                         selection="#{listadoCotejoController.registroACotejar}"
+                                         rowKey="#{reporteDefuncion.idRD}"
+                                         rendered="#{listadoCotejoController.faseCotejoManual}"
+                                         >
+                                <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.claseDocumento']}">
+                                    <!-- <h:outputText value="#{reporteDefuncion.claseDocIdentidadFallecido}"/> -->
+                                    <h:outputText value="#{reporteDefuncion.claseDocIdentidadFallecido}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.numeroDocumento']}">
+                                    <h:outputText value="#{reporteDefuncion.numDocIdentidadFallecido}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" 
+                                          id="primerNombreColumn"
+                                          filterBy="#{reporteDefuncion.nombre1Fallecido}"
+                                          headerText="#{i18n['reporterd.gui.reportecotejo.primerNombre']}"
+                                          filterMatchMode="contains"
+                                          >
+                                    <h:outputText value="#{reporteDefuncion.nombre1Fallecido}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" 
+                                          id="segundoNombreColumn"
+                                          filterBy="#{reporteDefuncion.nombre2Fallecido}"
+                                          headerText="#{i18n['reporterd.gui.reportecotejo.segundoNombre']}"
+                                          filterMatchMode="contains"
+                                          >
+                                    <h:outputText value="#{reporteDefuncion.nombre2Fallecido}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" 
+                                          id="primerApellidoColumn"
+                                          filterBy="#{reporteDefuncion.apellido1Fallecido}"
+                                          headerText="#{i18n['reporterd.gui.reportecotejo.primerApellido']}"
+                                          filterMatchMode="contains"
+                                          >
+                                    <h:outputText value="#{reporteDefuncion.apellido1Fallecido}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.particula']}">
+                                    #{listadoCotejoController.getParticula(reporteDefuncion.particulaFallecido)}
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" 
+                                           id="segundoApellidoColumn"
+                                           filterBy="#{reporteDefuncion.apellido2Fallecido}"
+                                           headerText="#{i18n['reporterd.gui.reportecotejo.segundoApellido']}"
+                                           filterMatchMode="contains"
+                                           >
+                                     <h:outputText value="#{reporteDefuncion.apellido2Fallecido}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.sexo']}">
+                                    <h:outputText value="#{listadoCotejoController.getGenero(reporteDefuncion.sexo)}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.fechaGrabacion']}">
+                                    <h:outputText value="#{listadoCotejoController.getFormatoFecha(reporteDefuncion.fechaYHoraGrabacion)}"/>
+                                </p:column>
+                                
+                                <p:column style="text-align: center; width: 20px;" headerText="#{i18n['reporte.seleccione']}" selectionMode="multiple"/>
+                            </p:dataTable>
+                        </p:outputPanel>
+                        
+                        <!--|
+                            |Panel de los botones principales. 
+                            -->
+                        <p:outputPanel autoUpdate="true" id="botones">
+                            <p:separator rendered="#{listadoCotejoController.usuarioValido}" styleClass="separador" />
+                            <p:panelGrid columns="8" styleClass="panelGridCSS">
+                                <p:commandButton id="btn-exportar-e"
+                                                 value="#{i18n['boton.exportar.excel.e']}" accesskey="E"
+                                                 action="#{listadoCotejoController.exportarAExcel()}"
+                                                 rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseResultadosCotejo}"
+                                                 ajax="false"/>
+                                
+                                <p:commandButton id="btn-exportar-p"
+                                                 value="#{i18n['boton.exportar.pdf.p']}" accesskey="P"
+                                                 action="#{listadoCotejoController.exportarAPDF()}"
+                                                 rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseResultadosCotejo}"
+                                                 ajax="false"/>
+                                
+                                <p:commandButton id="boton-cotejo-manual"
+                                                 rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseResultadosCotejo}"
+                                                 value="#{i18n['reporterd.gui.boton.cotejoManual']}" 
+                                                 accesskey="H"
+                                                 update="panel-resultados-cotejo tabla-resultados-cotejo panel-cotejo-manual tabla-cotejo-manual"
+                                                 action="#{listadoCotejoController.etapaCotejar()}"/>
+                                
+                                <p:commandButton id="boton-cotejar"
+                                                 rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseCotejoManual}"
+                                                 value="#{i18n['reporterd.gui.boton.cotejar']}" 
+                                                 accesskey="M"
+                                                 update="panel-fecha  panel-resultados-cotejo tabla-resultados-cotejo panel-cotejo-manual tabla-cotejo-manual"
+                                                 action="#{listadoCotejoController.cotejar()}"/>
+                                
+                                <p:commandButton id="boton-retornar"
+                                                 rendered="#{listadoCotejoController.usuarioValido and listadoCotejoController.faseCotejoManual}"
+                                                 value="#{i18n['reporterd.gui.boton.retornar']}" 
+                                                 accesskey="R"
+                                                 update="btn-exportar-e btn-exportar-p panel-fecha panel-oficinas dataTable panel-resultados-cotejo tabla-resultados-cotejo panel-cotejo-manual tabla-cotejo-manual "
+                                                 action="#{listadoCotejoController.retornar()}"/>
+                                
+                                <p:commandButton id="boton-continuar"
+                                                 ajax="false"
+                                                 value="#{i18n['boton.continuar']}" 
+                                                 accesskey="O"
+                                                 action="#{listadoCotejoController.ejecutar()}"
+                                                 update="btn-exportar-e btn-exportar-p  panel-fecha panel-oficinas dataTable panel-resultados-cotejo tabla-resultados-cotejo panel-cotejo-manual tabla-cotejo-manual "
+                                                 rendered="#{listadoCotejoController.usuarioValido and  !listadoCotejoController.faseResultadosCotejo and !listadoCotejoController.faseCotejoManual}"/>
+                                
+                                <p:button id="cancelar" rendered="#{listadoCotejoController.usuarioValido}" value="#{i18n['boton.cancelar']}" accesskey="c"   href="index.jsp"/>
+                            </p:panelGrid>
+                        </p:outputPanel>
+                    </h:form>
+                </p:outputPanel>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

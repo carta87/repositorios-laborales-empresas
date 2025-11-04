@@ -1,0 +1,419 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+>
+     <h:head>
+          <style>
+              .panelGridCSS tr, .panelGridCSS td{
+                  border: none;
+              }
+          </style>
+    </h:head>
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h1>#{i18n['reporterd.estadistico.titulo']} </h1>
+                
+                <p:separator rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.mostrarFechas}"
+                             style="margin-bottom: 20px; margin-top: 20px;"/>
+                <h:form id="form">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    
+                    <p:messages autoUpdate="true" id="mensajes"/>
+                    
+                    <p:outputLabel rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.faseFechas and estadisticoCotejoController.mostrarFechas}" 
+                                   value="#{i18n['reporterd.estadistico.enunciado']}"
+                                   style="margin: 20px;"/>
+                    <p:outputLabel  style="margin: 20px;"
+                                    value="#{i18n['reporterd.esadisticocotejo.periodoProduccion']}" 
+                                    rendered="#{!estadisticoCotejoController.faseFechas}"/>
+                    
+                    <p:separator rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.mostrarFechas}"
+                                 style="margin-bottom: 20px; margin-top: 20px;"/>
+                    
+                    <p:outputPanel id="panel-fechas"
+                                   rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.mostrarFechas}"
+                                   >
+                        <p:panelGrid styleClass="panelGridCSS" columns="8"
+                                     style="margin: 20px;"
+                                     id="grid-fechas"
+                                     >
+                            <!-- FECHA INICIAL-->
+                            <!--  LISTA DE MESES DEL PERÍODO INICIAL -->
+                            <p:outputLabel value="#{i18n['reporte.mes']}"
+                                            rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.mostrarFechas}"/>
+                            <p:selectOneMenu id="meses-inicial"
+                                             value="#{estadisticoCotejoController.mesIncio}"
+                                             rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.mostrarFechas}"
+                                             disabled="#{!estadisticoCotejoController.faseFechas}"
+                                             style="min-width: 100px;"
+                                             >
+                                <f:selectItems value="#{estadisticoCotejoController.mesesInicio}" />
+                            </p:selectOneMenu>
+                            
+                            <!--AÑO INICIAL-->
+                            <p:outputLabel value="#{i18n['reporte.ano']}" 
+                                           rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.mostrarFechas}"/>
+                            <p:selectOneMenu id="anos-inicial"
+                                             style="min-width: 100px;"
+                                             value="#{estadisticoCotejoController.anoInicio}"
+                                             rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.mostrarFechas}"
+                                             disabled="#{!estadisticoCotejoController.faseFechas}"
+                                             valueChangeListener="#{estadisticoCotejoController.cambiarAnoInicial}"
+                                             >
+                                <p:ajax event="valueChange" update="meses-inicial"/>
+                                <f:selectItems value="#{estadisticoCotejoController.anosInicio}" />
+                            </p:selectOneMenu>
+                            <p:outputLabel value="#{i18n['reporte.filtro.A']}  #{i18n['reporte.mes']}" 
+                                           rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.mostrarFechas}"/>
+                            <!-- FECHA FINAL-->
+                            <!--  LISTA DE MESES DEL PERÍODO FINAL -->
+                            <p:selectOneMenu id="meses-final"
+                                             value="#{estadisticoCotejoController.mesFin}"
+                                             rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.mostrarFechas}"
+                                              disabled="#{!estadisticoCotejoController.faseFechas}"
+                                              style="min-width: 100px;"
+                                             >
+                                <f:selectItems value="#{estadisticoCotejoController.mesesFin}"/>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="#{i18n['reporte.ano']}" 
+                                           rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.mostrarFechas }"/>
+                            <p:selectOneMenu id="anos-fin"
+                                             value="#{estadisticoCotejoController.anoFin}"
+                                             rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.mostrarFechas}"
+                                             disabled="#{!estadisticoCotejoController.faseFechas}"
+                                             valueChangeListener="#{estadisticoCotejoController.cambiarAnoFinal}"
+                                             style="min-width: 100px;"
+                                             >
+                                <p:ajax event="valueChange" update="meses-final"/>
+                                <f:selectItems value="#{estadisticoCotejoController.anosFin}"/>
+                            </p:selectOneMenu>
+                        </p:panelGrid>
+                    </p:outputPanel>
+                    <!--|
+                        | Panel depatamento y municipio
+                    -->
+                    <p:outputPanel id="panel-ubicacion" >
+                        <p:separator rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.faseUbicacion}" style="margin-top: 20px; margin-bottom: 20px;"/>
+                        
+                        <p:outputLabel rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.faseUbicacion}"
+                                       style="margin: 20px;"
+                                       value="#{i18n['reporterd.esadisticocotejo.filtrodm']}"/>
+                        
+                        <p:outputLabel rendered="#{estadisticoCotejoController.usuarioValido and !estadisticoCotejoController.faseUbicacion and !estadisticoCotejoController.faseEstadistico and (estadisticoCotejoController.mostrarMunicipios or estadisticoCotejoController.mostrarDepartamentos)}"
+                                       style="margin: 20px;"
+                                       value="#{i18n['reporterd.esadisticocotejo.ubicacionSeleccion']}"/>
+                        
+                        <p:panelGrid styleClass="panelGridCSS" columns="4"
+                                     style="margin: 20px;"
+                                     >
+                            <p:outputLabel rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.mostrarDepartamentos}" 
+                                           value="#{i18n['reporterd.listadoRD.departamento']}"/>
+                            <!-- Lista de depratamentos -->
+                            <p:selectOneMenu id="lista-departamentos"
+                                             value="#{estadisticoCotejoController.departamentoSeleccionado}"
+                                             rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.faseUbicacion or estadisticoCotejoController.mostrarDepartamentos}"
+                                             disabled="#{!estadisticoCotejoController.faseUbicacion}"
+                                             valueChangeListener="#{estadisticoCotejoController.actualizarMunicipios}"
+                                             style="min-width: 250px;"
+                                             >
+                                <f:selectItems value="#{estadisticoCotejoController.departamentos}"/>
+                                <p:ajax event="valueChange" update="lista-municipios"></p:ajax>
+                            </p:selectOneMenu>
+                            
+                            <p:outputLabel rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.faseUbicacion or estadisticoCotejoController.mostrarMunicipios}" 
+                                           value="#{i18n['reporterd.listadoRD.municipio']}"/>
+                            <!-- Lista de municipios -->
+                            <p:selectOneMenu id="lista-municipios"
+                                             value="#{estadisticoCotejoController.municipioSeleccionado}"
+                                             rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.faseUbicacion or estadisticoCotejoController.mostrarMunicipios}"
+                                             disabled="#{!estadisticoCotejoController.faseUbicacion or !estadisticoCotejoController.mostrarMunicipios}"
+                                             style="min-width: 250px;"
+                            >
+                                <f:selectItems value="#{estadisticoCotejoController.municipios}"/>
+                            </p:selectOneMenu>
+                        </p:panelGrid>
+                    </p:outputPanel>
+                    <!--|
+                    |Panel de la lista de oficinas. 
+                    -->
+                    <p:outputPanel id="panel-oficinas" 
+                                   rendered="#{estadisticoCotejoController.usuarioValido }"
+                                   >
+                        <p:outputLabel style="margin: 20px;" 
+                                       rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.faseSeleccionarOficinas}" 
+                                       value="#{i18n['reporterd.listadocotejo.sentidadEfectuo']}"/>
+                        <p:dataTable id="datatable-oficinas"
+                                     var="oficina"
+                                     value="#{estadisticoCotejoController.oficinas}"
+                                     widgetVar="oficinaTable"
+                                     emptyMessage="#{i18n['reporterd.info.noFiltro']}"
+                                     filteredValue="#{estadisticoCotejoController.oficinasFiltradas}"
+                                     rendered="#{estadisticoCotejoController.faseSeleccionarOficinas}"
+                                     paginator="true"
+                                     paginatorAlwaysVisible="false"
+                                     rows="#{estadisticoCotejoController.NUMERO_REGISTROS_PAGINADOR}"
+                                     rowKey="#{oficina.codOficina}"
+                                     style="width:60%;  margin: 40px;"
+                                     selection="#{estadisticoCotejoController.officinasSeleccionadas}"
+                                     >
+                            <p:column id="descripcionColumn"
+                                      filterBy="descripcion"
+                                      headerText="#{i18n['reporterd.gui.oficina']}"
+                                      filterMatchMode="contains"
+                                      >
+                                <h:outputText value="#{oficina.descripcion}"></h:outputText>
+                            </p:column>
+                            
+                            <p:column selectionMode="multiple" headerText="#{i18n['reporte.seleccione']}" style="width:2%; text-align: center;" /> 
+                        </p:dataTable>
+                    </p:outputPanel>
+                    
+                    <!--|
+                        | Lista de seleccion de entidad.
+                        |-->
+                    <p:outputPanel id="seleccione-entidad">
+                        <p:messages autoUpdate="true"
+                                    rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.faseSeleccionarOficinas}"/>
+                        
+                        <p:outputLabel style="margin: 20px;" value="#{i18n['reporterd.esadisticocotejo.seleccionDetalle']}"
+                                       rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.faseEstadistico}"/>
+                        <p:dataTable rendered="#{estadisticoCotejoController.usuarioValido and estadisticoCotejoController.faseEstadistico}"
+                                     value="#{estadisticoCotejoController.estadisticos}"
+                                     var="estadistico"
+                                     style="margin: 40px;"
+                                     paginator="true"
+                                     paginatorAlwaysVisible="false"
+                                     rows="#{estadisticoCotejoController.NUMERO_REGISTROS_PAGINADOR}"
+                                     selectionMode="single"
+                                     selection="#{estadisticoCotejoController.estadisticoSeleccionado}"
+                                     rowKey="#{estadistico[5]}"
+                                     >
+                            <!--|
+                                |Llamado asincrono que generar un evento cuando se selecciona
+                                |un registro, que cuando se finaliza la accion preestablecida 
+                                | muestra un dialogo.
+                            -->
+                            <p:ajax event="rowSelect" 
+                                    listener="#{estadisticoCotejoController.generarReporteOnRowSelect}" 
+                                    oncomplete="PF('dialogoEstadistico').show()" 
+                                    update=":form:seleccione-entidad"
+                                    />
+                            
+                            <!--|
+                                | Llamado asincrono que generar un evento cuando se dselecciona
+                                |un registro.
+                            -->
+                            <p:ajax event="rowUnselect" listener="#{estadisticoCotejoController.deseleccionar}" />  
+                            
+                            <p:column headerText="#{i18n['certificaciones.departamento'] }" style="text-align: center;" >
+                                #{estadistico[0]}
+                            </p:column>
+                            
+                            <p:column headerText="#{i18n['certificaciones.municipio'] }" style="text-align: center;" >
+                                #{estadistico[1]}
+                            </p:column>
+                            
+                            <p:column headerText="#{i18n['certificaciones.oficina'] }" style="text-align: center;" >
+                                #{estadistico[2]}
+                            </p:column>
+                            
+                            <p:column headerText="#{i18n['reporterd.esadisticoc.tentidad'] }" style="text-align: center;" >
+                                #{estadistico[6]}
+                            </p:column>
+                            
+                            <p:column headerText="#{i18n['reporte.mes']}"  style="text-align: center;"> 
+                                #{estadisticoCotejoController.getNombreMes(estadistico[3]-1)}
+                            </p:column>
+                            
+                            <p:column headerText="#{i18n['reporte.ano']}" style="text-align: center;">
+                                #{estadistico[4]}
+                            </p:column>
+                        </p:dataTable>
+                        
+                        <!--|
+                            | Estadistico detallado que se genera al seleccionar
+                            | un registro.
+                            |-->
+                        <p:dialog id="dialog"
+                                  rendered="#{estadisticoCotejoController.mostrarEstadisticoDestallado}"
+                                  header="Estadistico detallado" 
+                                  widgetVar="dialogoEstadistico" 
+                                  resizable="false"
+                                  modal="true"
+                                  >
+                            <p:scrollPanel style="width: 1200px; height: 500px;" mode="native">
+                                <p:outputPanel>
+                                    <table>
+                                        <tr>
+                                            <td> <b> #{i18n['reporterd.listadoRD.departamento']}</b> </td>
+                                            <td>#{estadisticoCotejoController.estadisticoSeleccionado[0]}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> <b>#{i18n['reporterd.listadoRD.municipio']}</b></td>
+                                            <td>#{estadisticoCotejoController.estadisticoSeleccionado[1]}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> <b>#{i18n['reporterd.gui.reportecotejo.entidad']}</b></td>
+                                            <td>#{estadisticoCotejoController.estadisticoSeleccionado[2]}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> <b>#{i18n['reporterd.gui.anual']}</b></td>
+                                            <td>#{estadisticoCotejoController.estadisticoSeleccionado[4]}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> <b>#{i18n['reporterd.gui.mes']}</b></td>
+                                            <td>#{estadisticoCotejoController.getNombreMes(estadisticoCotejoController.estadisticoSeleccionado[3]-1)}</td>
+                                        </tr>
+                                    </table>
+                                </p:outputPanel>
+                                
+                                <!--|
+                                    |Tabla con la información necesaria para mostrar el 
+                                    |estadistico detallado.
+                                    |-->
+                                <p:dataTable rendered="#{estadisticoCotejoController.mostrarEstadisticoDestallado}"
+                                             value="#{estadisticoCotejoController.reporte}"
+                                             var="registro"
+                                             rowKey="#{registro.id}"
+                                             paginator="true"
+                                             paginatorAlwaysVisible="false"
+                                             rows="#{estadisticoCotejoController.NUMERO_REGISTROS_PAGINADOR}"
+                                             >
+                                    <p:columnGroup type="header">
+                                        <p:row>
+                                            <p:column rowspan="3" headerText="#{i18n['reporterd.esadisticoc.ttipoDocumento']}"/>
+                                            <p:column colspan="4" headerText="#{i18n['reporterd.esadisticoc.rcrr']}" />
+                                            <p:column colspan="5" headerText="#{i18n['reporterd.esadisticoc.totalmes']}"/>
+                                        </p:row>
+                                        
+                                        <p:row>  
+                                            <p:column rowspan="2" headerText="#{i18n['reporterd.esadisticoc.registrosReportados'] }"/>
+                                            <p:column rowspan="2" headerText="#{i18n['reporterd.esadisticoc.ncotejados'] }"/>
+                                            <p:column rowspan="2" headerText="#{i18n['reporterd.esadisticoc.porcentaje'] }"/>
+                                            <p:column rowspan="2" headerText="#{i18n['reporterd.esadisticoc.nncotejados'] }"/>
+                                            <p:column rowspan="2" headerText="#{i18n['reporterd.esadisticoc.tcotejados']}"/>
+                                            <p:column rowspan="1" colspan="4" headerText="#{i18n['reporterd.esadisticoc.tablacotejo']}"/>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column headerText="#{i18n['reporterd.esadisticoc.rcd']}"/>
+                                            <p:column headerText="#{i18n['reporterd.esadisticoc.sircrcd']}"/>
+                                            <p:column headerText="#{i18n['reporterd.esadisticoc.novedad']}"/>
+                                            <p:column headerText="#{i18n['reporterd.esadisticoc.ani']}"/>
+                                        </p:row>
+                                    </p:columnGroup>
+                                    
+                                    <p:column style="text-align: center;">
+                                         #{registro.claseDocIdentidadFallecido.claseDoc.descripcion}
+                                         <f:facet name="footer">
+                                             #{i18n['reporterd.totales']}
+                                         </f:facet>
+                                    </p:column>
+                                    
+                                    <p:column style="text-align: center;" >
+                                        #{registro.numRegistrosReportados}
+                                        <f:facet name="footer">
+                                            #{estadisticoCotejoController.totalesReporte.numRegistrosReportados}
+                                         </f:facet>
+                                    </p:column >
+                                    
+                                    <p:column style="text-align: center;">
+                                        #{registro.numRegistrosReportadosCotejados}
+                                        <f:facet name="footer">
+                                            #{estadisticoCotejoController.totalesReporte.numRegistrosReportadosCotejados}
+                                         </f:facet>
+                                    </p:column>
+                                    
+                                    <p:column style="text-align: center;">
+                                        #{estadisticoCotejoController.getPorcentaje(registro.numRegistrosReportadosCotejados, registro.numRegistrosReportados)}%
+                                        <f:facet name="footer">
+                                            #{estadisticoCotejoController.getPorcentaje(estadisticoCotejoController.totalesReporte.numRegistrosReportadosCotejados, estadisticoCotejoController.totalesReporte.numRegistrosReportados)}%
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column style="text-align: center;" >
+                                        #{registro.numRegistrosReportadosNoCotejados}
+                                        <f:facet name="footer">
+                                            #{estadisticoCotejoController.totalesReporte.numRegistrosReportadosNoCotejados}
+                                         </f:facet>
+                                    </p:column>
+                                    
+                                    <p:column style="text-align: center;">
+                                        #{registro.numRegistrosCotejadosMes}
+                                        <f:facet name="footer">
+                                            #{estadisticoCotejoController.totalesReporte.numRegistrosCotejadosMes}
+                                         </f:facet>
+                                    </p:column>
+                                    
+                                    <p:column style="text-align: center;">
+                                        #{registro.numRegistrosCotejadosRCD}
+                                        <f:facet name="footer">
+                                            #{estadisticoCotejoController.totalesReporte.numRegistrosCotejadosRCD}
+                                         </f:facet>
+                                    </p:column>
+                                    
+                                    <p:column style="text-align: center;">
+                                        #{registro.numRegistrosCotejadosSIRCRCD}
+                                        <f:facet name="footer">
+                                            #{estadisticoCotejoController.totalesReporte.numRegistrosCotejadosSIRCRCD}
+                                        </f:facet>
+                                    </p:column>
+                                    
+                                    <p:column style="text-align: center;">
+                                        #{registro.numRegistrosCotejadosNovedades}
+                                         <f:facet name="footer">
+                                            #{estadisticoCotejoController.totalesReporte.numRegistrosCotejadosNovedades}
+                                        </f:facet>
+                                    </p:column>
+                                    
+                                    <p:column style="text-align: center;">
+                                        #{registro.numRegistrosCotejadosANI}
+                                        <f:facet name="footer" >
+                                            #{estadisticoCotejoController.totalesReporte.numRegistrosCotejadosANI}
+                                        </f:facet>
+                                    </p:column>
+                                </p:dataTable>
+                            </p:scrollPanel>
+                        </p:dialog>
+                    </p:outputPanel>
+                    
+                    <!--|
+                        |Panel de botones.
+                    -->
+                    <p:outputPanel autoUpdate="true" id="botones"
+                                   rendered="#{estadisticoCotejoController.mostrarFechas}"
+                                   >
+                        <p:separator rendered="#{estadisticoCotejoController.usuarioValido}" styleClass="separador" />
+                        <p:panelGrid columns="8" styleClass="panelGridCSS"
+                                     style="margin: 20px;"
+                                     >
+                            <p:commandButton id="btn-exportar-e"
+                                             value="#{i18n['boton.exportar.excel.e']}" accesskey="E"
+                                             action="#{estadisticoCotejoController.exportarAExcel()}"
+                                             rendered="#{estadisticoCotejoController.faseEstadistico}"
+                                             ajax="false"/>
+                            
+                            <p:commandButton id="btn-exportar-p"
+                                             value="#{i18n['boton.exportar.pdf.p']}" accesskey="P"
+                                             action="#{estadisticoCotejoController.exportarAPDF()}"
+                                             rendered="#{estadisticoCotejoController.faseEstadistico}"
+                                             ajax="false"/>
+                            
+                            <p:commandButton id="boton-continuar"
+                                             value="#{i18n['boton.continuar']}" 
+                                             accesskey="O"
+                                             action="#{estadisticoCotejoController.ejecutar()}"
+                                             rendered="#{estadisticoCotejoController.usuarioValido and !estadisticoCotejoController.faseEstadistico }"
+                                             update="grid-fechas panel-oficinas datatable-oficinas panel-fechas panel-ubicacion seleccione-entidad" />
+                            
+                            <p:button id="cancelar" rendered="#{estadisticoCotejoController.usuarioValido}" value="#{i18n['boton.cancelar']}" accesskey="c"   href="index.jsp"/>
+                       </p:panelGrid>
+                    </p:outputPanel>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

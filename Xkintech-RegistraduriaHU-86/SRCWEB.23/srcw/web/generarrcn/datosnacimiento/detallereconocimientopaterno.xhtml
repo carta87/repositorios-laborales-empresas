@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:panelGrid id="panelreconocimiento" style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="2">
+                    Detalle de reconocimiento paterno
+                </p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+            <p:column style="width: 220px;">
+                <p:outputLabel id="labelReconocimientoPaterno" value="#{i18nNacimiento['exprcn.label.reconocimiento']}: " for="datosNac_reconocimientoPaterno"/>
+            </p:column>
+
+            <p:column style="width: 1210px;">
+                <p:selectOneMenu id="datosNac_reconocimientoPaterno"
+                                 value="#{ManageBeanRCN.registroRCN.reconocimientoPaterno}"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18nNacimiento['exprcn.val.error.reconocimientoPaterno']}"
+                                 valueChangeListener="#{ManageBeanRCN.validarReconocimientoParterno}"
+                                 disabled="#{ManageBeanRCN.bloqueoReconocimientoPaterno}">
+                    <p:ajax event="valueChange" update="@this formularioRCN:panelreconocimiento" oncomplete="componentController.onComplete();" />
+                    <f:selectItem itemValue="${null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItem itemValue="${'1'}" itemLabel="Si"/>
+                    <f:selectItem itemValue="${'0'}" itemLabel="No"/>
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+        <p:row id="grupoDetallePaterno" 
+               rendered="#{ManageBeanRCN.bloquearFuncionarioReconocimiento}">
+            <p:column style="width: 200px;">
+                <p:outputLabel value="#{i18nNacimiento['exprcn.label.reconocimiento.funcionario']}: " for="funcionarioAntqQuien" />
+            </p:column>
+            <p:column>
+                <p:inputText required="true" 
+                             id="funcionarioAntqQuien"
+                             requiredMessage="#{i18nNacimiento['exprcn.val.error.reconocimiento.funcionario']} "
+                             onkeyup="#{ManageBeanRCN.expresionRegularSinNumeros}"
+                             maxlength="61"
+                             autocomplete="off"
+                             value="#{ManageBeanRCN.registroRCN.funcionarioReconocimiento}"
+                             onkeypress="borrarRequirido(this);
+                                 if(event.keyCode === 13) {event.preventDefault();};"
+                             />
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>
+

@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+
+    <h:panelGrid columns="6" width="100%"
+                 id="capitulacionesMatrimonialesPanelGrid">
+        <!-- Entidad Capitulaciones -->
+        <p:outputLabel value="#{i18nMatrimonio['entidadNotarioConsulado']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <p:selectOneMenu id="oficinaCapitulacionesRCMNuevo" 
+                             value="#{expedirRCMController.rcmNuevo.entidadCapitulaciones}" 
+                             panelStyle="width:180px"
+                             disabled="#{expedirRCMController.contiuarGrabar}"
+                             valueChangeListener="#{expedirRCMController.entidadCapitulacionValueChange}"
+                             styleClass="ani-normalgrisdiez"
+                             label="#{i18nMatrimonio['expedir.rcm.pestaña.datosMatrimonio']}: #{i18nDefuncion['rd.expedirrd.label.paisentidad']}"
+                             effect="fade" var="oficinaCapitulaciones" style="width:160px" filter="true" filterMatchMode="startsWith">
+                <f:selectItems value="#{oficinaCapitulaciones.descripcion}"  var="oficinaCapitulaciones" itemLabel="#{i18n['cmb.contenidobase']}" itemValue="#{oficinaCapitulaciones}" />
+                <p:column>
+                    <h:outputText value="#{oficinaCapitulaciones.descripcion}"/>
+                </p:column>
+                <p:ajax update=":mainForm:growl :mainForm:messages capitulacionesMatrimonialesPanelGrid"
+                        event="valueChange"/>
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{expedirRCMController.oficinasCapitulacionesList}"
+                               var="oficinaCapitulaciones"
+                               itemValue="#{oficinaCapitulaciones}"
+                               itemLabel="#{oficinaCapitulaciones.descripcion}"/>                                
+                <f:converter converterId="oficinaJSFConverter"/>
+            </p:selectOneMenu>            
+<!--            <h:selectOneMenu value="#{expedirRCMController.rcmNuevo.entidadCapitulaciones}" 
+                             requiredMessage="#{i18nMatrimonio['entidadNotarioConsulado']} #{i18nMatrimonio['requerido']}"
+                             id="oficinaCapitulacionesRCMNuevo"
+                             disabled="#{expedirRCMController.contiuarGrabar}"
+                             valueChangeListener="#{expedirRCMController.entidadCapitulacionValueChange}"
+                             styleClass="ani-normalgrisdiez"                                                         
+                             >
+                <p:ajax update=":mainForm:growl :mainForm:messages capitulacionesMatrimonialesPanelGrid"
+                        event="valueChange"/>
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{expedirRCMController.oficinasCapitulacionesList}"
+                               var="oficinaCapitulaciones"
+                               itemValue="#{oficinaCapitulaciones}"
+                               itemLabel="#{oficinaCapitulaciones.descripcion}"/>                                
+                <f:converter converterId="oficinaJSFConverter"/>
+            </h:selectOneMenu>-->
+            <p:message for="oficinaCapitulacionesRCMNuevo" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+
+        <!-- Lugar Capitulaciones País -->
+        <p:outputLabel value="#{i18nNacimiento['exprcn.label.oficina.pais']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2"> 
+          <h:inputText value="#{expedirRCMController.rcmNuevo.entidadCapitulaciones.pais.descripcion}" 
+                         requiredMessage="#{i18nNacimiento['exprcn.label.oficina.pais']} #{i18nMatrimonio['requerido']}"
+                         id="paisCapitulacionesRCMNuevo"
+                         styleClass="ani-normalgrisdiez"
+                         readonly="true" 
+                         disabled="true"/>                    
+            <p:message for="paisCapitulacionesRCMNuevo" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+        <!-- Lugar Capitulaciones Ciudad -->
+        <p:outputLabel value="#{i18nNacimiento['exprcn.label.oficina.dpto']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <h:inputText value="#{expedirRCMController.rcmNuevo.entidadCapitulaciones.depto.descripcion}"
+                         requiredMessage="#{i18nNacimiento['exprcn.label.oficina.dpto']} #{i18nMatrimonio['requerido']}"
+                         id="departamentoCapitulacionesRCMNuevo"
+                         styleClass="ani-normalgrisdiez"
+                         readonly="true"
+                         disabled="true"/>
+            <p:message for="departamentoCapitulacionesRCMNuevo" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+        <!-- Lugar Capitulaciones Municipio -->
+        <p:outputLabel value="#{i18nNacimiento['exprcn.label.oficina.mpio']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <h:inputText value="#{expedirRCMController.mpioCapitulaciones.descripcion}"
+                         id="municipioCapitulacionesRCMViejo"
+                         readonly="#{expedirRCMController.contiuarGrabar}"
+                         styleClass="ani-normalgrisdiez"
+                         requiredMessage="#{i18nNacimiento['exprcn.label.oficina.mpio']} #{i18nMatrimonio['requerido']}"
+                         disabled="true"/>
+            <p:message for="municipioCapitulacionesRCMViejo" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+        <!-- Numero Notaria Capitulaciones -->
+        <p:outputLabel value="#{i18nMatrimonio['numeroNotaria']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2"
+                     rendered="#{not empty expedirRCMController.rcmNuevo}">
+            <h:inputText value="#{expedirRCMController.rcmNuevo.numNotaria}" 
+                         label="#{i18nMatrimonio['expedir.rcm.pestaña.capitulacionesMatrimoniales']}: #{i18nMatrimonio['numeroNotaria']}"
+                         id="notariaCapitulacionesRCMNuevo"
+                         styleClass="ani-normalgrisdiez"
+                         maxlength="3"
+                         required="#{expedirRCMController.rcmNuevo.entidadCapitulaciones.tipoOficina.tipoOficina eq 'NOT'}"
+                         disabled="#{expedirRCMController.contiuarGrabar}"
+                         readonly="#{expedirRCMController.numNotariaNoEditable}"/>
+            <p:message for="notariaCapitulacionesRCMNuevo" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+        <!-- Numero Escritura Capitulaciones -->
+        <p:outputLabel value="#{i18nMatrimonio['numeroEscritura']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <h:inputText value="#{expedirRCMController.rcmNuevo.numEscritura}" 
+                         label="#{i18nMatrimonio['expedir.rcm.pestaña.capitulacionesMatrimoniales']}: #{i18nMatrimonio['numeroEscritura']}"
+                         id="numeroEscrituraCapitulacionesRCMNuevo"
+                         styleClass="ani-normalgrisdiez"
+                         maxlength="10"
+                         readonly="#{expedirRCMController.contiuarGrabar}"
+                         required="#{not empty expedirRCMController.rcmNuevo.entidadCapitulaciones}"
+                         />
+            <p:message for="numeroEscrituraCapitulacionesRCMNuevo" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+        <!-- Fecha Otorgamiento Escritura Capitulaciones -->
+        <p:outputLabel value="#{i18nMatrimonio['fechaOtorgamientoEscritura']} #{i18nMatrimonio['formatofecha']}: -#{not empty expedirRCMController.rcmNuevo.entidadCapitulaciones}-" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <p:calendar label="#{i18nMatrimonio['expedir.rcm.pestaña.capitulacionesMatrimoniales']}: #{i18nMatrimonio['fechaOtorgamientoEscritura']}"
+                        id="fechaOtorgamientoEscrituraCapitulacionesRCMNuevo"
+                        value="#{expedirRCMController.rcmNuevo.fechaOtorgamientoEscritura}" 
+                        pattern="dd/MM/yyyy"
+                        styleClass="ani-normalgrisdiez"
+                        maxdate="#{expedirRCMController.today}"
+                        valueChangeListener="#{expedirRCMController.capitulacionesFechaValueChange}"
+                        maxlength="10"
+                        locale="es"
+                        timeZone="GTM-5"
+                        navigator="true"
+                        yearRange="c-60:c+10"
+                        lang="es"
+                        onkeyup="this.value=formateafecha(this.value);"
+                        required="#{not empty expedirRCMController.rcmNuevo.entidadCapitulaciones}"
+                        disabled="#{expedirRCMController.contiuarGrabar}"
+                        >
+                <p:ajax update=":mainForm:growl :mainForm:messages @this fechaOtorgamientoEscrituraCapitulacionesRCMNuevoMessage"
+                        event="valueChange"/>
+                <p:ajax event="dateSelect" 
+                        update=":mainForm:growl :mainForm:messages @this fechaOtorgamientoEscrituraCapitulacionesRCMNuevoMessage"/>  
+                <f:validator validatorId="otorgamientoCapitulacionesMaxTodayJSFValidator" />
+                <f:validator validatorId="maxTodayJSFValidator" />
+                <f:converter converterId="dateJSFConverter"/>
+            </p:calendar>
+            <p:message for="fechaOtorgamientoEscrituraCapitulacionesRCMNuevo" showDetail="false" showSummary="true"
+                       id="fechaOtorgamientoEscrituraCapitulacionesRCMNuevoMessage"/>
+        </h:panelGrid>
+    </h:panelGrid>
+
+</html>
+

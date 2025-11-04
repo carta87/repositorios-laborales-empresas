@@ -1,0 +1,192 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    
+    <!-- 
+    Paneles que contienen las diferentes tablas según el RCX solicitado.
+    Creado por la HU 86.
+    Autor: Carlos Tafur. - Nitolo - 30/10/2023
+    -->
+
+    <p:panelGrid id="resultadoConsulta"
+                 style="width:100%;" 
+                 >
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6" rendered="#{edicionSerialBean.mostrarTituloTabla}" >
+                    <h:outputText value="#{i18n['label.editar.registro']}:"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+        <!--Tabla de resultados para RCD-->
+        <p:row>
+            <p:column style="width:100%;">
+                <p:dataTable id="listadoRCD" 
+                             rendered="#{edicionSerialBean.mostrarRCD and edicionSerialBean.fase2}" 
+                             widgetVar="listadoRCD"
+                             value="#{edicionSerialBean.listadoRcd}" 
+                             var="rcd" rowKey="#{rcd.idRCD}" 
+                             selection="#{edicionSerialBean.rcdSeleccionado}" 
+                             selectionMode="single" 
+                             paginator="true" 
+                             rows="#{edicionSerialBean.cantidadDeFilasMostrar}">
+                    <p:column headerText="#{i18n['label.fecha.inscripcion']}"
+                              sortBy="#{rcd.fechaInscripcion}"
+                              filterBy="#{rcd.fechaInscripcion}" 
+                              filterMatchMode="contains" style=" text-align:center">
+                        <h:outputText  value="#{rcd.fechaInscripcion}">       
+                            <f:convertDateTime pattern="dd/MM/yyyy" />
+                        </h:outputText>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.inscrito']}"
+                              sortBy="#{rcd.nombre1Fallecido}"
+                              filterBy="#{rcd.nombre1Fallecido} #{rcd.nombre2Fallecido} #{rcd.apellido1Fallecido} #{rcd.apellido2Fallecido}"
+                              filterMatchMode="contains">
+                        <h:outputText  value="#{rcd.nombre1Fallecido} #{rcd.nombre2Fallecido} #{rcd.apellido1Fallecido} #{rcd.apellido2Fallecido}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.evento']}"
+                              sortBy="#{rcd.tipoEventoRCx.descripcion}"
+                              filterBy="#{rcd.tipoEventoRCx.descripcion}"
+                              filterMatchMode="contains" style=" text-align:center" >
+                        <h:outputText  value="#{rcd.tipoEventoRCx.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.usuario.creacion']}"
+                              sortBy="#{rcd.usuario}"
+                              filterBy="#{rcd.usuario}"
+                              filterMatchMode="contains" style=" text-align:center" >
+                        <h:outputText  value="#{rcd.usuario}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.fecha.hora.creacion']}" 
+                              sortBy="#{rcd.fechaYHoraGrabacion}"
+                              filterBy="#{rcd.fechaYHoraGrabacion}"
+                              filterMatchMode="contains" style=" text-align:center" >
+                        <h:outputText value="#{rcd.fechaYHoraGrabacion}">
+                            <f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+                        </h:outputText>
+                    </p:column>
+                </p:dataTable>
+            </p:column>
+        </p:row>
+        <!--Tabla de resultados para RCM-->
+        <p:row>
+            <p:column style="width:100%;">
+                <p:dataTable id="listadoRCM" rendered="#{edicionSerialBean.mostrarRCM}" 
+                             widgetVar="listadoRCM" 
+                             value="#{edicionSerialBean.listadoRcm}" 
+                             var="rcm" rowKey="#{rcm.idRCM}" 
+                             selection="#{edicionSerialBean.rcmSeleccionado}" 
+                             selectionMode="single" paginator="true" 
+                             rows="#{edicionSerialBean.cantidadDeFilasMostrar}">
+                    <p:column headerText="#{i18n['label.fecha.inscripcion']}" 
+                              sortBy="#{rcm.fechaInscripcion}"
+                              filterBy="#{rcm.fechaInscripcion}"
+                              filterMatchMode="contains"
+                              style=" text-align:center" >
+                        <h:outputText  value="#{rcm.fechaInscripcion}">
+                            <f:convertDateTime pattern="dd/MM/yyyy" />
+                        </h:outputText>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.contrayentes.el']}"
+                              sortBy="#{rcm.primerNombreContrayente}"
+                              filterBy="#{rcm.primerNombreContrayente} #{rcm.segundoNombreContrayente} #{rcm.primerApellidoContrayente} #{rcm.segundoApellidoContrayente}"
+                              filterMatchMode="contains" >
+                        <h:outputText  value="#{rcm.primerNombreContrayente} #{rcm.segundoNombreContrayente} #{rcm.primerApellidoContrayente} #{rcm.segundoApellidoContrayente}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.contrayentes.la']}"
+                              sortBy="#{rcm.primerNombreDeLaContrayente}"
+                              filterBy="#{rcm.primerNombreDeLaContrayente} #{rcm.segundoNombreDeLaContrayente} #{rcm.primerApellidoDeLaContrayente} #{rcm.segundoApellidoDeLaContrayente}"
+                              filterMatchMode="contains" >
+                        <h:outputText  value="#{rcm.primerNombreDeLaContrayente} #{rcm.segundoNombreDeLaContrayente} #{rcm.primerApellidoDeLaContrayente} #{rcm.segundoApellidoDeLaContrayente}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.fecha.celebracion']}"
+                              sortBy="#{rcm.fechaCelebracionMatrimonio}"
+                              filterBy="#{rcm.fechaCelebracionMatrimonio}"
+                              filterMatchMode="contains" style=" text-align:center" >
+                        <h:outputText  value="#{rcm.fechaCelebracionMatrimonio}">
+                            <f:convertDateTime pattern="dd/MM/yyyy" />
+                        </h:outputText>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.evento']}" 
+                              sortBy="#{rcm.tipoEventoRCx.descripcion}"
+                              filterBy="#{rcm.tipoEventoRCx.descripcion}"
+                              filterMatchMode="contains" style=" text-align:center" >
+                        <h:outputText  value="#{rcm.tipoEventoRCx.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.usuario.creacion']}"
+                              sortBy="#{rcm.usuario}"
+                              filterBy="#{rcm.usuario}"
+                              filterMatchMode="contains" style=" text-align:center">
+                        <h:outputText  value="#{rcm.usuario}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.fecha.hora.creacion']}"
+                              sortBy="#{rcm.fechaYHoraGrabacion}"
+                              filterBy="#{rcm.fechaYHoraGrabacion}"
+                              filterMatchMode="contains" style=" text-align:center">
+                        <h:outputText value="#{rcm.fechaYHoraGrabacion}">
+                            <f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+                        </h:outputText>
+                    </p:column>
+                </p:dataTable>
+            </p:column>
+        </p:row>
+        <!--Tabla de resultados para RCN-->
+        <p:row>
+            <p:column style="width:100%;">
+                <p:dataTable id="listadoRCN" rendered="#{edicionSerialBean.mostrarRCN}" 
+                             widgetVar="listadoRCN" 
+                             value="#{edicionSerialBean.listadoRcn}" 
+                             var="rcn" rowKey="#{rcn.idRCN}" 
+                             selection="#{edicionSerialBean.rcnSeleccionado}" 
+                             selectionMode="single" paginator="true" 
+                             rows="#{edicionSerialBean.cantidadDeFilasMostrar}">         
+                    <p:column headerText="#{i18n['label.fecha.inscripcion']}"
+                              sortBy="#{rcn.fechaInscripcion}"
+                              filterBy="#{rcn.fechaInscripcion}" 
+                              filterMatchMode="contains" style=" text-align:center">
+                        <h:outputText  value="#{rcn.fechaInscripcion}">
+                            <f:convertDateTime pattern="dd/MM/yyyy" />
+                        </h:outputText>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.inscrito']}"
+                              sortBy="#{rcn.primerNombreInscrito}"
+                              filterBy="#{rcn.primerNombreInscrito} #{rcn.segundoNombreInscrito} #{rcn.primerApellidoInscrito} #{rcn.segundoApellidoInscrito}" 
+                              filterMatchMode="contains" >
+                        <h:outputText  value="#{rcn.primerNombreInscrito} #{rcn.segundoNombreInscrito} #{rcn.primerApellidoInscrito} #{rcn.segundoApellidoInscrito}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.fecha.nacimiento']}"
+                              sortBy="#{rcn.fechaNacimientoInscrito}"
+                              filterBy="#{rcn.fechaNacimientoInscrito}" 
+                              filterMatchMode="contains" style=" text-align:center">
+                        <h:outputText  value="#{rcn.fechaNacimientoInscrito}">
+                            <f:convertDateTime pattern="dd/MM/yyyy" />
+                        </h:outputText>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.evento']}"
+                              sortBy="#{rcn.tipoEventoRCx.descripcion}"
+                              filterBy="#{rcn.tipoEventoRCx.descripcion}" 
+                              filterMatchMode="contains" style=" text-align:center">
+                        <h:outputText  value="#{rcn.tipoEventoRCx.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.usuario.creacion']}"
+                              sortBy="#{rcn.usuario}"
+                              filterBy="#{rcn.usuario}" 
+                              filterMatchMode="contains" style=" text-align:center">
+                        <h:outputText  value="#{rcn.usuario}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['label.fecha.hora.creacion']}"
+                              sortBy="#{rcn.fechaYHoraGrabacion}"
+                              filterBy="#{rcn.fechaYHoraGrabacion}" 
+                              filterMatchMode="contains" style=" text-align:center">
+                        <h:outputText value="#{rcn.fechaYHoraGrabacion}">
+                            <f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+                        </h:outputText>
+                    </p:column>
+                </p:dataTable>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

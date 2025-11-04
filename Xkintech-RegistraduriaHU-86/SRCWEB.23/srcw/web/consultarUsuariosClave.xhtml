@@ -1,0 +1,197 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <ui:composition template="./mainTemplate.xhtml">
+        <ui:define name="content">
+            <script type="text/javascript">
+                $(document).ready(function () {
+                    //Disable full page
+                    $('body').bind('paste', function (e) {
+                        e.preventDefault();
+                    });
+                });
+            </script>
+            <h:form id="consultarUsrClave"
+                    style="width: 100%">
+                <p:outputPanel rendered="#{administrarUsuariosBean.principalPage}" >
+                    <h1>
+                        <h:outputText  value="#{i18n['adminUsuarios.label.resetearClave']}"/>
+                    </h1>
+                    <p:commandButton style="display: none"/>
+
+                    <h:panelGrid columns="2">
+                        <p:commandButton id="usrBtnConsultar" 
+                                         value="#{i18n['adminUsuarios.boton.consultar']}" 
+                                         actionListener="#{administrarUsuariosBean.consultarUsuariosFiltro()}"
+                                         style="margin-left:50px"
+                                         accesskey="c"
+                                         update=":consultarUsrClave:usrEncontradosClave :consultarUsrClave:mensajeUsrClave"
+                                         widgetVar="consultar"
+                                         onclick="consultar.disable();"
+                                         oncomplete="consultar.enable();"/>
+                    </h:panelGrid>
+                    <p:separator styleClass="separador"/>
+                    
+                    <p:growl id="mensajeUsrClave" 
+                             showDetail="true" 
+                             showSummary="true" 
+                             autoUpdate="true"/>
+
+                    <h:panelGrid columns="2" >
+                        <h:outputLabel value="#{i18n['adminUsuarios.label.usuarioI']}:"/>
+                        <p:inputText value="#{administrarUsuariosBean.datosUsuario.login}"
+                                     maxlength="20"
+                                     onkeyup="value = value.toUpperCase(); value = value.replace(/[^A-Z0-9Ñ]/i, '');"
+                                     style="width: 420px"/>
+                        <h:outputLabel value="#{i18n['adminUsuarios.label.tipoDocI']}:"/>
+                        <p:selectOneMenu value="#{administrarUsuariosBean.datosUsuario.idTipoDoc}"
+                                         style="width: 428px"
+                                         converter="claseDocJSFConverter">
+                            <f:selectItem itemLabel="#{i18n['adminUsuarios.label.tipoDocSel']}"
+                                          itemValue=""
+                                          noSelectionOption="true"/>
+                            <f:selectItems value="#{administrarUsuariosBean.tiposDocumentos}"
+                                           var="tipo"
+                                           itemLabel="#{tipo.descripcion}"
+                                           itemValue="#{tipo}"/>
+                        </p:selectOneMenu>
+                        <h:outputLabel value="#{i18n['adminUsuarios.label.numeroDocI']}:"/>
+                        <p:inputText value="#{administrarUsuariosBean.datosUsuario.numeroDocumento}"
+                                     maxlength="10"
+                                     style="width: 420px"
+                                     onkeyup="value = value.replace(/[^A-Z0-9]/i, '')">
+                            <p:ajax event="blur" 
+                                    update="@this"/>
+                        </p:inputText>
+                        <h:outputLabel value="#{i18n['adminUsuarios.label.nombreUserI']}:"/>
+                        <p:inputText value="#{administrarUsuariosBean.datosUsuario.nombre}"
+                                     maxlength="200"
+                                     style="width: 420px"/> 
+                        <h:outputLabel value="#{i18n['adminUsuarios.label.grupoI']}:"/>
+                        <p:selectOneMenu value="#{administrarUsuariosBean.datosUsuario.idGrupo}"
+                                         style="width: 428px"
+                                         converter="sgrGrupoJSFConverter">
+                            <f:selectItem itemLabel="#{i18n['adminUsuarios.label.tipoDocSel']}"
+                                          itemValue=""
+                                          noSelectionOption="true"/>
+                            <f:selectItems value="#{administrarUsuariosBean.gruposActivos}"
+                                           var="grupos"
+                                           itemLabel="#{grupos.nombre}"
+                                           itemValue="#{grupos}"/>
+                        </p:selectOneMenu>
+                        <h:outputLabel value="#{i18n['adminUsuarios.label.oficinaI']}:"/>
+                        <p:dataTable id="usTblGrupos" 
+                                     var="oficinas" 
+                                     value="#{administrarUsuariosBean.oficinas}"
+                                     rows="10" 
+                                     paginator="true"
+                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                     rowsPerPageTemplate="5,10,15"
+                                     widgetVar="oficina"
+                                     selectionMode="single"
+                                     selection="#{administrarUsuariosBean.datosUsuario.idOficina}"
+                                     rowKey="#{oficinas.codOficina}"
+                                     emptyMessage="#{i18n['adminUsuarios.msg.notFoudData']}" 
+                                     filteredValue="#{administrarUsuariosBean.oficinasFiltro}">
+
+                            <p:column headerText="#{i18n['adminUsuarios.table.codigoOficina']}"
+                                      filterBy="#{oficinas.codOficina}"
+                                      sortBy="#{oficinas.codOficina}"
+                                      filterMatchMode="contains"
+                                      style="text-align: center">
+                                <h:outputText value="#{oficinas.codOficina}" />
+                            </p:column>
+                            <p:column headerText="#{i18n['adminUsuarios.table.nombreOficina']}"
+                                      filterBy="#{oficinas.descripcion}"
+                                      sortBy="#{oficinas.descripcion}"
+                                      filterMatchMode="contains"
+                                      style="text-align: center">
+                                <h:outputText value="#{oficinas.descripcion}" />
+                            </p:column>
+                            <p:column headerText="#{i18n['adminUsuarios.table.tipoDeOficina']}" 
+                                      filterBy="#{oficinas.tipoOficina.descripcion}" 
+                                      sortBy="#{oficinas.tipoOficina.descripcion}" 
+                                      filterMatchMode="contains"
+                                      style="text-align: center">
+                                <h:outputText value="#{oficinas.tipoOficina.descripcion}" />
+                            </p:column>
+                            <f:facet name="footer">
+                                <p:commandButton value="#{i18n['adminUsuarios.msg.unslctTable']}"
+                                                 onclick="oficina.unselectAllRows()"/>
+                            </f:facet>
+                        </p:dataTable>
+                        <h:outputLabel value="#{i18n['adminUsuarios.label.estadoI']}:"/>
+                        <p:selectOneRadio value="#{administrarUsuariosBean.estadoUsuarioStr}">
+                            <f:selectItem itemLabel="#{i18n['adminUsuarios.label.activo']}"
+                                          itemValue="A"/>
+                            <f:selectItem itemLabel="#{i18n['adminUsuarios.label.inactivo']}"
+                                          itemValue="I"/>
+                            <f:selectItem itemLabel="#{i18n['adminUsuarios.label.todos']}"
+                                          itemValue="T"/>
+                        </p:selectOneRadio>
+                    </h:panelGrid>
+                </p:outputPanel>
+                <p:outputPanel id="usrEncontradosClave">
+                    <p:separator styleClass="separador" 
+                                 rendered="#{administrarUsuariosBean.usuarios.size()>=1 ? administrarUsuariosBean.principalPage : false}"/>
+                    <p:dataTable rendered="#{administrarUsuariosBean.usuarios.size()>=1 ? administrarUsuariosBean.principalPage : false}"
+                                 style="width:95%; margin-left:50px"
+                                 id="usuarios"
+                                 rows="10"
+                                 paginator="true"
+                                 paginatorTemplate="{CurrentPageReport} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="10, 20, 30"
+                                 value="#{administrarUsuariosBean.usuarios}"
+                                 var="usuario"
+                                 rowKey="#{usuario.id}">
+                        <p:column headerText="#{i18n['adminUsuarios.table.usuario']}"
+                                  style="text-align: center">
+                            <h:outputText value="#{usuario.login.toUpperCase()}"/>
+                        </p:column>
+                        <p:column headerText="#{i18n['adminUsuarios.table.tipoDocumento']}"
+                                  style="text-align: center">
+                            <h:outputText value="#{usuario.idTipoDoc.descripcion}"/>
+                        </p:column>
+                        <p:column headerText="#{i18n['adminUsuarios.table.numeroDeDoc']}"
+                                  style="text-align: center">
+                            <h:outputText value="#{usuario.numeroDocumento}"/>
+                        </p:column>
+                        <p:column headerText="#{i18n['adminUsuarios.table.nombreComplet']}"
+                                  style="text-align: center">
+                            <h:outputText value="#{usuario.nombre}"/>
+                        </p:column>
+                        <p:column headerText="#{i18n['adminUsuarios.table.grupo']}"
+                                  style="text-align: center">
+                            <h:outputText value="#{usuario.idGrupo.nombre}"/>
+                        </p:column>
+                        <p:column headerText="#{i18n['adminUsuarios.table.oficina']}"
+                                  style="text-align: center">
+                            <h:outputText value="#{usuario.idOficina.descripcion}"/>
+                        </p:column>
+                        <p:column headerText="#{i18n['adminUsuarios.table.estado']}"
+                                  style="text-align: center">
+                            <h:outputText value="#{usuario.idEstado.descripcion}"/>
+                        </p:column>
+                        <p:column style="text-align: center">
+                            <p:commandButton  
+                                value="Ver Detalle"
+                                actionListener="#{administrarUsuariosBean.navegar('detalle')}"
+                                update=":consultarUsrClave :reseteoClaveUsr">
+                                <f:setPropertyActionListener value="#{usuario}" target="#{administrarUsuariosBean.usuarioSelect}"/>
+                            </p:commandButton>
+                        </p:column>
+                    </p:dataTable>
+                </p:outputPanel>
+
+            </h:form>
+
+            <ui:include src="admin/usuarios/reseteoClave.xhtml"/>
+
+        </ui:define>
+    </ui:composition>
+
+</html>

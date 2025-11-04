@@ -1,0 +1,474 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <style>
+              .panelGridCSS tr, .panelGridCSS td{
+                  border: none;
+              }
+              .panelConsultaDetallada{
+                  margin: 40px;
+              }
+        </style>
+        
+    </h:head>
+    <body>
+         <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText rendered="#{!listadoRDController.faseListadoReportes}"
+                                      value="#{i18n['reporterd.listadoRD.titulo']}"/>
+                    </h1>
+                </p:outputPanel>
+                <h:form>
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    
+                    <p:separator id="separador-titulo" rendered="#{!listadoRDController.faseListadoReportes}" />
+                    <p:messages id="mensajes"/>
+                    <p:outputPanel id="panel-fecha">
+                        <h:outputLabel rendered="#{listadoRDController.faseFechas or listadoRDController.faseSeleccionOficinas}" 
+                                       value="#{i18n['reporterd.listadoRD.enunciado']}"/>
+                        <p:panelGrid styleClass="panelGridCSS" columns="8">
+                            <!--|
+                                | Label  para la fecha inicial. 
+                                -->
+                            <h:outputLabel rendered="#{listadoRDController.faseFechas or listadoRDController.faseSeleccionOficinas}" 
+                                           value="*#{i18n['reporterd.gui.fechaInicial']}"/>
+                            <!--|
+                                | Calendario  para la fecha inicial. 
+                            -->
+                            <p:calendar value="#{listadoRDController.fechaInicial}" 
+                                        rendered="#{listadoRDController.faseFechas or listadoRDController.faseSeleccionOficinas}" 
+                                        showOn="button"
+                                        locale="es"
+                                        maxdate="#{listadoRDController.fechaActual}"
+                                        mindate="#{listadoRDController.minDate}"
+                                        pattern="dd/MM/yyyy"
+                                        disabled="#{!listadoRDController.faseFechas}"
+                                        onkeyup="this.value = formateafecha(this.value);"
+                                        required="true"
+                                        requiredMessage="#{i18n['reporterd.error.seleccioneFechaInicial']}"
+                            >
+                                <f:converter converterId="dateJSFConverter"/>
+                                <f:validator validatorId="maxTodayJSFValidator" />
+                                <p:ajax event="dateSelect" listener="#{listadoRDController.controladorFechaInicial}" 
+                                        update="mensajes" />
+                            </p:calendar>
+                            <h:outputLabel rendered="#{listadoRDController.faseFechas or listadoRDController.faseSeleccionOficinas}" 
+                                           value="#{i18n['reporterd.ddmmaaaa']}"/>
+                            <!--|
+                                | Label  para la fecha Final. 
+                                 -->
+                            <h:outputLabel rendered="#{listadoRDController.faseFechas or listadoRDController.faseSeleccionOficinas}" 
+                                           value="*#{i18n['reporterd.gui.fechaFinal']}"/>
+                            
+                            <!--|
+                                | Calendario  para la fecha Final. 
+                                -->
+                            <p:calendar value="#{listadoRDController.fechaFinal}" 
+                                        rendered="#{listadoRDController.faseFechas or listadoRDController.faseSeleccionOficinas}" 
+                                        showOn="button"
+                                        locale="es"
+                                        maxdate="#{listadoRDController.fechaActual}"
+                                        mindate="#{listadoRDController.minDate}"
+                                        pattern="dd/MM/yyyy"
+                                        disabled="#{!listadoRDController.faseFechas}"
+                                        onkeyup="this.value = formateafecha(this.value);"
+                                        required="true"
+                                        requiredMessage="#{i18n['reporterd.error.seleccioneFechaFinal']}"
+                            >
+                                <f:converter converterId="dateJSFConverter"/>
+                                <f:validator validatorId="maxTodayJSFValidator" />
+                                <p:ajax event="dateSelect" listener="#{listadoRDController.controladorFechaFinal}" 
+                                        update="mensajes" />
+                            </p:calendar>
+                            <h:outputLabel rendered="#{listadoRDController.faseFechas or listadoRDController.faseSeleccionOficinas}"
+                                           value="#{i18n['reporterd.ddmmaaaa']}"/>
+                        </p:panelGrid>
+                    </p:outputPanel>
+                    <!--Fin output panel-fecha -->
+                    
+                    <!--|
+                      |Panel de la lista de oficinas. 
+                      -->
+                    <!--  rendered="#{listadoRDController.faseSeleccionOficinas}" -->
+                    <p:outputPanel id="panel-oficinas"
+                                   rendered="#{listadoRDController.usuarioAdminCentral}">
+                        <p:separator rendered="#{listadoRDController.faseSeleccionOficinas}" />
+                        <p:dataTable id="tabla-oficinas"
+                                     value="#{listadoRDController.oficinas}"
+                                     var="oficina"
+                                     style="width:40%;  margin: 40px;"
+                                     rowKey="#{oficina.codOficina}"
+                                     selection="#{listadoRDController.oficinaSeleccionada}"
+                                     filteredValue="#{listadoRDController.oficinasFiltradas}"
+                                     rendered="#{listadoRDController.faseSeleccionOficinas}"
+                        >
+                            <p:column  style="text-align: center;" 
+                                      id="nombre-oficina"
+                                      headerText="#{i18n['reporterd.gui.oficina']}"
+                                      filterPosition="top"
+                                      filterBy="descripcion"
+                                      >
+                                <h:outputText value="#{oficina.descripcion}"/>
+                            </p:column>
+                            
+                            <p:column  style="text-align: center;width:20%;" selectionMode="single" 
+                                       headerText="#{i18n['reporterd.gui.seleccione']}" />
+                        </p:dataTable>
+                    </p:outputPanel>
+                    
+                    <!--| 
+                         | Panel en el que se genera el listado de reportes 
+                     -->
+                    <p:outputPanel id="panel-list-reportes">
+                        <p:outputLabel rendered="#{listadoRDController.faseListadoReportes}">
+                            <h2>#{i18n['reporterd.listadoRD.listado']}</h2>
+                        </p:outputLabel>
+                        <p:outputLabel rendered="#{listadoRDController.faseListadoReportes}" 
+                                       style="margin: 40px; font-size: 15px !important" 
+                                       value="#{i18n['reporterd.gui.reportecotejo.entidad']}"/>
+                        
+                        <p:outputLabel rendered="#{listadoRDController.faseListadoReportes}" 
+                                       value="#{listadoRDController.office.descripcion}"/>
+                        <h:outputText  rendered="#{listadoRDController.faseListadoReportes}" 
+                                       value="&lt;br /&gt;" escape="false" />
+                        
+                        <p:outputLabel rendered="#{listadoRDController.faseListadoReportes}" 
+                                       style="margin:40px;margin-right: 61px; font-size: 15px!important;" 
+                                       value="#{i18n['reporterd.gui.reportecotejo.tipo']}"/>
+                        
+                        <p:outputLabel rendered="#{listadoRDController.faseListadoReportes}" 
+                                       value="#{listadoRDController.office.tipoOficina.descripcion}"/>
+                        
+                        <h:outputText rendered="#{listadoRDController.faseListadoReportes}"
+                                      value="&lt;br /&gt;" escape="false" />
+                        
+                        <p:panelGrid style="margin-top:10px; " styleClass="panelGridCSS" columns="4">
+                            <p:outputLabel  rendered="#{listadoRDController.faseListadoReportes}"
+                                            style="margin:30px;" value="#{i18n['reporterd.gui.reportecotejo.periodo']}"/>
+                            
+                            <p:calendar rendered="#{listadoRDController.faseListadoReportes}"
+                                        value="#{listadoRDController.fechaInicial}"
+                                        disabled="true"
+                                        pattern="dd/MM/yyyy"/>
+                            
+                            <p:outputLabel rendered="#{listadoRDController.faseListadoReportes}" 
+                                           value="#{i18n['reporterd.gui.reportecotejo.a']}"/>
+                            <p:calendar rendered="#{listadoRDController.faseListadoReportes}"
+                                        value="#{listadoRDController.fechaFinal}"
+                                        disabled="true"
+                                        pattern="dd/MM/yyyy"/>
+                        </p:panelGrid>
+                        
+                        <p:separator rendered="#{listadoRDController.faseListadoReportes}"/>
+                        
+                        <p:dataTable id="tabla-reportes-oficina"
+                                     paginator="true"
+                                     rows="#{listadoRDController.NUMERO_REGISTROS_PAGINADOR}"
+                                     paginatorAlwaysVisible="false"
+                                     value="#{listadoRDController.reportesDefuncion}"
+                                     var="reporteDefuncion"
+                                     style="width:70%; margin: 40px;"
+                                     rendered="#{listadoRDController.faseListadoReportes}"
+                                     selection="#{listadoRDController.reporteDefuncionSeleccionado}"
+                                     rowKey="#{reporteDefuncion.idRD}"
+                                     filteredValue="#{listadoRDController.reportesFiltrados}"
+                                     emptyMessage="#{i18n['reporterd.info.noFiltro']}"
+                                     >
+                            <p:column style="text-align: center;"
+                                      headerText="#{i18n['reporterd.gui.reportecotejo.claseDocumento']}">
+                                <h:outputText value="#{reporteDefuncion.claseDocIdentidadFallecido}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: center;"
+                                      headerText="#{i18n['reporterd.gui.reportecotejo.numeroDocumento']}">
+                                <h:outputText value="#{reporteDefuncion.numDocIdentidadFallecido}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: center;" 
+                                      id="primerNombreColumn"
+                                      filterBy="#{reporteDefuncion.nombre1Fallecido}"
+                                      headerText="#{i18n['reporterd.gui.reportecotejo.primerNombre']}"
+                                      filterMatchMode="contains"
+                                      >
+                                <h:outputText value="#{reporteDefuncion.nombre1Fallecido}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: center;" 
+                                      id="segundoNombreColumn"
+                                      filterBy="#{reporteDefuncion.nombre2Fallecido}"
+                                      headerText="#{i18n['reporterd.gui.reportecotejo.segundoNombre']}"
+                                      filterMatchMode="contains"
+                                      >
+                                <h:outputText value="#{reporteDefuncion.nombre2Fallecido}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: center;" 
+                                      id="primerApellidoColumn"
+                                      filterBy="#{reporteDefuncion.apellido1Fallecido}"
+                                      headerText="#{i18n['reporterd.gui.reportecotejo.primerApellido']}"
+                                      filterMatchMode="contains"
+                                      >
+                                <h:outputText value="#{reporteDefuncion.apellido1Fallecido}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.particula']}">
+                                <h:outputText value="#{listadoRDController.getParticula(reporteDefuncion.particulaFallecido)}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: center;" 
+                                      id="segundoApellidoColumn"
+                                      filterBy="#{reporteDefuncion.apellido2Fallecido}"
+                                      headerText="#{i18n['reporterd.gui.reportecotejo.segundoApellido']}"
+                                      filterMatchMode="contains"
+                                      >
+                                <h:outputText value="#{reporteDefuncion.apellido2Fallecido}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.sexo']}">
+                                <h:outputText value="#{listadoRDController.getGenero(reporteDefuncion.sexo)}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: center;" headerText="#{i18n['reporterd.gui.reportecotejo.fechaGrabacion']}">
+                                <h:outputText value="#{listadoRDController.getFormatoFecha(reporteDefuncion.fechaYHoraGrabacion)}"/>
+                            </p:column>
+                            
+                            <p:column style="text-align: center; width:20%;" selectionMode="single" 
+                                      headerText="#{i18n['reporterd.gui.seleccione']}" />
+                        </p:dataTable>
+                    </p:outputPanel>
+                    
+                    <!--|
+                        | Panel de consulta detallada.
+                    -->
+                    <p:outputPanel id="panel-consulta-detallada"
+                                   autoUpdate="true"
+                                   styleClass="panelConsultaDetallada"
+                                   >
+                        <h2>
+                           <p:outputLabel  rendered="#{listadoRDController.faseConsultaDetallada}" 
+                                           value="#{i18n['reporterd.listadoRD.reporteDefuncion']}" />
+                        </h2>
+                        
+                        <h:outputText rendered="#{listadoRDController.faseConsultaDetallada}"
+                                      value="&lt;br /&gt;" escape="false" />
+                        
+                        <p:panelGrid rendered="#{listadoRDController.faseConsultaDetallada}"
+                                     columns="2" styleClass="panelGridCSS">
+                            <p:outputLabel rendered="#{listadoRDController.faseConsultaDetallada}" 
+                                           value="#{i18n['reporterd.listadoRD.entidad']}" />
+                            <p:outputLabel rendered="#{listadoRDController.faseConsultaDetallada}" 
+                                           value="#{listadoRDController.office.descripcion}"/>
+                        </p:panelGrid>
+                        <!--|
+                            | FALLECIDO
+                        -->
+                        <p:separator rendered="#{listadoRDController.faseConsultaDetallada}" />
+                        <p:outputLabel rendered="#{listadoRDController.faseConsultaDetallada}" 
+                                       style="font-weight:bold;" value="#{i18n['reporterd.listadoRD.fallecido']}" />
+                        
+                        <p:separator rendered="#{listadoRDController.faseConsultaDetallada}" />
+                        
+                        <p:outputPanel rendered="#{listadoRDController.faseConsultaDetallada}" >
+                            <!--|
+                                | Clase documento y número de documento
+                            -->
+                            <table border="0">
+                                <tr>
+                                    <!-- Clase documento identidad -->
+                                    <td>#{i18n['reporterd.listadoRD.claseDocumentoIdentidad']}:</td>
+                                    <td>#{listadoRDController.reporteDefuncionSeleccionado.claseDocIdentidadFallecido}</td>
+                                </tr>
+                                <tr>
+                                    <!-- Número documento identidad -->
+                                    <td>#{i18n['reporterd.listadoRD.numeroIdentidad']}: </td>
+                                    <td>#{listadoRDController.reporteDefuncionSeleccionado.numDocIdentidadFallecido}</td>
+                                </tr>
+                                <!-- Primer Apellido -->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.primerApellido']}</td>
+                                    <td>#{listadoRDController.reporteDefuncionSeleccionado.apellido1Fallecido}</td>
+                                </tr>
+                                <!--  Partícula  -->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.particula']}</td>
+                                    <td>#{listadoRDController.getParticula(listadoRDController.reporteDefuncionSeleccionado.particulaFallecido)}</td>
+                                </tr>
+                                <tr>
+                                    <!-- Segundo Apellido  -->
+                                   <td>#{i18n['reporterd.listadoRD.segundoApellido']}</td>
+                                   <td>#{listadoRDController.reporteDefuncionSeleccionado.apellido2Fallecido}</td>
+                                </tr>
+                                <!-- Primer Nombre -->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.primerNombre']}</td>
+                                    <td>#{listadoRDController.reporteDefuncionSeleccionado.nombre1Fallecido}</td>
+                                </tr>
+                                <!-- Segundo  Nombre -->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.segundoNombre']}</td>
+                                    <td>#{listadoRDController.reporteDefuncionSeleccionado.nombre2Fallecido}</td>
+                                </tr>
+                                <!-- Sexo -->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.sexo']}</td>
+                                    <td>#{listadoRDController.getGenero(listadoRDController.reporteDefuncionSeleccionado.sexo)}</td>
+                                </tr>
+                            </table>
+                        </p:outputPanel>
+                        <!--|
+                            | DATOS DE DEFUNCIÓN
+                        -->
+                        <p:separator rendered="#{listadoRDController.faseConsultaDetallada}" />
+                        <p:outputLabel rendered="#{listadoRDController.faseConsultaDetallada}" 
+                                       style="font-weight:bold;" value="#{i18n['reporterd.listadoRD.datosDefuncion']}" />
+                        <p:separator rendered="#{listadoRDController.faseConsultaDetallada}" />
+                        
+                        <p:outputPanel rendered="#{listadoRDController.faseConsultaDetallada}">
+                            <!--  Lugar defunción-->
+                            <p:panelGrid styleClass="panelGridCSS"  columns="4">
+                                <p:outputLabel rendered="#{listadoRDController.faseConsultaDetallada}"
+                                               value="#{i18n['reporterd.listadoRD.lugarDefuncion']}"/>
+                                <h:outputText rendered="#{listadoRDController.faseConsultaDetallada}"
+                                              value="&lt;br /&gt;" escape="false" />
+                            </p:panelGrid >
+                            
+                            <table>
+                                <!-- País y departamento-->
+                                <tr>
+                                    <!--  pais-->
+                                    <td>#{i18n['reporterd.listadoRD.pais']}</td>
+                                    <td>#{listadoRDController.reporteDefuncionSeleccionado.paisDefuncion.descripcion}</td>
+                                </tr>
+                                <!--  Departamento-->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.departamento']}</td>
+                                    <td>#{listadoRDController.reporteDefuncionSeleccionado.deptoDefuncion.descripcion}</td>
+                                </tr>
+                                <!--  municipio-->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.municipio']}</td>
+                                    <td>#{listadoRDController.reporteDefuncionSeleccionado.mpioDefuncion.descripcion}</td>
+                                </tr>
+                                <!--  corregimiento-->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.corregimiento']}</td>
+                                    <td>#{listadoRDController.reporteDefuncionSeleccionado.corregDefuncion.descripcion}</td>
+                                </tr>
+                                 <!--  fecha  de defunción -->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.fechaDefuncion']}</td>
+                                    <td>#{listadoRDController.getFormatoFecha(listadoRDController.reporteDefuncionSeleccionado.fechaDefuncion)}</td>
+                                </tr>
+                                <!--  Hora de defunción -->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.horaDefuncion']}</td>
+                                    <td>#{listadoRDController.reporteDefuncionSeleccionado.horaDefuncion}</td>
+                                </tr>
+                            </table>
+                        </p:outputPanel>
+                        <!-- |
+                        -->
+                        <p:separator rendered="#{listadoRDController.faseConsultaDetallada}" />
+                        
+                        <p:outputPanel rendered="#{listadoRDController.faseConsultaDetallada}">
+                            <table>
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.tipoDocumentoAntecedente']}</td>
+                                    <td>#{listadoRDController.documentoAntecendete}</td>
+                                </tr>
+                                <!-- antecedente -->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.numeroDocumentoAntecedente']}</td>
+                                    <td>#{listadoRDController.reporteDefuncionSeleccionado.numAntecedente}</td>
+                                </tr>
+                                <!-- Fecha antecedente -->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.fechaDocumentoAntecedente']}</td>
+                                    <td>#{listadoRDController.getFormatoFecha(listadoRDController.reporteDefuncionSeleccionado.fechaAntecedente)}</td>
+                                </tr>
+                                <!-- Diligencia -->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.diligencia']}</td>
+                                    <td>#{listadoRDController.getDiligencia(listadoRDController.reporteDefuncionSeleccionado.diligencia)}</td>
+                                </tr>
+                                <!-- Fecha diligencia -->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.fechaDiligencia']}</td>
+                                    <td>#{listadoRDController.getFormatoFecha(listadoRDController.reporteDefuncionSeleccionado.fechaDiligencia)}</td>
+                                </tr>
+                                <!--número certificado médico-->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.numeroCertificadoMedico']}</td>
+                                    <td>#{listadoRDController.reporteDefuncionSeleccionado.cerMedicoSentencia}</td>
+                                </tr>
+                                <!-- Fecha certificado médico-->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.fechaCertificadoMedico']}</td>
+                                    <td>#{listadoRDController.getFormatoFecha(listadoRDController.reporteDefuncionSeleccionado.fechaCerMedicoSentencia)}</td>
+                                </tr>
+                                <!-- Fecha del reporte-->
+                                <tr>
+                                    <td>#{i18n['reporterd.listadoRD.fechaReporte']}</td>
+                                    <td>#{listadoRDController.getFormatoFecha(listadoRDController.reporteDefuncionSeleccionado.fechaReporte)}</td>
+                                </tr>
+                            </table>
+                        </p:outputPanel>
+                    </p:outputPanel>
+                    
+                    <!--|
+                        | Panel de botones
+                    -->
+                    <p:outputPanel id="panel-botones" autoUpdate="true">
+                        <p:separator/>
+                        <p:panelGrid columns="8" styleClass="panelGridCSS">
+                            <p:commandButton id="btn-exportar-e"
+                                             value="#{i18n['boton.exportar.excel.e']}" accesskey="E"
+                                             action="#{listadoRDController.exportarAExcel()}"
+                                             rendered="#{listadoRDController.faseListadoReportes}"
+                                             ajax="false"
+                                             update="mensajes"/>
+                            
+                            <p:commandButton id="btn-exportar-p"
+                                             value="#{i18n['boton.exportar.pdf.p']}" accesskey="P"
+                                             action="#{listadoRDController.exportarAPDF()}"
+                                             rendered="#{listadoRDController.faseListadoReportes}"
+                                             ajax="false"
+                                             update="mensajes"/>
+                            
+                            <p:commandButton id="boton-retornar"
+                                             rendered="#{listadoRDController.faseConsultaDetallada}"
+                                             action="#{listadoRDController.retornar()}"
+                                             value="#{i18n['reporterd.gui.boton.retornar']}" 
+                                             update="separador-titulo mensajes panel-list-reportes tabla-reportes-oficina "
+                                             accesskey="r"/>
+                            
+                            <p:commandButton id="boton-consultar"
+                                             rendered="#{listadoRDController.faseListadoReportes}"
+                                             action="#{listadoRDController.consultar()}"
+                                             value="#{i18n['reporterd.gui.boton.consultar']}"
+                                             update="panel-consulta-detallada mensajes panel-list-reportes tabla-reportes-oficina "
+                                             accesskey="c"/>
+                            
+                            <p:commandButton id="boton-continuar"
+                                             value="#{i18n['boton.continuar']}" 
+                                             accesskey="O"
+                                             action="#{listadoRDController.ejecutar()}"
+                                             update="separador-titulo mensajes panel-fecha panel-oficinas panel-list-reportes tabla-reportes-oficina "
+                                             rendered="#{!listadoRDController.faseListadoReportes and !listadoRDController.faseConsultaDetallada}"/>
+                            
+                            <p:button id="cancelar" value="#{i18n['boton.cancelar2']}" accesskey="a"   href="index.jsp"/>
+                        </p:panelGrid>
+                    </p:outputPanel>
+                </h:form>
+            </ui:define>
+         </ui:composition>
+    </body>
+</html>

@@ -1,0 +1,27 @@
+[
+  {
+    "id" : 15402755,
+    "estado": "ACTIVO",
+    "fechaInicioPropiedad" : "2022-01-01T12:30:45.000Z",
+    "personaHQ" : {
+      "id" : 3751288,
+      "numeroDocumento" : "789665422",
+      "estado" :  "ACTIVO",
+      "tipoDocumento" : "C"
+    }
+  },
+  {
+    "id" : 15402799,
+    "estado": "ACTIVO",
+    "personaHQEntidad" : {
+      "id" : 3751288,
+      "personaDigitveri" : "1",
+      "personaNrodocume" : "789665422",
+      "tipoIdentEntidad" : {
+        "id" : "C"
+      },
+      "tipoPersona" : "PERSONA JURIDICA"
+    }
+  }
+
+]

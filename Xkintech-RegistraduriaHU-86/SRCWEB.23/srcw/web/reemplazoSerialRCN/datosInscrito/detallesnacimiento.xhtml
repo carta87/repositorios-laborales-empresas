@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Pestaña inscrito con estilos como expedir RCN.
+    Autor: David Santana - Nitolo - 2023/10/30
+    -->
+    <script type="text/javascript" src="js/general/fechas.js"></script>
+    <p:panelGrid id="panelNacimiento" style="width:100%;">
+
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="5">#{i18n['exprcn.pestanaDatosNac.detallesNac']}</p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelPaisNacimiento" value="#{i18n['exprcn.label.nacimiento.paisNac']}: " for="datosNac_paisNacimiento"/> 
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="datosNac_paisNacimiento" 
+                                 value="#{ManageBeanReemplazoRCN.rcn.paisNacimientoInscrito}"
+                                 valueChangeListener="#{ManageBeanReemplazoRCN.consultarDptos}" 
+                                 style="width: 100%;"
+                                 required="true"
+                                 filter="true"
+                                 filterMatchMode="custom"
+                                 disabled="#{empty ManageBeanReemplazoRCN.reemplazoRCNServicio.editMap['hLugNacRRCN'] 
+                                             and !ManageBeanReemplazoRCN.reemplazoRCNServicio.habilitaCampoLugarNacimiento}"
+                                 requiredMessage="#{i18n['exprcn.val.error.paisnacimiento']}"
+                                 onchange="borrarRequirido('mainForm:labelPaisNacimiento')"
+                                 widgetVar="datosNac_paisNacimiento">
+                    <f:converter converterId="paisJSFConverter"/>    
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{ManageBeanReemplazoRCN.listadoPaises}" var="pais" itemLabel='#{pais.descripcion} - #{pais.codPais}' itemValue="#{pais}" />
+                    <p:ajax event="valueChange"
+                            ignoreAutoUpdate="true"
+                            update="@this datosNac_deptoNacimiento datosNac_municipioNacimiento
+                            datosNac_corregimientoNacimiento"/>                    
+                </p:selectOneMenu>
+            </p:column>
+            <p:column rowspan="4" style="width: 30px;">
+            </p:column>
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelDeptoNacimiento" value="#{i18n['exprcn.label.nacimiento.dptoNac']}:&nbsp;" for="datosNac_deptoNacimiento" />
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu id="datosNac_deptoNacimiento" style="width: 100%;"
+                                 value="#{ManageBeanReemplazoRCN.rcn.deptoNacimientoInscrito}"
+                                 valueChangeListener="#{ManageBeanReemplazoRCN.consultarMunicipio}"
+                                 required="true"
+                                 filter="true" 
+                                 disabled="#{empty ManageBeanReemplazoRCN.reemplazoRCNServicio.editMap['hLugNacRRCN'] 
+                                             and !ManageBeanReemplazoRCN.reemplazoRCNServicio.habilitaCampoLugarNacimiento}"
+                                 filterMatchMode="contains"
+                                 onchange="borrarRequirido('mainForm:labelDeptoNacimiento')"
+                                 requiredMessage="#{i18n['exprcn.val.error.deptonacimiento']}"
+                                 widgetVar="datosNac_deptoNacimiento">
+                    <p:ajax event="valueChange" ignoreAutoUpdate="true" 
+                            update="datosNac_municipioNacimiento datosNac_corregimientoNacimiento"/>
+                    <f:converter converterId="deptoJSFConverter"/>   
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{ManageBeanReemplazoRCN.listadoDepartamentos}" var="depto" itemLabel="#{depto.descripcion}-#{depto.codDepto}" itemValue="#{depto}"/>
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+
+
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelMunicipioNacimiento" value="#{i18n['exprcn.label.nacimiento.mpioNac']}: " for="datosNac_municipioNacimiento"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="datosNac_municipioNacimiento" 
+                                 value="#{ManageBeanReemplazoRCN.rcn.mpioNacimientoInscrito}"
+                                 valueChangeListener="#{ManageBeanReemplazoRCN.consultarCorregimiento}" 
+                                 style="width: 100%;"
+                                 required="true"
+                                 filter="true" 
+                                 disabled="#{empty ManageBeanReemplazoRCN.reemplazoRCNServicio.editMap['hLugNacRRCN'] 
+                                             and !ManageBeanReemplazoRCN.reemplazoRCNServicio.habilitaCampoLugarNacimiento}"
+                                 filterMatchMode="contains"
+                                 requiredMessage="#{i18n['exprcn.val.error.mpionacimiento']}"
+                                 onchange="borrarRequirido('mainForm:labelMunicipioNacimiento')"
+                                 widgetVar="datosNac_municipioNacimiento">
+                    <p:ajax event="valueChange" ignoreAutoUpdate="true" 
+                            update="datosNac_corregimientoNacimiento"/> 
+                    <f:converter converterId="municipioJSFConverter"/>   
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{ManageBeanReemplazoRCN.listadoMunicipios}" var="mun" itemLabel="#{mun.descripcion}-#{mun.codMpio}" itemValue="#{mun}"/>
+                </p:selectOneMenu>
+            </p:column>
+            <p:column>
+                <p:outputLabel value="#{i18n['exprcn.label.nacimiento.corregNac']}: " for="datosNac_corregimientoNacimiento"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="datosNac_corregimientoNacimiento" 
+                                 widgetVar="datosNac_corregimientoNacimiento"
+                                 value="#{ManageBeanReemplazoRCN.rcn.corregNacimientoInscrito}"
+                                 style="width: 100%;"
+                                 filter="true" 
+                                 disabled="#{empty ManageBeanReemplazoRCN.reemplazoRCNServicio.editMap['hLugNacRRCN'] 
+                                             and !ManageBeanReemplazoRCN.reemplazoRCNServicio.habilitaCampoLugarNacimiento}"
+                                 filterMatchMode="contains">
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <p:ajax event="change" update="@this"/>
+                    <f:converter converterId="corregJSFConverter"/>   
+                    <f:selectItems value="#{ManageBeanReemplazoRCN.listadoCorregimiento}" var="corr" itemLabel="#{corr.descripcion}-#{corr.codCorreg}" itemValue="#{corr}"/>
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+
+    </p:panelGrid>
+</html>

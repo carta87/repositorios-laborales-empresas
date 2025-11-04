@@ -1,0 +1,461 @@
+/* Controla la aparición de spinner en input.type=number */
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+ 
+input[type="number"] {
+    -moz-appearance: field;
+}
+
+body input.ui-state-error {
+    border: 1px solid red !important;
+}
+
+.ui-wizard {
+    clear: both;
+    width: 100%;
+    padding-top: 23px;
+}
+
+ul.ui-wizard-step-titles.ui-helper-reset.ui-helper-clearfix {
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.ui-wizard-step-title {
+    font-size: 12px;
+    margin: 0px;
+    float: none;
+    counter-increment: my-awesome-counter;
+    background: #f2f2f2;
+    border: none;
+    padding: 11px 6px;
+    line-height: 22px;
+    text-shadow: none;
+}
+
+.ui-wizard-step-title:hover {
+   color: white;
+   cursor:pointer;
+   margin: 0px;
+   background: #09b2aa;
+}
+
+ul.ui-wizard-step-titles.ui-helper-reset.ui-helper-clearfix {
+   background: #f2f2f2;
+}
+
+.ui-wizard-step-title.ui-state-highlight {
+    color: #09b2aa;
+    border-top: 2px solid #09b2aa !important;
+    background: white;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.ui-wizard-step-titles.ui-state-highlight li:before{
+    background: #09b2aa;
+}
+
+
+.ui-wizard-step-titles li:before {
+   content: counter(my-awesome-counter);
+    font-weight: bold;
+    font-size: 12px;
+    margin-right: 5px;
+    width: 20px;
+    height: 20px;
+    background: #ccc;
+    display: block;
+    text-align: center;
+    line-height: 22px;
+    border-radius: 100%;
+    text-shadow: none !important;
+    color: #fff;
+    float: left;
+}
+
+.ui-wizard-content .ui-widget-header {
+    text-align: center !important;
+    background: transparent;
+    border: 0px;
+    font-size: 20px;
+    color: #09b2aa;
+    padding: 15px 0;
+}
+
+.ui-wizard-content .ui-separator {
+    border: none;
+    background: #09b2aa;
+    height: 2px !important;
+}
+
+body .ui-wizard-content .ui-panel-content {
+    border: 1px solid #7888b9;
+    padding: 20px !important;
+}
+
+.ui-wizard-content .ui-panelgrid tbody:before, .ui-wizard-content .ui-panelgrid tbody:after {
+    height: 20px;
+    display: block;
+    content: '';
+}
+
+.ui-wizard-content td.ui-widget-header {
+    text-align: left !important;
+    color: #000;
+    font-weight: 400;
+    font-size: 15px;
+    padding: 10px !important;
+    padding-left: 0px !important;
+    border-top: 1px solid #09b2aa; 
+    border-bottom: 1px solid #09b2aa;
+    /* margin-top: 20px !important; */
+}
+
+.ui-wizard-content .ui-widget-content {
+    font-size: 14px;
+    color: #0d3039;
+}
+
+.ui-wizard-content td {
+    padding: 5px 10px !important;
+}
+
+.ui-wizard-content td input {
+    width: calc(100% - 10px) !important;
+    border: 1px solid #8ba0a6 !important;
+    box-shadow: none !important;
+    border-radius: 0px !important;
+    height: 21px;
+    padding: 5px;
+}
+
+.ui-wizard-content td textarea {
+    width: calc(100% - 10px) !important;
+    border: 1px solid #8ba0a6 !important;
+    box-shadow: none !important;
+    border-radius: 0px !important;
+    height: 21px;
+    padding: 5px;
+}
+
+.ui-wizard-content td .ui-selectonemenu {
+    border: 1px solid #8ba0a6;
+    box-shadow: none;
+    border-radius: 0px !important;
+    height: 31px;
+    padding: 0px;
+    background: transparent;
+    line-height: 28px;
+    width: 100% !important;
+        min-width: 200px;
+}
+
+.ui-wizard-content .ui-widget {
+    font-family: roboto;
+}
+
+.ui-selectonemenu .ui-selectonemenu-label{
+    font-family: roboto;
+    font-size: 13px !important;
+}
+
+.ui-wizard-content td.ui-widget-header:before {
+    content: '>';
+    font-weight: bolder;
+    font-family: monospace;
+    margin-right: 10px;
+    margin-left: -10px;
+}
+
+.ui-wizard-content .ui-inputfield, .ui-widget-content .ui-inputfield, .ui-wizard-content .ui-widget-header .ui-inputfield {
+    box-shadow: none !important;
+}
+
+.ui-wizard-content td input.hasDatepicker {
+    width: calc(100% - 45px) !important;
+    border-right: none !important;
+}
+
+.ui-wizard-content .ui-widget .ui-datepicker-trigger {
+    width: 36px;
+    margin: 0px !important;
+    padding: 0px !important;
+    height: 33px;
+    border-radius: 0px;
+    background: transparent;
+    border: 1px solid #8ba0a6;
+    border-left: none;
+}
+
+.ui-wizard-content .ui-selectonemenu .ui-selectonemenu-trigger {
+    padding-top: 7px;
+    background: #ededed;
+    width: 21px;
+    padding-left: 8px;
+    top: -2px;
+}
+
+.ui-wizard-content button.ui-button-text-only {
+    background: #13b3ad ;
+    text-shadow: none;
+    border: none;
+    color: #ffff;
+    border-radius: 0px;
+    padding: 5px 10px;
+    margin: 0 auto;
+    display: block;
+}
+
+.ui-wizard-content .ui-panelgrid tbody tbody:before, .ui-wizard-content .ui-panelgrid tbody tbody:after{
+    display:none !important;
+}
+
+.box_5 {
+    width: 100%;
+}
+
+.box_5 input{
+   min-width: 700px;
+}
+
+.ui-wizard-content .ui-chkbox-box.ui-widget {
+    background: transparent;
+}
+
+.ui-wizard-nav-back, .ui-wizard-nav-next, .ui-wizard-nav-end, .wizzard_atras, 
+.wizzard_delante, .wizzard_finalizar, .button_enabled, .wizzard_posponer, .wizzard_cancelar {
+    background: #13b3ad !important;
+    text-shadow: none;
+    border: none;
+    color: #fff;
+    border-radius: 0px;
+    padding: 5px 10px !important; 
+    font-size: 15px !important;
+    
+}
+.wizzard_cancelar{
+/*    background: crimson !important;
+    margin-left: 8px !important;*/
+    color: #13b3ad !important;
+    background: white !important;
+    margin-left: 8px !important;
+    border: 2px solid #13b3ad;
+    padding-top: 3px !important;
+    padding-left: 3px !important;
+    padding-bottom: 3px !important;
+}
+
+.wizzard_next_disabled, .wizzard_back_disabled, .button_disabled {
+    background: gray !important;
+    text-shadow: none;
+    border: none;
+    color: #fff;
+    border-radius: 0px;
+    padding: 5px 10px !important; 
+    font-size: 15px !important;
+}
+
+.wizzard_delante {
+    float:right;
+}
+
+.wizzard_delante:after, .ui-wizard-nav-next:after, .wizzard_finalizar:after, .wizzard_next_disabled:after {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 20px 0 20px 11px;
+    border-color: transparent transparent transparent #13b3ad;
+    content: '';
+    position: absolute;
+    right: -10px;
+    top: 0;
+}
+
+.wizzard_next_disabled:after {
+    border-color: transparent transparent transparent gray !important;
+}
+
+.wizzard_atras:after, .ui-wizard-nav-back:after , .wizzard_back_disabled:after{
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 20px 11px 20px 0;
+    border-color: transparent #13b3ad transparent transparent;
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 0;
+
+}
+
+.wizzard_back_disabled:after {
+    border-color: transparent gray transparent transparent !important;
+}
+
+ .ui-wizard-nav-back .ui-icon, .ui-wizard-nav-next .ui-icon, .ui-wizard-nav-end .ui-icon{
+     display:none !important;
+}
+.ui-dialog-buttonset, .confimarDialogoBotones{
+    background: #13b3ad !important;
+    text-shadow: none;
+    border: none;
+    color: #fff;
+    border-radius: 0px;
+    padding: 5px 10px !important; 
+    font-size: 15px !important;
+    
+}
+.ui-dialog-buttonset:after, .confimarDialogoBotones:after{
+   right: 0px;
+    
+}
+.ui-dialog-content > .ui-title, .confimarDialogo{
+    
+    text-align: justify;
+    font-size: small;
+}
+
+div .ui-selectonemenu-filter-container {
+    width: 98% !important;
+    width: -webkit-fill-available !important;
+}
+
+.ui-selectonemenu-filter {
+    width: inherit !important;
+    width: -moz-available !important;
+}
+
+.ui-timepicker-div div.ui-widget-header{
+    background: #13b3ad !important;
+    border: 0px !important; 
+}
+
+.ui-timepicker-div .ui-datepicker-title{
+    visibility: hidden !important;
+}
+.ui-timepicker-div .ui-datepicker-title:before{
+    content:'Hora' !important; 
+    visibility: visible;
+    position: absolute;
+    text-shadow: none;
+    border: none;
+    color: #fff;
+}
+
+.ui-dialog-content .ui-icon {
+    display: none;
+}
+
+.wizzard_cancelar .ui-icon-close {
+    width: 22px;
+    height: 22px;
+    top: 40%;
+    background-color: #13b3ad;
+    -webkit-mask: url(./images/close-icon.svg) no-repeat 50% 50%;
+    background-image: none !important;
+}
+
+.ui-button-text-icon-right .ui-button-text {
+    padding: .3em 1.7em .3em 0.75em !important;
+}
+
+#formularioRCN .ui-dialog .ui-dialog-titlebar-close {
+    display: none;
+}
+
+#formularioRCN .ui-dialog .ui-dialog-titlebar {
+    background: #13b3ad !important;
+    border: 0px !important;
+    justify-content: center;
+    display: flex;
+    text-transform: uppercase;
+}
+
+#formularioRCN .ui-dialog .ui-dialog-titlebar .ui-dialog-title {
+    color: white;
+    text-shadow: none;
+}
+
+td.columnas-exchange {
+    padding: 0px !important;
+}
+
+.ui-widget-overlay {
+    width: 100% !important;
+    height: 100% !important;
+    position: fixed;
+}
+
+input.ui-state-error.ui-state-error{
+    border: 1px solid #b94a48 !important;
+}
+
+.ui-selectonemenu.ui-state-error{
+    border: 1px solid #b94a48 !important;
+}
+
+.ui-widget-content .ui-state-focus{
+    border: 1px solid #13b3ad !important;
+    box-shadow: 0px 0px 5px #13b3ad !important;
+}
+
+/*HU-85  comiezo*/
+#formularioRCX  .ui-dialog .ui-dialog-titlebar {
+    background: #13b3ad !important;
+    border: 0px !important;
+    justify-content: center;
+    display: flex;
+    text-transform: uppercase;
+}
+#mainForm  .ui-dialog .ui-dialog-titlebar {
+    background: #13b3ad !important;
+    border: 0px !important;
+    justify-content: center;
+    display: flex;
+    text-transform: uppercase;
+}
+
+#formularioRCX .ui-dialog .ui-dialog-titlebar-close {
+    display: none;
+}
+
+#mainForm .ui-dialog .ui-dialog-titlebar-close {
+    display: none;
+}
+
+.dialogoHeader{
+    white-space: pre-line; 
+    text-align:left; 
+    text-shadow: none;
+    color: #fff;
+    font-size: 15px !important;
+}
+
+#formularioRCX .ui-selectmanymenu  {
+    border: 1px solid #09b2aa; 
+}
+
+#mainForm .ui-selectmanymenu  {
+    border: 1px solid #09b2aa; 
+}
+
+.tittleDialog{
+    font-weight:bold; 
+    font-size:13px;
+}
+/*HU-85 fin*/
+
+/*HU-86  comiezo*/
+.paginator .ui-paginator {
+    border: 1px solid #a8a8a8;
+    font-size: 12px;
+    background-color: #EEEEEE;
+    margin: 0px;
+    padding: 2px;
+}
+/*HU-86 fin*/

@@ -1,0 +1,196 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    
+    <h:panelGrid id="datosDenunciantePanel">
+        <h:panelGrid columns="2" rendered="#{reemplazoSerialRCMCtrl.fase3}">
+            <!-- Tipo Denunciante -->
+            <p:outputLabel value="#{i18nDefuncion['exprcd.label.declarante.tipo']}:*" 
+                           styleClass="ani-normal"/>
+            
+            <h:panelGrid columns="2">
+                <h:selectOneMenu value="#{reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante}" 
+                                 required="true" 
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosDeclarante']}: #{i18nDefuncion['exprcd.label.declarante.tipo']}"
+                                 id="tipoDenuncianteRCMNuevo"
+                                 styleClass="ani-normalgrisdiez"
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk}"
+                                 valueChangeListener="#{reemplazoSerialRCMCtrl.tipoDeclaranteValueChange}">
+                                 <!-- or empty reemplazoSerialRCMCtrl.editMap['datosDeclarante'] -->
+                    <p:ajax update="@parent:@parent:@parent :mainForm:growl :mainForm:messages"
+                            event="change"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.tipoDenunciantes}"/>                                
+                </h:selectOneMenu>
+                <p:message for="tipoDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+        </h:panelGrid>
+        
+        <p:outputPanel rendered="#{(reemplazoSerialRCMCtrl.fase3) and (reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante ne null)}"
+                       id="datosDenuncianteOutputPanel">
+            <h:panelGrid columns="2"
+                         rendered="#{'J' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}">
+                <!--Clase Documento La Contrayente-->
+                <p:outputLabel value="#{i18nMatrimonio['reemplazo.serial.rcm.tipoDeclaranteJuridico']}:*" 
+                               styleClass="ani-normal"
+                               rendered="#{'J' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}"/>
+                
+                <h:panelGrid columns="2"
+                             rendered="#{'J' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}">
+                    <h:selectOneMenu value="#{reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclaranteJuridico}" 
+                                     required="true" 
+                                     label="#{i18nMatrimonio['expedir.rcm.pestaña.datosDeclarante']}: #{i18nMatrimonio['reemplazo.serial.rcm.tipoDeclaranteJuridico']}"
+                                     id="tipoDocDenuncianteJuridicoRCMNuevo"
+                                     styleClass="ani-normalgrisdiez"
+                                     disabled="#{reemplazoSerialRCMCtrl.saveOk}">
+                                     <!-- or empty reemplazoSerialRCMCtrl.editMap['datosDeclarante'] -->
+                        <p:ajax update=":mainForm:growl :mainForm:messages datosDenunciantePanelGrid"
+                                event="valueChange"/>
+                        <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                        <f:selectItems value="#{reemplazoSerialRCMCtrl.claseDocumentoDenuncianteJuridico}"
+                                       var="claseDocumentoDenuncianteJuridico"
+                                       itemValue="#{claseDocumentoDenuncianteJuridico.tipoDeclaranteJuridico}"
+                                       itemLabel="#{claseDocumentoDenuncianteJuridico.tipoDeclaranteJuridico.descripcion}"/>
+                        <f:converter converterId="tipoDeclaranteJuridicoJSFConverter"/>
+                    </h:selectOneMenu>
+                    <p:message for="tipoDocDenuncianteJuridicoRCMNuevo" showDetail="false" showSummary="true"/>
+                </h:panelGrid>
+                <p:outputLabel for="descripcionDeclarante" value="#{i18nMatrimonio['reemplazo.serial.rcm.descDecJurídico']}" />
+                <h:panelGrid columns="2">
+                    <h:inputText value="#{reemplazoSerialRCMCtrl.descripcionDeclarante}" style=" width: 400px"
+                                 readonly="#{reemplazoSerialRCMCtrl.saveOk}"
+                                 styleClass="ani-normalgrisdiez"
+                                 maxlength="100"
+                                 id="descripcionDeclarante">
+                                 <!-- or empty reemplazoSerialRCMCtrl.editMap['datosDeclarante'] -->
+                    </h:inputText>
+                    <p:message for="descripcionDeclarante" />
+                </h:panelGrid>
+            </h:panelGrid>
+            <h:panelGrid columns="6" width="100%" rendered="#{'N' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}"
+                         id="datosDenunciantePanelGrid">
+                <!--Clase Documento La Contrayente-->
+                <p:outputLabel value="#{i18n['label.clasedoc']}:*" 
+                               styleClass="ani-normal"
+                               rendered="#{'N' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}"/>
+                
+                <h:panelGrid columns="2"
+                             rendered="#{'N' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}">
+                    <h:selectOneMenu value="#{reemplazoSerialRCMCtrl.rcmNuevo.claseDocDeclarante}" 
+                                     required="true" 
+                                     label="#{i18nMatrimonio['expedir.rcm.pestaña.datosDeclarante']}: #{i18n['label.clasedoc']}"
+                                     id="tipoDocDenuncianteRCMNuevo"
+                                     styleClass="ani-normalgrisdiez"
+                                     disabled="#{reemplazoSerialRCMCtrl.saveOk}"
+                                     valueChangeListener="#{reemplazoSerialRCMCtrl.claseDocDenuncianteValueChange}">
+                                     <!-- or empty reemplazoSerialRCMCtrl.editMap['datosDeclarante'] -->
+                        <p:ajax update=":mainForm:growl :mainForm:messages datosDenunciantePanelGrid"
+                                event="valueChange"/>
+                        <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                        <f:selectItems value="#{reemplazoSerialRCMCtrl.claseDocumentosDenunciante}"
+                                       var="claseDocumentoElContrayente"
+                                       itemValue="#{claseDocumentoElContrayente.tipoDoc}"
+                                       itemLabel="#{claseDocumentoElContrayente.tipoDoc.descripcion}"/>
+                        <f:converter converterId="claseDocJSFConverter"/>
+                    </h:selectOneMenu>
+                    <p:message for="tipoDocDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+                </h:panelGrid>
+                
+                <!--Numero Documento Denunciante-->
+                <p:outputLabel value="#{i18n['label.numdoc']}:*" 
+                               styleClass="ani-normal"
+                               rendered="#{'N' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}"/>
+                
+                <h:panelGrid columns="2"
+                             rendered="#{'N' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}">
+                    <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.numDocDeclarante}" 
+                                 required="true" 
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosDeclarante']}: #{i18n['label.numdoc']}"
+                                 id="numeroDocDenuncianteRCMNuevo"
+                                 styleClass="ani-normalgrisdiez numbersOnly"
+                                 maxlength="30"
+                                 readonly="#{reemplazoSerialRCMCtrl.saveOk}"
+                                 valueChangeListener="#{reemplazoSerialRCMCtrl.numeroDocDenuncianteValueChange}">
+                                 <!-- or empty reemplazoSerialRCMCtrl.editMap['datosDeclarante'] -->
+                        <p:ajax update=":mainForm:growl :mainForm:messages datosDenunciantePanelGrid numeroDocDenuncianteRCMNuevo"
+                                event="valueChange"/>
+                    </h:inputText>
+                    <p:message for="numeroDocDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+                </h:panelGrid>
+                <!--Primer Apellido Contrayente-->
+                <p:outputLabel value="#{i18n['label.apellido1']}:*" 
+                               styleClass="ani-normal"
+                               rendered="#{'N' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}"/>
+                
+                <h:panelGrid columns="2"
+                             rendered="#{'N' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}">
+                    <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.primerApellidoDenunciante}" 
+                                 required="true" 
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosDeclarante']}: #{i18n['label.apellido1']}"
+                                 id="primerApellidoDenuncianteRCMNuevo"
+                                 styleClass="ani-normalgrisdiez"
+                                 onkeypress="return !isNumberKey(event);"
+                                 readonly="#{reemplazoSerialRCMCtrl.saveOk}"/>
+                                 <!-- or empty reemplazoSerialRCMCtrl.editMap['datosDeclarante'] or !reemplazoSerialRCMCtrl.naDeclaranteEditables -->
+                    <p:message for="primerApellidoDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+                </h:panelGrid>
+                <!--Segundo Apellido Contrayente-->
+                <p:outputLabel value="#{i18n['label.apellido2']}:" 
+                               styleClass="ani-normal"
+                               rendered="#{'N' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}"/>
+                
+                <h:panelGrid columns="2"
+                             rendered="#{'N' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}">
+                    <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.segundoApellidoDenunciante}" 
+                                 required="false" 
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosDeclarante']}: #{i18n['label.apellido1']}"
+                                 requiredMessage="#{i18n['label.apellido2']} #{i18nMatrimonio['requerido']}"
+                                 id="segundoApellidoDenuncianteRCMNuevo"
+                                 styleClass="ani-normalgrisdiez"
+                                 onkeypress="return !isNumberKey(event);"
+                                 readonly="#{reemplazoSerialRCMCtrl.saveOk}"/>
+                                 <!-- or empty reemplazoSerialRCMCtrl.editMap['datosDeclarante'] or !reemplazoSerialRCMCtrl.naDeclaranteEditables -->
+                    <p:message for="segundoApellidoDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+                </h:panelGrid>
+                <!--Primer Nombre Denunciante-->
+                <p:outputLabel value="#{i18n['label.nombre1']}:*" 
+                               styleClass="ani-normal"
+                               rendered="#{'N' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}"/>
+                
+                <h:panelGrid columns="2"
+                             rendered="#{'N' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}">
+                    <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.primerNombreDenunciante}" 
+                                 required="true" 
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosDeclarante']}: #{i18n['label.nombre1']}"
+                                 id="primerNombreDenuncianteRCMNuevo"
+                                 styleClass="ani-normalgrisdiez"
+                                 onkeypress="return !isNumberKey(event);"
+                                 readonly="#{reemplazoSerialRCMCtrl.saveOk}"/>
+                                 <!-- or empty reemplazoSerialRCMCtrl.editMap['datosDeclarante'] or !reemplazoSerialRCMCtrl.naDeclaranteEditables -->
+                    <p:message for="primerNombreDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+                </h:panelGrid>
+                <!-- Segundo Nombre Denunciante -->
+                <p:outputLabel value="#{i18n['label.nombre2']}:" 
+                               styleClass="ani-normal"
+                               rendered="#{'N' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}"/>
+                
+                <h:panelGrid columns="2"
+                             rendered="#{'N' eq reemplazoSerialRCMCtrl.rcmNuevo.tipoDeclarante.toString()}">
+                    <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.segundoNombreDenunciante}" 
+                                 required="false" 
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosDeclarante']}: #{i18n['label.nombre2']}"
+                                 id="segundoNombreDenuncianteRCMNuevo"
+                                 styleClass="ani-normalgrisdiez"
+                                 onkeypress="return !isNumberKey(event);"
+                                 readonly="#{reemplazoSerialRCMCtrl.saveOk}"/>
+                                 <!-- or empty reemplazoSerialRCMCtrl.editMap['datosDeclarante'] or !reemplazoSerialRCMCtrl.naDeclaranteEditables -->
+                    <p:message for="segundoNombreDenuncianteRCMNuevo" showDetail="false" showSummary="true"/>
+                </h:panelGrid>
+            </h:panelGrid>
+        </p:outputPanel>
+    </h:panelGrid>
+</html>
+

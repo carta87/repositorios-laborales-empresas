@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:ns="http://morpho.com/col/rnec/rcx/type/" targetNamespace="http://morpho.com/col/rnec/rcx/type/"
+	version="0.2">
+	<!-- Import basics (or common) -->
+	<!-- Versión: 0.0.1 - Fecha: 9.Mar.2021 -->
+	<xs:include schemaLocation="BaseElements.xsd" />
+	<!-- Elements -->
+	<xs:element name="vinculacionRequest" type="ns:vinculacionRequest" />
+	<xs:element name="vinculacionResponse" type="ns:vinculacionResponse" />
+	<xs:complexType name="vinculacionRequest">
+		<xs:sequence>
+			<xs:element name="vinculacion" type="ns:vinculacion" />
+			<xs:element name="cliente" type="ns:cliente" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="vinculacion">
+		<xs:sequence>
+
+			<xs:element name="CIUDNuip" type="ns:nuip" />
+			<xs:element name="CIUDApellido1" type="ns:apellido" />
+			<xs:element name="CIUDApellido2" type="ns:apellido" minOccurs="0" />
+			<xs:element name="CIUDNombre1" type="ns:nombre" />
+			<xs:element name="CIUDNombre2" type="ns:nombre" minOccurs="0" />
+			<xs:element name="CIUDNacFecha" type="ns:sfecha" />
+			<xs:element name="CIUDSexo" type="ns:genero" />
+			<xs:element name="CIUDNacPais" type="ns:paisNacimiento" />
+			<xs:element name="CIUDNacDepto" type="ns:nacimientoDepartamento" minOccurs="0"/>
+			<xs:element name="CIUDNacMpio" type="ns:nacimientoMunicipio" minOccurs="0"/>
+			<xs:element name="CIUDNacCodCor" type="ns:nacimientoCorregimiento"  minOccurs="0"/>
+			<xs:element name="CIUDNacExtMpioCod" type="ns:nacimientoExteriorMunicipio" minOccurs="0" />
+			<xs:element name="RCNSerial" type="ns:serial" />
+			<xs:element name="RCNInscFecha" type="ns:sfecha" />
+			<xs:element name="RCNNIP" type="ns:nip" />
+			<xs:element name="RCNApellido1" type="ns:apellido" />
+			<xs:element name="RCNApellido2" type="ns:apellido" minOccurs="0"/>
+			<xs:element name="RCNNombre1" type="ns:nombre" />
+			<xs:element name="RCNNombre2" type="ns:nombre" minOccurs="0"/>
+			<xs:element name="RCNSexo" type="ns:genero" />
+			<xs:element name="RCNNacFecha" type="ns:sfecha" />
+
+		</xs:sequence>
+
+	</xs:complexType>
+	<xs:complexType name="vinculacionResponse">
+		<xs:sequence>
+			<xs:element name="resultado" type="ns:resultado" />
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

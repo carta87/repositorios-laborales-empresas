@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel  value="Identificacion del Inscrito"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid columns="2" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+        <h:outputText value="Clase de Documento*"/>
+        <p:selectOneMenu value="#{postGrabacionRCDBean.claseDocumentoInscrito}"                         
+                         converter="tipoDocRCxConverter"
+                         disabled="true"
+                         style="width: 145px">            
+            <f:selectItem itemLabel="-Seleccione-"/>
+            <f:selectItems value="#{postGrabacionRCDBean.claseDocumentoEIList}"
+                           var="claseDoc"
+                           itemLabel="#{claseDoc.tipoDoc.claseDoc} --- #{claseDoc.tipoDoc.descripcion}"/>
+        </p:selectOneMenu>        
+    </p:panelGrid>
+
+
+    <p:panelGrid columns="2" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada"
+                 rendered="#{postGrabacionRCDBean.numDocumentoInscritoRendered}" >
+        <h:outputText value="Nùmero de Documento*"/>
+        <p:inputText value="#{postGrabacionRCDBean.rcd.numDocIdentidadFallecido}"
+                     disabled="true">
+        </p:inputText>        
+    </p:panelGrid>
+
+    <p:panelGrid columns="2" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada"
+                 rendered="#{!postGrabacionRCDBean.numDocumentoInscritoRendered}">
+
+        <h:outputText value="Nùmero de Tomo*"/>
+        <p:inputText value="#{postGrabacionRCDBean.numDocInscritoNumTomo}"
+                     disabled="true"> 
+        </p:inputText>
+
+        <h:outputText value="Nùmero de Folio*"/>
+        <p:inputText value="#{postGrabacionRCDBean.numDocInscritoNumFolio}"
+                     disabled="true">                        
+        </p:inputText>        
+
+        <h:outputText value="Codigo Oficina*"/>
+        <p:inputText value="#{postGrabacionRCDBean.numDocInscritoCodOficina}"
+                     disabled="true">
+        </p:inputText>
+
+        <h:outputText value="Tipo Registro*"/>
+        <p:inputText value="#{postGrabacionRCDBean.numDocInscritoTipoRegistro}"
+                     disabled="true">                        
+        </p:inputText>
+    </p:panelGrid>        
+
+</html>
+

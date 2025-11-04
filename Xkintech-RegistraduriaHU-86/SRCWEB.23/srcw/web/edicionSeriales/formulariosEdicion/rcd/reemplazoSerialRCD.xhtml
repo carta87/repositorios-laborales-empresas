@@ -1,0 +1,256 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    
+    <!-- 
+    Vista principal de la funcionalidad Edición de Seriales Reemplazo Serial RCD.
+    Creado por la HU 86.
+    Autor: Maria Camila Herrera - Nitolo - 30/10/2023
+    -->
+       
+    <h:head>
+        <script type="text/javascript" src="js/defuncion/RCDWizard.js"></script>
+    </h:head>    
+    <ui:composition template="../../../mainTemplate.xhtml">
+ 
+        <ui:define name="content">
+            <h:form id="formularioRCX">
+                <f:event type="preRenderView" listener="#{edicionBeanReemplazoRCD.prepararDatos}"  />
+                <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                <input type="hidden" name="item" id="item" value="${param.item}"/>
+                
+                <!--Modal de carga cuando sucede un ajax-->
+                <p:ajaxStatus 
+                    onstart="PF('statusDialog').show(); habilitarFinalizar({enable: false});" 
+                    onsuccess="ajaxStatusCtrl.onSuccess()" />
+                <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+                    <p:graphicImage value="/images/ajax-loader.gif" />
+                </p:dialog> 
+                
+                <!--Encabezado del formulario-->
+            <h:panelGroup id="header" layout="block" style="height:50px;">
+                <!--Titulo del formulario-->
+                <h:outputText value="#{i18n['label.edicion']} - #{i18n['rercd.label.titulo']}" style="font-weight:900;font-size: x-large;"/>
+                <h:panelGroup id="buttonHeaderDiv" layout="block" style="float: right;">
+                    
+                    <!--Boton posponer-->
+                        <p:commandButton
+                            id="botonPosponerLibroVarios" 
+                            value="#{i18n['libvar.label.posponer']}" 
+                            styleClass="wizzard_posponer"  
+                            type="button"
+                            accesskey="P"
+                            rendered="#{reemplazoRCDController.activaLibroVarios and (reemplazoRCDController.numeroPestanias-1 eq reemplazoRCDController.numeroActual)}">
+                            <p:ajax update="modalDialogpos" listener="#{reemplazoRCDController.setPosponerLibroVarios(true)}"></p:ajax>
+                        </p:commandButton> 
+                    
+                    <!---Botton Cancelar-->
+                    <p:commandButton 
+                        id="botonCancelar"
+                        value="#{i18n['boton.cancelar']}"            
+                        styleClass="wizzard_cancelar" 
+                        accesskey="C" 
+                        type="reset"
+                        icon="ui-icon-close"
+                        iconPos="right"
+                        onclick="controlSiguiente.cancelar()"
+                        rendered="#{!(reemplazoRCDController.activaLibroVarios  and reemplazoRCDController.numeroActual eq reemplazoRCDController.numeroPestanias-1)}"/>
+                </h:panelGroup>
+            </h:panelGroup>
+            <div style="display: flex; justify-content: center;">
+            
+                    <!--Boton anterior arriba-->
+                    <h:panelGroup id="anteriorButtonArriba">
+                        <p:commandButton  id="anteriorArriba"
+                                          value="#{i18n['boton.anterior']}" 
+                                          styleClass="wizzard_atras"
+                                          type="button" 
+                                          onclick="PF('wiz').back();"
+                                          accesskey="A"
+                                          rendered="#{!(reemplazoRCDController.numeroActual eq 1)and 
+                                                      !(reemplazoRCDController.numeroActual eq reemplazoRCDController.numeroPestanias)}">
+                        </p:commandButton>
+                         <p:remoteCommand
+                            id="updateWizardLeft"
+                            onstart="console.log('updateWizard')"
+                            name="updateWizard"
+                            update="wizard" />
+                    </h:panelGroup>
+
+                    <!--Muestra los pasos en el cual se encuentra y el total de pasos-->
+                    <p:outputLabel 
+                        id="pasos1"   
+                        value="#{i18n['label.paso']} #{reemplazoRCDController.numeroActual} #{i18n['label.de']} #{reemplazoRCDController.numeroPestanias}"
+                        style="text-align: center; color: #CCCCCC; font-size: medium; font-weight: 500; align-self: center; flex: 1;"/>
+
+                    <h:panelGroup id="siguienteButtonGroupArriba">
+                        <p:commandButton  id="siguienteArriba" 
+                                          value="#{reemplazoRCDController.textoBotonSiguiente}" 
+                                          styleClass="wizzard_delante" 
+                                          type="button" 
+                                          onclick="controlSiguiente.siguiente(event)"                   
+                                          style="float:right;"
+                                          accesskey="#{reemplazoRCDController.teclaAccesoBotonSiguiente}"
+                                          rendered="#{not (reemplazoRCDController.numeroPestanias eq reemplazoRCDController.numeroActual)}">
+                            
+                        </p:commandButton>
+
+                        <!--Actualiza el wizard completo al llegar a notas, siempre que no haya mensajes de error-->
+                        <p:remoteCommand
+                            id="updateWizard"
+                            onstart="console.log('updateWizard')"
+                            name="updateWizard"
+                            update="wizard" />
+                    </h:panelGroup>
+            </div>
+            <h:panelGroup id="wizard" >
+                <p:wizard backLabel="Anterior"  
+                          nextLabel="Siguiente"
+                          showNavBar="false"  
+                          showStepStatus="true" 
+                          widgetVar="wiz" 
+                          flowListener="#{edicionBeanReemplazoRCD.handleFlow}">
+
+                    <p:tab  id="busqueda"  
+                            titletip="busqueda"
+                            title="#{i18n['label.busqueda']}" 
+                            titleStyle="text-transform:uppercase;">
+                        <p:panel header="#{i18n['label.verificacion.reemplazo.rcd']}">
+                            <script type="text/javascript">initializeData({});</script>
+                            <ui:include src="busqueda.xhtml"/>         
+                        </p:panel>
+                    </p:tab>
+                    <p:tab id="entidadActual"  
+                           titletip="entidadActual"
+                           title="#{i18n['rercd.label.entidadactual']}" 
+                           titleStyle="text-transform:uppercase;" 
+                           rendered="#{reemplazoRCDController.mostrarPestanias}">
+                        <p:panel  header="#{i18n['rercd.label.entidadactual']}">
+                            <script type="text/javascript">initializeData({});</script>
+                            <ui:include src="../../../reemplazoSerialRCD/entidadActual.xhtml"/>
+                        </p:panel>
+                    </p:tab>
+                    <p:tab  id="datosRegistroRCD"  
+                            titletip="datosRegistroRCD"
+                            title="#{i18n['rercd.label.datos.registro']}" 
+                            titleStyle="text-transform:uppercase;" 
+                            rendered="#{reemplazoRCDController.mostrarPestanias}">
+                        <p:panel header="#{i18n['rercd.label.datos.registro']}">
+                            <script type="text/javascript">initializeData({});</script>
+                            <ui:include src="../../../reemplazoSerialRCD/datosRegistro.xhtml"/>         
+                        </p:panel>
+                    </p:tab>
+                    <p:tab id="datosInscrito" 
+                           titletip="datosInscrito"
+                           title="#{i18n['label.inscrito']}" 
+                           titleStyle="text-transform:uppercase;" 
+                           rendered="#{reemplazoRCDController.mostrarPestanias}">
+                        <p:panel header="#{i18n['label.inscrito']}" >
+                            <script type="text/javascript">initializeData({});</script>
+                            <ui:include src="../../../reemplazoSerialRCD/datosInscrito.xhtml"/>
+                        </p:panel>
+                    </p:tab>
+                    <p:tab id="datosDenunciante"
+                           titletip="datosDenunciante"
+                           title="#{i18n['exprcd.subtitulo.denunciante']}" 
+                           titleStyle="text-transform:uppercase;" 
+                           rendered="#{reemplazoRCDController.mostrarPestanias}">
+                        <p:panel header="#{i18n['exprcd.subtitulo.denunciante']}" >
+                            <script type="text/javascript">initializeData({});</script>
+                            <ui:include src="../../../reemplazoSerialRCD/datosDenunciante.xhtml"/>
+                        </p:panel>
+                    </p:tab>
+                    <p:tab id="datosTestigos" 
+                           titletip="datosTestigos"
+                           title="#{i18n['exprcd.subtitulo.testigos']}" 
+                           titleStyle="text-transform:uppercase;" 
+                           rendered="#{reemplazoRCDController.mostrarPestanias}">
+                        <p:panel header="#{i18n['exprcd.subtitulo.testigos']}" >
+                            <script type="text/javascript">initializeData({});</script>
+                            <ui:include src="../../../reemplazoSerialRCD/testigos.xhtml"/>
+                        </p:panel>
+                    </p:tab>
+                    <p:tab id="notas" 
+                           titletip="notas" 
+                           title="#{i18n['notas']}" 
+                           titleStyle="text-transform: uppercase;" 
+                           rendered="#{reemplazoRCDController.mostrarPestanias}">
+                <p:panel header="#{i18n['subtitulo.datos.notas']}">
+                    <ui:include src="../../../reemplazoSerialRCD/notas.xhtml"/>
+                </p:panel>
+            </p:tab>                       
+              <p:tab id="verBorrador" 
+                     titletip="verBorrador" 
+                     title="#{i18n['rcx.pestaña.ver.borrador']}" 
+                     titleStyle="text-transform: uppercase;" 
+                     rendered="#{reemplazoRCDController.mostrarPestanias}">
+                <p:panel header="#{i18n['subtitulo.borrador.rcd']}">
+                    <script type="text/javascript">initializeData({});</script>
+                    <ui:include src="../../../reemplazoSerialRCD/verBorrador.xhtml" />
+                </p:panel>
+            </p:tab>
+            <p:tab id="libroVarios" 
+                   titletip="libroVarios" 
+                   title="#{i18n['libvar.label.titulo']}" 
+                   titleStyle="text-transform: uppercase;" 
+                   rendered="#{reemplazoRCDController.activaLibroVarios}">
+                <p:panel header="#{i18n['subtitulo.datosLibroVarios']}">  
+                    <script type="text/javascript">componentUtils.controlTabkey(); initializeData({navigate: false});</script>
+                    <ui:include src="../../../reemplazoSerialRCD/libroVarios.xhtml"></ui:include>
+                </p:panel>
+            </p:tab>
+            <p:tab id="imprimirBorrador" 
+                   titletip="imprimirBorrador" 
+                   title="#{i18n['imprimirBorrador']}" 
+                   titleStyle="text-transform: uppercase;" 
+                   rendered="#{reemplazoRCDController.mostrarPestanias}">
+                <p:panel header="#{i18n['imprimirBorrador']}">
+                    <script type="text/javascript">initializeData({navigate: false}); habilitarFinalizar({enable: ($("div.ui-wizard").find("li").length !== 10)});</script>
+                    <ui:include src="../../../reemplazoSerialRCD/imprimirBorrador.xhtml"></ui:include>
+                </p:panel>
+            </p:tab> 
+                </p:wizard>
+                </h:panelGroup>
+                
+                <div style="display: flex; justify-content: center;">
+                    <h:panelGroup id="anteriorButtonAbajo">
+                        <p:commandButton id="anteriorAbajo"
+                                         value="#{i18n['boton.anterior']}" 
+                                         styleClass="wizzard_atras"  
+                                         type="button" 
+                                         onclick="PF('wiz').back()" 
+                                         rendered="#{!(reemplazoRCDController.numeroActual eq 1)and 
+                                                     !(reemplazoRCDController.numeroActual eq reemplazoRCDController.numeroPestanias)}">
+                            <p:ajax update="wizard" process="@form"/>
+                        </p:commandButton>
+                    </h:panelGroup>
+
+                    <!--Muestra los pasos en el cual se encuentra y el total de pasos-->
+                    <p:outputLabel 
+                        id="pasos2" 
+                        value="#{i18n['label.paso']} #{reemplazoRCDController.numeroActual} #{i18n['label.de']} #{reemplazoRCDController.numeroPestanias}" 
+                        style="text-align: center; color: #CCCCCC; font-size: medium; font-weight: 500; align-self: center; flex: 1;"/>
+
+                    <h:panelGroup id="siguienteButtonGroupAbajo">
+                        <p:commandButton  id="siguienteAbajo"
+                                          value="#{reemplazoRCDController.textoBotonSiguiente}" 
+                                          styleClass="wizzard_delante" 
+                                          type="button"                                      
+                                          style="float:right;" ajax="true" 
+                                          onclick="controlSiguiente.siguiente(event)"
+                                          rendered="#{not(reemplazoRCDController.numeroPestanias eq reemplazoRCDController.numeroActual)}">
+                        <p:ajax update="wizard" process="@form"/>
+                        </p:commandButton>
+                    </h:panelGroup>
+                </div>
+                <!--Contiene los mensajes que se muestran en el formulario-->
+                <ui:include src="../../../reemplazoSerialRCD/dialogos.xhtml" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>
+

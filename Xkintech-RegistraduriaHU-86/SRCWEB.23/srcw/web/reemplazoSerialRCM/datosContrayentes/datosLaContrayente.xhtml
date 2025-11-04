@@ -1,0 +1,176 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Pestaña de la contrayente con estilos como expedir RCN.
+    Autor: Carlos Tafur - Nitolo - 2023/10/30.
+    -->
+    <p:panelGrid style="width:100%;" id="datosLaContrayentePanelGrid">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">
+                    <h:outputText value="#{i18nMatrimonio['datosLaContrayente']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+        <!--Clase Documento La Contrayente-->
+        <p:row>
+            <p:column style="width: 220px">
+                <p:outputLabel  value="#{i18n['label.clasedoc']}:"  for="tipoDocLaContrayenteRCMNuevo"/> 
+            </p:column>
+            <p:column style="width: 420px">
+                <p:selectOneMenu  id="tipoDocLaContrayenteRCMNuevo"
+                                  widgetVar="tipoDocLaContrayenteRCMNuevo"
+                                  value="#{reemplazoSerialRCMCtrl.rcmNuevo.claseDocDeLaContrayente}" 
+                                  required="true"
+                                  filter="true"
+                                  filterMatchMode="contains"
+                                  requiredMessage="#{i18n['alert.rcm.clase.doc.la.contrayente']}"        
+                                  disabled="#{reemplazoSerialRCMCtrl.saveOk}"
+                                  valueChangeListener="#{reemplazoSerialRCMCtrl.claseDocLaContrayenteValueChange}"
+                                  onchange="borrarRequeridoInput('primerApellidoLaContrayenteRCMNuevo'); borrarRequeridoInput('primerNombreLaContrayenteRCMNuevo');">
+                    <p:ajax event="valueChange"
+                            update="@this datosLaContrayentePanelGrid primerApellidoLaContrayenteRCMNuevo primerNombreLaContrayenteRCMNuevo"
+                            process="@this"
+                            oncomplete="borrarRequeridoInput('primerApellidoLaContrayenteRCMNuevo'); borrarRequeridoInput('primerNombreLaContrayenteRCMNuevo');"/> 
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.claseDocumentosLaContrayente}"
+                                   var="claseDocumentoElContrayente"
+                                   itemValue="#{claseDocumentoElContrayente.tipoDoc}"
+                                   itemLabel="#{claseDocumentoElContrayente.tipoDoc.descripcion}"/>
+                    <f:converter converterId="claseDocJSFConverter"/>
+                </p:selectOneMenu>
+            </p:column> 
+            <p:column rowspan="4" style="width: 30px;"> </p:column>
+            <!--Numero Documento La Contrayente-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelNumDocLa" value="#{i18n['label.numdoc']}:&nbsp;" for="numeroDocLaContrayenteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="numeroDocLaContrayenteRCMNuevo"
+                              widgetVar="numeroDocLaContrayenteRCMNuevo"
+                              value="#{reemplazoSerialRCMCtrl.rcmNuevo.numDocDeLaContrayente}" 
+                              required="#{reemplazoSerialRCMCtrl.requeridosCamposLaContrayente}" 
+                              maxlength="20"
+                              requiredMessage="#{i18n['alert.rcm.numero.doc.la.contrayente']}"                            
+                              readonly="#{reemplazoSerialRCMCtrl.saveOk or reemplazoSerialRCMCtrl.numDocdeLaContrayenteDeshabilitado}"
+                              valueChangeListener="#{reemplazoSerialRCMCtrl.numeroDocLaContrayenteValueChange}">
+                    <p:ajax update="datosLaContrayentePanelGrid primerApellidoLaContrayenteRCMNuevo segundoApellidoLaContrayenteRCMNuevo primerNombreLaContrayenteRCMNuevo
+                            segundoNombreLaContrayenteRCMNuevo fechaNacimientoROLAContrayenteRCMNuevo fechaNacimientoLaContrayenteRCMNuevo" 
+                            event="valueChange"
+                            process="@this"
+                            oncomplete="componentController.onComplete(); borrarRequeridoInput('primerApellidoLaContrayenteRCMNuevo'); borrarRequeridoInput('primerNombreLaContrayenteRCMNuevo'); "/>
+                </p:inputText> 
+            </p:column>
+        </p:row>  
+
+        <p:row>
+            <!--Primer Apellido de La Contrayente-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelPrimerApellidoLa" value="#{i18n['label.apellido1']}:"   for="primerApellidoElContrayenteRCMNuevo"/> 
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText  id="primerApellidoLaContrayenteRCMNuevo"
+                              widgetVar="primerApellidoLaContrayenteRCMNuevo"
+                              value="#{reemplazoSerialRCMCtrl.rcmNuevo.primerApellidoDeLaContrayente}" 
+                              requiredMessage="#{i18n['alert.rcm.apellido1.la.contrayente']}"
+                              required="#{reemplazoSerialRCMCtrl.requeridosCamposLaContrayente}"
+                              maxlength="60"                             
+                              onkeypress="return !isNumberKey(event);"
+                              readonly="#{reemplazoSerialRCMCtrl.saveOk}">
+                    <p:ajax event="change"
+                            update="@this"/>
+                </p:inputText>
+            </p:column>
+            <!--Segundo Apellido de La Contrayente-->
+            <p:column style="width: 220px">
+                <p:outputLabel  id="labelSegundoApellidoLa" value="#{i18n['label.apellido2']}:&nbsp;" for="segundoApellidoLaContrayenteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="segundoApellidoLaContrayenteRCMNuevo"
+                             widgetVar="segundoApellidoLaContrayenteRCMNuevo"
+                             value="#{reemplazoSerialRCMCtrl.rcmNuevo.segundoApellidoDeLaContrayente}"                       
+                             maxlength="60"                             
+                             onkeypress="return !isNumberKey(event);"                             
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk}" >
+                    <p:ajax event="change"
+                            update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!--Primer Nombre de La Contrayente-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelPrimerNombreLa" value="#{i18n['label.nombre1']}:"    for="primerNombreLaContrayenteRCMNuevo"/> 
+            </p:column>
+            <p:column style="width: 420px" rendered="#{not empty reemplazoSerialRCMCtrl.rcmNuevo}">
+                <p:inputText id="primerNombreLaContrayenteRCMNuevo"
+                             widgetVar="primerNombreLaContrayenteRCMNuevo"
+                             value="#{reemplazoSerialRCMCtrl.rcmNuevo.primerNombreDeLaContrayente}" 
+                             requiredMessage="#{i18n['alert.rcm.nombre1.la.contrayente']}"
+                             maxlength="60"
+                             required="#{reemplazoSerialRCMCtrl.requeridosCamposLaContrayente}"                                                     
+                             onkeypress="return !isNumberKey(event);"
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk}">
+                    <p:ajax event="change"
+                            update="@this"/>
+                </p:inputText>
+            </p:column>
+            <!--Segundo Nombre de La Contrayente-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelSegundoNombreLa" value="#{i18n['label.nombre2']}:&nbsp;" for="segundoNombreElContrayenteRCMNuevo"/>
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="segundoNombreLaContrayenteRCMNuevo"
+                             widgetVar="segundoNombreLaContrayenteRCMNuevo"
+                             value="#{reemplazoSerialRCMCtrl.rcmNuevo.segundoNombreDeLaContrayente}"                                                            
+                             maxlength="60"                 
+                             onkeypress="return !isNumberKey(event);"
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk}">
+                    <p:ajax event="change"
+                            update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <!--Fecha Nacimiento La Contrayente-->
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelFechaCalendarNacimientoLa" for="fechaNacimientoLaContrayenteRCMNuevo"   value="#{i18n['label.fecha.nacimiento']} 
+                               (dd/mm/aaaa)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" /> 
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="fechaNacimientoROLAContrayenteRCMNuevo"
+                             widgetVar="fechaNacimientoROLAContrayenteRCMNuevo"
+                             value="#{reemplazoSerialRCMCtrl.rcmNuevo.fechaNacLaContrayente}" 
+                             disabled="true"
+                             rendered="#{reemplazoSerialRCMCtrl.saveOk}">
+                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                    <p:ajax event="change"
+                            update="@this"/>
+                </p:inputText>
+                <p:calendar  id="fechaNacimientoLaContrayenteRCMNuevo"
+                             widgetVar="fechaNacimientoLaContrayenteRCMNuevo"
+                             mode="popup" 
+                             showOn="button"                           
+                             value="#{reemplazoSerialRCMCtrl.rcmNuevo.fechaNacLaContrayente}"
+                             pattern="dd/MM/yyyy"                           
+                             navigator="true"
+                             yearRange="c-60:c+10"
+                             rendered="#{not reemplazoSerialRCMCtrl.saveOk}"
+                             maxdate="#{reemplazoSerialRCMCtrl.today}"
+                             onkeyup="this.value = formateafecha(this.value);"
+                             locale="es"
+                             size="12"
+                             style="white-space: nowrap;">
+                    <p:ajax event="dateSelect"   update="@this"/> 
+                </p:calendar>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

@@ -1,0 +1,689 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!--
+    Formulario con interfaz de usuario de Administración de Rangos
+    Leonardo Herrera Rojas   21-06-2017
+    
+    Modificado por Manuel Fernando Soto Rey   29-08-2017
+    Se crean campos de observación, 
+    Se realiza invocación a metodos confirmarGuardadoRangos(pantalla) y resetter(pantalla) en js
+    Se crean filtros de busqueda para campo estado y tipo de registro.
+    Se eliminan botones de cancelar y se ajusta funcion regresar.
+    se realizan validaciones de pantalla por componente jsf 
+    -->
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['admser.label.titulo']}"/>
+                    </h1>
+                </p:outputPanel>
+
+                <h:form id="form">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:messages id="messages"  autoUpdate="true"  />  
+
+                    <!-- Seleccionar tipo de consulta --> 
+                    <p:outputPanel id="panelTipoProceso" rendered="#{ctrlAdmSeriales.proceso=='VL-1'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator styleClass="separador"/><br/>
+                            <p:outputLabel value="#{i18n['admser.label.tippro']}"/><br/>
+                            <p:separator styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:outputPanel>  
+                            <p:selectOneRadio id="tipoproceso" value="#{ctrlAdmSeriales.tipoProceso}" layout="custom">  
+                                <f:selectItem itemLabel="#{i18n['admser.label.serial']}" itemValue="1" />  
+                                <f:selectItem itemLabel="#{i18n['admser.label.serialdig']}" itemValue="2" />  
+                                <f:selectItem itemLabel="#{i18n['admser.label.nuip']}" itemValue="3" />  
+                                <f:selectItem itemLabel="#{i18n['admser.label.libvar']}" itemValue="4" />  
+                            </p:selectOneRadio>  
+
+                            <br/>
+                            <h:panelGrid columns="2">  
+
+                                <p:radioButton id="optipoproceso1" for="tipoproceso" itemIndex="0"  />  
+                                <h:outputLabel for="optiporegistro1" value="#{i18n['admser.label.serial']}" />  
+
+                                <p:radioButton id="optipoproceso2" for="tipoproceso" itemIndex="1"/>  
+                                <h:outputLabel for="optiporegistro2" value="#{i18n['admser.label.serialdig']}" />  
+
+                                <p:radioButton id="optipoproceso3" for="tipoproceso" itemIndex="2"/>  
+                                <h:outputLabel for="optiporegistro3" value="#{i18n['admser.label.nuip']}" />  
+
+                                <p:radioButton id="optipoproceso4" for="tipoproceso" itemIndex="3"/>  
+                                <h:outputLabel for="optiporegistro4" value="#{i18n['admser.label.libvar']}" />  
+
+                            </h:panelGrid>  
+                        </p:outputPanel>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['admser.label.continuar']}"  
+                                             action="#{ctrlAdmSeriales.presentarOficinas}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+                    <!-- Seleccionar oficina --> 
+                    <p:outputPanel id="panelListaOficina" rendered="#{ctrlAdmSeriales.proceso=='VL-2'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator styleClass="separador"/><br/>
+                            <p:outputLabel value="#{i18n['admser.label.selofi']}"/><br/>
+                            <p:separator styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:dataTable 
+                            var="oficina" 
+                            value="#{ctrlAdmSeriales.oficinaLista}"  
+                            selection="#{ctrlAdmSeriales.oficinaSelecionada}"
+                            rowKey="#{oficina.codOficina}"  
+                            paginator="true" 
+                            rows="20" 
+                            sortBy="descripcion"
+                            sortOrder="ascending"                                                      
+                            >
+
+                            <p:column selectionMode="single" style="width:5%; text-align:  center"  headerText="#{i18n['certaut.label.seleccione']}"  />
+
+                            <p:column headerText="#{i18n['admser.label.codofi']}" style="width:10%" filterBy="codOficina" filterMatchMode="contains">  
+                                #{oficina.codOficina}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['admser.label.nomoficina']}" style="width:75%" filterBy="descripcion" filterMatchMode="contains" >  
+                                #{oficina.descripcion}
+                            </p:column>  
+
+                        </p:dataTable>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['admser.label.continuar']}"  
+                                             action="#{ctrlAdmSeriales.validarOficina}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+                            <p:commandButton value="#{i18n['admser.label.regresar']}"  
+                                             action="#{ctrlAdmSeriales.regresar}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <!-- Lista de rangos de seriales impresos --> 
+                    <p:outputPanel id="panelListaSerialImpreso" rendered="#{ctrlAdmSeriales.proceso=='VL-3'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator styleClass="separador"/><br/>
+                            <p:outputLabel value="#{i18n['admser.label.ranact']}"/><br/><br/>
+                            <p:outputLabel value="Código: #{ctrlAdmSeriales.oficinaSelecionada.codOficina}"/><br/>
+                            <p:outputLabel value="Nombre: #{ctrlAdmSeriales.oficinaSelecionada.descripcion}"/><br/>
+                            <p:separator styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:dataTable 
+                            var="sircSerial" 
+                            value="#{ctrlAdmSeriales.sircSerialLista}"
+                            selection="#{ctrlAdmSeriales.sircSerialSeleccionado}"
+                            rowKey="#{sircSerial.idSIRCSerial}"  
+                            paginator="true" 
+                            rows="20" 
+                            sortBy="valorInicial"
+                            sortOrder="ascending"
+                            >
+
+                            <p:column selectionMode="single" style="width:5%; text-align:  center"  headerText="#{i18n['certaut.label.seleccione']}"  />
+
+                            <p:column style="width:10%" filterBy="#{sircSerial.tipoRegistro}"   
+                                      headerText="#{i18n['admser.label.tipreg']}"  
+                                      filterOptions="#{ctrlAdmSeriales.opcionesTipoRegistro}"  
+                                      filterMatchMode="exact">  
+                                <h:outputText value="#{sircSerial.tipoRegistro}" />  
+                            </p:column>
+
+                            <p:column headerText="#{i18n['admser.label.serini']}" style="width:10%" filterBy="valorInicial" filterMatchMode="contains" >  
+                                #{sircSerial.valorInicial}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['admser.label.serfin']}" style="width:10%" filterBy="valorFinal" filterMatchMode="contains" >  
+                                #{sircSerial.valorFinal}
+                            </p:column>  
+
+
+                            <p:column style="width:10%" filterBy="#{sircSerial.estadoRango}"   
+                                      headerText="#{i18n['admser.label.estado']}"  
+                                      filterOptions="#{ctrlAdmSeriales.estadoSerial}"  
+                                      filterMatchMode="exact">  
+                                <h:outputText value="#{sircSerial.estadoRango}" />  
+                            </p:column>
+
+                            <p:column headerText="#{i18n['admser.label.observacion']}" style="width:55%" filterBy="comentario" filterMatchMode="contains" >  
+                                #{sircSerial.comentario}
+                            </p:column>
+
+                        </p:dataTable>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['admser.label.nuevo']}"  
+                                             action="#{ctrlAdmSeriales.presentarNuevo}" 
+                                             accesskey="n"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['admser.label.editar']}"  
+                                             action="#{ctrlAdmSeriales.presentarEditar}" 
+                                             accesskey="e"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['admser.label.regresar']}"  
+                                             action="#{ctrlAdmSeriales.presentarOficinas}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <!-- Lista de rangos de seriales digitales --> 
+                    <p:outputPanel id="panelListaSerialDigital" rendered="#{ctrlAdmSeriales.proceso=='VL-4'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator styleClass="separador"/><br/>
+                            <p:outputLabel value="#{i18n['admser.label.ranact']}"/><br/><br/>
+                            <p:outputLabel value="Código: #{ctrlAdmSeriales.oficinaSelecionada.codOficina}"/><br/>
+                            <p:outputLabel value="Nombre: #{ctrlAdmSeriales.oficinaSelecionada.descripcion}"/><br/>
+                            <p:separator styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:dataTable 
+                            var="serialDigital" 
+                            value="#{ctrlAdmSeriales.serialDigitalLista}"  
+                            selection="#{ctrlAdmSeriales.serialDigitalSeleccionado}"
+                            rowKey="#{serialDigital.idSerialRcxDigital}"  
+                            paginator="true" 
+                            rows="20" 
+                            sortBy="valorInicial"
+                            sortOrder="ascending"
+                            >
+
+                            <p:column selectionMode="single" style="width:5%; text-align:  center"  headerText="#{i18n['certaut.label.seleccione']}"  />
+
+                            <p:column style="width:10%" filterBy="#{serialDigital.tipoRegistro}"   
+                                      headerText="#{i18n['admser.label.tipreg']}"  
+                                      filterOptions="#{ctrlAdmSeriales.opcionesTipoRegistro}"  
+                                      filterMatchMode="exact">  
+                                <h:outputText value="#{serialDigital.tipoRegistro}" />  
+                            </p:column>
+
+                            <p:column headerText="#{i18n['admser.label.serini']}" style="width:10%" filterBy="valorInicial" filterMatchMode="contains" >  
+                                #{serialDigital.valorInicial}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['admser.label.serfin']}" style="width:10%" filterBy="valorFinal" filterMatchMode="contains" >  
+                                #{serialDigital.valorFinal}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['admser.label.ultserial']}" style="width:10%" filterBy="ultimoSerialUtilizado" filterMatchMode="contains" >  
+                                #{serialDigital.ultimoSerialUtilizado}
+                            </p:column>  
+
+                            <p:column style="width:10%" filterBy="#{serialDigital.estadoRango}"   
+                                      headerText="#{i18n['admser.label.estado']}"  
+                                      filterOptions="#{ctrlAdmSeriales.estadoSerial}"  
+                                      filterMatchMode="exact">  
+                                <h:outputText value="#{serialDigital.estadoRango}" />  
+                            </p:column>
+
+                            <p:column headerText="#{i18n['admser.label.observacion']}" style="width:45%" filterBy="comentario" filterMatchMode="contains" >  
+                                #{serialDigital.comentario}
+                            </p:column>
+
+                        </p:dataTable>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['admser.label.nuevo']}"  
+                                             action="#{ctrlAdmSeriales.presentarNuevo}" 
+                                             accesskey="n"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['admser.label.editar']}"  
+                                             action="#{ctrlAdmSeriales.presentarEditar}" 
+                                             accesskey="e"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:commandButton value="#{i18n['admser.label.regresar']}"  
+                                             action="#{ctrlAdmSeriales.presentarOficinas}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <!-- Lista de rangos de NUIPs --> 
+                    <p:outputPanel id="panelListaNuip" rendered="#{ctrlAdmSeriales.proceso=='VL-5'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator styleClass="separador"/><br/>
+                            <p:outputLabel value="#{i18n['admser.label.ranact']}"/><br/><br/>
+                            <p:outputLabel value="Código: #{ctrlAdmSeriales.oficinaSelecionada.codOficina}"/><br/>
+                            <p:outputLabel value="Nombre: #{ctrlAdmSeriales.oficinaSelecionada.descripcion}"/><br/>
+                            <p:separator styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:dataTable 
+                            var="rangosNUIP" 
+                            value="#{ctrlAdmSeriales.rangosNUIPLista}"  
+                            selection="#{ctrlAdmSeriales.rangosNUIPSeleccionado}"
+                            rowKey="#{rangosNUIP.idRangosNUIP}"  
+                            paginator="true" 
+                            rows="20" 
+                            sortBy="valorInicial"
+                            sortOrder="ascending"
+                            >
+
+                            <p:column selectionMode="single" style="width:5%; text-align:  center"  headerText="#{i18n['certaut.label.seleccione']}"  />
+
+                            <p:column headerText="#{i18n['admser.label.nuipini']}" style="width:10%" filterBy="descripcion" filterMatchMode="contains" >  
+                                #{rangosNUIP.valorInicial}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['admser.label.nuipfin']}" style="width:10%" filterBy="descripcion" filterMatchMode="contains" >  
+                                #{rangosNUIP.valorFinal}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['admser.label.nuipult']}" style="width:10%" filterBy="descripcion" filterMatchMode="contains" >  
+                                #{rangosNUIP.ultimoNUIPUtilizado}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['admser.label.estado']}" style="width:10%" filterBy="descripcion" filterMatchMode="contains" >  
+                                #{rangosNUIP.estadoRango}
+                            </p:column>
+
+                            <p:column headerText="#{i18n['admser.label.observacion']}" style="width:55%" filterBy="comentario" filterMatchMode="contains" >  
+                                #{rangosNUIP.comentario}
+                            </p:column>
+
+                        </p:dataTable>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['admser.label.nuevo']}"  
+                                             action="#{ctrlAdmSeriales.presentarNuevo}" 
+                                             accesskey="n"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['admser.label.editar']}"  
+                                             action="#{ctrlAdmSeriales.presentarEditar}" 
+                                             accesskey="e"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['admser.label.regresar']}"  
+                                             action="#{ctrlAdmSeriales.presentarOficinas}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />     
+
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <!-- Lista de rangos de folios libro de varios --> 
+                    <p:outputPanel id="panelListaLibVar" rendered="#{ctrlAdmSeriales.proceso=='VL-6'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator styleClass="separador"/><br/>
+                            <p:outputLabel value="#{i18n['admser.label.ranact']}"/><br/><br/>
+                            <p:outputLabel value="Código: #{ctrlAdmSeriales.oficinaSelecionada.codOficina}"/><br/>
+                            <p:outputLabel value="Nombre: #{ctrlAdmSeriales.oficinaSelecionada.descripcion}"/><br/>
+                            <p:separator styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:dataTable 
+                            var="codLibroVarios" 
+                            value="#{ctrlAdmSeriales.codLibroVariosLista}"  
+                            selection="#{ctrlAdmSeriales.codLibroVariosSeleccionado}"
+                            rowKey="#{codLibroVarios.id}"  
+                            paginator="true" 
+                            rows="20" 
+                            sortBy="periodo"
+                            sortOrder="ascending"
+                            >
+
+                            <p:column selectionMode="single" style="width:5%; text-align:  center"  headerText="#{i18n['certaut.label.seleccione']}"  />
+
+                            <p:column headerText="#{i18n['label.fecha.ano']}" style="width:20%" filterBy="descripcion" filterMatchMode="contains" >  
+                                #{codLibroVarios.periodo}
+                            </p:column>  
+                            
+                            <p:column headerText="#{i18n['admser.label.tomo']}" style="width:20%" filterBy="descripcion" filterMatchMode="contains" >  
+                                #{codLibroVarios.tomo}
+                            </p:column> 
+
+                            <p:column headerText="#{i18n['admser.label.ultfolio']}" style="width:20%" filterBy="descripcion" filterMatchMode="contains" >  
+                                #{codLibroVarios.numLibro}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['admser.label.observacion']}" style="width:55%" filterBy="comentario" filterMatchMode="contains" >  
+                                #{codLibroVarios.comentario}
+                            </p:column>
+
+                        </p:dataTable>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['admser.label.nuevo']}"  
+                                             action="#{ctrlAdmSeriales.presentarNuevo}" 
+                                             accesskey="n"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['admser.label.editar']}"  
+                                             action="#{ctrlAdmSeriales.presentarEditar}" 
+                                             accesskey="e"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:commandButton value="#{i18n['admser.label.regresar']}"  
+                                             action="#{ctrlAdmSeriales.presentarOficinas}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <!-- Editar de rangos de serial impreso --> 
+                    <p:outputPanel id="panelsircSerial" rendered="#{ctrlAdmSeriales.proceso=='VL-7'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator styleClass="separador"/><br/>
+                            <p:outputLabel value="#{i18n['admser.label.ediran']}"/><br/><br/>
+                            <p:outputLabel id="sprci_codOfiRi" value="Código: #{ctrlAdmSeriales.oficinaSelecionada.codOficina}"/><br/>
+                            <p:outputLabel value="Nombre: #{ctrlAdmSeriales.oficinaSelecionada.descripcion}"/><br/>
+
+                            <p:separator styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid  columns="2" cellpadding="5">
+
+                            <p:outputLabel value="#{i18n['admser.label.tipreg']}"/>
+                            <p:selectOneMenu id="sprci_tipregRi" value="#{ctrlAdmSeriales.sircSerialSeleccionado.tipoRegistro}" >
+                                <f:selectItem itemValue=" " itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                <f:selectItem itemValue="RCN" itemLabel="RCN" />
+                                <f:selectItem itemValue="RCM" itemLabel="RCM" />
+                                <f:selectItem itemValue="RCD" itemLabel="RCD"/>                                                              
+                            </p:selectOneMenu>
+
+                            <p:outputLabel value="#{i18n['admser.label.serini']} *" />
+                            <p:inputText maxlength="10" id="sprci_seriniRi" value="#{ctrlAdmSeriales.sircSerialSeleccionado.valorInicial}" styleClass="ani-normalgrisdiez" onkeypress="return isNumberKey(event);" validatorMessage="#{i18n['admser.error.rangoSerialInicial']}" >                               
+                                <f:validateLongRange minimum="1" maximum="9999999999"></f:validateLongRange>
+                            </p:inputText>    
+
+                            <p:outputLabel value="#{i18n['admser.label.serfin']} *" />
+                            <p:inputText maxlength="10" id="sprci_serfinRi" value="#{ctrlAdmSeriales.sircSerialSeleccionado.valorFinal}" styleClass="ani-normalgrisdiez" onkeypress="return isNumberKey(event);" validatorMessage="#{i18n['admser.error.rangoSerialFinal']}" >                               
+                                <f:validateLongRange minimum="1" maximum="9999999999"></f:validateLongRange>
+                            </p:inputText>
+
+                            <p:outputLabel value="#{i18n['admser.label.estado']} *" />
+                            <p:selectOneMenu id="sprci_estadoRi" value="#{ctrlAdmSeriales.sircSerialSeleccionado.estadoRango}">
+                                <f:selectItem itemValue=" " itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                <f:selectItem itemValue="DISPONIBLE" itemLabel="DISPONIBLE"/>
+                                <f:selectItem itemValue="EN USO" itemLabel="EN USO"/>
+                                <f:selectItem itemValue="CERRADO" itemLabel="CERRADO"/>
+                            </p:selectOneMenu>
+
+                            <p:outputLabel value="#{i18n['admser.label.observacion']} " />
+                            <p:inputTextarea id="sprci_observRi" rows="6" cols="40" value="#{ctrlAdmSeriales.sircSerialSeleccionado.comentario}" />    
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel>                         
+                            <p:commandButton value="#{i18n['admser.label.guardar']}"  
+                                             action="#{ctrlAdmSeriales.guardar}" 
+                                             accesskey="g"
+                                             ajax="false" 
+                                             style="margin-right:20px"                                             
+                                             onclick="return confirmarGuardadoRangos('Ri');"
+                                             />
+
+                            <p:commandButton value="#{i18n['admser.label.regresar']}"  
+                                             action="#{ctrlAdmSeriales.validarOficina()}" 
+                                             accesskey="r"
+                                             ajax="false"
+                                             onclick="resetter('Ri');"
+                                             style="margin-right:20px"
+                                             />  
+
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <!-- Editar de rangos de serial digital --> 
+                    <p:outputPanel id="panelSerialDigital" rendered="#{ctrlAdmSeriales.proceso=='VL-8'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator styleClass="separador"/><br/>
+                            <p:outputLabel value="#{i18n['admser.label.ediran']}"/><br/><br/>
+                            <p:outputLabel id="sprci_codOfiRd" value="Código: #{ctrlAdmSeriales.oficinaSelecionada.codOficina}"/><br/>
+                            <p:outputLabel value="Nombre: #{ctrlAdmSeriales.oficinaSelecionada.descripcion}"/><br/>
+                            <p:separator styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid  columns="2" cellpadding="5">
+
+                            <p:outputLabel value="#{i18n['admser.label.tipreg']} *" />
+                            <p:selectOneMenu id="sprci_tipregRd" value="#{ctrlAdmSeriales.serialDigitalSeleccionado.tipoRegistro}" >
+                                <f:selectItem itemValue=" " itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                <f:selectItem itemValue="RCN" itemLabel="RCN"/>
+                                <f:selectItem itemValue="RCM" itemLabel="RCM"/>
+                                <f:selectItem itemValue="RCD" itemLabel="RCD"/>
+                            </p:selectOneMenu>
+
+                            <p:outputLabel value="#{i18n['admser.label.serini']} *" />
+                            <p:inputText maxlength="10" id="sprci_seriniRd" value="#{ctrlAdmSeriales.serialDigitalSeleccionado.valorInicial}" styleClass="ani-normalgrisdiez" onkeypress="return isNumberKey(event);" validatorMessage="#{i18n['admser.error.rangoSerialInicial']}">                               
+                                <f:validateLongRange  minimum="1" maximum="9999999999"></f:validateLongRange>
+                            </p:inputText>
+
+                            <p:outputLabel value="#{i18n['admser.label.serfin']} *" />
+                            <p:inputText maxlength="10" id="sprci_serfinRd" value="#{ctrlAdmSeriales.serialDigitalSeleccionado.valorFinal}" styleClass="ani-normalgrisdiez" onkeypress="return isNumberKey(event);" validatorMessage="#{i18n['admser.error.rangoSerialFinal']}">                               
+                                <f:validateLongRange minimum="1" maximum="9999999999"></f:validateLongRange>
+                            </p:inputText>
+
+                            <p:outputLabel value="#{i18n['admser.label.ultserial']} *" />
+                            <p:inputText id="sprci_serUltRd" value="#{ctrlAdmSeriales.serialDigitalSeleccionado.ultimoSerialUtilizado}" styleClass="ani-normalgrisdiez" onkeypress="return isNumberKey(event);" />
+
+                            <p:outputLabel value="#{i18n['admser.label.estado']} *" />
+                            <p:selectOneMenu id="sprci_estadoRd" value="#{ctrlAdmSeriales.serialDigitalSeleccionado.estadoRango}" >
+                                <f:selectItem itemValue=" " itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                <f:selectItem itemValue="DISPONIBLE" itemLabel="DISPONIBLE"/>
+                                <f:selectItem itemValue="EN USO" itemLabel="EN USO"/>
+                                <f:selectItem itemValue="CERRADO" itemLabel="CERRADO"/>
+                            </p:selectOneMenu>
+
+                            <p:outputLabel value="#{i18n['admser.label.observacion']}" />
+                            <p:inputTextarea id="sprci_observRd" rows="6" cols="40" value="#{ctrlAdmSeriales.serialDigitalSeleccionado.comentario}" />
+
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['admser.label.guardar']}"  
+                                             action="#{ctrlAdmSeriales.guardar}" 
+                                             accesskey="g"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             onclick="return confirmarGuardadoRangos('Rd');"
+                                             />  
+
+                            <p:commandButton value="#{i18n['admser.label.regresar']}"  
+                                             action="#{ctrlAdmSeriales.validarOficina()}" 
+                                             accesskey="r"
+                                             onclick="resetter('Rd');"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+
+                    <!-- Editar de rangos de NUIP --> 
+                    <p:outputPanel id="panelNuip" rendered="#{ctrlAdmSeriales.proceso=='VL-9'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator styleClass="separador"/><br/>
+                            <p:outputLabel value="#{i18n['admser.label.ediran']}"/><br/><br/>
+                            <p:outputLabel id="sprci_codOfiNu" value="Código: #{ctrlAdmSeriales.oficinaSelecionada.codOficina}"/><br/>
+                            <p:outputLabel value="Nombre: #{ctrlAdmSeriales.oficinaSelecionada.descripcion}"/><br/>
+                            <p:separator styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid  columns="2" cellpadding="5">
+
+                            <p:outputLabel value="#{i18n['admser.label.nuipini']} *" />
+                            <p:inputText maxlength="10" id="sprci_seriniNu" value="#{ctrlAdmSeriales.rangosNUIPSeleccionado.valorInicial}" styleClass="ani-normalgrisdiez" onkeypress="return isNumberKey(event);" validatorMessage="#{i18n['admser.error.rangoNuipInicial']}">
+                                <f:validateLength minimum="10" maximum="10"></f:validateLength>
+                            </p:inputText>
+
+                            <p:outputLabel value="#{i18n['admser.label.nuipfin']} *" />
+                            <p:inputText maxlength="10" id="sprci_serfinNu" value="#{ctrlAdmSeriales.rangosNUIPSeleccionado.valorFinal}" styleClass="ani-normalgrisdiez" onkeypress="return isNumberKey(event);" validatorMessage="#{i18n['admser.error.rangoNuipFinal']}">
+                                <f:validateLength minimum="10" maximum="10"></f:validateLength>
+                            </p:inputText>
+
+                            <p:outputLabel value="#{i18n['admser.label.nuipult']} *" />
+                            <p:inputText id="sprci_serUltNu" maxlength="10" value="#{ctrlAdmSeriales.rangosNUIPSeleccionado.ultimoNUIPUtilizado}" styleClass="ani-normalgrisdiez" onkeypress="return isNumberKey(event);" />                               
+
+                            <p:outputLabel value="#{i18n['admser.label.estado']} *" />
+                            <p:selectOneMenu id="sprci_estadoNu" value="#{ctrlAdmSeriales.rangosNUIPSeleccionado.estadoRango}" >
+                                <f:selectItem itemValue=" " itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                <f:selectItem itemValue="DISPONIBLE" itemLabel="DISPONIBLE"/>
+                                <f:selectItem itemValue="EN USO" itemLabel="EN USO"/>
+                                <f:selectItem itemValue="CERRADO" itemLabel="CERRADO"/>
+                            </p:selectOneMenu>
+
+                            <p:outputLabel value="#{i18n['admser.label.observacion']}" />
+                            <p:inputTextarea id="sprci_observNu" rows="6" cols="40" value="#{ctrlAdmSeriales.rangosNUIPSeleccionado.comentario}" />
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['admser.label.guardar']}"  
+                                             action="#{ctrlAdmSeriales.guardar}" 
+                                             accesskey="g"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             onclick="return confirmarGuardadoRangos('Nu');"
+                                             />  
+
+                            <p:commandButton value="#{i18n['admser.label.regresar']}"  
+                                             action="#{ctrlAdmSeriales.validarOficina()}" 
+                                             accesskey="r"
+                                             onclick="resetter('Nu');"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                    <!-- Editar de folio libro de varios --> 
+                    <p:outputPanel id="panelcodLibNar" rendered="#{ctrlAdmSeriales.proceso=='VL-10'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator styleClass="separador"/><br/>
+                            <p:outputLabel value="#{i18n['admser.label.ediran']}"/><br/><br/>
+                            <p:outputLabel id="sprci_codOfiFl" value="Código: #{ctrlAdmSeriales.oficinaSelecionada.codOficina}"/><br/>
+                            <p:outputLabel value="Nombre: #{ctrlAdmSeriales.oficinaSelecionada.descripcion}"/><br/>
+                            <p:separator styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <h:panelGrid columns="2" cellpadding="5">
+
+                            <p:outputLabel value="#{i18n['label.fecha.ano']} *" />
+                            <p:inputText readonly="true" id="sprci_periodoFl" value="#{ctrlAdmSeriales.codLibroVariosSeleccionado.periodo}" styleClass="ani-normalgrisdiez" maxlength="4" onkeypress="return isNumberKey(event);" validatorMessage="#{i18n['admser.error.rangoAno']}"/>
+
+                            <p:outputLabel value="#{i18n['admser.label.tomo']} *" />
+                            <p:inputText readonly="#{ctrlAdmSeriales.mostrarTomo() &amp;&amp; ctrlAdmSeriales.editarTomo}" id="sprci_tomoFl" value="#{ctrlAdmSeriales.codLibroVariosSeleccionado.tomo}" styleClass="ani-normalgrisdiez" onkeypress="return isNumberKey(event);" />
+                                                      
+                            <p:outputLabel value="#{i18n['admser.label.ultfolio']} *" />
+                            <p:inputText id="sprci_numLibroFl" value="#{ctrlAdmSeriales.codLibroVariosSeleccionado.numLibro}" styleClass="ani-normalgrisdiez" onkeypress="return isNumberKey(event);" />
+
+                            <p:outputLabel value="#{i18n['admser.label.observacion']}" />
+                            <p:inputTextarea id="sprci_observFl" rows="6" cols="40" value="#{ctrlAdmSeriales.codLibroVariosSeleccionado.comentario}" />
+
+                        </h:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['admser.label.guardar']}"  
+                                             action="#{ctrlAdmSeriales.guardar}" 
+                                             accesskey="g"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             onclick="return confirmarGuardadoRangos('Fl');"
+                                             />  
+
+                            <p:commandButton value="#{i18n['admser.label.regresar']}"  
+                                             action="#{ctrlAdmSeriales.validarOficina()}" 
+                                             accesskey="r"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

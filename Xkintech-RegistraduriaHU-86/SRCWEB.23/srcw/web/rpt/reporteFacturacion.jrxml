@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="612" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="452" leftMargin="80" rightMargin="80" topMargin="20" bottomMargin="20" uuid="0a489575-4910-4481-9b69-dcd29294637c">
+	<property name="ireport.zoom" value="0.8630678035982761"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="115"/>
+	<parameter name="CodigoOficio" class="java.lang.String"/>
+	<parameter name="fechaReporte" class="java.lang.String"/>
+	<parameter name="directorFinanciero" class="java.lang.String"/>
+	<parameter name="tipoNombramientoDirFinanciero" class="java.lang.String"/>
+	<parameter name="asunto" class="java.lang.String"/>
+	<parameter name="parrafoUno" class="java.lang.String"/>
+	<parameter name="parrafoDos" class="java.lang.String"/>
+	<parameter name="ENTCDescr" class="java.lang.String"/>
+	<parameter name="RCONVTCantidadReg" class="java.lang.String"/>
+	<parameter name="coordinadorSoporteTecnico" class="java.lang.String"/>
+	<parameter name="tipoNombramientoSoporte" class="java.lang.String"/>
+	<parameter name="directorIdentificacion" class="java.lang.String"/>
+	<parameter name="tipoNombramientoDirIdentificacion" class="java.lang.String"/>
+	<parameter name="rutaImagen" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="84" splitType="Prevent">
+			<image hAlign="Center" vAlign="Middle" onErrorType="Icon">
+				<reportElement uuid="8e0fe13b-4a89-437e-9ca2-72b6c28c6d0c" x="179" y="6" width="112" height="69"/>
+				<imageExpression><![CDATA[$P{rutaImagen} + "/logornecmiddle.jpg"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="511" splitType="Prevent">
+			<textField>
+				<reportElement uuid="0f6f37a6-0bb5-4463-b51d-47fe806efb29" x="0" y="0" width="110" height="25"/>
+				<box>
+					<pen lineWidth="0.75"/>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{CodigoOficio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="c15425b4-d678-4384-8a35-3d2b6c41cb9b" x="0" y="46" width="315" height="16"/>
+				<textElement>
+					<font fontName="SansSerif"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Bogota,  " + $P{fechaReporte}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="43d81bfc-b68b-4829-9a82-fbfc218d812a" x="0" y="75" width="49" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif"/>
+				</textElement>
+				<text><![CDATA[Doctor:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="4e473f30-b9de-4042-ab6f-329e928cebbc" x="0" y="90" width="291" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{directorFinanciero}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="4e473f30-b9de-4042-ab6f-329e928cebbc" x="0" y="105" width="291" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Director Financiero " + $P{tipoNombramientoDirFinanciero}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="43d81bfc-b68b-4829-9a82-fbfc218d812a" x="0" y="120" width="182" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif"/>
+				</textElement>
+				<text><![CDATA[E.                    S.                     D.]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="4e473f30-b9de-4042-ab6f-329e928cebbc" x="0" y="149" width="385" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Asunto: " + $P{asunto}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="43d81bfc-b68b-4829-9a82-fbfc218d812a" x="0" y="184" width="132" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif"/>
+				</textElement>
+				<text><![CDATA[Cordial Saludo:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="4e473f30-b9de-4042-ab6f-329e928cebbc" x="0" y="224" width="454" height="23"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nos permitimos informarle que la entidad " + $P{ENTCDescr} + " " + $P{parrafoUno} + " Por " + $P{RCONVTCantidadReg} + " registros."]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="4e473f30-b9de-4042-ab6f-329e928cebbc" x="0" y="258" width="454" height="15"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{parrafoDos}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="43d81bfc-b68b-4829-9a82-fbfc218d812a" x="0" y="307" width="132" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif"/>
+				</textElement>
+				<text><![CDATA[Atentamente:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="4e473f30-b9de-4042-ab6f-329e928cebbc" x="49" y="358" width="291" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{coordinadorSoporteTecnico}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="4e473f30-b9de-4042-ab6f-329e928cebbc" x="49" y="373" width="352" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Coordinador Soporte Técnico de Informática para la Identificación " + $P{tipoNombramientoSoporte}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="4e473f30-b9de-4042-ab6f-329e928cebbc" x="0" y="434" width="291" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Vo. Bo. " + $P{directorIdentificacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="4e473f30-b9de-4042-ab6f-329e928cebbc" x="0" y="449" width="352" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Director Nacional de Identificación " + $P{tipoNombramientoDirIdentificacion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="43d81bfc-b68b-4829-9a82-fbfc218d812a" x="0" y="496" width="207" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif"/>
+				</textElement>
+				<text><![CDATA[Este reporte es generado automáticamente.]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<pageFooter>
+		<band height="100" splitType="Prevent">
+			<image hAlign="Center" vAlign="Middle" onErrorType="Icon">
+				<reportElement uuid="8e0fe13b-4a89-437e-9ca2-72b6c28c6d0c" x="342" y="15" width="112" height="84"/>
+				<imageExpression><![CDATA[$P{rutaImagen} + "/democraciahuella.jpg"]]></imageExpression>
+			</image>
+			<line>
+				<reportElement uuid="355939c3-59e4-4bb3-b2de-c5fe13f13cae" x="0" y="44" width="315" height="1"/>
+			</line>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="253cfe5a-e78c-4476-82fa-fb6944c7ea68" x="2" y="45" width="340" height="54"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Coordinación de Soporte Técnico para la Informática y la identificación"
++ "\nAv. Calle 26 No. 50-51 CAN Bogotá D.C."
++ "\nTeléfono 2 20 28 80 Ext. 1229 - 1239"
++ "\nwww.registraduria.gov.co"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

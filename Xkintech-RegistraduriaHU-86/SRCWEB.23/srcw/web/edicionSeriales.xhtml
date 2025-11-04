@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    
+    <!--
+    Vista principal de edicion de serial: llamado a formulario de búsqueda y sus botones.
+    Creado por la HU 86.
+    Autor: Carlos Tafur. - Nitolo - 30/10/2023
+    -->
+    <ui:composition template="./mainTemplate.xhtml">
+        <ui:define name="content">
+            <h:form id="mainForm" styleClass="paginator">
+                <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                <input type="hidden" name="item" id="item" value="${param.item}"/>
+
+                <!--Modal de carga cuando sucede un ajax-->
+                
+                <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+                    <p:graphicImage value="/images/ajax-loader.gif" />
+                </p:dialog> 
+
+                <h:panelGroup id="header" layout="block" style="height:50px;" >
+                    <!--Titulo del formulario-->
+                    <h:outputText value="#{i18n['edicion.seriales.titulo']}" style="font-weight:900;font-size: x-large;"/>
+                    <h:panelGroup id="buttonHeaderDiv" layout="block" style="float: right;">
+                        <p:commandButton id="cancelar"
+                                         value="#{i18n['boton.cancelar']}"  
+                                         accesskey="C" 
+                                         styleClass="wizzard_cancelar" 
+                                         action="#{edicionSerialBean.cancelarOperacion()}"
+                                         immediate="true"
+                                         update="@form"/>
+                    </h:panelGroup>
+                </h:panelGroup>
+
+                <!--Actualiza el wizard en caso de requerirlo-->
+
+
+                <p:panel id="formularioConsulta" widgetVar="wiz" styleClass="ui-wizard-content">
+                    <p:messages id="mensajesGenerales"
+                                autoUpdate="true"
+                                showDetail="false"
+                                closable="true"/>
+                    <!--Panel de criterios de búsqueda.-->
+                    <ui:include src="edicionSeriales/busqueda.xhtml" />
+
+                    <h:panelGrid columns="2" style="width:100%;">
+                        <p:commandButton id="botonConsultar"                                             
+                                         value="#{i18n['boton.consultar']}"
+                                         accesskey="C"
+                                         action="#{edicionSerialBean.buscarRegistrosRCx()}"
+                                         disabled="#{edicionSerialBean.fase3}"
+                                         update="@form"
+                                         ajax="false"/>
+                        <p:commandButton id="botonContinuar"
+                                         value="#{i18n['boton.continuar']}"
+                                         accesskey="O"
+                                         action="#{edicionSerialBean.dirigirFormularioRCX()}"
+                                         disabled="#{!edicionSerialBean.fase2}"
+                                         process="@form"
+                                         update="@form"
+                                         ajax="false"/>
+                    </h:panelGrid>
+                </p:panel>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>

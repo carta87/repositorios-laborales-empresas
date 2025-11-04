@@ -1,0 +1,414 @@
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://morpho.com/col/rnec/rcx/type/" xmlns:ns1="http://www.morpho.com/RNECInterface/" name="ConsultaVRCNPort" targetNamespace="http://www.morpho.com/RNECInterface/">
+  <wsdl:types>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://morpho.com/col/rnec/rcx/type/" attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="http://morpho.com/col/rnec/rcx/type/">
+  <xs:element name="correccionRCNRequest" nillable="true" type="tns:correccionRCNRequest"/>
+  <xs:element name="correccionRCNResponse" nillable="true" type="tns:correccionRCNResponse"/>
+  <xs:complexType name="consultaVRCNRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="caso1" type="tns:caso1VRCN"/>
+      <xs:element minOccurs="0" name="caso2" type="tns:caso2VRCN"/>
+      <xs:element minOccurs="0" name="caso3" type="tns:caso3VRCN"/>
+      <xs:element minOccurs="0" name="caso4" type="tns:caso4VRCN"/>
+      <xs:element name="cliente" type="tns:cliente"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="caso1VRCN">
+    <xs:sequence>
+      <xs:element name="serial" type="xs:string"/>
+      <xs:element minOccurs="0" name="fechaInscripcion" type="xs:anySimpleType"/>
+      <xs:element minOccurs="0" name="estado" type="xs:string"/>
+      <xs:element minOccurs="0" name="codOficina" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="caso2VRCN">
+    <xs:sequence>
+      <xs:element name="tipodocDoc" type="tns:tipodocDoc"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tipodocDoc">
+    <xs:sequence>
+      <xs:element name="tipodoc" type="xs:string"/>
+      <xs:element name="doc" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="caso3VRCN">
+    <xs:sequence>
+      <xs:element name="NUIP" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="caso4VRCN">
+    <xs:sequence>
+      <xs:element name="NAF" type="tns:NAF"/>
+      <xs:element minOccurs="0" name="genero" type="xs:string"/>
+      <xs:element minOccurs="0" name="paisNacimiento" type="xs:integer"/>
+      <xs:element minOccurs="0" name="deptoNacimiento" type="xs:integer"/>
+      <xs:element minOccurs="0" name="mpioNacimiento" type="xs:integer"/>
+      <xs:element minOccurs="0" name="corregNacimiento" type="xs:integer"/>
+      <xs:element minOccurs="0" name="nacextmpiocod" type="xs:integer"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="NAF">
+    <xs:sequence>
+      <xs:element name="nombres" type="tns:nombres"/>
+      <xs:element name="apellidos" type="tns:apellidos"/>
+      <xs:element name="fecha" type="xs:anySimpleType"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="nombres">
+    <xs:sequence>
+      <xs:element name="nombre1" type="xs:string"/>
+      <xs:element minOccurs="0" name="nombre2" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="apellidos">
+    <xs:sequence>
+      <xs:element name="apellido1" type="xs:string"/>
+      <xs:element minOccurs="0" name="apellido2" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="cliente">
+    <xs:sequence>
+      <xs:element name="IPHost" type="xs:string"/>
+      <xs:element name="IPCliente" type="xs:string"/>
+      <xs:element name="MACHost" type="xs:string"/>
+      <xs:element name="MACCliente" type="xs:string"/>
+      <xs:element name="IDCliente" type="xs:string"/>
+      <xs:element name="ClaveCliente" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="consultaVRCNResponse">
+    <xs:sequence>
+      <xs:element name="NUT" type="xs:long"/>
+      <xs:element name="codigoRespuesta" type="tns:codigoRespuesta"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="registroVRCN" nillable="true" type="tns:registroVRCN"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="codigoRespuesta">
+    <xs:sequence>
+      <xs:element name="estado" type="tns:ok"/>
+      <xs:element minOccurs="0" name="codigoError" type="tns:codigoError"/>
+      <xs:element minOccurs="0" name="error" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="registroVRCN">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="serial" type="xs:string"/>
+      <xs:element minOccurs="0" name="fechaInscripcion" type="xs:string"/>
+      <xs:element minOccurs="0" name="estado" type="xs:string"/>
+      <xs:element minOccurs="0" name="codOficina" type="xs:string"/>
+      <xs:element minOccurs="0" name="usrOficina" type="xs:string"/>
+      <xs:element minOccurs="0" name="claseDoc" type="xs:string"/>
+      <xs:element minOccurs="0" name="NUIP" type="xs:string"/>
+      <xs:element minOccurs="0" name="NUIPConversion" type="xs:string"/>
+      <xs:element minOccurs="0" name="nombre1" type="xs:string"/>
+      <xs:element minOccurs="0" name="nombre2" type="xs:string"/>
+      <xs:element minOccurs="0" name="apellido1" type="xs:string"/>
+      <xs:element minOccurs="0" name="apellido2" type="xs:string"/>
+      <xs:element minOccurs="0" name="sexo" type="xs:string"/>
+      <xs:element minOccurs="0" name="fechaNacimiento" type="xs:string"/>
+      <xs:element minOccurs="0" name="paisNacimiento" type="xs:string"/>
+      <xs:element minOccurs="0" name="deptoNacimiento" type="xs:string"/>
+      <xs:element minOccurs="0" name="mpioNacimiento" type="xs:string"/>
+      <xs:element minOccurs="0" name="corregNacimiento" type="xs:string"/>
+      <xs:element minOccurs="0" name="primeraNacionalidadInscrito" type="xs:string"/>
+      <xs:element minOccurs="0" name="segundaNacionalidadInscrito" type="xs:string"/>
+      <xs:element minOccurs="0" name="horaNacimientoInscrito" type="xs:string"/>
+      <xs:element minOccurs="0" name="grupoSang" type="xs:string"/>
+      <xs:element minOccurs="0" name="tipoFiliacion" type="xs:string"/>
+      <xs:element minOccurs="0" name="tipoDocAntecedente" type="xs:string"/>
+      <xs:element minOccurs="0" name="numCertificadoNacidoVivo" type="xs:string"/>
+      <xs:element minOccurs="0" name="claseDocMadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="numDocMadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="primerApellidoMadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="segundoApellidoMadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="primerNombreMadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="segundoNombreMadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="primeraNacionalidadMadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="segundaNacionalidadMadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="claseDocPadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="numDocPadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="primerApellidoPadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="segundoApellidoPadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="primerNombrePadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="segundoNombrePadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="primeraNacionalidadPadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="segundaNacionalidadPadre" type="xs:string"/>
+      <xs:element minOccurs="0" name="claseDocDeclarante" type="xs:string"/>
+      <xs:element minOccurs="0" name="numDocDeclarante" type="xs:string"/>
+      <xs:element minOccurs="0" name="primerApellidoDeclarante" type="xs:string"/>
+      <xs:element minOccurs="0" name="segundoApellidoDeclarante" type="xs:string"/>
+      <xs:element minOccurs="0" name="primerNombreDeclarante" type="xs:string"/>
+      <xs:element minOccurs="0" name="segundoNombreDeclarante" type="xs:string"/>
+      <xs:element minOccurs="0" name="claseDocTestigo1" type="xs:string"/>
+      <xs:element minOccurs="0" name="numDocTestigo1" type="xs:string"/>
+      <xs:element minOccurs="0" name="primerApellidoTestigo1" type="xs:string"/>
+      <xs:element minOccurs="0" name="segundoApellidoTestigo1" type="xs:string"/>
+      <xs:element minOccurs="0" name="primerNombreTestigo1" type="xs:string"/>
+      <xs:element minOccurs="0" name="segundoNombreTestigo1" type="xs:string"/>
+      <xs:element minOccurs="0" name="claseDocTestigo2" type="xs:string"/>
+      <xs:element minOccurs="0" name="numDocTestigo2" type="xs:string"/>
+      <xs:element minOccurs="0" name="primerApellidoTestigo2" type="xs:string"/>
+      <xs:element minOccurs="0" name="segundoApellidoTestigo2" type="xs:string"/>
+      <xs:element minOccurs="0" name="primerNombreTestigo2" type="xs:string"/>
+      <xs:element minOccurs="0" name="segundoNombreTestigo2" type="xs:string"/>
+      <xs:element minOccurs="0" name="nombreFuncionarioAutoriza" type="xs:string"/>
+      <xs:element minOccurs="0" name="notas" type="xs:string"/>
+      <xs:element minOccurs="0" name="numDoc" type="xs:string"/>
+      <xs:element minOccurs="0" name="tipoDeclarante" type="xs:string"/>
+      <xs:element minOccurs="0" name="tipoDeclaranteJuridico" type="xs:string"/>
+      <xs:element minOccurs="0" name="nacextmpiocod" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="observaciones">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="observacion" nillable="true" type="tns:observacion"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="observacion">
+    <xs:sequence>
+      <xs:element name="fecha" type="xs:string"/>
+      <xs:element name="codigo" type="xs:string"/>
+      <xs:element name="firma" type="xs:string"/>
+      <xs:element name="texto" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="respuesta">
+    <xs:sequence>
+      <xs:element name="NUT" type="xs:long"/>
+      <xs:element name="codigoRespuesta" type="tns:codigoRespuesta"/>
+      <xs:element minOccurs="0" name="registrosEncontrados" type="xs:integer"/>
+      <xs:element minOccurs="0" name="registrosDevueltos" type="xs:integer"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="hijos">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="hijo" nillable="true" type="tns:hijoLegitimado"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="hijoLegitimado">
+    <xs:sequence>
+      <xs:element name="apellido1" type="xs:string"/>
+      <xs:element minOccurs="0" name="apellido2" type="xs:string"/>
+      <xs:element name="nombre1" type="xs:string"/>
+      <xs:element minOccurs="0" name="nombre2" type="xs:string"/>
+      <xs:element name="idDocTipo" type="xs:string"/>
+      <xs:element name="idDoc" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="NAFSIRG">
+    <xs:sequence>
+      <xs:element name="nombres" type="tns:nombres"/>
+      <xs:element name="apellidos" type="tns:apellidos"/>
+      <xs:element name="fecha" type="xs:string"/>
+      <xs:element name="genero" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="notasRCx2">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="nota" nillable="true" type="tns:notaRCx2"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="notaRCx2">
+    <xs:sequence>
+      <xs:element name="idComentario" type="xs:integer"/>
+      <xs:element name="tipoComentario" type="xs:string"/>
+      <xs:element minOccurs="0" name="detalle" type="xs:string"/>
+      <xs:element name="codOficina" type="xs:string"/>
+      <xs:element name="tipoOperacion" type="xs:string"/>
+      <xs:element name="fechaCreacion" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="notas">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" name="nota" type="tns:nota"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="nota">
+    <xs:sequence>
+      <xs:element name="fecha" type="xs:string"/>
+      <xs:element name="codigoNota" type="xs:string"/>
+      <xs:element name="firma" type="xs:string"/>
+      <xs:element name="textoNota" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="rcx">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="NAFS" type="tns:NAFSIRG"/>
+      <xs:element minOccurs="0" name="notas" type="tns:notasRCx2"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="correccionRCNRequest">
+    <xs:sequence>
+      <xs:element name="correccionRCN" type="tns:correccionRCN"/>
+      <xs:element name="cliente" type="tns:cliente"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="correccionRCN">
+    <xs:sequence>
+      <xs:element name="serial" type="xs:string"/>
+      <xs:element name="inscrFecha" type="xs:string"/>
+      <xs:element name="filtroNAFS" type="tns:NAFSIRG"/>
+      <xs:element name="serialNuevo" nillable="true" type="xs:string"/>
+      <xs:element name="inscrFechaNueva" nillable="true" type="xs:string"/>
+      <xs:element name="NUIP" nillable="true" type="xs:string"/>
+      <xs:element name="NIP" nillable="true" type="xs:string"/>
+      <xs:element name="oficina" type="xs:string"/>
+      <xs:element name="usrOficina" type="xs:string"/>
+      <xs:element name="idDocTipo" nillable="true" type="xs:string"/>
+      <xs:element name="idDoc" nillable="true" type="xs:string"/>
+      <xs:element name="apellido1" type="xs:string"/>
+      <xs:element name="apellido2" nillable="true" type="xs:string"/>
+      <xs:element name="nombre1" type="xs:string"/>
+      <xs:element name="nombre2" nillable="true" type="xs:string"/>
+      <xs:element name="sexo" type="xs:string"/>
+      <xs:element name="codSanGrupo" nillable="true" type="xs:int"/>
+      <xs:element name="nacFecha" type="xs:string"/>
+      <xs:element name="nacPais" type="xs:int"/>
+      <xs:element name="nacDpto" nillable="true" type="xs:int"/>
+      <xs:element name="nacMpio" nillable="true" type="xs:int"/>
+      <xs:element name="nacCodCor" nillable="true" type="xs:int"/>
+      <xs:element name="nacExtMpioCod" nillable="true" type="xs:int"/>
+      <xs:element name="madreIdDocTipo" nillable="true" type="xs:string"/>
+      <xs:element name="madreIdDoc" nillable="true" type="xs:string"/>
+      <xs:element name="madreApellido1" nillable="true" type="xs:string"/>
+      <xs:element name="madreApellido2" nillable="true" type="xs:string"/>
+      <xs:element name="madreNombre1" nillable="true" type="xs:string"/>
+      <xs:element name="madreNombre2" nillable="true" type="xs:string"/>
+      <xs:element name="padreIdDocTipo" nillable="true" type="xs:string"/>
+      <xs:element name="padreIdDoc" nillable="true" type="xs:string"/>
+      <xs:element name="padreApellido1" nillable="true" type="xs:string"/>
+      <xs:element name="padreApellido2" nillable="true" type="xs:string"/>
+      <xs:element name="padreNombre1" nillable="true" type="xs:string"/>
+      <xs:element name="padreNombre2" nillable="true" type="xs:string"/>
+      <xs:element name="declTipo" nillable="true" type="xs:string"/>
+      <xs:element name="declJuridico" nillable="true" type="xs:string"/>
+      <xs:element name="declIdDocTipo" nillable="true" type="xs:string"/>
+      <xs:element name="declIdDoc" nillable="true" type="xs:string"/>
+      <xs:element name="declApellido1" nillable="true" type="xs:string"/>
+      <xs:element name="declApellido2" nillable="true" type="xs:string"/>
+      <xs:element name="declNombre1" nillable="true" type="xs:string"/>
+      <xs:element name="declNombre2" nillable="true" type="xs:string"/>
+      <xs:element name="declDireccion" nillable="true" type="xs:string"/>
+      <xs:element name="declTelefono" nillable="true" type="xs:string"/>
+      <xs:element name="testigo1IdDocTipo" nillable="true" type="xs:string"/>
+      <xs:element name="testigo1IdDoc" nillable="true" type="xs:string"/>
+      <xs:element name="testigo1Apellido1" nillable="true" type="xs:string"/>
+      <xs:element name="testigo1Apellido2" nillable="true" type="xs:string"/>
+      <xs:element name="testigo1Nombre1" nillable="true" type="xs:string"/>
+      <xs:element name="testigo1Nombre2" nillable="true" type="xs:string"/>
+      <xs:element name="testigo1Direccion" nillable="true" type="xs:string"/>
+      <xs:element name="testigo1Telefono" nillable="true" type="xs:string"/>
+      <xs:element name="testigo2IdDocTipo" nillable="true" type="xs:string"/>
+      <xs:element name="testigo2IdDoc" nillable="true" type="xs:string"/>
+      <xs:element name="testigo2Apellido1" nillable="true" type="xs:string"/>
+      <xs:element name="testigo2Apellido2" nillable="true" type="xs:string"/>
+      <xs:element name="testigo2Nombre1" nillable="true" type="xs:string"/>
+      <xs:element name="testigo2Nombre2" nillable="true" type="xs:string"/>
+      <xs:element name="testigo2Direccion" nillable="true" type="xs:string"/>
+      <xs:element name="testigo2Telefono" nillable="true" type="xs:string"/>
+      <xs:element name="madreNacion1" nillable="true" type="xs:int"/>
+      <xs:element name="madreNacion2" nillable="true" type="xs:int"/>
+      <xs:element name="padreNacion1" nillable="true" type="xs:int"/>
+      <xs:element name="padreNacion2" nillable="true" type="xs:int"/>
+      <xs:element name="extraMatEstado" type="xs:string"/>
+      <xs:element name="creAnteDocTipo" nillable="true" type="xs:string"/>
+      <xs:element name="creAnteDoc" nillable="true" type="xs:string"/>
+      <xs:element name="oficinaAnteDoc" nillable="true" type="xs:string"/>
+      <xs:element name="funcioNombres" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="notas" type="tns:notas"/>
+      <xs:element minOccurs="0" name="observaciones" type="tns:observaciones"/>
+      <xs:element name="comentCreAnteDoc" nillable="true" type="xs:string"/>
+      <xs:element name="nacion1" nillable="true" type="xs:int"/>
+      <xs:element name="nacion2" nillable="true" type="xs:int"/>
+      <xs:element name="nacHora" nillable="true" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="correccionRCNResponse">
+    <xs:sequence>
+      <xs:element name="resultado" type="tns:resultado"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="resultado">
+    <xs:sequence>
+      <xs:element name="NUT" type="xs:long"/>
+      <xs:element name="codigoRespuesta" type="tns:codigoRespuesta"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="NAFS">
+    <xs:sequence>
+      <xs:element name="nombres" type="tns:nombres"/>
+      <xs:element name="apellidos" type="tns:apellidos"/>
+      <xs:element name="fecha" type="xs:anySimpleType"/>
+      <xs:element name="genero" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="anomalias">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="anomalia" nillable="true" type="tns:anomalia"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="anomalia">
+    <xs:sequence>
+      <xs:element name="codigo" type="xs:integer"/>
+      <xs:element name="descripcion" type="xs:string"/>
+      <xs:element name="codigoOficina" type="xs:string"/>
+      <xs:element name="fecha" type="xs:string"/>
+      <xs:element name="hora" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="NA">
+    <xs:sequence>
+      <xs:element name="nombres" type="tns:nombres"/>
+      <xs:element name="apellidos" type="tns:apellidos"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="notaRCx">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="idComentario" type="xs:integer"/>
+      <xs:element minOccurs="0" name="tipoComentario" type="xs:string"/>
+      <xs:element minOccurs="0" name="detalle" type="xs:string"/>
+      <xs:element minOccurs="0" name="fechaCreacion" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="ok">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OK"/>
+      <xs:enumeration value="KO"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="codigoError">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="REQUEST_ERROR"/>
+      <xs:enumeration value="CLIENTE_AUTENTICACION_ERROR"/>
+      <xs:enumeration value="CLIENTE_ESTADO_ERROR"/>
+      <xs:enumeration value="CLIENTE_VIGENCIA_ERROR"/>
+      <xs:enumeration value="CLIENTE_LIMITE_TX_ERROR"/>
+      <xs:enumeration value="PERFIL_PERMISO_ERROR"/>
+      <xs:enumeration value="DB_TIEMPO_ESPERA"/>
+      <xs:enumeration value="DB_EXCEPCION"/>
+      <xs:enumeration value="DB_DATOS_NO_ENCONTRADOS"/>
+      <xs:enumeration value="SW_ERROR"/>
+      <xs:enumeration value="API_REST_UNAVAILABLE"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="consultaVRCNRequest" nillable="true" type="tns:consultaVRCNRequest"/>
+  <xs:element name="consultaVRCNResponse" nillable="true" type="tns:consultaVRCNResponse"/>
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="ConsultaVRCNResponse">
+    <wsdl:part element="tns:consultaVRCNResponse" name="input">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="ConsultaVRCN">
+    <wsdl:part element="tns:consultaVRCNRequest" name="input">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="ConsultaVRCNPort">
+    <wsdl:operation name="ConsultaVRCN">
+      <wsdl:input message="ns1:ConsultaVRCN" name="ConsultaVRCN">
+    </wsdl:input>
+      <wsdl:output message="ns1:ConsultaVRCNResponse" name="ConsultaVRCNResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

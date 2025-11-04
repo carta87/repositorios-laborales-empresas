@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <br></br>
+    <p:dataTable id="dtRegistrosEncontrados"
+                 value="#{edicionSerialesSessionBean.registrosRCDEncontradosList}"
+                 var="rcdCoincidente" selectionMode="single"                 
+                 rowKey="#{rcdCoincidente.idRCD}">
+        <p:ajax event="rowSelect" process="@this" 
+                listener="#{edicionSerialesSessionBean.rowSelectListener}"
+                update="@form" oncomplete="PF('dlg1').show();"/>
+        <p:ajax event="rowUnselect" process="@this" 
+                listener="#{edicionSerialesSessionBean.rowUnselectListener}"
+                update="@form"/>
+        <f:facet name="header">
+            Registros Encontrados
+        </f:facet>
+        <p:column headerText="Tipo Evento" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.tipoEventoRCx.descripcion}"/>
+        </p:column>
+        <p:column headerText="Fecha Inscripion" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.fechaInscripcionINV}"/>
+        </p:column>
+        <p:column headerText="Serial" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.serial}"/>
+        </p:column>
+        <p:column headerText="Oficina" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.codOficinaRCD.descripcion}" 
+                          rendered="#{rcdCoincidente.codOficinaRCD ne null}"/>
+        </p:column>       
+        <p:column headerText="Clase de Documento" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.claseDocIdentidadFallecido.claseDoc}"
+                          rendered="#{rcdCoincidente.claseDocIdentidadFallecido ne null}"/>
+        </p:column>    
+        <p:column headerText="Numero de Documento" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.numDocIdentidadFallecido}"/>
+        </p:column> 
+        <p:column headerText="Estado" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.estadoProceso.descripcion}"
+                          rendered="#{rcdCoincidente.estadoProceso ne null}"/>
+        </p:column> 
+        <p:column headerText="Fecha Defuncion" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.fechaDefuncionINV}"/>
+        </p:column> 
+        <p:column headerText="Primer Apellido" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.apellido1Fallecido}"/>
+        </p:column>
+        <p:column headerText="Segundo Apellido" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.apellido2Fallecido}"/>
+        </p:column>
+        <p:column headerText="Primer Nombre" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.nombre1Fallecido}"/>
+        </p:column>
+        <p:column headerText="Segundo Nombre" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.nombre2Fallecido}"/>
+        </p:column>
+        <p:column headerText="Sexo" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.sexo.descripcion}"/>
+        </p:column>                        
+        <p:column headerText="Tomo" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.tomo}"/>
+        </p:column>
+        <p:column headerText="Folio" style="font-size: 11px">
+            <h:outputText value="#{rcdCoincidente.folio}"/>
+        </p:column>
+    </p:dataTable>
+    <br></br>
+</html>

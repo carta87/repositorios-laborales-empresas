@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+
+
+    <h:panelGrid columns="4" width="100%" rendered="#{reemplazoSerialRCMCtrl.fase3}"
+                 id="oficinaRegistroPanelGrid">
+        <p:outputLabel value="#{i18nDefuncion['exprcd.label.oficina.clase']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="1">
+            <h:inputText value="#{sessionScope.oficina.tipoOficina.descripcion}"
+                         readonly="true"
+                         styleClass="ani-normalgrisdiez"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18nDefuncion['exprcd.label.oficina.codigo']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <h:inputText value="#{sessionScope.oficina.codOficina}"
+                         readonly="true" size="10"
+                         styleClass="ani-normalgrisdiez"/>
+            <h:inputText value="#{sessionScope.oficina.descripcion}"
+                         readonly="true" size="60"
+                         styleClass="ani-normalgrisdiez"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18nNacimiento['exprcn.label.oficina.pais']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="1">
+            <h:inputText value="#{sessionScope.oficina.pais.descripcion}"
+                         readonly="true"
+                         styleClass="ani-normalgrisdiez"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18nNacimiento['exprcn.label.oficina.dpto']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="1">
+            <h:inputText value="#{sessionScope.oficina.depto.descripcion}"
+                         readonly="true"
+                         styleClass="ani-normalgrisdiez"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18nNacimiento['exprcn.label.oficina.mpio']}:" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="1">
+            <h:inputText value="#{sessionScope.mpioOficina.descripcion}"
+                         readonly="true"
+                         styleClass="ani-normalgrisdiez"/>
+        </h:panelGrid>
+        <p:outputLabel value="#{i18nMatrimonio['reemplazo.serial.rcm.personaAutoria']}:*" 
+                       styleClass="ani-normal"/>
+        <h:panelGrid columns="2">
+            <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.funcionarioQueAutoriza}"
+                         styleClass="ani-normalgrisdiez"
+                         maxlength="60"
+                         required="true"
+                         id="funcionarioQueAutoriza"
+                         onkeypress="return !isNumberKey(event);"
+                         label="#{i18nMatrimonio['expedir.rcm.pestaña.oficinaDeRegistro']}: #{i18nMatrimonio['reemplazo.serial.rcm.personaAutoria']}"
+                         readonly="#{reemplazoSerialRCMCtrl.saveOk}"/>
+            <p:message for="funcionarioQueAutoriza" showDetail="false" showSummary="true"/>
+        </h:panelGrid>
+    </h:panelGrid>
+
+</html>
+

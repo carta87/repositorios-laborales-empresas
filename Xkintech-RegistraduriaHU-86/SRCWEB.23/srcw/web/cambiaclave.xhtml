@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- 
+    Formulario para el cambio de clave de un usuario.
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h1>
+                    <h:outputText value="#{i18n['cc.titulo']}"/>
+                </h1>
+                <h:form id="frmCambioClave">
+                    <p:messages id="messages" autoUpdate="true"/>
+                    <p:outputPanel id="botones">
+                        <p:separator styleClass="separador"/>
+                        <h:panelGrid columns="2">
+                            <p:commandButton id="cambiarClave"
+                                             value="#{i18n['cc.boton.cambiar']}"
+                                             accesskey="C" 
+                                             action="#{ctrlCambiarClave.cambiarClave()}"
+                                             update="messages botones display"/>
+                            <p:button id="cancelar" value="#{i18n['cc.boton.regresar']}" 
+                                      accesskey="R" href="index.jsp"/>
+                        </h:panelGrid>
+                    </p:outputPanel>
+                    <p:separator styleClass="separador"/>
+                    <h:outputText styleClass="ani-normal" value="#{i18n['cc.label.indicaciones']}"/>
+                    <h:panelGrid id="display" columns="3">
+                        <h:outputText styleClass="label" value="#{i18n['cc.label.clave.anterior']}"/>
+                        <p:password id="claveActual" feedback="true" 
+                                    value="${ctrlCambiarClave.claveActual}"
+                                    maxlength="20" required="true" 
+                                    label="#{i18n['cc.label.clave.anterior']}"
+                                    autocomplete="false"
+                                    requiredMessage="#{i18n['cc.error.val.falta.clave']}">
+                            <f:validateLength minimum="8" maximum="16"/>
+                        </p:password>
+                        <p:message for="claveActual"/>
+                        
+                        <h:outputText styleClass="label" value="#{i18n['cc.label.clave.nueva']}"/>
+                        <p:password id="nuevaClave" match="confirmacion" feedback="true" 
+                                    value="${ctrlCambiarClave.nuevaClave}"
+                                    label="#{i18n['cc.label.clave.nueva']}"
+                                    autocomplete="false"
+                                    required="true" requiredMessage="#{i18n['cc.error.val.falta.clave.nueva']}">
+                            <f:validateLength minimum="8" maximum="16"/>
+                        </p:password>
+                        <p:message for="nuevaClave"/>
+                        
+                        <h:outputText styleClass="label" value="#{i18n['cc.label.clave.confirmacion']}"/>
+                        <p:password id="confirmacion" feedback="true" 
+                                    value="${ctrlCambiarClave.nuevaClave}"
+                                    label="#{i18n['cc.label.clave.confirmacion']}"
+                                    autocomplete="false"
+                                    required="true" requiredMessage="#{i18n['cc.error.val.falta.confirmacion']}">
+                            <f:validateLength minimum="8" maximum="16"/>
+                        </p:password>
+                        <p:message for="confirmacion"/>
+                    </h:panelGrid>
+                    <p:separator styleClass="separador"/>
+                    <h:outputText styleClass="ani-normal" value="#{i18n['cc.label.nota']}"/>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+</html>

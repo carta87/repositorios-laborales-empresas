@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Pestaña notas actuales con estilos como expedir RCN.
+    Autor: Carlos Tafur - Nitolo - 2023/10/30.
+    -->
+    <p:panelGrid id="NotasActuales" style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="4">
+                    <h:outputText value="#{i18n['notasActuales']}"/>
+                </p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <p:column>
+                <p:dataTable value="#{reemplazoSerialRCMCtrl.notasActualesList}" 
+                             var="nota"
+                             emptyMessage="#{i18nMatrimonio['datatable.empty']}">
+                    <p:column headerText="#{i18nMatrimonio['codigo']}">
+                        <h:outputText value="#{nota.codNota}"/>
+                    </p:column>
+                    <p:column headerText="#{i18n['notas.label.nota']}">
+                        <h:outputText value="#{nota.descripcionNota}"/>
+                    </p:column>
+                    <p:column headerText="#{i18nMatrimonio['descripcion']}">
+                        <h:outputText value="#{nota.descripcionUsuario}"/>
+                    </p:column>
+                </p:dataTable>
+            </p:column>
+        </p:row>
+
+    </p:panelGrid>
+
+</html>

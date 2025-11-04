@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:ns="http://morpho.com/col/rnec/rcx/type/" targetNamespace="http://morpho.com/col/rnec/rcx/type/"
+	version="0.2">
+	<!-- Import basics (or common) -->
+	<!-- Versión: 0.0.1 - Fecha: 12.Abr.2021 -->
+	<xs:include schemaLocation="BaseElements.xsd" />
+
+	<!-- Elements -->
+	<xs:element name="consultaVinculacionRequest" type="ns:consultaVinculacionRequest" />
+	<xs:element name="consultaVinculacionResponse" type="ns:consultaVinculacionResponse" />
+
+	<!-- Complex types -->
+	<xs:complexType name="consultaVinculacionRequest">
+		<xs:sequence>
+			<xs:element name="consultaVinculacion" type="ns:consultaVinculacion" />
+			<!-- validar para clientes _internos_ -->
+			<xs:element name="cliente" type="ns:cliente" />
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="consultaVinculacion">
+		<xs:sequence>
+			<xs:element name="NUIPNIP" type="ns:NUIPNIP" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="consultaVinculacionResponse">
+		<xs:sequence>			
+			<xs:element name="NUIPNIP" type="ns:NUIPNIP" />
+			<xs:element name="rcnSerial" type="ns:serial" />
+			<xs:element name="rcnFecha" type="ns:sfecha" />			
+			<xs:element name="codigoRespuesta" type="ns:codigoRespuesta" />
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

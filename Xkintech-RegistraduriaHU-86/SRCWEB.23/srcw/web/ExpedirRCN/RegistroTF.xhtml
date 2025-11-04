@@ -1,0 +1,1628 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                template="/WEB-INF/templates/template.xhtml">
+
+    <ui:define name="content">
+        <f:view>
+            <h:form id="frmResumenOficina"
+                    style="width: 1050px; margin-left: 50px;">
+
+                <p:panel id="PanelResumenOficina"
+                         header="Post Grabacion Expedicion RCN">
+                    <h:panelGrid columns="3">
+                        <p:column>
+                            <p:outputLabel value="Codigo Oficina" />
+                            <br></br>
+                            <p:inputText id="ofiNuevaCod"
+                                         value="#{PostGrabacionRCNBeans.selectOficina.codOficina}"
+                                         disabled="TRUE" />
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="Descripcion Oficina " />
+                            <br></br>
+                            <p:inputText id="ofiNuevaDes"
+                                         value="#{PostGrabacionRCNBeans.selectOficina.descOficina}"
+                                         disabled="TRUE" style="width:220px" />
+                        </p:column>
+
+                        <p:column>
+                            <p:outputLabel value="Tipo de Oficina " />
+                            <br></br>
+                            <p:inputText id="oficTipo"
+                                         value="#{PostGrabacionRCNBeans.selectOficina.descTipoOficina}"
+                                         disabled="TRUE" />
+                        </p:column>
+
+                        <p:column>
+                            <p:outputLabel value="Pais " />
+                            <br></br>
+                            <p:inputText id="oficPais"
+                                         value="#{PostGrabacionRCNBeans.selectOficina.descPais}"
+                                         disabled="TRUE" />
+                        </p:column>
+
+                        <p:column>
+                            <p:outputLabel value="Departamento " />
+                            <br></br>
+                            <p:inputText id="oficDepto"
+                                         value="#{PostGrabacionRCNBeans.selectOficina.descDepto}"
+                                         disabled="TRUE" style="width:220px"/>
+                        </p:column>  
+
+                        <p:column>
+                            <p:outputLabel value="Ciudad " />
+                            <br></br>
+                            <p:inputText id="oficMpio"
+                                         value="#{PostGrabacionRCNBeans.selectOficina.descMpio}"
+                                         disabled="TRUE" />
+                        </p:column>            
+
+                    </h:panelGrid>
+                </p:panel>
+                <!-- <p:outputLabel for="idtime"  value="Time:" />
+                                    <p:calendar
+                                     id="idtime" value="#{PostGrabacionRCNBeans.rcn.horaNacimientoInscrito}"
+                                     locale="es"
+                                     size="8"
+                                     pattern="HH:mm a" timeOnly="true"  /> -->
+            </h:form>
+
+            <h:form id="frmNuevo" style="width: 1050px; margin-left: 50px;">
+                <input type="hidden" name="modulo" id="modulo"
+                       value="${param.modulo}" />
+                <input type="hidden" name="item" id="item" value="${param.item}" />
+                <p:growl id="growlNuevo" showDetail="true"  sticky="true"  autoUpdate="true" widgetVar="true"  />
+
+
+                <p:commandButton id="idVerificar"
+                                 update="frmNuevo, :frmNuevo:tvPestanas:idPGDatosComplementarios, :frmNuevo:tvPestanas:panelTFPadre, :frmNuevo:tvPestanas:panelTFMadre, 
+                                 :frmNuevo:tvPestanas:panelTFTestigos, :frmNuevo:tvPestanas:panelTFDenunciante, 
+                                 :frmNuevo:tvPestanas:panelDenunciantePerNatural"
+                                 value="Iniciar verificacion"
+                                 actionListener="#{PostGrabacionRCNBeans.verificacion()}"
+                                 rendered="#{PostGrabacionRCNBeans.renderedNAFS}"/>
+
+                <p:commandButton value="Grabar"  process="@all"  update=":frmNuevo"
+                                 actionListener="#{PostGrabacionRCNBeans.botonConfirmarGuardar()}"
+                                 rendered="#{PostGrabacionRCNBeans.renderedNAFS}">
+
+                </p:commandButton>
+
+                <!-- <p:confirmDialog global="true" >
+                 <h:outputLabel  value="#{PostGrabacionRCNBeans.rcn.tomo}" />
+                    <p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" />
+               </p:confirmDialog> -->
+
+                <p:commandButton value="Cancelar" action="/ExpedirRCN/niveles" />
+
+
+                <p:tabView id="tvPestanas" widgetVar="wvTvPestanas"
+                           activeIndex="#{PostGrabacionRCNBeans.activeSiguiente}">
+
+                    <p:ajax event="tabChange" 
+                            update=":frmNuevo   "
+                            listener="#{PostGrabacionRCNBeans.tabChangeListenerTomoYFolio}"
+                            process="@all" />
+
+                    <p:tab id="personalTab" title="Inscrito">
+
+                        <h:panelGroup id="idPGInscrito" rendered="#{!PostGrabacionRCNBeans.renderedNAFS}">
+
+                            <p:panel id="panelUno" header="Post Grabacion Expedicion RCN"
+                                     rendered="#{!PostGrabacionRCNBeans.renderedNAFS}">
+                                <h:panelGrid id="panelGridTomoYFolioUno" columns="2"
+                                             cellpadding="10">
+                                    <p:column>
+                                        <h:outputLabel value="NUMERO DE TOMO *" />
+                                        <br />
+                                        <p:inputText id="idTomo"
+                                                     value="#{PostGrabacionRCNBeans.rcn.tomo}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(198)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(198)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(198)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                        <p:message id="msgIdTomo" for="idTomo" />
+                                    </p:column>
+
+                                    <p:column>
+                                        <p:outputLabel value="NUMERO DE FOLIO *" />
+                                        <br />
+                                        <p:inputText id="idFolio"
+                                                     value="#{PostGrabacionRCNBeans.rcn.folio}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(199)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(199)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(199)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                        <p:message id="msgIdFolio" for="idFolio" />
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel id="idFechaI" value="Fecha de Inscripcion:" />
+                                        <br />
+                                        <p:calendar id="calendarI"
+                                                    value="#{PostGrabacionRCNBeans.fechaInscripcion}"
+                                                    converter="fechaInvalidaConverter" pattern="dd/MM/yyyy"
+                                                    navigator="true" autocomplete="true"
+                                                    readonlyInput="false"
+                                                    yearRange="1900:2030" 
+                                                    >
+
+                                            <p:ajax event="dateSelect"
+                                                    listener="#{PostGrabacionRCNBeans.validarFechaInscripcionConLaActual()}"
+                                                    process="@this" />
+                                                    
+                                                    
+                                           <p:ajax event="change"
+                                                    listener="#{PostGrabacionRCNBeans.asignarObservacionesFechaInscripcion()}"
+                                                    process="@this" />
+                                        </p:calendar>
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(123)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(123)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(123)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column>
+
+                                    <!-- <p:column>
+                                        <h:outputLabel value="Funcionario que autoriza" />
+                                        <br />
+                                        <p:inputText id="idFuncionarioAutoriza"
+                                                     value="#{PostGrabacionRCNBeans.rcn.funcionarioReconocimiento}"
+                                                     size="30" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(184)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(184)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(184)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column> -->
+                                </h:panelGrid>
+                            </p:panel>
+
+                            <p:panel id="datosPersonales"
+                                     header="Datos Personales del Inscrito">
+
+                                <h:panelGrid id="panelGridDatosDelInscrito" columns="2"
+                                             cellpadding="10">
+                                    <p:column width="500%">
+                                        <h:outputLabel value="Primer Apellido: *" />
+                                        <br />
+                                        <p:inputText id="idPrimerApellidoI"
+                                                     value="#{PostGrabacionRCNBeans.rcn.primerApellidoInscrito}"
+                                                     size="30" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(127)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(127)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(127)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                        <p:message id="msgIdPrimerApellido" for="idPrimerApellidoI" />
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel value="Segundo Apellido:" />
+                                        <br />
+                                        <p:inputText id="idSegundoApellido" 
+                                                     value="#{PostGrabacionRCNBeans.rcn.segundoApellidoInscrito}"
+                                                     size="30" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(128)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(128)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(128)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel value="Primer Nombre: *" />
+                                        <br />
+                                        <p:inputText id="idPrimerNombreI"
+                                                     value="#{PostGrabacionRCNBeans.rcn.primerNombreInscrito}"
+                                                     size="30" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(129)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(129)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(129)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                        <p:message id="msgIdPrimerNombreI" for="idPrimerNombreI" />
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel value="Segundo Nombre:" />
+                                        <br />
+                                        <p:inputText
+                                            value="#{PostGrabacionRCNBeans.rcn.segundoNombreInscrito}"
+                                            size="30" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(130)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(130)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(130)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel id="idFecha" value="Fecha de Nacimiento: *" />
+                                        <br />
+                                        <p:calendar id="calendar"
+                                                    value="#{PostGrabacionRCNBeans.fechaNacimiento}"
+                                                    converter="fechaInvalidaConverter" 
+                                                    pattern="dd/MM/yyyy" 
+                                                    navigator="true"  size="20" 
+                                                    readonlyInput="false"
+                                                    yearRange="1900:2030">
+
+                                            <f:ajax event="dateSelect" execute="calendar" render="idFecha"
+                                                    listener="#{PostGrabacionRCNBeans.validarFechaNacimientoConLaActual()}" />
+                                                    
+                                            
+                                        </p:calendar>
+                                       
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(135)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(135)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(135)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                        <p:message id="msgCalendar" for="calendar" />
+                                    </p:column>
+                                    
+                                    <p:column>
+                                        <h:outputLabel value="Sexo: *" />
+                                        <br/>
+                                        <h:selectOneMenu id="idSexo"
+                                                          value="#{PostGrabacionRCNBeans.sexo}">
+                                            <f:selectItem itemLabel="Seleccione" itemValue="-" />
+                                            <f:selectItems value="#{SexoBeans.listSexo}" var="sexo"
+                                                           itemValue="#{sexo.codSexo}" itemLabel="#{sexo.descripcion}" />
+                                                     
+                                                   <p:ajax event="change"
+                                                           process="@this" 
+                                                           listener="#{PostGrabacionRCNBeans.asignarObservacionesSexo()}" 
+                                                           update=":frmNuevo:tvPestanas:idSexo"/>
+                                        </h:selectOneMenu>
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(132)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(132)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(132)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                        <p:message id="msgSexo" for="idSexo" />
+                                    </p:column>
+                                </h:panelGrid>
+                            </p:panel>
+
+                            <p:panel id="datosOficina" header="Datos de Oficina">
+                                <p:dataTable id="listOficina" style="width:500px;" var="oficina"
+                                             scrollable="true" scrollHeight="150"
+                                             value="#{PostGrabacionRCNBeans.listTodasOficinas}"
+                                             filteredValue="#{PostGrabacionRCNBeans.filteredOficina}"
+                                             emptyMessage="No Existe Oficina " paginator="true" rows="10"
+                                             paginatorPosition="bottom"
+                                             paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                             rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                             rowKey="#{oficina.codOficina}"
+                                             selection="#{PostGrabacionRCNBeans.selectOficina}"
+                                             selectionMode="single">
+                                    <p:ajax event="rowSelect"
+                                            listener="#{PostGrabacionRCNBeans.compararOficinasPorId()}"
+                                            update=":frmResumenOficina:ofiNuevaCod,  :frmResumenOficina:ofiNuevaDes, 
+                                            :frmResumenOficina:oficTipo, :frmResumenOficina:oficPais,
+                                            :frmResumenOficina:oficDepto, :frmResumenOficina:oficMpio" />
+
+                                    <p:column headerText="Codigo" filterBy="#{oficina.codOficina}"
+                                              style="width:20px">
+                                        <h:outputText value="#{oficina.codOficina}" />
+                                    </p:column>
+
+                                    <p:column headerText="Descripcion"
+                                              filterBy="#{oficina.descOficina}" style="width:150px">
+                                        <h:outputText value="#{oficina.descOficina}" />
+                                    </p:column>
+
+                                    <p:column headerText="Tipo de Oficina"
+                                              filterBy="#{oficina.descTipoOficina}" style="width:150px">
+                                        <h:outputText value="#{oficina.descTipoOficina}" />
+                                    </p:column>
+                                </p:dataTable>
+                            </p:panel>
+
+                        </h:panelGroup>
+
+                        <h:panelGroup id="idPGDatosComplementarios" rendered="#{(PostGrabacionRCNBeans.renderedNAFS) and (PostGrabacionRCNBeans.verificar)}" >
+                            <p:panel id="datosComplementarios" header="Grupo Sanguineo" >
+                                <h:panelGrid id="panelGridDatosComplementarios" columns="2" cellpadding="5" >
+
+                                    <p:column >
+                                        <h:outputLabel value="Grupo Sanguineo:" />
+                                        <br />
+                                        <h:selectOneMenu id="idGrupoSan"
+                                                         value="#{PostGrabacionRCNBeans.grupoSang}"
+                                                         style="width:200px;">
+                                            <f:selectItem itemLabel="Seleccione" itemValue="null" />
+                                            <f:selectItems
+                                                value="#{PostGrabacionRCNBeans.listGrupSanguineo}"
+                                                var="grupo" itemValue="#{grupo}" itemLabel="#{grupo}" />
+                                                
+                                                <p:ajax event="change" 
+                                                    listener="#{PostGrabacionRCNBeans.asignarObservacionesGrupoSanguineo()}" />
+                                        </h:selectOneMenu>
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(133)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(133)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(133)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                        <p:tooltip for="idGrupoSan">
+                                            Si el Grupo Sanguíneo no existe o está errado, asigne "NA",
+                                             <br/>
+                                             si está vacío, asigne "NI"
+                                        </p:tooltip>
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel value="Factor RH:" />
+                                        <br />
+                                        <h:selectOneMenu id="idFactorRH"
+                                                         value="#{PostGrabacionRCNBeans.factorRh}" >
+                                            <f:selectItem itemLabel="Seleccione" itemValue="null" />
+                                            <f:selectItems value="#{PostGrabacionRCNBeans.listFactorRH}"
+                                                           var="factor" itemValue="#{factor}" itemLabel="#{factor}" />
+                                        </h:selectOneMenu>
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(134)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(134)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(134)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel value="Reconocimiento Paterno:" />
+                                        <br />
+                                        <h:selectOneMenu id="idReconocimiento" style="width: 100px"
+                                                         value="#{PostGrabacionRCNBeans.rcn.reconocimientoPaterno}">
+                                            <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                            <f:selectItem itemLabel="Si" itemValue="S" />
+                                            <f:selectItem itemLabel="No" itemValue="N" />
+                                        </h:selectOneMenu>
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(183)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(183)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(183)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel value="Tipo Filiacion:" /> <br/>                                      
+                                        <h:selectOneMenu id="idTipoAfiliacion"
+                                                         value="#{PostGrabacionRCNBeans.rcn.tipoFiliacion.codTipoFiliacion}"
+                                                         style="width:200px;">
+                                            <f:selectItem itemLabel="Seleccione" itemValue="-" />
+                                            <f:selectItems
+                                                value="#{PostGrabacionRCNBeans.listTipoFiliacion}"
+                                                var="afiliacion" itemValue="#{afiliacion.codTipoFiliacion}"
+                                                itemLabel="#{afiliacion.descripcion}" />
+
+                                            <p:ajax event="change" update=":frmNuevo:tvPestanas:panelTFPadre"
+                                                    listener="#{PostGrabacionRCNBeans.validarTipoDeFiliacion()}" />
+                                        </h:selectOneMenu>
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(180)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(180)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(180)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                         <p:tooltip for="idTipoAfiliacion">
+                                            Si el Tipo de filiación está errado o vacío, 
+                                            <br/>
+                                             seleccione "L", legitimo.
+                                         </p:tooltip>
+                                    </p:column>
+
+                                   <h:panelGrid columns="2">
+                                        <h:outputLabel value="Primera Nacionalidad:" /> <br/>                                      
+                                        <p:selectOneMenu id="idPrimerNacionalidad"
+                                                         value="#{PostGrabacionRCNBeans.codPrimeraNacionalidadPais}"
+                                                         filter="true" filterMatchMode="startsWith"
+                                                         style="width:200px;">
+                                            <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                            <f:selectItems value="#{PostGrabacionRCNBeans.listPais}"
+                                                           var="pais" itemValue="#{pais.codPais}"
+                                                           itemLabel="#{pais.descripcion}" />
+                                        </p:selectOneMenu> 
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(188)}"								    
+		                                                  oncomplete="dlgNuevaObser.show();" 
+		                                                  actionListener="#{PostGrabacionRCNBeans.listarObservaciones(188)}"
+		                                                  process="@this"
+		                                                  style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(188)}"
+		                                                  update=":frmNuevaObser">
+		                                </p:commandButton>                                      
+                                   </h:panelGrid>   
+
+                                    <h:panelGrid columns="2">
+                                        <h:outputLabel value="Segunda Nacionalidad:" />
+                                        <br />
+                                        <p:selectOneMenu id="idSegundaNacionalidad"
+                                                         value="#{PostGrabacionRCNBeans.codSegundaNacionalidadPais}"
+                                                         filter="true" filterMatchMode="startsWith"
+                                                         style="width:200px;">
+                                            <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                            <f:selectItems value="#{PostGrabacionRCNBeans.listPais}"
+                                                           var="pais" itemValue="#{pais.codPais}"
+                                                           itemLabel="#{pais.descripcion}" />
+                                        </p:selectOneMenu>
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(189)}"								    
+		                                                  oncomplete="dlgNuevaObser.show();" 
+		                                                  actionListener="#{PostGrabacionRCNBeans.listarObservaciones(189)}"
+		                                                  process="@this"
+		                                                  style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(189)}"
+		                                                  update=":frmNuevaObser">
+		                                </p:commandButton>     
+                                      </h:panelGrid>  
+                                </h:panelGrid>
+                            </p:panel>  
+
+                            <p:panel id="datosLugarNacimiento" header="Lugar de Nacimiento del Inscrito" >
+                                <h:panelGrid id="panelGridLugarNAcimiento" columns="2" cellpadding="5" >     
+                                    <p:column>
+                                        <h:outputLabel value="Pais:" />
+                                        <br />
+                                        <p:selectOneMenu id="idPais"
+                                                         value="#{PostGrabacionRCNBeans.codPais}" filter="true"
+                                                         filterMatchMode="startsWith" style="width:200px;">
+                                            <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                            <f:selectItems value="#{PostGrabacionRCNBeans.listPais}"
+                                                           var="pais" itemValue="#{pais.codPais}"
+                                                           itemLabel="#{pais.descripcion}" />
+
+                                            <p:ajax event="change"
+                                                    update=":frmNuevo:tvPestanas:idDepto :frmNuevo:tvPestanas:idMpio "
+                                                    listener="#{PostGrabacionRCNBeans.obtenerDeptoPorPais()}"
+                                                    process="@this" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel value="Departamentos:" />
+                                        <br />
+                                        <p:selectOneMenu id="idDepto"
+                                                         value="#{PostGrabacionRCNBeans.codDepto}" filter="true"
+                                                         filterMatchMode="startsWith" style="width:200px">
+                                            <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                            <f:selectItems value="#{PostGrabacionRCNBeans.listDeptos}"
+                                                           var="departamento" itemValue="#{departamento.codDepto}"
+                                                           itemLabel="#{departamento.descDepto}" />
+
+                                            <p:ajax event="change" update=":frmNuevo:tvPestanas:idMpio"
+                                                    listener="#{PostGrabacionRCNBeans.obtenerMunicipiosPorDepto()}"
+                                                    process="@this" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel value="Municipio:" />
+                                        <br />
+                                        <p:selectOneMenu id="idMpio"
+                                                         value="#{PostGrabacionRCNBeans.codMpio}" filter="true"
+                                                         filterMatchMode="startsWith" style="width:200px">
+                                            <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                            <f:selectItems value="#{PostGrabacionRCNBeans.listMpios}"
+                                                           var="municipio" itemValue="#{municipio.codMpio}"
+                                                           itemLabel="#{municipio.descMpio}" />
+
+                                            <p:ajax event="change" update=":frmNuevo:tvPestanas:idCorreg"
+                                                    listener="#{PostGrabacionRCNBeans.obtenerCorregimientosPorMpio()}"
+                                                    process="@this" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel value="Corregimientos:" />
+                                        <br />
+                                        <p:selectOneMenu id="idCorreg"
+
+                                                         value="#{PostGrabacionRCNBeans.codCorreg}" immediate="true"
+                                                         filter="true" filterMatchMode="startsWith" style="width:200px">
+                                            <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                            <f:selectItems value="#{PostGrabacionRCNBeans.listCorregs}"
+                                                           var="corregimiento" itemValue="#{corregimiento.codCorreg}"
+                                                           itemLabel="#{corregimiento.descripcion}" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </h:panelGrid>
+                            </p:panel>
+                        </h:panelGroup>
+
+                        <h:panelGroup id="idPGNAFS" rendered="#{PostGrabacionRCNBeans.renderedNAFS}">                                                                   
+                            <p:panel id="panelNAFS">
+                                <p:dataTable id="listNAFS" style="width:1000px;" var="listaNAFS"
+                                             value="#{PostGrabacionRCNBeans.listNAFS}"
+                                             emptyMessage="No Existe inscrito por busqueda de criterio "
+                                             paginator="true" rows="10" paginatorPosition="bottom"
+                                             paginatorTemplate="  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                             rowsPerPageTemplate="5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100"
+                                             rowKey="#{listaNAFS.serial}"
+                                             selection="#{PostGrabacionRCNBeans.postGrabacionRCNDTO}">
+
+                                    <p:column headerText="Fecha de inscripcion" style="width:100px">
+                                        <h:outputText value="#{listaNAFS.fechaInscripcion}" />
+                                    </p:column>
+
+                                    <p:column headerText="Serial">
+                                        <h:outputText value="#{listaNAFS.serial}" />
+                                    </p:column>
+
+                                    <p:column headerText="Clase de Documento">
+                                        <h:outputText value="#{listaNAFS.claseDoc}" />
+                                    </p:column>
+
+                                    <p:column headerText="Documento">
+                                        <h:outputText value="#{listaNAFS.numeroDocIdentidadInscrito}" />
+                                    </p:column>
+
+                                    <p:column headerText="Nombres y Apellidos" style="width:400px">
+                                        <h:outputText value="#{listaNAFS.nombresYApellidos}" />
+                                    </p:column>
+
+                                    <p:column headerText="Fecha de Nacimiento">
+                                        <h:outputText value="#{listaNAFS.fechaNacimientoInscrito}" />
+                                    </p:column>
+
+                                    <p:column headerText="Sexo">
+                                        <h:outputText value="#{listaNAFS.sexo}" />
+                                    </p:column>
+
+                                    <p:column headerText="Lugar de Nacimiento" style="width:400px">
+                                        <h:outputText value="#{listaNAFS.lugarDeNacimiento}" />
+                                    </p:column>
+
+                                    <p:column headerText="Evento (SRCW)" style="width:100px">
+                                        <h:outputText value="#{listaNAFS.tipoEventoRCX}" />
+                                    </p:column>
+
+                                    <p:column headerText="Tomo">
+                                        <h:outputText value="#{listaNAFS.tomo}" />
+                                    </p:column>
+
+                                    <p:column headerText="Folio">
+                                        <h:outputText value="#{listaNAFS.folio}" />
+                                    </p:column>
+
+                                    <p:column headerText="Fuente" style="width:100px">
+                                        <h:outputText value="#{listaNAFS.fuente}" />
+                                    </p:column>
+
+                                </p:dataTable>
+                                <p:separator />
+
+                                <h:panelGrid id="panelGriSerialInscrito" columns="2"
+                                             cellpadding="5">
+                                    <p:column rendered="#{PostGrabacionRCNBeans.renderedNAFS}">
+                                        <h:outputLabel id="NumeroDocumentRCN"
+                                                       value="Numero Documento (RCN o CC)" />
+                                        <p:inputText id="idDocumentRcn"
+                                                     value="#{PostGrabacionRCNBeans.rcn.numeroDocIdentidadInscrito}"
+                                                     style="width: 200px">
+                                        </p:inputText>
+                                        <p:commandButton icon="ui-icon-comment" update=":frmNuevaObser"
+                                                         oncomplete="dlgNuevaObser.show();" style=" margin-right: 30px"
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(126)}"
+                                                         process="@this">
+                                        </p:commandButton>
+                                        <p:message for="idDocumentRcn" /><br/>
+                                    </p:column>   
+                                    
+                                    <p:column rendered="#{PostGrabacionRCNBeans.renderedNAFS}">
+                                        <h:outputLabel id="idClaseDocumentInscrito"
+                                                   value="Clase de documento de Identidad" /><br/>
+
+                                    <h:selectOneMenu id="tipoDocumentInscrito" disabled="true"
+                                                     value="#{PostGrabacionRCNBeans.rcn.claseDocIdentidadInscrito.claseDoc}">
+
+                                        <f:selectItem itemLabel="SI" itemValue="SI" />
+
+                                        <f:selectItems value="#{PostGrabacionRCNBeans.listInscrito}"
+                                                       var="inscrito" itemValue="#{inscrito.tipoDoc}"
+                                                       itemLabel="#{inscrito.descripcion}" />
+                                        <p:ajax update=":frmNuevo:tvPestanas:idNumeroDocument"
+                                                listener="#{PostGrabacionRCNBeans.valideitor()}" />
+
+                                    </h:selectOneMenu>
+                                    <p:commandButton  disabled="true"
+                                        icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(125)}"
+                                        update=":frmNuevaObser"
+                                        oncomplete="dlgNuevaObser.show();" 
+                                        actionListener="#{PostGrabacionRCNBeans.listarObservaciones(125)}"
+                                        style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(125)}"
+                                        process="@this">
+                                    </p:commandButton>     <br/>
+                                    </p:column>                                    
+                                </h:panelGrid>
+                            </p:panel>
+                        </h:panelGroup>
+
+                        <h:panelGrid columns="2">
+                            <p:commandButton rendered="#{PostGrabacionRCNBeans.renderedNAFS}"
+                                             value="&nbsp;Regresar" process="@form"
+                                             update=":frmNuevo"
+                                             actionListener="#{PostGrabacionRCNBeans.regresar()}" />
+
+                            <p:commandButton value="&nbsp;Continuar" rendered="#{!PostGrabacionRCNBeans.renderedNAFS}"
+                                             process="@form"
+                                             update=":frmNuevo " 
+                                             actionListener="#{PostGrabacionRCNBeans.consultarNAFS}" />
+
+                            <p:commandButton rendered="#{PostGrabacionRCNBeans.renderedNAFS}"
+                                             value="&nbsp;Continuar"
+                                             action="#{PostGrabacionRCNBeans.validarExistenciaDeUnInscritoConBotonContinuar}"
+                                             process="@form"
+                                             update=":frmNuevo :frmNuevo:idVerificar" />
+
+                        </h:panelGrid>
+                    </p:tab>
+
+                    <p:tab id="padresTFTab" title="Padres" rendered="#{PostGrabacionRCNBeans.renderedNAFS}">
+                        <p:panel id="panelTFMadre" header="Identificacion de la Madre">
+                            <h:panelGrid id="panelGridTFDocumentoMadre" columns="4"  cellpadding="5">                          
+                                <p:column>
+                                    <h:outputLabel id="idClaseDocumentMadre" value="Clase de documento de Identidad" />                                                  
+                                    <h:selectOneMenu id="tipoDocumentMadre"
+                                                     value="#{PostGrabacionRCNBeans.rcn.claseDocIdentidadMadre.claseDoc}">
+                                        <br/>
+                                        <f:selectItem itemLabel="Seleccione" itemValue="null" />
+                                        <f:selectItems value="#{PostGrabacionRCNBeans.listPadreRCN}"
+                                                       var="evento" itemValue="#{evento.tipoDoc}"
+                                                       itemLabel="#{evento.descripcion}" />
+                                        <p:ajax
+                                            listener="#{PostGrabacionRCNBeans.validarMadreConTF()}"
+                                            process="@this"
+                                            update=":frmNuevo:tvPestanas:idDocumentMadre :frmNuevo:tvPestanas:idFolioMadre :frmNuevo:tvPestanas:idTomoMadre" />
+                                    </h:selectOneMenu>
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(140)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(140)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(140)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                    
+                                    <p:tooltip for="tipoDocumentMadre">
+                                         ""Si la Clase de Documento del registro físico no está en la lista,
+                                          <br/>
+                                          seleccione OTRO o si está vacío, seleccione Sin Información"
+                                    </p:tooltip>
+                                </p:column>
+
+                                <p:column>
+                                    <h:outputLabel value="Numero de Documento" />
+                                    <br></br>
+                                    <p:inputText id="idDocumentMadre"
+                                                 value="#{PostGrabacionRCNBeans.rcn.numDocIdentidadMadre}"
+                                                 disabled="#{PostGrabacionRCNBeans.renderedTomoYFolioDeMadre}"
+                                                 style="Width:150px" />
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(141)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(141)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(141)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+
+                                </p:column>
+                                <p:column>
+                                    <h:outputLabel value="Tomo" />
+                                    <br />
+                                    <p:inputText id="idTomoMadre"
+                                                 value="#{PostGrabacionRCNBeans.tomoMadre}" style="Width:50px"
+                                                 disabled="#{!PostGrabacionRCNBeans.renderedTomoYFolioDeMadre}" />
+                                </p:column>
+
+                                <p:column>
+                                    <h:outputLabel value="Folio" />
+                                    <br/>
+                                    <p:inputText id="idFolioMadre"
+                                                 value="#{PostGrabacionRCNBeans.folioMadre}" style="Width:50px"
+                                                 disabled="#{!PostGrabacionRCNBeans.renderedTomoYFolioDeMadre}" />
+                                </p:column>
+                            </h:panelGrid>
+
+                            <h:panelGrid id="panelGridTFMadre" columns="2" cellpadding="5">
+                                <p:column rendered="#{PostGrabacionRCNBeans.verificar}">
+                                    <h:outputLabel id="primerNombreMadre"
+                                                   value="Primer Nombre Madre" />
+                                    <br/>
+                                    <p:inputText id="idPrimerNombreMadre"
+                                                 value="#{PostGrabacionRCNBeans.rcn.primerNombreMadre}"
+                                                 style="Width:150px" />
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(144)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(144)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(144)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                    <p:message id="msgIdPrimerNombreMadre"
+                                               for="idPrimerNombreMadre" />
+                                </p:column>
+
+                                <p:column rendered="#{PostGrabacionRCNBeans.verificar}">
+                                    <h:outputLabel id="segundoNombreMadre"
+                                                   value="segundo Nombre Madre" />
+                                    <br></br>
+                                    <p:inputText id="idsegundoNombreMadre"
+                                                 value="#{PostGrabacionRCNBeans.rcn.segundoNombreMadre}"
+                                                 style="Width:150px" />
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(145)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(145)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(145)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                </p:column>
+
+                                <p:column rendered="#{PostGrabacionRCNBeans.verificar}">
+                                    <h:outputLabel id="primerApellidoMadre"
+                                                   value="Primer Apellido Madre" />
+                                    <br/>
+                                    <p:inputText id="idsPrimerApellidoMadre"
+                                                 value="#{PostGrabacionRCNBeans.rcn.primerApellidoMadre}"
+                                                 style="Width:150px" />
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(142)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(142)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(142)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                    <p:message id="msgidsPrimerApellidoMadre"
+                                               for="idsPrimerApellidoMadre" />
+                                </p:column>
+
+                                <p:column rendered="#{PostGrabacionRCNBeans.verificar}">
+                                    <h:outputLabel id="segundoApellidoMadre"
+                                                   value="Segundo Apellido Madre" />
+                                    <br/>
+                                    <p:inputText id="idsSegundoApellidoMadre"
+                                                 value="#{PostGrabacionRCNBeans.rcn.segundoApellidoMadre}"
+                                                 style="Width:150px" />
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(143)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(143)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(143)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                </p:column>
+
+                                <p:column rendered="#{PostGrabacionRCNBeans.verificar}">
+                                    <h:outputLabel value="Primera Nacionalidad:" />
+                                    <br/>
+                                    <p:selectOneMenu id="idPrimerNacionalidadMadre"
+                                                     value="#{PostGrabacionRCNBeans.rcn.primeraNacionalidadMadre.codPais}"
+                                                     filter="true" filterMatchMode="startsWith"
+                                                     style="width:200px;">
+                                        <f:selectItem itemLabel="Seleccione" itemValue="#{null}" />
+                                        <f:selectItems value="#{PostGrabacionRCNBeans.listPais}"
+                                                       var="pais" itemValue="#{pais.codPais}"
+                                                       itemLabel="#{pais.descripcion}" />
+                                    </p:selectOneMenu>
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(176)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(176)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(176)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                </p:column> 
+                            </h:panelGrid>
+                        </p:panel>
+
+                        <p:panel id="panelTFPadre" header="Identificacion del Padre"  
+                                 rendered="#{PostGrabacionRCNBeans.renderedNAFS  and PostGrabacionRCNBeans.renderedTipoDeFiliacion}"   >
+                            <h:panelGrid id="panelGridTFDocumentopadre" columns="4"
+                                         cellpadding="5">
+
+                                <p:column>
+                                    <h:outputLabel id="idClaseDocumentpadre" value="Clase de documento de Identidad" />                                                  
+                                    <br />
+                                    <h:selectOneMenu id="tipoDocumentPadre"
+                                                      value="#{PostGrabacionRCNBeans.rcn.claseDocIdentidadPadre.claseDoc}">
+                                        <f:selectItem itemLabel="Seleccione" itemValue="null" />
+                                        <f:selectItems value="#{PostGrabacionRCNBeans.listPadreRCN}"
+                                                       var="evento" itemValue="#{evento.tipoDoc}"
+                                                       itemLabel="#{evento.descripcion}" />
+                                        <p:ajax
+                                            listener="#{PostGrabacionRCNBeans.validarPadreConTF()}"
+                                            process="@this"
+                                            update=":frmNuevo:tvPestanas:idDocumentPadre :frmNuevo:tvPestanas:idFolioPadre :frmNuevo:tvPestanas:idTomoPadre" />
+                                    </h:selectOneMenu>
+
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(147)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(147)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(147)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                    <p:tooltip for="tipoDocumentPadre">
+                                         ""Si la Clase de Documento del registro físico no está en la lista,
+                                          <br/>
+                                          seleccione OTRO o si está vacío, seleccione Sin Información"
+                                    </p:tooltip>
+                                </p:column>
+
+                                <p:column>
+                                    <h:outputLabel value="Numero de Documento" />
+                                    <br />
+                                    <p:inputText id="idDocumentPadre"
+                                                 value="#{PostGrabacionRCNBeans.rcn.numeroDocIdentidadPadre}"
+                                                 disabled="#{PostGrabacionRCNBeans.renderedTomoYFolioDePadre}"
+                                                 style="Width:150px" />
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(148)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(148)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(148)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                </p:column>
+
+                                <p:column>
+                                    <h:outputLabel value="Tomo" /><br/>                                  
+                                    <p:inputText id="idTomoPadre"
+                                                 value="#{PostGrabacionRCNBeans.tomoPadre}" style="Width:50px"
+                                                 disabled="#{!PostGrabacionRCNBeans.renderedTomoYFolioDePadre}" />
+                                </p:column>
+
+                                <p:column>
+                                    <h:outputLabel value="Folio" /><br/>                                  
+                                    <p:inputText id="idFolioPadre"
+                                                 value="#{PostGrabacionRCNBeans.folioPadre}" style="Width:50px"
+                                                 disabled="#{!PostGrabacionRCNBeans.renderedTomoYFolioDePadre}" />
+                                </p:column>
+                            </h:panelGrid>
+
+                            <h:panelGrid id="panelGridTFpadre" columns="2" cellpadding="5">
+                                <p:column rendered="#{PostGrabacionRCNBeans.verificar}">
+                                    <h:outputLabel id="primerNombrePadre"
+                                                   value="Primer Nombre Padre" />
+                                    <br />
+                                    <p:inputText id="idPrimerNombrePadre"
+                                                 value="#{PostGrabacionRCNBeans.rcn.primerNombrePadre}"
+                                                 style="Width:150px" />
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(151)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(151)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(151)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                    <p:message id="msgIdPrimerNombrePadre"
+                                               for="idPrimerNombrePadre" />
+                                </p:column>
+
+                                <p:column rendered="#{PostGrabacionRCNBeans.verificar}">
+                                    <h:outputLabel id="segundoNombrePadre"
+                                                   value="segundo Nombre Padre" />
+                                    <br></br>
+                                    <p:inputText id="idsegundoNombrePadre"
+                                                 value="#{PostGrabacionRCNBeans.rcn.segundoNombrePadre}"
+                                                 style="Width:150px" />
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(152)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(152)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(152)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                </p:column>
+
+                                <p:column rendered="#{PostGrabacionRCNBeans.verificar}">
+                                    <h:outputLabel id="primerApellidoPadre"
+                                                   value="Primer Apellido Padre" />
+                                    <br></br>
+                                    <p:inputText id="idsPrimerApellidoPadre"
+                                                 value="#{PostGrabacionRCNBeans.rcn.primerApellidoPadre}"
+                                                 style="Width:150px" />
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(149)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(149)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(149)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                    <p:message id="msgIdsPrimerApellidoPadre"
+                                               for="idsPrimerApellidoPadre" />
+                                </p:column>
+
+                                <p:column rendered="#{PostGrabacionRCNBeans.verificar}">
+                                    <h:outputLabel id="segundoApellidoPadre"
+                                                   value="Segundo Apellido Padre" />
+                                    <br />
+                                    <p:inputText id="idsSegundoApellidoPadre"
+                                                 value="#{PostGrabacionRCNBeans.rcn.segundoApellidoPadre}"
+                                                 style="Width:150px" />
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(150)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(150)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(150)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                </p:column>
+
+                                <p:column rendered="#{PostGrabacionRCNBeans.verificar}">
+                                    <h:outputLabel value="Primera Nacionalidad:" />
+                                    <br/>
+                                    <p:selectOneMenu id="idPrimerNacionalidadPadre"
+                                                     value="#{PostGrabacionRCNBeans.rcn.primeraNacionalidadPadre.codPais}"
+                                                     filter="true" filterMatchMode="startsWith"
+                                                     style="width:200px;">
+                                        <f:selectItem itemLabel="Seleccione" itemValue="#{null}" />
+                                        <f:selectItems value="#{PostGrabacionRCNBeans.listPais}"
+                                                       var="pais" itemValue="#{pais.codPais}"
+                                                       itemLabel="#{pais.descripcion}" />
+                                    </p:selectOneMenu>
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(178)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(178)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(178)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                </p:column>
+                            </h:panelGrid>
+
+                        </p:panel>
+                    </p:tab>  
+
+                    <p:tab id="denunciantesTFilTab" title="Denunciantes" rendered="#{PostGrabacionRCNBeans.renderedNAFS}">
+                        <p:panel id="panelTFDenunciante" header="Denunciante">
+                            <h:panelGrid id="idpanelTFlDenunciante" columns="2"
+                                         cellpadding="5">
+                                <p:column>
+                                    <h:outputLabel id="tipoDeclarante" value="Tipo de declarante" />&nbsp; 
+                                    <h:selectOneMenu
+                                        id="idTipoDeclarante"
+                                        value="#{PostGrabacionRCNBeans.rcn.tipoDeclarante}">
+                                        <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                        <f:selectItem itemLabel="Persona Juridica" itemValue="J" />
+                                        <f:selectItem itemLabel="Persona Natural" itemValue="N" />
+                                        <p:ajax
+                                            update=":frmNuevo, :frmNuevo:tvPestanas:idPGPersonaJuridica :frmNuevo:tvPestanas:idPGPersonaNatural"
+                                            listener="#{PostGrabacionRCNBeans.validarTipodeclarante()}" />
+                                    </h:selectOneMenu>
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(153)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(153)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(153)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                </p:column>
+                            </h:panelGrid>
+                        </p:panel>
+
+                        <h:panelGroup id="idPGPersonaJuridica" rendered="#{PostGrabacionRCNBeans.rendertipoDeclaranteJuridico}">
+                            <p:panel id="panelDenunciantePerJuridica" header="">
+
+                                <h:panelGrid id="panelTFClaseDocumentoPerJuridica" columns="2" cellpadding="5">                                          
+                                    <p:column
+                                        rendered="#{PostGrabacionRCNBeans.rendertipoDeclaranteJuridico}">
+                                        <h:outputLabel id="personaJuridica" value="Tipo de Documento persona juridica" />                                                      
+                                        <br />
+                                        <h:selectOneMenu id="idPersonaJuridica"
+                                                         value="#{PostGrabacionRCNBeans.rcn.tipoDeclaranteJuridico.codTipoDeclaranteJuridico}">
+                                            <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                            <f:selectItems
+                                                value="#{PostGrabacionRCNBeans.listDeclaranteJuridico}"
+                                                var="evento" itemValue="#{evento.codTipoDeclaranteJuridico}"
+                                                itemLabel="#{evento.descripcion}" />
+                                        </h:selectOneMenu>
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(154)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(154)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(154)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column> <br/>
+
+                                    <p:column
+                                        rendered="#{PostGrabacionRCNBeans.rendertipoDeclaranteJuridico}">
+                                        <h:outputLabel value="Descripcion Del Declarante" />
+                                        <br />
+                                        <p:inputText value="#{PostGrabacionRCNBeans.notaOtro}" />
+                                    </p:column>
+                                </h:panelGrid>
+                            </p:panel>
+                        </h:panelGroup>
+
+                        <h:panelGroup id="idPGPersonaNatural" rendered="#{PostGrabacionRCNBeans.rendertipoDeclaranteNatural}">
+                            <p:panel id="panelDenunciantePerNatural" header="Datos Persona Natural">
+                                <h:panelGrid id="panelSerailClaseDocumentoPerNatural"
+                                             columns="2" cellpadding="5">
+                                    <p:column
+                                        rendered="#{PostGrabacionRCNBeans.rendertipoDeclaranteNatural}">
+                                        <h:outputLabel id="personaNatural"
+                                                       value="Clase Documento Identidad" />
+                                        <br/>
+
+                                        <h:selectOneMenu id="idPersonaNatural"
+                                                         value="#{PostGrabacionRCNBeans.rcn.claseDocIdentidadDeclarante.claseDoc}">
+                                            <f:selectItem itemLabel="Seleccione" itemValue="null" />
+                                            <f:selectItems
+                                                value="#{PostGrabacionRCNBeans.listDeclarante}" var="evento"
+                                                itemValue="#{evento.tipoDoc}"
+                                                itemLabel="#{evento.descripcion}" />
+
+                                        </h:selectOneMenu>
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(155)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(155)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(155)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column>
+
+                                    <p:column
+                                        rendered="#{PostGrabacionRCNBeans.rendertipoDeclaranteNatural}">
+                                        <h:outputLabel id="NumeroDocumentoDeclarante"
+                                                       value="Nuemro Documento" />
+                                        <br />
+                                        <p:inputText id="idNumeroDocumentoDeclarante"
+                                                     value="#{PostGrabacionRCNBeans.rcn.numDocIdentidadDeclarante}">
+                                        </p:inputText>
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(156)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(156)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(156)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column>
+                                </h:panelGrid>
+
+
+                                <h:panelGrid id="panelTFPersNatural" columns="2" cellpadding="5">
+                                    <p:column
+                                        rendered="#{PostGrabacionRCNBeans.verificar}">
+                                        <h:outputLabel id="primerNombreDeclarante"
+                                                       value="Primer Nombre" />
+                                        <br />
+                                        <p:inputText id="idPrimerNombreDeclaranteNatural"
+                                                     value="#{PostGrabacionRCNBeans.rcn.primerNombreDeclarante}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(159)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(159)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(159)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                        <p:message id="msgIdPrimerNombreDeclaranteNatural"
+                                                   for="idPrimerNombreDeclaranteNatural" />
+                                    </p:column>
+
+                                    <p:column
+                                        rendered="#{PostGrabacionRCNBeans.verificar}">
+                                        <h:outputLabel id="segundoNombreDeclarante"
+                                                       value="segundo Nombre" /><br/>
+
+                                        <p:inputText id="idSegundoNombreDeclarante"
+                                                     value="#{PostGrabacionRCNBeans.rcn.segundoNombreDeclarante}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(160)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(160)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(160)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column>
+
+                                    <p:column
+                                        rendered="#{PostGrabacionRCNBeans.verificar}">
+                                        <h:outputLabel id="primerApellidoDeclaranteNatural"
+                                                       value="Primer Apellido" /><br/>
+
+                                        <p:inputText id="idPrimerApellidoDeclaranteNatural"
+                                                     value="#{PostGrabacionRCNBeans.rcn.primerApellidoDeclarante}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(157)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(157)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(157)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                        <p:message id="msgIdPrimerApellidoDeclaranteNatural"
+                                                   for="idPrimerApellidoDeclaranteNatural" />
+                                    </p:column> <br />
+
+                                    <p:column
+                                        rendered="#{PostGrabacionRCNBeans.verificar}">
+                                        <h:outputLabel id="particula" value="Particula" />&nbsp;
+
+                                        <h:selectOneMenu
+                                            id="idParticula"
+                                            value="#{PostGrabacionRCNBeans.rcn.particulaDeclarante}">
+                                            <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                            <f:selectItems value="#{PostGrabacionRCNBeans.listParticula}"
+                                                           var="particula" itemValue="#{particula.PARId}"
+                                                           itemLabel="#{particula.PARDescr}" />
+
+                                        </h:selectOneMenu>
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(161)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(161)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(161)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column><br/>
+
+                                    <p:column
+                                        rendered="#{PostGrabacionRCNBeans.verificar}">
+                                        <h:outputLabel id="segundoApellidoDeclarante"
+                                                       value="Segundo Apellido" />
+                                        <br />
+                                        <p:inputText id="idSegundoApellidoDeclarante"
+                                                     value="#{PostGrabacionRCNBeans.rcn.segundoApellidoDeclarante}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(158)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(158)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(158)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column>
+                                </h:panelGrid>
+                            </p:panel>
+                        </h:panelGroup>
+                    </p:tab>
+
+                    <p:tab id="testigosTFTab" title="Testigos" rendered="#{PostGrabacionRCNBeans.renderedNAFS}">
+                        <p:panel id="panelTFTestigos" header="Testigos">
+
+                            <h3>Primer Testigo</h3>
+                            <h:panelGrid id="panelTFClaseDocumentoTestigoUno"
+                                         title="Testigo 1" columns="2" cellpadding="5">
+
+                                <p:column>
+                                    <h:outputLabel id="testigoUno" value="Clase Documento Identidad" />                                                 
+                                    <br />
+                                    <h:selectOneMenu id="idtestigoUno"
+                                                     value="#{PostGrabacionRCNBeans.rcn.claseDocIdentidadTestigo1.claseDoc}">
+
+                                        <f:selectItem itemLabel="Seleccione" itemValue="null" />
+                                        <f:selectItems value="#{PostGrabacionRCNBeans.listTestigos}"
+                                                       var="evento" itemValue="#{evento.tipoDoc}"
+                                                       itemLabel="#{evento.descripcion}" />
+                                        <p:ajax update=":frmNuevo:tvPestanas:idPGPTestigo1"
+                                                listener="#{PostGrabacionRCNBeans.validarTestigos()}" />
+                                    </h:selectOneMenu>
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(162)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(162)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(162)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                </p:column>
+
+                                <p:column>
+                                    <h:outputLabel id="NumeroTDocumentoTestigoUno"
+                                                   value="Numero Documento" />
+                                    <br />
+                                    <p:inputText id="idNumeroDocumentTestigoUno"
+                                                 value="#{PostGrabacionRCNBeans.rcn.numDocIdentidadTestigo1}">
+                                    </p:inputText>
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(163)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(163)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(163)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                </p:column>
+                            </h:panelGrid>
+
+                            <h:panelGroup id="idPGPTestigo1"  rendered="#{PostGrabacionRCNBeans.verificar}">                                       
+                                <h:panelGrid id="panelTFTestigoUno" title="Testigo 1"  columns="2" cellpadding="5">                                          
+                                    <p:column>
+                                        <h:outputLabel id="primerApellidoTestigo1" value="Primer Apellido" />											
+                                        <br />
+                                        <p:inputText id="idPrimerApellidoTestigo1"
+                                                     value="#{PostGrabacionRCNBeans.rcn.primerApellidoTestigo1}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(164)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(164)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(164)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                        <p:message id="msgIdPrimerApellidoTestigo1" for="idPrimerApellidoTestigo1" />                                                   
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel id="segundoApellidoTestigo1"
+                                                       value="Segundo Apellido" />
+                                        <br />
+                                        <p:inputText id="idSegundoApellidoTestigo1"
+                                                     value="#{PostGrabacionRCNBeans.rcn.segundoApellidoTestigo1}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(165)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(165)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(165)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel id="primerNombreTestigo1" value="Primer Nombre" />
+                                        <br />
+                                        <p:inputText id="idPrimerNombreTestigo1"
+                                                     value="#{PostGrabacionRCNBeans.rcn.primerNombreTestigo1}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(166)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(166)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(166)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                        <p:message id="msgIdPrimerNombreTestigo1"
+                                                   for="idPrimerNombreTestigo1" />
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel id="segundoNombreTestigo1"
+                                                       value="segundo Nombre" />
+                                        <br />
+                                        <p:inputText id="idSegundoNombreTestigo1"
+                                                     value="#{PostGrabacionRCNBeans.rcn.segundoNombreTestigo1}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(167)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(167)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(167)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column>
+                                </h:panelGrid>
+                            </h:panelGroup>
+                            <p:separator />
+
+
+                            <h3>Segundo Testigo</h3>
+                            <h:panelGrid id="panelSerailClaseDocumentoTestigoDos"
+                                         title="Testigo 2" columns="2" cellpadding="5">
+                                <p:column>
+
+                                    <h:outputLabel id="testigoDos"
+                                                   value="Clase Documento Identidad" />
+                                    <br />
+                                    <h:selectOneMenu id="idtestigoDos"
+                                                     value="#{PostGrabacionRCNBeans.rcn.claseDocIdentidadTestigo2.claseDoc}">
+                                        <f:selectItem itemLabel="Seleccione" itemValue="null" />
+                                        <f:selectItems value="#{PostGrabacionRCNBeans.listTestigos}"
+                                                       var="evento" itemValue="#{evento.tipoDoc}"
+                                                       itemLabel="#{evento.descripcion}" />
+                                        <p:ajax update=":frmNuevo:tvPestanas:idPGPTestigo2"
+                                                listener="#{PostGrabacionRCNBeans.validarTestigos()}" />
+                                    </h:selectOneMenu>
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(169)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(169)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(169)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                </p:column>
+
+                                <p:column>
+                                    <h:outputLabel id="NumeroTDocumentoTestigoDos"
+                                                   value="Numero Documento" /><br />                                  
+                                    <p:inputText id="idNumeroDocumentTestigoDos"
+                                                 value="#{PostGrabacionRCNBeans.rcn.numDocIdentidadTestigo2}">
+                                    </p:inputText>
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(170)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(170)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(170)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                </p:column>
+                            </h:panelGrid>
+
+                            <h:panelGroup id="idPGPTestigo2"
+                                          rendered="#{PostGrabacionRCNBeans.verificar}">
+                                <h:panelGrid id="panelTFTestigoDos" title="Testigo 2" columns="2" cellpadding="5">
+                                    <p:column>
+                                        <h:outputLabel id="primerApellidoTestigo2"
+                                                       value="Primer Apellido" /><br/>                                       
+                                        <p:inputText id="idPrimerApellidoTestigo2"
+                                                     value="#{PostGrabacionRCNBeans.rcn.primerApellidoTestigo2}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(171)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(171)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(171)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                        <p:message id="msgIdPrimerApellidoTestigo2" for="idPrimerApellidoTestigo2" />                                                  
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel id="segundoApellidoTestigo2"
+                                                       value="Segundo Apellido" /><br/>
+
+                                        <p:inputText id="idSegundoApellidoTestigo2"
+                                                     value="#{PostGrabacionRCNBeans.rcn.segundoApellidoTestigo2}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(172)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(172)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(172)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel id="primerNombreTestigo2" value="Primer Nombre" />
+                                        <br />
+                                        <p:inputText id="idPrimerNombreTestigo2"
+                                                     value="#{PostGrabacionRCNBeans.rcn.primerNombreTestigo2}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(173)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(173)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(173)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                        <p:message id="msgIdPrimerNombreTestigo2"
+                                                   for="idPrimerNombreTestigo2" />
+                                    </p:column>
+
+                                    <p:column>
+                                        <h:outputLabel id="segundoNombreTestigo2"
+                                                       value="segundo Nombre" /><br />                                      
+                                        <p:inputText id="idSegundoNombreTestigo2"
+                                                     value="#{PostGrabacionRCNBeans.rcn.segundoNombreTestigo2}" />
+                                        <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(174)}"								    
+                                                         oncomplete="dlgNuevaObser.show();" 
+                                                         actionListener="#{PostGrabacionRCNBeans.listarObservaciones(174)}"
+                                                         process="@this"
+                                                         style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(174)}"
+                                                         update=":frmNuevaObser">
+                                        </p:commandButton>
+                                    </p:column>
+                                </h:panelGrid>
+                            </h:panelGroup>				 
+                        </p:panel>
+
+                    </p:tab>
+
+                    <p:tab id="idNotasTab" title="Notas" rendered="#{PostGrabacionRCNBeans.renderedNAFS}">					
+                        <p:panel id="panelNotas" header="Post Grabacion Expedicion">
+                            <h:panelGrid id="panelGridTtipoAntecedente"  columns="2" cellpadding="5">    
+                                <p:column>
+                                    <h:outputLabel id="tipoDocAntecedente"
+                                                   value="Tipo Documento de Antecedente:" />
+                                    <br></br>
+                                    <h:selectOneMenu id="idTipoDocAntecedente" style="width:200px"
+                                                     value="#{PostGrabacionRCNBeans.rcn.tipoDocAntecedente.codTipoDocAntecedente}">
+                                        <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                        <f:selectItems
+                                            value="#{PostGrabacionRCNBeans.listTipoDocAntecedente}"
+                                            var="lista" itemLabel="#{lista.descripcion}"
+                                            itemValue="#{lista.codTipoDocAntecedente}" />
+
+                                        <p:ajax event="change" 
+                                                update="@form :frmNuevo:tvPestanas:descripcionTipoAntecedente"                                               
+                                                listener="#{PostGrabacionRCNBeans.obtenerNotasPorTipoDocAntecedente()}"
+                                                 />
+
+                                    </h:selectOneMenu>
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(181)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(181)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(181)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                     <p:tooltip for="idTipoDocAntecedente">
+                                         Si el Tipo Documento Antecedente está errado o no existe en la lista, 
+                                          <br/>
+                                         seleccione "OT", Otro, si está vacío, seleccione "SI".
+                                    </p:tooltip>                                  
+                                </p:column><br/>
+
+                                <p:column>
+                                    <h:outputLabel  value="Descripcion del Documento Antecedente" /><br/>                                                                                  
+                                    <p:inputText 
+                                        id="descripcionTipoAntecedente" 
+                                        disabled="#{!PostGrabacionRCNBeans.renderedDescricionTipoAntecedente}"
+                                        value="#{PostGrabacionRCNBeans.descDocumentAntecedente}"
+                                        size="48"/>                                                                                  
+                                    <p:commandButton icon="#{PostGrabacionRCNBeans.obtenerIconoObservacionesRCN(186)}"								    
+                                                     oncomplete="dlgNuevaObser.show();" 
+                                                     actionListener="#{PostGrabacionRCNBeans.listarObservaciones(186)}"
+                                                     process="@this"
+                                                     style="#{PostGrabacionRCNBeans.obtenerColorIconoObservacionesRCN(186)}"
+                                                     update=":frmNuevaObser">
+                                    </p:commandButton>
+                                </p:column>
+                            </h:panelGrid> 
+                            <p:dataTable id="listNotas" style="width:530px;" var="nota"
+                                         editable="true" editMode="cell"
+                                         value="#{PostGrabacionRCNBeans.listNotas}"
+                                         rowKey="#{nota.codNota}"
+                                         selection="#{PostGrabacionRCNBeans.selectListNotas}">
+
+                                <p:column selectionMode="multiple"
+                                          style="width:16px;text-align:center" />
+                                <p:column headerText="Codigo Nota" style="width:100px">
+                                    <h:outputText value="#{nota.codNota}" />
+                                </p:column>
+
+                                <p:column headerText="Descripcion">
+                                    <h:outputText value="#{nota.descripcionNota}" />
+                                </p:column>
+
+                                <p:column headerText="Comentario" style="font-size: 11px">
+                                    <p:inputText value="#{nota.descripcionUsuario}" />
+                                </p:column>
+
+                                <p:column selectionMode="multiple" headerText="firma"
+                                          style="width:16px;text-align:center" />
+
+                                <f:facet name="footer">
+                                    <p:commandButton value="Aceptar" />
+                                </f:facet>
+
+                            </p:dataTable>
+                        </p:panel>
+                    </p:tab>
+
+                    <p:tab id="idFirmas" title="Firmas" rendered="#{PostGrabacionRCNBeans.renderedNAFS}">
+                        <p:selectManyCheckbox id="basic" layout="grid" columns="1"
+                                              value="#{PostGrabacionRCNBeans.selectedFirmas}">
+                            <f:selectItem itemLabel="FALTA FIRMA DEL DECLARANTE " itemValue="FD" />
+                            <f:selectItem itemLabel="FALTA FIRMA DEL FUNCIONARIO QUE AUTRIZA EL RECONOCIMIENTO"
+                                          itemValue="FFA" />
+                            <f:selectItem
+                                itemLabel="FALTA FIRMA DEL FUNCIONARIO QUE AUTORIZA EL REGISTRO"
+                                itemValue="FFR" />
+                            <f:selectItem
+                                itemLabel="FALTA FIRMA DEL PADRE O LA MADRE EN RECONOCIMIENTO"
+                                itemValue="FP" />
+                            <f:selectItem itemLabel="FALTA FIRMA DEL TESTIGO1" itemValue="FT1" />
+                            <f:selectItem itemLabel="FALTA FIRMA DEL TESTIGO2" itemValue="FT2" />
+
+                            <f:selectItem
+                                itemLabel="FALTA FIRMA DE FUNCIONARIO NO AUTORIZADO"
+                                itemValue="FNA" />
+                        </p:selectManyCheckbox>
+
+                    </p:tab>
+                </p:tabView>
+
+                <p:dialog header="Imprimir Borrador" widgetVar="dlgImprimirBorrador" 
+                          position="top" closable="false"
+                          id="dlgBorr" modal="true" minHeight="40">
+                    <p:scrollPanel style="width: 600px; height: 200px" mode="native">
+                        <ui:include src="#{PostGrabacionRCNBeans.imprimirBorrador()}"/>
+                    </p:scrollPanel>
+                </p:dialog>
+                <p:dialog header="Advertencia" widgetVar="dlgConfirmacionGuardarRCN" 
+                          position="top" closable="false"
+                          id="dlgConfGuardarR" modal="true" minHeight="40">
+                    <p:scrollPanel style="width: 500px; height: 250px" mode="native">
+                        <ui:include src="#{PostGrabacionRCNBeans.abrirConfirmacionGuardar()}"/>
+                    </p:scrollPanel>
+                </p:dialog>   
+            </h:form>
+
+            <h:form id="frmNuevaObser">
+                <p:dialog header="Nueva Observacion" widgetVar="dlgNuevaObser"
+                          resizable="false" id="dlgNuevaObser" modal="true">
+
+                    <p:dataTable id="listObser" style="width:630px;" var="lista"
+                                 editable="true" editMode="cell"
+                                 value="#{PostGrabacionRCNBeans.listObservaciones}"
+                                 rowKey="#{lista.codigoObservacion}"
+                                 selection="#{PostGrabacionRCNBeans.selectListObservaciones}">
+
+                        <p:column selectionMode="multiple"
+                                  style="width:16px;text-align:center" />
+
+                        <p:column headerText="Codigo Observacion">
+                            <h:outputText value="#{lista.codigoObservacion}" />
+                        </p:column>
+
+                        <p:column headerText="Descripcion">
+                            <h:outputText value="#{lista.descrObservacion}" />
+                        </p:column>
+
+                        <p:column headerText="Nombre del Campo">
+                            <h:outputText value="#{lista.nombreCamposRCX}" />
+                        </p:column>
+
+                        <p:column headerText="Tipo RCX">
+                            <h:outputText value="#{lista.tipoRCX}" />
+                        </p:column>
+
+                        <p:column headerText="Comentario" style="font-size: 11px">
+                            <p:inputText value="#{lista.comentario}" />            
+                        </p:column> 
+
+                        <f:facet name="footer">
+                            <p:commandButton process="@this, @parent:listObser"
+                                             actionListener="#{PostGrabacionRCNBeans.agregarObservacionesSeleccionadas()}"
+                                             value="Aceptar" oncomplete="dlgNuevaObser.hide()" />
+                        </f:facet>
+                    </p:dataTable>
+
+                    <p:panel header="Observaciones asignadas por el sistema">
+                        <p:dataTable id="listObserSistema" style="width:630px;"
+                                     var="lista" value="#{PostGrabacionRCNBeans.asignadasPorSistema}"
+                                     rowKey="#{lista.codigoObservacion}">
+
+                            <p:column headerText="Codigo Observacion">
+                                <h:outputText value="#{lista.codigoObservacion}" />
+                            </p:column>
+
+                            <p:column headerText="Descripcion">
+                                <h:outputText value="#{lista.descrObservacion}" />
+                            </p:column>
+
+                            <p:column headerText="Nombre del Campo">
+                                <h:outputText value="#{lista.nombreCamposRCX}" />
+                            </p:column>
+
+                            <p:column headerText="Tipo RCX">
+                                <h:outputText value="#{lista.tipoRCX}" />
+                            </p:column>
+
+                            <p:column headerText="Comentario" style="font-size: 11px">
+                                <h:outputText value="#{lista.comentario}" />            
+                            </p:column> 
+                        </p:dataTable>
+                    </p:panel>
+
+                </p:dialog>
+            </h:form>
+        </f:view>
+    </ui:define>
+</ui:composition>

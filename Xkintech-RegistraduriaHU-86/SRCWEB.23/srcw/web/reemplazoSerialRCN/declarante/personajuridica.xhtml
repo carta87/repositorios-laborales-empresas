@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!--
+    HU-85
+    Pestaña declarante con estilos como expedir RCN.
+    Autor: David Santana - Nitolo - 2023/10/30
+    -->
+    <p:panelGrid id="personaJuridica" style="width:100%;" rendered="#{ManageBeanReemplazoRCN.denuncianteJuridico}">
+        <p:row>
+            <p:column style="width:21%;">
+                <p:outputLabel id="labelTipoJuridico" value="#{i18n['exprcn.label.declarante.tipojuridio']}:" for="denuncJur_tipoDeclarante"/>
+            </p:column>
+            <p:column colspan="2" >
+                <p:selectOneMenu id="denuncJur_tipoDeclarante" 
+                                 widgetVar="denuncJur_tipoDeclarante"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 value="#{ManageBeanReemplazoRCN.rcn.tipoDeclaranteJuridico}"
+                                 requiredMessage="#{i18n['exprcn.val.error.denunciante.juridicoTipo']} "
+                                 onchange="borrarRequirido(this);borrarRequeridoInput('denuncJur_tipoDeclarante');">
+                    <f:converter converterId="tipoDeclaranteJuridicoJSFConverter"/>
+                    <f:selectItem itemLabel="#{i18n['cmb.contenidobase']}" itemValue="" /> 
+                    <f:selectItems value="#{ManageBeanReemplazoRCN.listadoDeclarantesJuridicos}" var="juridico" 
+                                   itemValue="#{juridico.tipoDeclaranteJuridico}"  
+                                   itemLabel="#{juridico.tipoDeclaranteJuridico.descripcion}"/>
+                    <p:ajax event="change" update="@this"/>
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+        
+         <p:row>            
+            <p:column style="width:21%;">
+                <p:outputLabel value="#{i18n['label.descripcion.delarante.juridico']}:" for="denuncJur_despDeclarante"/>
+            </p:column>
+            <p:column >
+                <p:inputText id="denuncJur_despDeclarante" 
+                             maxlength="100" 
+                             autocomplete="off"
+                             onfocus="componentController.sanitizarString(this, componentController.PIPE_EQ_REGEX);"
+                             onkeypress="if(event.keyCode === 13) {event.preventDefault();};"
+                             value="#{ManageBeanReemplazoRCN.descripcionDeclarante}" >
+                    <p:ajax event="change" update="@this"/>
+                </p:inputText>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>

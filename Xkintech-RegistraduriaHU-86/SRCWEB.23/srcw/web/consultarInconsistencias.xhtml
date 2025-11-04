@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['coninc.label.titulo']}"/>
+                    </h1>
+                </p:outputPanel>
+
+                <h:form id="form">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:messages id="messages"  autoUpdate="true"  />  
+
+                    <p:outputPanel autoUpdate="true">
+                        <!-- Separador del título--> 
+                        <p:separator  styleClass="separador"/><br/>
+                        <p:outputLabel  value="#{i18n['coninc.label.enunciado']}"/><br/>
+                        <p:separator  styleClass="separador"/><br/>
+                    </p:outputPanel>
+
+
+                    <!-- Seleccionar tipo de consulta --> 
+                    <p:outputPanel id="panelOficinas" rendered="#{ctrlConsultarInconsistencias.proceso=='VL-1'}">
+
+                        <p:outputLabel  value="#{i18n['coninc.label.lotefecha']}"/><br/>
+
+                        <p:outputPanel >
+
+                            <br/>
+                            <h:panelGrid columns="2" cellpadding="5">
+                                <h:outputText value="* #{i18n['coninc.label.lote']}" />  
+                                <p:inputText value="#{ctrlConsultarInconsistencias.lote}" 
+                                             id="serial"
+                                             converterMessage="#{i18n['valorNumerico']}"
+                                             styleClass="ani-normalgrisdiez"
+                                             maxlength="60">
+                                </p:inputText>  
+
+                                <h:outputText value="* #{i18n['coninc.label.fechadig']}" />  
+                                <p:calendar value="#{ctrlConsultarInconsistencias.fechaDig}" 
+                                            id="fechaInscripcion" 
+                                            pattern="dd/MM/yyyy"
+                                            locale="es"
+                                            onkeyup="this.value = formateafecha(this.value);"
+                                            maxdate="#{ctrlConsultarInconsistencias.today}"
+                                            >  
+                                    <f:converter converterId="dateJSFConverter"/>
+                                    <f:validator validatorId="maxTodayJSFValidator" /> 
+                                </p:calendar>
+
+                            </h:panelGrid>  
+
+                            <p:separator></p:separator>
+                            <p:commandButton value="#{i18n['coninc.label.continuar']}"   
+                                             action="#{ctrlConsultarInconsistencias.validarSerial()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button   value="#{i18n['coninc.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+                    </p:outputPanel>  
+
+                    <p:outputPanel  rendered="#{ctrlConsultarInconsistencias.proceso=='VL-2'}">
+
+                        <p:outputLabel  value="#{i18n['coninc.label.arcdis']}"/><br/>
+
+                        <p:dataTable var="archivo" 
+                                     value="#{ctrlConsultarInconsistencias.arcDisponibles}"  
+                                     sortBy="nombtre"
+                                     sortOrder="ascending"
+                                     style="width: 400px"
+                                     >
+
+                            <p:column headerText="#{i18n['coninc.label.archivo']}" >  
+                                #{archivo.nombtre}
+                            </p:column>  
+
+                            <p:column headerText="" >  
+                                <p:commandButton 
+                                    value="#{i18n['coninc.label.descargar']}" 
+                                    ajax="false" 
+                                    onclick="PrimeFaces.monitorDownload(start, stop)"   
+                                    icon="ui-icon-arrowthichk-s"
+                                    actionListener="#{ctrlConsultarInconsistencias.descargar(archivo.nombtre)}">  
+                                    <p:fileDownload value="#{ctrlConsultarInconsistencias.file}" />  
+
+                                </p:commandButton> 
+                            </p:column> 
+
+
+                        </p:dataTable>  
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:button   value="#{i18n['coninc.label.finalizar']}" accesskey="c"   href="index.jsp"/>
+
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                </h:form>
+
+            </ui:define>
+        </ui:composition>                   
+    </body>
+</html>
+

@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <p:outputPanel id="panelConsultarGrupo" rendered="#{administrarGrupos.btnConsultarGrupo}">
+        <p:dataTable id="tablaConsulta"
+                     style="width:1000px; margin-left:50px"
+                     value="#{administrarGrupos.gruposEncontrados}"
+                     sortBy="nombre.toUpperCase()"
+                     var="grupo"
+                     rowKey="#{grupo.id}"
+                     rows="10"
+                     rendered="#{administrarGrupos.btnConsultarGrupo}"
+                     paginator="true"
+                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                     rowsPerPageTemplate="10,15,20,25"                     
+                     >
+            <p:column headerText="#{i18n['admingrupos.label.consultaNombre']}"
+                      >
+                <div align="center">
+                    <p:commandLink id="linkNombre" 
+                                   action="#{administrarGrupos.listenerBtnVerDetalleGrupo}"
+                                   update=":administrarGrupos"
+                                   style="text-decoration: underline; color: #4688f1;">
+                        <h:outputText value="#{grupo.nombre}"
+                                      />
+                    <f:setPropertyActionListener value="#{grupo}" target="#{administrarGrupos.grupoCompleto}" />
+                    </p:commandLink>                         
+                </div>                
+            </p:column>
+
+            <p:column 
+                headerText="#{i18n['admingrupos.label.nroRolesAsignados']}">
+                <div align="center">
+                    <h:outputText value="#{grupo.sgrRolesSistemaList.size()}"/>
+                </div>
+            </p:column>              
+
+            <p:column 
+                headerText="#{i18n['admingrupos.label.nroUsuariosGrupo']}">
+                <div align="center">
+                    <h:outputText value="#{grupo.sgrUsuarioList.size()}" />
+                </div>
+            </p:column>
+
+        </p:dataTable>
+    </p:outputPanel>
+</html>

@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <style>
+              .panelGridCSS tr, .panelGridCSS td{
+                  border: none;
+              }
+          </style>
+    </h:head>
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+            <ui:define name="content">
+                <h1>#{i18n['reporterd.estadistico.titulo']} </h1>
+                <h:form>
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    
+                    <p:messages autoUpdate="true" id="mensajes" />
+                    
+                    <p:outputPanel  id="panel-fechas" >
+                        <p:outputLabel style="margin: 20px;" 
+                                       rendered="#{estadisticoRDController.usuarioValido and estadisticoRDController.faseFechas and !estadisticoRDController.faseEstadistico}" 
+                                       value="#{i18n['reporterd.estadistico.enunciado']}"/>
+
+                        <p:separator rendered="#{estadisticoRDController.usuarioValido and estadisticoRDController.faseEstadistico and !estadisticoRDController.faseEstadistico}"/>
+                        
+                        <p:panelGrid columns="8" styleClass="panelGridCSS" style="margin: 20px;" >
+                            <!-- FECHA INICIAL-->
+                            <!--  LISTA DE MESES DEL PERÍODO INICIAL -->
+                            <p:outputLabel value="#{i18n['reporterd.gui.mes']}"
+                                           rendered="#{estadisticoRDController.usuarioValido and estadisticoRDController.mostrarFechas and estadisticoRDController.faseFechas}"/>
+                            <p:selectOneMenu id="meses-inicial"
+                                             value="#{estadisticoRDController.mesIncio}"
+                                             rendered="#{estadisticoRDController.usuarioValido and estadisticoRDController.mostrarFechas and estadisticoRDController.faseFechas}"
+                                             style="min-width: 100px;"
+                                             >
+                                <f:selectItems value="#{estadisticoRDController.mesesInicio}" />
+                            </p:selectOneMenu>
+                            <!--AÑO INICIAL-->
+                            <p:outputLabel value="#{i18n['reporterd.gui.anual']}"
+                                           rendered="#{estadisticoRDController.usuarioValido and estadisticoRDController.mostrarFechas and estadisticoRDController.faseFechas}"/>
+                            <p:selectOneMenu id="anos-inicial" 
+                                             value="#{estadisticoRDController.anoInicio}"
+                                             rendered="#{estadisticoRDController.usuarioValido and estadisticoRDController.mostrarFechas and estadisticoRDController.faseFechas}"
+                                             valueChangeListener="#{estadisticoRDController.cambiarAnoInicial}"
+                                             style="min-width: 100px;"
+                                             >
+                                <p:ajax event="valueChange" update="meses-inicial"/>
+                                <f:selectItems value="#{estadisticoRDController.anosInicio}" />
+                            </p:selectOneMenu>
+                            <!-- FECHA FINAL-->
+                            <!--  LISTA DE MESES DEL PERÍODO FINAL -->
+                            <p:outputLabel value="#{i18n['reporterd.gui.a']}  #{i18n['reporterd.gui.mes']}  "
+                                           rendered="#{estadisticoRDController.usuarioValido and estadisticoRDController.mostrarFechas and estadisticoRDController.faseFechas}"/>
+                            <p:selectOneMenu id="meses-final"
+                                             value="#{estadisticoRDController.mesFin}"
+                                             rendered="#{estadisticoRDController.usuarioValido and estadisticoRDController.mostrarFechas and estadisticoRDController.faseFechas}"
+                                             style="min-width: 100px;"
+                                             >
+                                <f:selectItems value="#{estadisticoRDController.mesesFin}"/>
+                            </p:selectOneMenu>
+                              <!--AÑO FINAL-->
+                            <p:outputLabel value="#{i18n['reporterd.gui.anual']}"
+                                           rendered="#{estadisticoRDController.usuarioValido and estadisticoRDController.mostrarFechas and estadisticoRDController.faseFechas}"/>
+                            <p:selectOneMenu id="anos-fin"
+                                             value="#{estadisticoRDController.anoFin}"
+                                             rendered="#{estadisticoRDController.usuarioValido and estadisticoRDController.mostrarFechas and estadisticoRDController.faseFechas}"
+                                             valueChangeListener="#{estadisticoRDController.cambiarAnoFinal}"
+                                             style="min-width: 100px;"
+                                             >
+                                <p:ajax event="valueChange" update="meses-final"/>
+                                <f:selectItems value="#{estadisticoRDController.anosFin}"/>
+                            </p:selectOneMenu>
+                        </p:panelGrid>
+                    </p:outputPanel>
+                    <!--|
+                        |PANEL EN EL CUAL SE MUESTRA  EL ESTADÍSTICO
+                    -->
+                    <p:outputPanel id="panel-estadistico"  
+                                   autoUpdate="true" 
+                                   >
+                        <p:panelGrid style="margin-top:10px; " styleClass="panelGridCSS" columns="2"> 
+                            <p:outputLabel style="margin:30px;  margin-right: 34px; font-weight:bold;" 
+                                           rendered="#{estadisticoRDController.faseEstadistico}" 
+                                           value="#{i18n['reporterd.gui.reportecotejo.entidad']}"/>
+                            <p:outputLabel rendered="#{estadisticoRDController.faseEstadistico}" value="#{estadisticoRDController.oficina.descripcion}"/>
+                        </p:panelGrid>
+                        
+                        <p:panelGrid style="margin-top:10px;" styleClass="panelGridCSS" columns="2"> 
+                            <p:outputLabel style="margin:30px; margin-right: 50px;  font-weight:bold;" 
+                                           rendered="#{estadisticoRDController.faseEstadistico}" 
+                                           value="#{i18n['reporterd.gui.reportecotejo.tipo']}"/>
+                            <p:outputLabel rendered="#{estadisticoRDController.faseEstadistico}" 
+                                           value="#{estadisticoRDController.oficina.tipoOficina.descripcion}"/>
+                        </p:panelGrid>
+                        
+                        <p:panelGrid style="margin-top:10px; " styleClass="panelGridCSS" columns="6">
+                            <p:outputLabel style="margin-left:30px; font-weight:bold;" 
+                                           rendered="#{estadisticoRDController.faseEstadistico}"  
+                                           value="#{i18n['reporterd.gui.reportecotejo.periodo']}"/>                
+                            <p:outputLabel rendered="#{estadisticoRDController.faseEstadistico}"  
+                                           value="#{estadisticoRDController.mesIncio}"/>
+                            <p:outputLabel rendered="#{estadisticoRDController.faseEstadistico}"
+                                           value="#{estadisticoRDController.anoInicio}"/>
+                            <p:outputLabel style="font-weight:bold;" rendered="#{estadisticoRDController.faseEstadistico}" 
+                                           value="#{i18n['reporterd.gui.a']}"/>                
+                            <p:outputLabel rendered="#{estadisticoRDController.faseEstadistico}"  
+                                           value="#{estadisticoRDController.mesFin}"/>
+                            <p:outputLabel rendered="#{estadisticoRDController.faseEstadistico}"
+                                           value="#{estadisticoRDController.anoFin}"/>
+                        </p:panelGrid>
+                        
+                        <p:dataTable rendered="#{estadisticoRDController.faseEstadistico}"
+                                     style="width:50%; margin: 40px;"
+                                     value="#{estadisticoRDController.estadistico}"
+                                     var="registro"
+                                     >
+                            <f:facet name="header">  
+                                <p:outputLabel value="#{i18n['reporterd.esadisticord.numRegistrosReportados']}"/>
+                            </f:facet> 
+                            <p:columns style="text-align: center;" var="var" 
+                                       value="#{estadisticoRDController.estadistico[0]}" columnIndexVar="i">
+                                <f:facet name="header">  
+                                    #{estadisticoRDController.headers[i]}
+                                </f:facet>  
+                                #{registro[i]}
+                                <f:facet name="footer">
+                                     #{estadisticoRDController.totales[i]}
+                                </f:facet>
+                            </p:columns>   
+                        </p:dataTable>
+                    </p:outputPanel>
+                    <!-- |
+                         | PANEL E LOS BOTONES.
+                    -->
+                    <p:outputPanel  autoUpdate="true" id="botones">
+                        <p:separator rendered="#{estadisticoRDController.usuarioValido}" styleClass="separador"  />
+                        <p:panelGrid columns="8" styleClass="panelGridCSS" style="margin: 20px;">
+                            <p:commandButton id="btn-exportar-e"
+                                             value="#{i18n['boton.exportar.excel.e']}" accesskey="E"
+                                             action="#{estadisticoRDController.exportarAExcel()}"
+                                             rendered="#{estadisticoRDController.faseEstadistico}"
+                                             ajax="false"/>
+                            
+                            <p:commandButton id="btn-exportar-p"
+                                             value="#{i18n['boton.exportar.pdf.p']}" accesskey="P"
+                                             action="#{estadisticoRDController.exportarAPDF()}"
+                                             rendered="#{estadisticoRDController.faseEstadistico}"
+                                             ajax="false"/>
+                            
+                            <p:commandButton id="boton-continuar"
+                                             value="#{i18n['boton.continuar']}" 
+                                             update="panel-estadistico panel-fechas"
+                                             accesskey="O"
+                                             action="#{estadisticoRDController.ejecutar()}"
+                                             rendered="#{estadisticoRDController.usuarioValido and !estadisticoRDController.faseEstadistico}"/>
+                            
+                            <p:button id="cancelar" rendered="#{estadisticoRDController.usuarioValido}" 
+                                      value="#{i18n['boton.cancelar']}" accesskey="c"  href="index.jsp"/>
+                        </p:panelGrid>       
+                    </p:outputPanel>
+                </h:form>
+            </ui:define>
+        </ui:composition> 
+    </body>
+</html>
+

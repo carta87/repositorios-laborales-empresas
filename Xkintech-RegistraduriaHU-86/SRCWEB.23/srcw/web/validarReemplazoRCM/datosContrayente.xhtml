@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:fieldset legend="#{i18nMatrimonio['datosContrayente']}"
+                toggleable="true"
+                rendered="#{reemplazoSerialRCMCtrl.fase3}"
+                id="datosContrayente">
+        <h:panelGrid columns="6" width="100%" rendered="#{reemplazoSerialRCMCtrl.fase3}"
+                     id="datosContrayentePanelGrid">
+            <!--Clase Documento Contrayente-->
+            <p:outputLabel value="#{i18n['label.clasedoc']}:*" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="2">
+                <h:selectOneMenu value="#{reemplazoSerialRCMCtrl.rcmNuevo.claseDocContrayente.claseDoc}" 
+                                 required="true" 
+                                 label="#{i18nMatrimonio['expedir.rcm.pestaña.datosContrayentes']}: #{i18n['label.clasedoc']}"
+                                 id="tipoDocElContrayenteRCMNuevo"
+                                 styleClass="ani-normalgrisdiez"
+                                 disabled="#{reemplazoSerialRCMCtrl.saveOk}"
+                                 valueChangeListener="#{reemplazoSerialRCMCtrl.claseDocContrayenteValueChange}">
+                    <!-- or empty reemplazoSerialRCMCtrl.editMap['claseDocumentoContrayente'] -->
+                    <p:ajax update=":mainForm:growl :mainForm:messages datosContrayentePanelGrid :mainForm:confirmartionDialog"
+                            event="valueChange"/>
+                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                    <f:selectItems value="#{reemplazoSerialRCMCtrl.claseDocumentosElContrayente}"
+                                   var="claseDocumentoElContrayente"
+                                   itemValue="#{claseDocumentoElContrayente.tipoDoc.claseDoc}"
+                                   itemLabel="#{claseDocumentoElContrayente.tipoDoc.descripcion}"/>                                
+                </h:selectOneMenu>
+                <p:message for="tipoDocElContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+
+            <!--Numero Documento Contrayente-->
+            <p:outputLabel value="#{i18n['label.numdoc']}:*" 
+                           styleClass="ani-normal"/>            
+            <h:panelGrid columns="2">
+                <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.numDocContrayente}" 
+                             required="true" 
+                             label="#{i18nMatrimonio['expedir.rcm.pestaña.datosContrayentes']}: #{i18n['label.numdoc']}"
+                             id="numeroDocElContrayenteRCMNuevo"
+                             styleClass="ani-normalgrisdiez"
+                             maxlength="30"
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk or reemplazoSerialRCMCtrl.numDocContrayenteDeshabilitado}"
+                             valueChangeListener="#{reemplazoSerialRCMCtrl.numeroDocContrayenteValueChange}">
+                    <!-- or empty reemplazoSerialRCMCtrl.editMap['numeroDocumentoContrayente'] -->
+                    <p:ajax update=":mainForm:growl :mainForm:messages datosContrayentePanelGrid :mainForm:confirmartionDialog"
+                            event="valueChange"
+                            immediate="true"/>
+                </h:inputText>                    
+                <p:message for="numeroDocElContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!--Primer Apellido Contrayente-->
+            <p:outputLabel value="#{i18n['label.apellido1']}:*" 
+                           styleClass="ani-normal"/>            
+            <h:panelGrid columns="2">
+                <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.primerApellidoContrayente}" 
+                             required="true" 
+                             id="primerApellidoElContrayenteRCMNuevo"
+                             maxlength="60"
+                             styleClass="ani-normalgrisdiez"
+                             onkeypress="return !isNumberKey(event);"
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk}"
+                             label="#{i18nMatrimonio['expedir.rcm.pestaña.datosContrayentes']}: #{i18n['label.apellido1']}"/>
+                <!-- or ((empty reemplazoSerialRCMCtrl.editMap['primerApellidoContrayente']) or (reemplazoSerialRCMCtrl.rcmNuevo.claseDocContrayente.claseDoc eq 'CC' or reemplazoSerialRCMCtrl.rcmNuevo.claseDocContrayente.claseDoc eq 'TI')) -->
+                <p:message for="primerApellidoElContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!--Segundo Apellido Contrayente-->
+            <p:outputLabel value="#{i18n['label.apellido2']}:" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="2">
+                <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.segundoApellidoContrayente}" 
+                             id="segundoApellidoElContrayenteRCMNuevo"
+                             styleClass="ani-normalgrisdiez"
+                             maxlength="60"
+                             onkeypress="return !isNumberKey(event);"
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk}"
+                             label="#{i18nMatrimonio['expedir.rcm.pestaña.datosContrayentes']}: #{i18n['label.apellido2']}"/>
+                <!-- or ((empty reemplazoSerialRCMCtrl.editMap['segundoApellidoContrayente']) or (reemplazoSerialRCMCtrl.rcmNuevo.claseDocContrayente.claseDoc eq 'CC' or reemplazoSerialRCMCtrl.rcmNuevo.claseDocContrayente.claseDoc eq 'TI')) -->
+                <p:message for="segundoApellidoElContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!--Primer Nombre Contrayente-->
+            <p:outputLabel value="#{i18n['label.nombre1']}:*" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="2"
+                         rendered="#{not empty reemplazoSerialRCMCtrl.rcmNuevo}">
+                <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.primerNombreContrayente}" 
+                             required="true" 
+                             id="primerNombreElContrayenteRCMNuevo"
+                             maxlength="60"
+                             styleClass="ani-normalgrisdiez"
+                             onkeypress="return !isNumberKey(event);"
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk}"
+                             label="#{i18nMatrimonio['expedir.rcm.pestaña.datosContrayentes']}: #{i18n['label.nombre1']}"/>
+                <!-- or ((empty reemplazoSerialRCMCtrl.editMap['primerNombreContrayente']) or (reemplazoSerialRCMCtrl.rcmNuevo.claseDocContrayente.claseDoc eq 'CC' or reemplazoSerialRCMCtrl.rcmNuevo.claseDocContrayente.claseDoc eq 'TI')) -->
+                <p:message for="primerNombreElContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!--Segundo Nombre Contrayente-->
+            <p:outputLabel value="#{i18n['label.nombre2']}:" 
+                           styleClass="ani-normal"/>
+            <h:panelGrid columns="2">
+                <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.segundoNombreContrayente}" 
+                             id="segundoNombreElContrayenteRCMNuevo"
+                             maxlength="60"
+                             styleClass="ani-normalgrisdiez"
+                             onkeypress="return !isNumberKey(event);"
+                             readonly="#{reemplazoSerialRCMCtrl.saveOk}"
+                             label="#{i18nMatrimonio['expedir.rcm.pestaña.datosContrayentes']}: #{i18n['label.nombre2']}"/>
+                <!-- or ((empty reemplazoSerialRCMCtrl.editMap['segundoNombreContrayente']) or (reemplazoSerialRCMCtrl.rcmNuevo.claseDocContrayente.claseDoc eq 'CC' or reemplazoSerialRCMCtrl.rcmNuevo.claseDocContrayente.claseDoc eq 'TI')) -->
+                <p:message for="segundoNombreElContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+            <!--Fecha Nacimiento Contrayente-->
+            <p:outputLabel value="#{i18nNacimiento['exprcn.label.fchnacimiento']}:" 
+                           styleClass="ani-normal"/>
+
+            <h:panelGrid columns="2">
+                <h:inputText value="#{reemplazoSerialRCMCtrl.rcmNuevo.fechaNacElContrayente}" 
+                             required="true" 
+                             id="fechaNacimientoROElContrayenteRCMNuevo"
+                             styleClass="ani-normalgrisdiez"
+                             readonly="true"
+                             rendered="#{reemplazoSerialRCMCtrl.saveOk}">
+                    <!-- or (empty reemplazoSerialRCMCtrl.editMap['fechaNacimientoContrayente']) -->
+                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                </h:inputText>
+                <p:calendar label="#{i18nMatrimonio['expedir.rcm.pestaña.datosContrayentes']}: #{i18nNacimiento['exprcn.label.fchnacimiento']}"
+                           
+                            id="fechaNacimientoElContrayenteRCMNuevo"
+                            value="#{reemplazoSerialRCMCtrl.rcmNuevo.fechaNacElContrayente}"
+                            pattern="dd/MM/yyyy"
+                            styleClass="ani-normalgrisdiez"
+                            rendered="#{not reemplazoSerialRCMCtrl.saveOk}"
+                            maxdate="#{reemplazoSerialRCMCtrl.today}"
+                            onkeyup="this.value = formateafecha(this.value);"
+                            navigator="true"
+                            yearRange="c-60:c+10"
+                            locale="es">
+                    <!-- and not empty reemplazoSerialRCMCtrl.editMap['fechaNacimientoContrayente'] -->
+                    <!-- disabled="{(reemplazoSerialRCMCtrl.rcmNuevo.claseDocContrayente.claseDoc eq 'CC' or reemplazoSerialRCMCtrl.rcmNuevo.claseDocContrayente.claseDoc eq 'TI')}" -->
+                    <f:validator validatorId="maxTodayJSFValidator" />
+                    <f:converter converterId="dateJSFConverter"/>
+                </p:calendar>                  
+                <p:message for="fechaNacimientoElContrayenteRCMNuevo" showDetail="false" showSummary="true"/>
+            </h:panelGrid>
+        </h:panelGrid>
+    </p:fieldset>
+</html>

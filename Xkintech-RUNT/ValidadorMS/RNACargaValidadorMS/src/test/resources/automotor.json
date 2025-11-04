@@ -1,0 +1,52 @@
+[
+  {
+    "nroRegistro" : 7453488,
+    "placa": "VAG261",
+    "modelo" : 1966,
+    "estado" : "CANCELADO",
+    "motivoCancelacion" : "PERDIDA_TOTAL",
+    "idAutoridad" : 63594000,
+    "nroSerie" : "B61SX-55528",
+    "automotorNrochasis": "B61SX-55528",
+    "idautoridad" : 68081000,
+    "linea" : { "nombre" : "R 600"
+    },
+    "color" : {
+      "colorPrimario" : "AZUL"
+    },
+    "marca" : {
+      "nombre" : "MACK"
+    },
+    "claseVehiculo" : {
+      "id": 8,
+      "nombre" :"TRACTOCAMION"
+    },
+    "tipoCarroceria": {
+      "id": 2,
+      "nombre" :"FURGON"
+    }
+  },
+  {
+    "nroRegistro" : 7453488,
+    "placa": "UZO881",
+    "modelo" : 1966,
+    "estado" : "CANCELADO",
+    "motivoCancelacion" : "PERDIDA_TOTAL",
+    "idAutoridad" : 63594000,
+    "nroSerie" : "B61SX-55528",
+    "automotorNrochasis": "B61SX-55528",
+    "idautoridad" : 68081000,
+    "linea" : { "nombre" : "R 600"
+    },
+    "color" : {
+      "colorPrimario" : "AZUL"
+    },
+    "marca" : {
+      "nombre" : "MACK"
+    },
+    "claseVehiculo" : {
+      "id": 4,
+      "nombre" :"TRACTOCAMION"
+    }
+  }
+]

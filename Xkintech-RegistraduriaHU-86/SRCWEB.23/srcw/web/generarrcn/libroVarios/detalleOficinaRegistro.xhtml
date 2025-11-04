@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:panelGrid style="width: 100%">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">
+                    #{i18nNacimiento['exprcn.pestanaOficina.detallesOficinaReg']}
+                </p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <p:column>
+                <h:outputText value="#{i18n['libvar.label.clase']}"/>
+            </p:column>
+
+            <p:column>
+                <h:outputText value="#{ManageBeanRCN.datosOficina.tipoOficina.descripcion}"/>
+            </p:column>
+
+            <p:column>
+                <h:outputText value="#{i18n['libvar.label.codigoOficina']}"/>
+            </p:column>
+            
+            <p:column>
+                <h:outputText value="#{ManageBeanRCN.datosOficina.codOficina}"/>
+            </p:column>
+            
+            <p:column>
+                <h:outputText value="#{i18n['libvar.label.nombreOficina']}"/>
+            </p:column>
+
+            <p:column>
+                <h:outputText value="#{ManageBeanRCN.datosOficina.descripcion}"/>
+            </p:column>
+        </p:row>
+        
+         <p:row>
+            <p:column>
+                <h:outputText value="#{i18n['libvar.label.pais']}"/>
+            </p:column>
+            
+            <p:column>
+                <h:outputText value="#{ManageBeanRCN.datosOficina.descPais}"/>
+            </p:column>
+            
+            <p:column>
+                <h:outputText value="#{i18n['libvar.label.departamento']}"/>
+            </p:column>
+            
+            <p:column>
+                <h:outputText value="#{ManageBeanRCN.datosOficina.descDpto}"/>
+            </p:column>
+            
+            <p:column>
+                <h:outputText value="#{i18n['libvar.label.municipio']}"/>
+            </p:column>
+            
+            <p:column>
+                <h:outputText value="#{ManageBeanRCN.datosOficina.descMunicipio}"/>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>
+

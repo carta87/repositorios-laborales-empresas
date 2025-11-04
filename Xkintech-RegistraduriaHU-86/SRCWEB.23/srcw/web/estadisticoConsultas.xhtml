@@ -1,0 +1,400 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+         
+         <style type="text/css">
+            .ui-datatable td,.ui-datatable th {
+                white-space: normal !important;
+               
+                max-width: 50px !important;
+                font-size: 10px !important;
+            }
+            .panelGridCSS tr, .panelGridCSS td{
+                  border: none;
+            }
+         </style>
+    </h:head>
+    <h:body>
+      <ui:composition template="./mainTemplate.xhtml">
+       <ui:define name="content">
+          <h1><h:outputText value="#{i18n['reporte.estadistico.titulo']}"/> </h1>
+        <h:form>
+            <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+            <input type="hidden" name="item" id="item" value="${param.item}"/>
+            <p:separator style="margin-top: 20px; margin-bottom: 20px;" ></p:separator>
+            
+            <p:outputPanel autoUpdate="true" id="panel-enunciado">
+                <p:messages autoUpdate="true" rendered="#{!estadisticoConsultaController.faseInforme}" id="mensajesCalendario" severity="info,error"/>
+            
+                <p:outputLabel style="margin: 20px;" rendered="#{!estadisticoConsultaController.faseInforme}"   
+                               value="#{i18n['reporte.estadistico.enunciado']}"/><br/><br/>
+                <p:outputLabel style="margin: 20px;" rendered="#{!estadisticoConsultaController.faseInforme}"  
+                               value="#{i18n['reporte.label.titulo']}"/>
+                <p:separator  rendered="#{!estadisticoConsultaController.faseInforme}" ></p:separator>
+            </p:outputPanel>
+                   
+            <p:outputPanel  style="border:none;"  id="panel-fechas"><br/>
+                <p:outputLabel style="margin: 20px;" value="#{i18n['reporte.filtro.periodo']}"></p:outputLabel>
+                 
+                 
+                <p:panelGrid  styleClass="panelGridCSS" columns="8" style="margin: 20px;" >
+                    <!-- FECHA INICIAL-->
+                    <!--  LISTA DE MESES DEL PERÍODO INICIAL -->
+                   
+                    <h:outputLabel styleClass="ani-normal" value="#{i18n['reporte.mes']}" />
+                    <p:selectOneMenu
+                        rendered="#{estadisticoConsultaController.mostrarFechas}"
+                        disabled="#{!estadisticoConsultaController.faseFiltroPeriodo}"
+                        value="#{estadisticoConsultaController.mesInicio}"
+                        id="meses-inicial"
+                        style="min-width: 100px;"
+                        >
+                        <f:selectItems value="#{estadisticoConsultaController.mesesInicio}" />
+                    </p:selectOneMenu>
+                    <!--AÑO INICIAL-->
+                    <h:outputLabel styleClass="ani-normal"  value="#{i18n['reporte.ano']}" />
+                    <p:selectOneMenu 
+                        rendered="#{estadisticoConsultaController.mostrarFechas}"
+                        id="anos-iniciales"
+                        disabled="#{!estadisticoConsultaController.faseFiltroPeriodo}"
+                        value="#{estadisticoConsultaController.anoInicial}"
+                        valueChangeListener="#{estadisticoConsultaController.cambiarAnoInicial}"
+                        style="min-width: 100px;"
+                        >
+                        <p:ajax event="valueChange" update="meses-inicial"/>
+                        <f:selectItems  value="#{estadisticoConsultaController.anosInicio}"/>
+                    </p:selectOneMenu>
+                  
+                        <!-- FECHA FINAL-->
+                    <!--  LISTA DE MESES DEL PERÍODO FINAL -->
+                     <h:outputLabel  styleClass="ani-normal" value="#{i18n['reporte.filtro.A']}  #{i18n['reporte.mes']}" />
+                    <p:selectOneMenu
+                        rendered="#{estadisticoConsultaController.mostrarFechas}"
+                        id="meses-final"
+                        disabled="#{!estadisticoConsultaController.faseFiltroPeriodo}"
+                        value="#{estadisticoConsultaController.mesFin}"
+                        style="min-width: 100px;"
+                        >
+                        <f:selectItems value="#{estadisticoConsultaController.mesesFin}" />
+                    </p:selectOneMenu>
+                    <!--AÑO FINAL-->
+                      <h:outputLabel styleClass="ani-normal" value="#{i18n['reporte.ano']}" />
+                    <p:selectOneMenu
+                        rendered="#{estadisticoConsultaController.mostrarFechas}"
+                        id="anos-final"
+                        disabled="#{!estadisticoConsultaController.faseFiltroPeriodo}"
+                        value="#{estadisticoConsultaController.anoFinal}"
+                        valueChangeListener="#{estadisticoConsultaController.cambiarAnoFinal}"
+                        style="min-width: 100px;"
+                        >
+                        <p:ajax event="valueChange" update="meses-final"/>
+                        <f:selectItems  value="#{estadisticoConsultaController.anosFin}"/>
+                    </p:selectOneMenu>
+                  </p:panelGrid >
+                  </p:outputPanel><br/>
+
+            <p:outputPanel id="panel-fase-inicial" autoUpdate="true">     
+                <p:outputLabel style="margin-left: 20px;" 
+                               value="#{i18n['reporte.listado.tipoinformacion.label']}   "></p:outputLabel>
+                <br/><br/>
+ 
+                <p:selectOneMenu 
+                    rendered="#{estadisticoConsultaController.mostrarFechas}"
+                    style="min-width: 230px; margin: 20px;"
+                    disabled="#{!estadisticoConsultaController.faseFiltroPeriodo}"
+                    id="tipo-sistema" 
+                    value="#{estadisticoConsultaController.tipoSitema}"> 
+                    <f:selectItems value="#{estadisticoConsultaController.tipoSistemas}" />  
+                    
+                </p:selectOneMenu> 
+            </p:outputPanel>
+            <p:separator rendered="#{estadisticoConsultaController.existenRegistros}"></p:separator>
+            
+            <!--PANEL QUE MUESTRA LAS ENTIDADES EMPLEANDO EL FILTRO
+                DE FECHA Y TIPO DE INFORMACIÓN. 
+            -->
+            <div style="width:50%; "> 
+            <p:outputPanel id="panel-fase-filtro-entidad" autoUpdate="true">
+            
+                
+                <p:dataTable id="tabla-filtro" 
+                                 rendered="#{ estadisticoConsultaController.faseInicial and estadisticoConsultaController.existenRegistros}"
+                                 var="entidad" 
+                                 value="#{estadisticoConsultaController.entidades}"
+                                 style="margin: 20px;"
+                        >
+                              
+                    <p:column style="max-width: 300px;" headerText="#{i18n['reporte.estadistico.gui.entidad']}">
+                            <h:outputText value="#{entidad.nombre}"/>
+                        </p:column>
+                        
+                        <p:column style="text-align: center; width: 110px;" headerText="#{i18n['reporte.seleccione']}">
+                            <h:selectBooleanCheckbox value="#{estadisticoConsultaController.registrosSeleccionados[entidad.codigo]}"/>
+                             </p:column>
+                 
+                    </p:dataTable>
+                  
+            </p:outputPanel>
+            
+            </div>
+                
+            <p:outputPanel autoUpdate="true">
+                <h:panelGrid id="pagina-informe" columns="4" style="margin-bottom:10px" cellpadding="5">
+                                
+                    <p:dataTable id="tabla-informe" 
+                                 paginator="true" rows="#{estadisticoConsultaController.numeroFilasPorPagina}" 
+                                 rendered="#{estadisticoConsultaController.faseInforme and estadisticoConsultaController.existenRegistros}" 
+                                 var="registros" value="#{estadisticoConsultaController.gruposEstadisiticos}"
+                    >
+                        
+
+                        <!-- TÍTULO DE LA TABLA -->
+                          <f:facet name="header">  
+                                <h:outputText value="#{i18n['reporte.listado.informe.titulo']}"/> 
+                          </f:facet>
+                        
+                         <p:columnGroup type="header">
+                             <p:row>
+                                 <p:column rowspan="4"  headerText="#{i18n['reporte.listado.informe.periodo']}" />
+                                 <p:column rowspan="4" headerText="#{i18n['reporte.estadistico.gui.entidad']}" />
+                                 <p:column colspan="2" rowspan="2" headerText="#{i18n['reporte.listado.informe.tipoEntidad']}" />
+                                 
+                                 <p:column colspan="8"  headerText="#{i18n['reporte.listado.informe.tipoconsulta.cc']}" />
+                                 <p:column colspan="8" headerText="#{i18n['reporte.listado.informe.tipoconsulta.ti']}" />
+                                 <p:column colspan="8" headerText="#{i18n['reporte.listado.informe.tipoconsulta.rc']}" />
+                                 <p:column colspan="8" rowspan="2" headerText="TOTAL ENTIDAD" />
+                                 
+                             </p:row>
+                             <p:row>
+                                 
+                                 <p:column  colspan="4" headerText="#{i18n['reporte.listado.informe.claseconsulta.documento']}"/>
+                                 <p:column  colspan="4" headerText="#{i18n['reporte.listado.informe.claseconsulta.nombres']}"/>
+                                   
+                                 <p:column  colspan="4" headerText="#{i18n['reporte.listado.informe.claseconsulta.documento']}"/>
+                                 <p:column  colspan="4" headerText="#{i18n['reporte.listado.informe.claseconsulta.nombres']}"/>
+                                 
+                                 <p:column  colspan="4" headerText="#{i18n['reporte.listado.informe.claseconsulta.documento']}"/>
+                                 <p:column  colspan="4" headerText="#{i18n['reporte.listado.informe.claseconsulta.nombres']}"/>
+                                 
+                                 
+                             </p:row>
+                             <p:row>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.tipoEntidad.publica']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.tipoEntidad.privada']}"/>
+                                
+                                 
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"/>
+                               
+                                
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"/>
+                               
+                                
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"/>
+                               
+                                
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"/>
+                               
+                                
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"/>
+                               
+                                
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"/>
+                               
+                                
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"/>
+                                 <p:column headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"/>
+
+                             </p:row>
+                             
+                         </p:columnGroup>
+                        
+                           <p:column style="text-align: center;min-width: 100px;"  headerText="#{i18n['reporte.listado.informe.periodo']}">
+                               <h:outputText 
+                                   value="#{registros.fecha}"/>
+                           </p:column>
+                           <p:column style="text-align: center; min-width:150px;"  headerText="#{i18n['reporte.estadistico.gui.entidad']}">
+                               <h:outputText value="#{registros.nombreEntidad}"/>
+                           </p:column>
+                        
+                           <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.tipoEntidad']}">
+                               <h:outputText rendered="#{registros.esPublica}" value="X"/>
+                           </p:column>
+                        
+                           <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.tipoEntidad']}">
+                               <h:outputText rendered="#{registros.esPrivada}" value="X"/>
+                           </p:column> 
+                           
+                        <!--INFORMACIÓN CON RESPECTO A CC:DOCUMENTO-->
+                            <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"> <h:outputText style="text-align: center;" value="#{registros.ccDocumento.numeroConsultas}"/> </p:column>
+                            <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}"> <h:outputText style="text-align: center;" value="#{registros.ccDocumento.numeroRegistrosConsultados}"/>  </p:column>
+                            <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"> <h:outputText value="#{registros.ccDocumento.numeroRegistrosEncontrados}"/> </p:column>
+                            <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"> <h:outputText value="#{registros.ccDocumento.numeroRegistrosNoEncontrados}"/> </p:column>
+          
+                                <!--INFORMACIÓN CON RESPECTO A CC:NOMBRES-->
+                             <p:column style="text-align: center;"  headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"> <h:outputText value="#{registros.ccNombres.numeroConsultas}"/> </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}" > <h:outputText value="#{registros.ccNombres.numeroRegistrosConsultados}"/>  </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"> <h:outputText value="#{registros.ccNombres.numeroRegistrosEncontrados}"/> </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"> <h:outputText value="#{registros.ccNombres.numeroRegistrosNoEncontrados}"/> </p:column>
+                          
+                             
+                              <!--INFORMACIÓN CON RESPECTO A TI:DOCUMENTO-->
+                             <p:column style="text-align: center;"  headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"> <h:outputText value="#{registros.tiDocumento.numeroConsultas}"/> </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}"> <h:outputText value="#{registros.tiDocumento.numeroRegistrosConsultados}"/>  </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"> <h:outputText value="#{registros.tiDocumento.numeroRegistrosEncontrados}"/> </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"> <h:outputText value="#{registros.tiDocumento.numeroRegistrosNoEncontrados}"/> </p:column>
+                           
+                             <!--INFORMACIÓN CON RESPECTO A TI:NOMBRES-->
+                             <p:column style="text-align: center;"  headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"> <h:outputText value="#{registros.tiNombres.numeroConsultas}"/> </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}"> <h:outputText value="#{registros.tiNombres.numeroRegistrosConsultados}"/>  </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"> <h:outputText value="#{registros.tiNombres.numeroRegistrosEncontrados}"/> </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"> <h:outputText value="#{registros.tiNombres.numeroRegistrosNoEncontrados}"/> </p:column>
+                            
+                               <!--INFORMACIÓN CON RESPECTO A RC:DOCUMENTO-->
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"> <h:outputText value="#{registros.rcDocumento.numeroConsultas}"/> </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}"> <h:outputText value="#{registros.rcDocumento.numeroRegistrosConsultados}"/>  </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"> <h:outputText value="#{registros.rcDocumento.numeroRegistrosEncontrados}"/> </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"> <h:outputText value="#{registros.rcDocumento.numeroRegistrosNoEncontrados}"/> </p:column>
+                            
+                             <!--INFORMACIÓN CON RESPECTO A RC:NOMBRES-->
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"> <h:outputText value="#{registros.rcNombres.numeroConsultas}"/> </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}"> <h:outputText value="#{registros.rcNombres.numeroRegistrosConsultados}"/>  </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"> <h:outputText value="#{registros.rcNombres.numeroRegistrosEncontrados}"/> </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"> <h:outputText value="#{registros.rcNombres.numeroRegistrosNoEncontrados}"/> </p:column>
+                             
+                             
+                             <!--INFORMACIÓN CON RESPECTO A TOTALES-->
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroConsultas']}"> <h:outputText value="#{registros.totales.numeroConsultas}"/> </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroregistrosConsultados']}"> <h:outputText value="#{registros.totales.numeroRegistrosConsultados}"/>  </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosEncontrados']}"> <h:outputText value="#{registros.totales.numeroRegistrosEncontrados}"/> </p:column>
+                             <p:column style="text-align: center;" headerText="#{i18n['reporte.listado.informe.numeroRegistrosNoEncontrados']}"> <h:outputText value="#{registros.totales.numeroRegistrosNoEncontrados}"/> </p:column>
+                             
+                             
+                             
+                             <!-- RESULTADO DE LA SUMATORIA POR EL PERIODO -->
+                             <p:columnGroup type="footer">
+                               <p:row>
+                                  <p:column colspan="2" footerText="#{i18n['reporte.listado.informe.totalesPeriodo']}"  
+                                            style="text-align:right"  />  
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.entidadesPublicas}" />                       
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.entidadesPrivadas}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.ccDocumento.numeroConsultas}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.ccDocumento.numeroRegistrosConsultados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.ccDocumento.numeroRegistrosEncontrados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.ccDocumento.numeroRegistrosNoEncontrados}" />
+                              
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.ccNombres.numeroConsultas}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.ccNombres.numeroRegistrosConsultados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.ccNombres.numeroRegistrosEncontrados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.ccNombres.numeroRegistrosNoEncontrados}" />
+                            
+                                  
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.tiDocumento.numeroConsultas}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.tiDocumento.numeroRegistrosConsultados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.tiDocumento.numeroRegistrosEncontrados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.tiDocumento.numeroRegistrosNoEncontrados}" />
+                              
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.tiNombres.numeroConsultas}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.tiNombres.numeroRegistrosConsultados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.tiNombres.numeroRegistrosEncontrados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.tiNombres.numeroRegistrosNoEncontrados}" />
+                            
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.rcDocumento.numeroConsultas}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.rcDocumento.numeroRegistrosConsultados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.rcDocumento.numeroRegistrosEncontrados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.rcDocumento.numeroRegistrosNoEncontrados}" />
+                              
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.rcNombres.numeroConsultas}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.rcNombres.numeroRegistrosConsultados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.rcNombres.numeroRegistrosEncontrados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.rcNombres.numeroRegistrosNoEncontrados}" />
+                            
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.totales.numeroConsultas}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.totales.numeroRegistrosConsultados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.totales.numeroRegistrosEncontrados}" />
+                                  <p:column footerText="#{estadisticoConsultaController.sumatoria.totales.numeroRegistrosNoEncontrados}" />
+
+                               </p:row>
+                             </p:columnGroup> 
+                             
+                             
+                     </p:dataTable>
+                </h:panelGrid>  
+            </p:outputPanel>
+            
+            <div style=" width: 100%; text-align: center; margin-left: 25%;">
+             <p:outputPanel autoUpdate="true" id="exportar">
+                 
+                    <h:panelGrid
+                       columns="4"
+                       rendered="#{estadisticoConsultaController.faseInforme}"
+                       id="fase-exportar"
+                       style="margin-left: 30%;"
+                   >
+                                    
+                                   <p:selectOneRadio id="seleccionar-formato" 
+                                               value="#{estadisticoConsultaController.formatoSeleccionado}"
+                                               rendered="#{estadisticoConsultaController.faseInforme}"
+                                        
+                                   >
+                                                <f:selectItem itemValue="#{i18n['reporte.item.pdf']}" itemLabel="#{i18n['reporte.informe.exportar.pdf']}" />
+                                                <f:selectItem itemValue="#{i18n['reporte.item.excel']}" itemLabel="#{i18n['reporte.informe.exportar.excel']}"/>
+                                   </p:selectOneRadio>
+                                 
+
+                                  <p:commandButton 
+                                     ajax="false" 
+                                     id="boton-exportar"
+                                     value="#{i18n['reporte.boton.exportar']}"
+                                     update="mensaje-exportar"
+                                     accesskey="X"
+                                     action="#{estadisticoConsultaController.generarReporte()}"
+                                     rendered="#{estadisticoConsultaController.faseInforme}"
+                                  />
+                    </h:panelGrid>
+            </p:outputPanel>
+                 <p:messages id="mensaje-exportar" severity="info,error"/>
+            </div >
+            <p:outputPanel autoUpdate="true" id="botones" >
+                <p:separator></p:separator>
+                <p:commandButton value="#{i18n['boton.continuar']}" 
+                                 rendered="#{!estadisticoConsultaController.faseInforme}"
+                                 action="#{estadisticoConsultaController.ejecutar}"     
+                                 accesskey="o"
+                                 style="margin: 20px;"
+                                 >
+                </p:commandButton>
+                <p:button id="finalizar" style="margin: 20px;"  rendered="#{estadisticoConsultaController.faseInforme}" value="#{i18n['reporte.boton.finalizar']}" accesskey="f"   href="index.jsp"/>
+                <p:button id="cancelar" rendered="#{!estadisticoConsultaController.faseInforme}" value="#{i18n['boton.cancelar']}" accesskey="c"   href="index.jsp"/>
+            </p:outputPanel>
+
+        </h:form>
+        </ui:define>
+      </ui:composition>
+    </h:body>
+</html>
+

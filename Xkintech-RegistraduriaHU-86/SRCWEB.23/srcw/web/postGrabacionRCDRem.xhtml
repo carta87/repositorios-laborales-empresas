@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <style>        
+        .ui-selectonemenu-panel{
+            width:250px;            
+        }
+    
+        .ui-selectonemenu-list{
+            width: 250px;
+            height: 150px;
+        }
+
+        .ui-selectonemenu-label{
+            width:200px !important;
+        }
+
+        .ui-selectonemenu{
+            width:200px !important;
+        }
+    </style>
+
+    <ui:composition template="mainTemplate.xhtml">
+        <ui:define name="content">
+            <h:form id="formPrincipal">                
+                <p:growl autoUpdate="true" showSummary="true" showDetail="true" globalOnly="true"/>
+                <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                <input type="hidden" name="item" id="item" value="${param.item}"/>
+                <p:outputPanel>
+                    <h1>Postgrabación Reemplazo RCD</h1>
+                    <ui:include src="postGrabacionRCD/expedicion/opcionPostGrabacion.xhtml"/>                    
+
+                    <p:outputPanel rendered="#{!postGrabacionRCDBean.renderedOpcionPostGrabacion}">
+                        <p:outputPanel rendered="#{postGrabacionRCDBean.estaEnPostGrabacionSerial()}">
+                            <f:subview id="sbSerial">
+                                <ui:include src="postGrabacionRCD/reemplazo/serial.xhtml"/>
+                            </f:subview>                        
+                        </p:outputPanel>
+                        <p:outputPanel rendered="#{postGrabacionRCDBean.estaEnPostGrabacionTomoFolio()}">
+                            <f:subview id="sbTomoFolio">
+                                <ui:include src="postGrabacionRCD/reemplazo/tomoFolio.xhtml"/>
+                            </f:subview>
+                        </p:outputPanel>
+                    </p:outputPanel>
+
+                </p:outputPanel>
+                <p:dialog header="Observaciones" widgetVar="dlgObservaciones" 
+                          position="top"
+                          id="dlgObserv" modal="true" minHeight="40">
+                    <p:scrollPanel style="width: 1000px; height: 500px" mode="native">
+                        <ui:include src="cuComunes/observacionesRCD.xhtml"/>                        
+                    </p:scrollPanel>
+                </p:dialog>
+                <p:dialog header="Advertencia" widgetVar="dlgConfirmacionGuardar" 
+                          position="top"
+                          id="dlgConfGuardar" modal="true" minHeight="40">
+                    <p:scrollPanel style="width: 500px; height: 250px" mode="native">
+                        <ui:include src="postGrabacionRCD/expedicion/confirmacionGuardar.xhtml"/>
+                    </p:scrollPanel>
+                </p:dialog>
+                <p:dialog header="Imprimir Borrador" widgetVar="dlgImprimirBorrador" 
+                          position="top" closable="false"
+                          id="dlgBorr" modal="true" minHeight="40">
+                    <p:scrollPanel style="width: 600px; height: 200px" mode="native">
+                        <ui:include src="#{postGrabacionRCDBean.imprimirBorrador()}"/>
+                    </p:scrollPanel>
+                </p:dialog>
+            </h:form> 
+        </ui:define>
+    </ui:composition>
+    
+    <script type="text/javascript">
+            $(".datepicker").datepicker({
+                inline: true,
+                firstDay: 1,
+                yearRange: "c-120:c+10",
+                navigator: "true",
+                changeMonth: true,
+                changeYear: true
+            });
+            $.datepicker.regional['es'] = {
+                closeText: 'Cerrar',
+                prevText: 'Anterior',
+                nextText: 'Siguiente',
+                currentText: 'Hoy',
+                monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                monthNamesShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                dayNames: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+                dayNamesShort: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+                dayNamesMin: ['D', 'L', 'M', 'M', 'J', 'V', 'S'],
+                weekHeader: 'Sm',
+                dateFormat: 'dd/mm/yy',
+                firstDay: 1,
+                isRTL: false,
+                showMonthAfterYear: false,
+                yearSuffix: ''
+            };
+            $.datepicker.setDefaults($.datepicker.regional['es']);
+        </script>
+</html>

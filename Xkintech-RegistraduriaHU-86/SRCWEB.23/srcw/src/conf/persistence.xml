@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.0" xmlns="http://java.sun.com/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+  <persistence-unit name="srcwPU" transaction-type="RESOURCE_LOCAL">
+    <provider>org.hibernate.ejb.HibernatePersistence</provider>
+    <class>co.gov.rnec.srcw.model.Actacomplementaria</class>
+    <class>co.gov.rnec.srcw.model.ActoLibroVarios</class>
+    <class>co.gov.rnec.srcw.model.ActualizacionesSirc</class>
+    <class>co.gov.rnec.srcw.model.Ani</class>
+    <class>co.gov.rnec.srcw.model.ANINovedad</class>
+    <class>co.gov.rnec.srcw.model.ArchivoActualizacionSIRC</class>
+    <class>co.gov.rnec.srcw.model.ArchivoConvenio</class>
+    <class>co.gov.rnec.srcw.model.AudColumna</class>
+    <class>co.gov.rnec.srcw.model.Auditoria</class>
+    <class>co.gov.rnec.srcw.model.AudTabla</class>
+    <class>co.gov.rnec.srcw.model.AutOficinaImpresion</class>
+    <class>co.gov.rnec.srcw.model.Banco</class>
+    <class>co.gov.rnec.srcw.model.Boletacitacion</class>
+    <class>co.gov.rnec.srcw.model.Boletacitacionnumero</class>
+    <class>co.gov.rnec.srcw.model.CamposRCX</class>
+    <class>co.gov.rnec.srcw.model.Capturafirmahuelladigital</class>
+    <class>co.gov.rnec.srcw.model.Capturafirmalibrovarios</class>
+    <class>co.gov.rnec.srcw.model.Certificacion</class>
+    <class>co.gov.rnec.srcw.model.ClaseDoc</class>
+    <class>co.gov.rnec.srcw.model.ClaseMatrimonio</class>
+    <class>co.gov.rnec.srcw.model.CodLibroVarios</class>
+    <class>co.gov.rnec.srcw.model.ConsecutivoIRG</class>
+    <class>co.gov.rnec.srcw.model.Correg</class>
+    <class>co.gov.rnec.srcw.model.DatosFormularioNota</class>
+    <class>co.gov.rnec.srcw.model.Depto</class>
+    <class>co.gov.rnec.srcw.model.Diasfestivo</class>
+    <class>co.gov.rnec.srcw.model.Diligencia</class>
+    <class>co.gov.rnec.srcw.model.DocumentoAntecedente</class>
+    <class>co.gov.rnec.srcw.model.EquivalenciaLugar</class>
+    <class>co.gov.rnec.srcw.model.EstadisticoCertificaciones</class>
+    <class>co.gov.rnec.srcw.model.EstadisticoConsultaConvenio</class>
+    <class>co.gov.rnec.srcw.model.EstadisticoRD</class>
+    <class>co.gov.rnec.srcw.model.EstadisticoReportesRCD</class>
+    <class>co.gov.rnec.srcw.model.EstadisticoReportesRCM</class>
+    <class>co.gov.rnec.srcw.model.EstadisticoReportesRCN</class>
+    <class>co.gov.rnec.srcw.model.Estados</class>
+    <class>co.gov.rnec.srcw.model.EventosProgramados</class>
+    <class>co.gov.rnec.srcw.model.Firmahuelladigital</class>
+    <class>co.gov.rnec.srcw.model.Firmahuellaimplicados</class>
+    <class>co.gov.rnec.srcw.model.FormularioBloquesPresentados</class>
+    <class>co.gov.rnec.srcw.model.FormularioCampoImplicado</class>
+    <class>co.gov.rnec.srcw.model.FormularioEvento</class>
+    <class>co.gov.rnec.srcw.model.FormularioValidaciones</class>
+    <class>co.gov.rnec.srcw.model.Ged</class>
+    <class>co.gov.rnec.srcw.model.GrupoSang</class>
+    <class>co.gov.rnec.srcw.model.GestionEstadosRCX</class>
+    <class>co.gov.rnec.srcw.model.HashFirmaDigital</class>
+    <class>co.gov.rnec.srcw.model.HijoLegitimo</class>
+    <class>co.gov.rnec.srcw.model.HistoricoIrg</class>
+    <class>co.gov.rnec.srcw.model.HorarioIngreso</class>
+    <class>co.gov.rnec.srcw.model.Implicados</class>
+    <class>co.gov.rnec.srcw.model.ImpresionRCXFirmaDigital</class>
+    <class>co.gov.rnec.srcw.model.InformacionPago</class>
+    <class>co.gov.rnec.srcw.model.InfReporteFacturacion</class>
+    <class>co.gov.rnec.srcw.model.Ingreso</class>
+    <class>co.gov.rnec.srcw.model.LibroVarios</class>
+    <class>co.gov.rnec.srcw.model.LogSirc</class>
+    <class>co.gov.rnec.srcw.model.MotivoAnulacionSerial</class>
+    <class>co.gov.rnec.srcw.model.Mpio</class>
+    <class>co.gov.rnec.srcw.model.NotaRCTemp</class>
+    <class>co.gov.rnec.srcw.model.Notas</class>
+    <class>co.gov.rnec.srcw.model.Observaciones</class>
+    <class>co.gov.rnec.srcw.model.ObservacionesRCD</class>
+    <class>co.gov.rnec.srcw.model.ObservacionesRCM</class>
+    <class>co.gov.rnec.srcw.model.ObservacionesRCN</class>
+    <class>co.gov.rnec.srcw.model.Observacionrc</class>
+    <class>co.gov.rnec.srcw.model.Oficina</class>
+    <class>co.gov.rnec.srcw.model.OficinaCertificacion</class>
+    <class>co.gov.rnec.srcw.model.Oficinaantiguo</class>
+    <class>co.gov.rnec.srcw.model.OficinaMovilRcx</class>
+    <class>co.gov.rnec.srcw.model.Pais</class>
+    <class>co.gov.rnec.srcw.model.Parametro</class>
+    <class>co.gov.rnec.srcw.model.ProcesoFirma</class>
+    <class>co.gov.rnec.srcw.model.RDDiligenciaAntecedente</class>
+    <class>co.gov.rnec.srcw.model.RangoImagen</class>
+    <class>co.gov.rnec.srcw.model.RangoSerialesAnulados</class>
+    <class>co.gov.rnec.srcw.model.RangosNUIP</class>
+    <class>co.gov.rnec.srcw.model.Rcd</class>
+    <class>co.gov.rnec.srcw.model.Rcm</class>
+    <class>co.gov.rnec.srcw.model.Rcn</class>
+    <class>co.gov.rnec.srcw.model.Rd</class>
+    <class>co.gov.rnec.srcw.model.SerialInterno</class>
+    <class>co.gov.rnec.srcw.model.Serialrcxdigital</class>
+    <class>co.gov.rnec.srcw.model.Sexo</class>
+    <class>co.gov.rnec.srcw.model.SgrUsuarioHashActualizado</class>
+    <class>co.gov.rnec.srcw.model.SircSerial</class>
+    <class>co.gov.rnec.srcw.model.TextoCorreo</class>
+    <class>co.gov.rnec.srcw.model.TipoAntecedenteNotaRCx</class>
+    <class>co.gov.rnec.srcw.model.TipoAntecedenteRCx</class>
+    <class>co.gov.rnec.srcw.model.TipoDeclaranteJuridico</class>
+    <class>co.gov.rnec.srcw.model.TipoDeclaranteJuridicoRCx</class>
+    <class>co.gov.rnec.srcw.model.TipoDocAntecedente</class>
+    <class>co.gov.rnec.srcw.model.TipoDocRCx</class>
+    <class>co.gov.rnec.srcw.model.TipoDocRD</class>
+    <class>co.gov.rnec.srcw.model.TipoEventoRCx</class>
+    <class>co.gov.rnec.srcw.model.TipoFiliacion</class>
+    <class>co.gov.rnec.srcw.model.TipoOficina</class>
+    <class>co.gov.rnec.srcw.model.ViewLugarNacimiento</class>
+    <class>co.gov.rnec.srcw.model.ViewOficina</class>
+    <class>co.gov.rnec.srcw.model.Vigencia</class>
+    <class>co.gov.rnec.srcw.model.Vinculacion</class>
+    <class>co.gov.rnec.srcw.model.ani.DiaIngreso</class>
+    <class>co.gov.rnec.srcw.model.ani.Particula</class>
+    <class>co.gov.rnec.srcw.model.sgr.AuditoriaRoles</class>
+    <class>co.gov.rnec.srcw.model.sgr.SgrCambioClave</class>
+    <class>co.gov.rnec.srcw.model.sgr.SgrCatalogo</class>
+    <class>co.gov.rnec.srcw.model.sgr.SgrGrupo</class>
+    <class>co.gov.rnec.srcw.model.sgr.SgrOpcionMenu</class>
+    <class>co.gov.rnec.srcw.model.sgr.SgrPerfil</class>
+    <class>co.gov.rnec.srcw.model.sgr.SgrRequestmap</class>
+    <class>co.gov.rnec.srcw.model.sgr.SgrRolesSistema</class>
+    <class>co.gov.rnec.srcw.model.sgr.SgrUsuario</class>
+    <class>co.gov.rnec.srcw.model.sgr.SgrUsuarioSesion</class>
+    <properties>
+      <!--
+      <property name="javax.persistence.jdbc.user" value=""/>
+      <property name="javax.persistence.jdbc.driver" value="com.mysql.jdbc.Driver"/>
+      <property name="javax.persistence.jdbc.password" value=""/>
+      <property name="javax.persistence.jdbc.url" value="jdbc:mysql://"/>
+      -->
+      <property name="hibernate.connection.datasource" value="java:comp/env/jdbc/srcwDS"/> <!-- Tomcat -->
+      <!--<property name="hibernate.connection.datasource" value="java:jboss/datasources/srcwDS"/>  WildFly -->
+      <property name="hibernate.cache.use_second_level_cache" value="true"/>
+      <property name="hibernate.show_sql" value="false" />
+      <property name="hibernate.cache.use_query_cache" value="true"/>
+      <property name="hibernate.cache.region.factory_class" value="org.hibernate.cache.EhCacheRegionFactory"/>
+      <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
+      <property name="hibernate.ejb.interceptor" value="co.gov.rnec.srcw.config.Audit"/>
+    </properties>
+  </persistence-unit>
+  <persistence-unit name="aniPU" transaction-type="RESOURCE_LOCAL">
+    <provider>org.hibernate.ejb.HibernatePersistence</provider>
+    <class>co.gov.rnec.srcw.model.ani.Cargo</class>
+    <class>co.gov.rnec.srcw.model.ani.Convenio</class>
+    <class>co.gov.rnec.srcw.model.ani.Conveniousuario</class>
+    <class>co.gov.rnec.srcw.model.ani.Entidadconvenio</class>
+    <class>co.gov.rnec.srcw.model.ani.Grupo</class>
+    <class>co.gov.rnec.srcw.model.ani.Item</class>
+    <class>co.gov.rnec.srcw.model.ani.Modulo</class>
+    <class>co.gov.rnec.srcw.model.ani.Particula</class>
+    <class>co.gov.rnec.srcw.model.ani.PermisoMenu</class>
+    <class>co.gov.rnec.srcw.model.ani.SubModulo</class>
+    <class>co.gov.rnec.srcw.model.ani.Usuario</class>
+    <class>co.gov.rnec.srcw.model.ani.UsuarioEntidad</class>
+    <class>co.gov.rnec.srcw.model.ani.OficinaCertificacionANI</class>
+    <class>co.gov.rnec.srcw.model.ani.Recepcionconveniotapa</class>
+    <properties>
+      <!--
+      <property name="javax.persistence.jdbc.user" value=""/>
+      <property name="javax.persistence.jdbc.driver" value="com.mysql.jdbc.Driver"/>
+      <property name="javax.persistence.jdbc.password" value=""/>
+      <property name="javax.persistence.jdbc.url" value="jdbc:mysql://"/>
+      -->
+      <property name="hibernate.cache.use_second_level_cache" value="true"/>
+      <property name="hibernate.show_sql" value="false" />
+      <property name="hibernate.cache.use_query_cache" value="true"/>
+      <property name="hibernate.cache.region.factory_class" value="org.hibernate.cache.EhCacheRegionFactory"/>
+      <property name="hibernate.connection.datasource" value="java:comp/env/jdbc/aniDS"/> <!-- Tomcat -->
+      <!--<property name="hibernate.connection.datasource" value="java:jboss/datasources/aniDS"/>  WildFly -->
+      <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
+    </properties>
+  </persistence-unit>
+</persistence>

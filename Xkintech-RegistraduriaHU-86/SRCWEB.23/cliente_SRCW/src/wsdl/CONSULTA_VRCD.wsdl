@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" 
+			xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" 
+			xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" 
+			xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+			xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" 
+			xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" 
+			xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+			xmlns:tns="http://www.morpho.com/RNECInterface/" 
+			xmlns:ns="http://morpho.com/col/rnec/rcx/type/" 
+			targetNamespace="http://www.morpho.com/RNECInterface/">
+	<!-- Import types -->
+	<types>
+		<xs:schema>
+			<xs:import namespace="http://morpho.com/col/rnec/rcx/type/" schemaLocation="../xsd/CONSULTA_VRCD_TYPES.xsd"/>
+		</xs:schema>
+	</types>
+	<!-- Messages -->
+	<message name="ConsultaVRCDRequestMessage">
+		<part name="input" element="ns:consultaVRCDRequest"/>
+	</message>
+	<message name="ConsultaVRCDResponseMessage">
+		<part name="input" element="ns:consultaVRCDResponse"/>
+	</message>
+	
+	<!-- PortTypes -->
+	<portType name="ConsultaVRCDPort">
+		<operation name="ConsultaVRCD">
+			<input message="tns:ConsultaVRCDRequestMessage"/>
+			<output message="tns:ConsultaVRCDResponseMessage"/>
+		</operation>
+	</portType>
+	
+	<binding name="ConsultaVRCDBinding" type="tns:ConsultaVRCDPort">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<operation name="ConsultaVRCD">
+			<soap:operation soapAction="http://www.morpho.com/RNECInterface/CONSULTA_VRCD"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+	</binding>
+	
+	<service name="consulta_vrcd_Service">
+		<port name="vrcd_port" binding="tns:ConsultaVRCDBinding">
+			<soap:address location="http://localhost:7752/RNECInterface/CONSULTA_VRCD"/>
+		</port>
+	</service>
+	
+	
+</definitions>

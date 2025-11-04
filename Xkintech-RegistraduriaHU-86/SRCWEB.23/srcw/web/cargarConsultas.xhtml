@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                template="/WEB-INF/templates/template.xhtml">
+
+    <ui:define name="content">
+
+        <f:event type="preRenderView" listener="#{cargarConsultasController.consultarConveniosByUsuario()}" />
+
+        <h1>
+            <h:outputText value="#{i18n['cargarconsulta.titulo']}"/>
+        </h1>
+        <p:separator/>
+        <h:form id="form">
+            <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+            <input type="hidden" name="item" id="item" value="${param.item}"/>
+            <p:messages id="messages" globalOnly="true" />  
+            <h:outputText value="#{i18n['cargarconsulta.label.seleccion.archivos']}" style="font-size: small"/>  
+            <h:panelGrid columns="2" style="margin-bottom:10px" cellpadding="5">
+                <p:outputLabel value="Convenio" style="font-size: small"/> 
+                <p:selectOneMenu value="#{cargarConsultasController.model.convenioSeleccionado}">  
+                    <f:selectItem itemLabel="#{i18n['cmb.contenidobase']}" itemValue=""/>                      
+                    <f:selectItems value="#{cargarConsultasController.model.conveniosDeUsuario}" 
+                                   var="convenio" itemLabel="#{convenio.CONVNumero}" itemValue="#{convenio.CONVId}"/>  
+                </p:selectOneMenu>  
+            </h:panelGrid> 
+            <p:separator styleClass="separador"/>
+            <h:panelGroup style="text-align: center; width: 100%">
+                <p:commandButton value="#{i18n['boton.continuar']}" ajax="false" accesskey="O"
+                                 action="#{cargarConsultasController.validarConvenioSeleccionado()}" update=":form:messages"/>
+                <p:commandButton value="#{i18n['boton.cancelar']}" ajax="false" accesskey="c"
+                                 action="#{cargarConsultasController.cancelar()}" />
+            </h:panelGroup>
+        </h:form>  
+
+    </ui:define>
+</ui:composition>

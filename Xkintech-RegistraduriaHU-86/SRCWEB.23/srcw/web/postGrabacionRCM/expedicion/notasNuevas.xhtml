@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:fieldset 
+        legend="#{i18n['correccionNotas']}"
+        toggleable="true"
+        id="correccionNotas">
+
+        <p:dataTable value="null"
+                     var="nota"
+                     id="newNotasTable"
+                     emptyMessage="#{i18n['datatable.empty']}">
+            <p:column headerText="#{i18['codigo']}">
+                <h:outputText />
+            </p:column>
+            <p:column headerText="#{i18n['multiselec']}">
+                <p:selectBooleanCheckbox/>
+            </p:column>
+            <p:column headerText="#{i18n['descripcion']}">
+                <p:inputText 
+                    maxlength="128"
+                    size="80"
+                    id="newNotasDescripcion"
+                    requiredMessage="#{i18['descripcion']} #{i18n['requerido']}"
+                    label="#{i18n['exprcd.label.notas.nota']}"
+                    readonly=""/>
+                <p:message for="newNotasDescripcion"/>
+            </p:column>
+            <p:column headerText="#{i18n['postgrabacion.expedir.rcm.firmas']}">
+                      <p:selectBooleanCheckbox  />
+            </p:column>
+        </p:dataTable>
+        <p:commandButton 
+            update="newNotasTable"
+            value="#{i18n['agregarNota']}"
+            immediate="true"
+            disabled=""/>
+    </p:fieldset>
+
+</html>
+

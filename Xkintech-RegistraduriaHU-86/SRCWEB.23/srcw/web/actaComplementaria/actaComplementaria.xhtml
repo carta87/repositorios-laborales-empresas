@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <p:panel header="Acta Complementaria" rendered="#{actaComplementariaBean.renderedActaComplementaria}">
+        <f:subview id="ac2">
+            <p:outputPanel rendered="#{actaComplementariaBean.editarActaComplementaria}">
+                <ui:include src="actaComplementariaCampos.xhtml"/>
+            </p:outputPanel>
+        </f:subview>
+        <f:subview id="ac3">
+            <p:outputPanel rendered="#{!actaComplementariaBean.editarActaComplementaria}">
+                <ui:include src="actaComplementariaCamposNoEdicion.xhtml"/>
+            </p:outputPanel>
+        </f:subview>
+        <p:outputPanel>
+            <p:commandButton value="Guardar" process="@this, ac2:panelActaComplementariaCampos,
+                             ac3:panelActaComplementariaCampos" 
+                             disabled="#{actaComplementariaBean.disabledBtGuardar}"
+                             actionListener="#{actaComplementariaBean.listenerBtGuardarActaComplementaria()}"
+                             update="@form"/>
+
+            <p:commandButton value="Imprimir Acta Complementaria" ajax="false"
+                             disabled="#{actaComplementariaBean.disabledBtImprimir}"
+                             actionListener="#{actaComplementariaBean.listenerBtImprimirActaComplemantaria()}"/>
+
+            <p:commandButton value="Confirmar Firma Acta" process="@this, ac2:panelActaComplementariaCampos,
+                             ac3:panelActaComplementariaCampos" update="@form"
+                             disabled="#{actaComplementariaBean.disabledBtConfirmarFirmaActa}"
+                             actionListener="#{actaComplementariaBean.listenerBtConfirmarFirmaActa()}">
+                <p:confirm header="Confirmar Firma Acta"
+                           message="Una vez efectuada la confirmación no podrá efectuar cambios a los datos registrados. Además tampoco podrá editar nuevamente el acta ¿Está seguro?" 
+                           icon="ui-icon-alert" />
+            </p:commandButton>
+
+            <p:commandButton value="Boleta Comparendo" process="@this" update="@form"
+                             disabled="#{actaComplementariaBean.disabledBtBoletaComparendo}"
+                             actionListener="#{actaComplementariaBean.listenerBtBoletaComparendo()}"/>
+
+            <p:commandButton value="Presentacion Citación" process="@this" update="@form"
+                             disabled="#{actaComplementariaBean.disabledBtPresentacionCitacion}"
+                             actionListener="#{actaComplementariaBean.listenerBtPresentacionCitacion()}"/>
+
+            <p:commandButton value="Volver" process="@this" update="@form"
+                             rendered="#{actaComplementariaBean.renderedBtVolverActaComplementaria}"
+                             actionListener="#{actaComplementariaBean.irAActaColmplementariaBuscar()}"/>
+
+            <p:commandButton value="Cancelar" process="@this" update="@form"
+                             actionListener="#{actaComplementariaBean.listenerBtCancelar()}"/>
+        </p:outputPanel>
+    </p:panel>
+</html>
+

@@ -1,0 +1,218 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by JAX-WS RI at http://jax-ws.dev.java.net. RI's version is JAX-WS RI 2.2-hudson-740-. --><xs:schema xmlns:tns="http://ws.srcw.rnec.gov.co/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://ws.srcw.rnec.gov.co/">
+
+<xs:element name="buscarAni" type="tns:buscarAni" />
+
+<xs:element name="buscarAniResponse" type="tns:buscarAniResponse" />
+
+<xs:element name="consultaRcxFirma" type="tns:consultaRcxFirma" />
+
+<xs:element name="consultaRcxFirmaResponse" type="tns:consultaRcxFirmaResponse" />
+
+<xs:element name="consultaRcxImagen" type="tns:consultaRcxImagen" />
+
+<xs:element name="consultaRcxImagenResponse" type="tns:consultaRcxImagenResponse" />
+
+<xs:element name="consultarPdf" type="tns:consultarPdf" />
+
+<xs:element name="consultarPdfResponse" type="tns:consultarPdfResponse" />
+
+<xs:element name="cunsultarImplicadosRcx" type="tns:cunsultarImplicadosRcx" />
+
+<xs:element name="cunsultarImplicadosRcxResponse" type="tns:cunsultarImplicadosRcxResponse" />
+
+<xs:element name="guardarDocAntecedente" type="tns:guardarDocAntecedente" />
+
+<xs:element name="guardarDocAntecedenteResponse" type="tns:guardarDocAntecedenteResponse" />
+
+<xs:element name="guardarFirmaFuncionario" type="tns:guardarFirmaFuncionario" />
+
+<xs:element name="guardarFirmaFuncionarioResponse" type="tns:guardarFirmaFuncionarioResponse" />
+
+<xs:element name="guardarFirmaHuellaImplicado" type="tns:guardarFirmaHuellaImplicado" />
+
+<xs:element name="guardarFirmaHuellaImplicadoResponse" type="tns:guardarFirmaHuellaImplicadoResponse" />
+
+<xs:element name="guardarPdfFirmado" type="tns:guardarPdfFirmado" />
+
+<xs:element name="guardarPdfFirmadoResponse" type="tns:guardarPdfFirmadoResponse" />
+
+<xs:element name="hello" type="tns:hello" />
+
+<xs:element name="helloResponse" type="tns:helloResponse" />
+
+<xs:element name="login" type="tns:login" />
+
+<xs:element name="loginResponse" type="tns:loginResponse" />
+
+<xs:complexType name="consultarPdf">
+<xs:sequence>
+<xs:element name="idRcx" type="xs:string" minOccurs="0" />
+<xs:element name="tipoRcx" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarPdfResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:base64Binary" nillable="true" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="cunsultarImplicadosRcx">
+<xs:sequence>
+<xs:element name="tipoRcx" type="xs:string" minOccurs="0" />
+<xs:element name="idRcx" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="cunsultarImplicadosRcxResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="guardarFirmaFuncionario">
+<xs:sequence>
+<xs:element name="oficina" type="xs:string" minOccurs="0" />
+<xs:element name="numDoc" type="xs:string" minOccurs="0" />
+<xs:element name="cargo" type="xs:string" minOccurs="0" />
+<xs:element name="firma" type="xs:base64Binary" nillable="true" minOccurs="0" />
+<xs:element name="huella" type="xs:base64Binary" nillable="true" minOccurs="0" />
+<xs:element name="usuario" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="guardarFirmaFuncionarioResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="guardarPdfFirmado">
+<xs:sequence>
+<xs:element name="pdfFirmado" type="xs:base64Binary" nillable="true" minOccurs="0" />
+<xs:element name="tipoRcx" type="xs:string" minOccurs="0" />
+<xs:element name="idRcx" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="guardarPdfFirmadoResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="guardarFirmaHuellaImplicado">
+<xs:sequence>
+<xs:element name="tipoRcx" type="xs:string" minOccurs="0" />
+<xs:element name="idRcx" type="xs:string" minOccurs="0" />
+<xs:element name="implicado" type="xs:string" minOccurs="0" />
+<xs:element name="claseDoc" type="xs:string" minOccurs="0" />
+<xs:element name="numDoc" type="xs:string" minOccurs="0" />
+<xs:element name="nombre1" type="xs:string" minOccurs="0" />
+<xs:element name="nombre2" type="xs:string" minOccurs="0" />
+<xs:element name="Apellido1" type="xs:string" minOccurs="0" />
+<xs:element name="Apellido2" type="xs:string" minOccurs="0" />
+<xs:element name="firma" type="xs:base64Binary" nillable="true" minOccurs="0" />
+<xs:element name="difFirma" type="xs:string" minOccurs="0" />
+<xs:element name="HuellaDer" type="xs:base64Binary" nillable="true" minOccurs="0" />
+<xs:element name="difHuellaDer" type="xs:string" minOccurs="0" />
+<xs:element name="dedoDer" type="xs:string" minOccurs="0" />
+<xs:element name="HuellaIzq" type="xs:base64Binary" nillable="true" minOccurs="0" />
+<xs:element name="difHuellaIzq" type="xs:string" minOccurs="0" />
+<xs:element name="dedoIzq" type="xs:string" minOccurs="0" />
+<xs:element name="HuellaPlan" type="xs:base64Binary" nillable="true" minOccurs="0" />
+<xs:element name="difHuellaPlan" type="xs:string" minOccurs="0" />
+<xs:element name="domicilio" type="xs:string" minOccurs="0" />
+<xs:element name="usuario" type="xs:string" minOccurs="0" />
+<xs:element name="oficina" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="guardarFirmaHuellaImplicadoResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultaRcxFirma">
+<xs:sequence>
+<xs:element name="oficina" type="xs:string" minOccurs="0" />
+<xs:element name="tipoRcx" type="xs:string" minOccurs="0" />
+<xs:element name="fechaInscripcion" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultaRcxFirmaResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="login">
+<xs:sequence>
+<xs:element name="usuario" type="xs:string" minOccurs="0" />
+<xs:element name="clave" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="loginResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="buscarAni">
+<xs:sequence>
+<xs:element name="nomDoc" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="buscarAniResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="hello">
+<xs:sequence>
+<xs:element name="name" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="helloResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultaRcxImagen">
+<xs:sequence>
+<xs:element name="oficina" type="xs:string" minOccurs="0" />
+<xs:element name="tipoRcx" type="xs:string" minOccurs="0" />
+<xs:element name="fechaInscripcion" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultaRcxImagenResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="guardarDocAntecedente">
+<xs:sequence>
+<xs:element name="tipoRcx" type="xs:string" minOccurs="0" />
+<xs:element name="idRcx" type="xs:string" minOccurs="0" />
+<xs:element name="oficina" type="xs:string" minOccurs="0" />
+<xs:element name="tipoDoc" type="xs:string" minOccurs="0" />
+<xs:element name="documento" type="xs:base64Binary" nillable="true" minOccurs="0" />
+<xs:element name="userLogin" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="guardarDocAntecedenteResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

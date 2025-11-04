@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <style>        
+        .column1{width: 300px;height:auto}
+        .column2{width: 700px;height:auto}        
+    </style>
+    <script>
+        function agregarSlash(fecha) {
+            var longitud = fecha.length;
+            if (longitud === 2 || longitud === 5) {
+                fecha = fecha + "/";
+            }
+            return fecha;
+        }
+    </script>
+
+    <ui:composition template="mainTemplate.xhtml">
+        <ui:define name="content">
+            <h:form>
+                <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                <input type="hidden" name="item" id="item" value="${param.item}"/>
+                
+                <p:growl autoUpdate="true" showSummary="true" showDetail="true" globalOnly="true"/>
+                
+                <ui:include src="firmaCertificadoDigital/seleccionarRegistros.xhtml"/>
+                <ui:include src="firmaCertificadoDigital/agregarFirmaDigital.xhtml"/>
+                <ui:include src="firmaCertificadoDigital/visualizarPDF.xhtml"/>
+                <ui:include src="firmaCertificadoDigital/visualizarAntecedente.xhtml"/>
+                <ui:include src="firmaCertificadoDigital/resultadoFirmaRegistros.xhtml"/>
+
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" />
+                </p:confirmDialog>
+                <p:dialog widgetVar="firmandoRegistrosDialog" modal="true" draggable="false" 
+                          closable="false" resizable="false" showHeader="false">
+                    <h:outputText value="FIRMANDO REGISTROS..." style="font-size: 200%"/>
+                </p:dialog>
+            </h:form> 
+        </ui:define>
+    </ui:composition>
+</html>

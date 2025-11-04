@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by JAX-WS RI at http://jax-ws.dev.java.net. RI's version is JAX-WS RI 2.2-hudson-740-. --><xs:schema xmlns:tns="http://irg.srcw.rnec.gov.co/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://irg.srcw.rnec.gov.co/">
+
+<xs:element name="generarImagen" type="tns:generarImagen" />
+
+<xs:element name="generarImagenResponse" type="tns:generarImagenResponse" />
+
+<xs:complexType name="generarImagen">
+<xs:sequence>
+<xs:element name="rutaPdf" type="xs:string" minOccurs="0" />
+<xs:element name="rutaImagen" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="generarImagenResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0" />
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

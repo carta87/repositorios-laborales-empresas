@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <!--
+    HU-85
+    Pestaña testigos con estilos como expedir RCN.
+    Autor: David Santana - Nitolo - 2023/10/30
+    -->
+    <p:panelGrid id="datosTestigoDos" style="width:100%;">
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="6">#{i18n['exprcn.subtitulo.testigodos']}</p:column>
+            </p:row>
+        </f:facet>
+
+        <p:row>
+            <p:column style="width: 220px">
+                <p:outputLabel value="#{i18n['exprcn.label.clasedocIdentidad']}: "  id="labelTestigoDosTipoDoc"/> 
+            </p:column>
+            <p:column style="width: 420px"> 
+                <p:selectOneMenu id="claseDocTestigoDos" style="width: 100%;"
+                                 binding="#{claseDocTestigoDos}"
+                                 value="#{ManageBeanReemplazoRCN.rcn.claseDocIdentidadTestigo2}"
+                                 required="true"
+                                 requiredMessage="#{i18n['exprcn.error.testigo2.clasedoc']}"
+                                 filter="true" 
+                                 disabled="#{ManageBeanReemplazoRCN.habilitaListaClaseDocumentoTestigos}"
+                                 filterMatchMode="contains" >  
+                    <p:ajax event="valueChange" update="@this claseDocTestigoDos labelNumDocTestigoDos datosTestigoDos_numeroDocumento
+                            labelapellido1TestigoDos datosTestigoDos_primerApellido datosTestigoDos_particula labelSegApellidoTestigoDos 
+                            datosTestigoDos_segundoApellido labelNombreUnoTestigoDos datosTestigoDos_primerNombre datosTestigoDos_segundoNombre"/>
+                    <f:converter converterId="claseDocJSFConverter"/>  
+                    <f:selectItem itemLabel="#{i18n['cmb.contenidobase']}" itemValue="" /> 
+                    <f:selectItems value="#{ManageBeanReemplazoRCN.tiposDocumentosTestigoDos}" var="tipoDocumentoT2" 
+                                   itemValue="#{tipoDocumentoT2.tipoDoc}" itemLabel="#{tipoDocumentoT2.tipoDoc.descripcion}"/>
+                </p:selectOneMenu>
+            </p:column>
+            <p:column rowspan="4" style="width: 30px;">
+            </p:column>
+            <p:column style="width: 220px">
+                <p:outputLabel id="labelNumDocTestigoDos" value="#{i18n['exprcn.label.numerodoc']}:&nbsp;" />
+            </p:column>
+            <p:column style="width: 420px">
+                <p:inputText id="datosTestigoDos_numeroDocumento" 
+                             value="#{ManageBeanReemplazoRCN.rcn.numDocIdentidadTestigo2}" 
+                             disabled="#{ManageBeanReemplazoRCN.deshabilitaCamposTestigos}"
+                             required="#{!ManageBeanReemplazoRCN.deshabilitaCamposTestigos}"
+                             requiredMessage="#{i18n['exprcn.error.testigo.numdoc']}"
+                             type="#{ManageBeanReemplazoRCN.tipoInputNumeroDocTestigoDos}"
+                             onfocus="componentController.sanitizar(this)"
+                             autocomplete="off"
+                             maxlength="20" >
+                    <p:ajax event="blur" />
+                    <f:attribute name="claseDocumentoIdentificacion" value="#{datosMadre_tipoDocumento}"/>
+                </p:inputText>                
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel value="#{i18n['label.apellido1']}: " id="labelapellido1TestigoDos"/>
+            </p:column>
+            <p:column style="display: flex;">
+                <p:inputText value="#{ManageBeanReemplazoRCN.rcn.primerApellidoTestigo2}" 
+                             id="datosTestigoDos_primerApellido"
+                             maxlength="60"
+                             autocomplete="off"
+                             style="width: 100% !important;"
+                             disabled="#{ManageBeanReemplazoRCN.deshabilitaCamposTestigos}"
+                             required="#{!ManageBeanReemplazoRCN.deshabilitaCamposTestigos}"
+                             onfocus="componentController.sanitizarString(this);" >
+                </p:inputText>
+                <p:selectOneMenu id="datosTestigoDos_particula"
+                                 value="#{ManageBeanReemplazoRCN.rcn.particulaTestigo2}"
+                                 disabled="#{ManageBeanReemplazoRCN.deshabilitaCamposTestigos}"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 style="width: 60% !important; min-width: 0%; top: 1px; left: 2%; margin-right: 6px;">
+                    <f:selectItems value="#{ManageBeanReemplazoRCN.listadoParticulas}" var="particula" itemLabel="#{particula.PARDescr}" itemValue="#{particula.PARId}"/>
+                </p:selectOneMenu>
+            </p:column>
+            <p:column>
+                <p:outputLabel id="labelSegApellidoTestigoDos" value="#{i18n['label.apellido2']}: "  />
+            </p:column>
+            <p:column>
+                <p:inputText value="#{ManageBeanReemplazoRCN.rcn.segundoApellidoTestigo2}" 
+                             id="datosTestigoDos_segundoApellido"
+                             required="false"
+                             maxlength="60"
+                             autocomplete="off"
+                             requiredMessage="#{i18n['exprcn.val.error.testigo2.apellido2']}"
+                             disabled="#{ManageBeanReemplazoRCN.deshabilitaCamposTestigos}"
+                             onfocus="componentController.sanitizarString(this);">
+                </p:inputText>
+            </p:column>
+        </p:row>
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelNombreUnoTestigoDos" value="#{i18n['label.nombre1']}: "  />
+            </p:column>
+            <p:column>
+                <p:inputText 
+                    value="#{ManageBeanReemplazoRCN.rcn.primerNombreTestigo2}" 
+                        id="datosTestigoDos_primerNombre"
+                        maxlength="60"
+                        autocomplete="off"
+                        disabled="#{ManageBeanReemplazoRCN.deshabilitaCamposTestigos}"
+                        required="#{!ManageBeanReemplazoRCN.deshabilitaCamposTestigos}"
+                        requiredMessage="#{i18n['exprcn.val.error.madre.nombre1']}">
+                </p:inputText>
+            </p:column>
+            <p:column>
+                <p:outputLabel value="#{i18n['label.nombre2']}: " />
+            </p:column>
+            <p:column>
+                <p:inputText value="#{ManageBeanReemplazoRCN.rcn.segundoNombreTestigo2}" 
+                             id="datosTestigoDos_segundoNombre"
+                             maxlength="60"
+                             required="false"
+                             autocomplete="off"
+                             disabled="#{ManageBeanReemplazoRCN.deshabilitaCamposTestigos}"
+                             onfocus="componentController.sanitizarString(this);">
+                </p:inputText>                
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>
+

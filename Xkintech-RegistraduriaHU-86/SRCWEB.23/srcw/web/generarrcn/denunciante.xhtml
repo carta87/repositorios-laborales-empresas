@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <p:messages id="mensajesDenunciante"
+                autoUpdate="true"
+                showDetail="false"
+                closable="true"/>
+    <script type="text/javascript">componentUtils.setMensaje("mensajesDenunciante")</script>
+    
+    <p:panelGrid id="panelDenunciante" >
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelTipoDeclarante" value="#{i18nNacimiento['exprcn.label.declarante.tipo']}:" for="denunc_tipoDenunciante"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="denunc_tipoDenunciante" style="width: 200%;"
+                                 valueChangeListener="#{ManageBeanRCN.mostrarNaturalJuridico}"
+                                 required="true"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 value="#{ManageBeanRCN.registroRCN.tipoDeclarante}"
+                                 requiredMessage="#{i18nNacimiento['exprcn.error.denunciante.tipo']}">
+                    <p:ajax 
+                        event="change" 
+                        oncomplete="formularioController.denunciante.tipoDenunciante.limpiarValidacionCampos()"
+                        update="links, @this prueba padresMostrar panelDenunciante denuncNat_claseDocIdent 
+                                  labelNumeroDocumentoDenunciante labelApellido1Declarante denuncNat_segundoApellido denuncNat_primerApellido 
+                                  denuncJur_tipoDeclarante denuncJur_despDeclarante denuncJur_tipoDeclarante formularioRCN:personaJuridica"/>
+                    <f:selectItem itemLabel="#{i18n['cmb.contenidobase']}" itemValue="#{null}"/>
+                    <f:selectItem itemValue="J" itemLabel="Persona Juridica" />
+                    <f:selectItem itemValue="N" itemLabel="Persona Natural" />
+                </p:selectOneMenu>
+            </p:column>
+            <p:column >
+                <p:outputLabel id="padresMostrar"
+                               value="#{i18nNacimiento['exprcn.label.usarde']}:" 
+                               for="datosDe"
+                               rendered="#{ManageBeanRCN.mostrarUsoDatosPadres}" 
+                               />
+            </p:column>
+            <p:column id="prueba" rendered="#{ManageBeanRCN.mostrarUsoDatosPadres}">
+                <p:selectOneMenu id="datosDe" style="width: 200%;"
+                                 value="#{ManageBeanRCN.usarDatosPadres}" 
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 valueChangeListener="#{ManageBeanRCN.usarDatosPadre}"
+                                 rendered="#{ManageBeanRCN.mostrarUsoDatosPadres}">
+                    <p:ajax event="blur" update="padresMostrar" />
+                    <p:ajax event="valueChange" update="@this links" 
+                            oncomplete="borrarRequirido('formularioRCN:labelClaseDocumentoDenunciante');
+                                        borrarRequirido('formularioRCN:labelNumeroDocumentoDenunciante');
+                                        borrarRequirido('formularioRCN:labelApellido1Declarante');
+                                        borrarRequirido('formularioRCN:labelNombre1Declarante');" />
+                    <f:selectItem itemValue="O" itemLabel="OTRO"/>
+                    <f:selectItem itemValue="P" itemLabel="PADRE" itemDisabled="#{ManageBeanRCN.bloquearDenuciantePadre}"/>
+                    <f:selectItem itemValue="M" itemLabel="MADRE" itemDisabled="#{ManageBeanRCN.bloquearDenucianteMadre}"/>
+                </p:selectOneMenu>
+            </p:column>
+
+        </p:row>
+    </p:panelGrid>
+
+    <p:separator/>
+    <p:outputPanel id="links" >
+        <ui:include src="denunciante/personanatural.xhtml" />
+
+        <ui:include src="denunciante/personajuridica.xhtml"/>
+    </p:outputPanel> 
+</html>

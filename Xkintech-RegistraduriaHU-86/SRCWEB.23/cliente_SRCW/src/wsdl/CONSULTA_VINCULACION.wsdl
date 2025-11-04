@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+			 xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" 
+			 xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+	         xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+	         xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+			 xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" 
+			 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	         xmlns:tns="http://www.morpho.com/RNECInterface/" 
+	         xmlns:ns="http://morpho.com/col/rnec/rcx/type/"
+	         targetNamespace="http://www.morpho.com/RNECInterface/">
+	<!-- Versión: 0.0.1 - Fecha: 12.Abr.2021 -->
+	<!-- Import types -->
+	<types>
+		<xs:schema>
+			<xs:import namespace="http://morpho.com/col/rnec/rcx/type/"
+				schemaLocation="../xsd/CONSULTA_VINCULACION_TYPES.xsd" />
+		</xs:schema>
+	</types>
+	
+	<!-- Messages -->
+	<message name="ConsultaVinculacionRequestMessage">
+		<part name="input" element="ns:consultaVinculacionRequest"/>
+	</message>
+	<message name="ConsultaVinculacionResponseMessage">
+		<part name="input" element="ns:consultaVinculacionResponse"/>
+	</message>
+		
+	<!-- PortTypes -->
+	<portType name="ConsultaVinculacionPort">
+		<operation name="ConsultaVinculacion">
+			<input message="tns:ConsultaVinculacionRequestMessage" />
+			<output message="tns:ConsultaVinculacionResponseMessage" />
+		</operation>
+	</portType>
+	
+	<binding name="ConsultaVinculacionBinding" type="tns:ConsultaVinculacionPort">
+		<soap:binding style="document"
+			transport="http://schemas.xmlsoap.org/soap/http" />
+		<operation name="ConsultaVinculacion">
+			<soap:operation soapAction="http://www.morpho.com/RNECInterface/CONSULTA_VINCULACION" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+		</operation>
+	</binding>
+	
+ 	<service name="consulta_vinculacion_Service">
+		<port name="consulta_vinculacion_port" binding="tns:ConsultaVinculacionBinding">
+			<soap:address location="http://localhost:7757/RNECInterface/CONSULTA_VINCULACION"/>
+		</port>
+
+	</service>
+	
+</definitions>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+			 xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" 
+			 xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+	         xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+	         xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+			 xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" 
+			 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	         xmlns:tns="http://www.morpho.com/RNECInterface/" 
+	         xmlns:ns="http://morpho.com/col/rnec/rcx/type/"
+	         targetNamespace="http://www.morpho.com/RNECInterface/">
+	 <!-- Import types -->
+	<types>
+		<xs:schema>
+			<xs:import namespace="http://morpho.com/col/rnec/rcx/type/"
+				schemaLocation="../xsd/CONSULTA_VNIPRCN_TYPES.xsd" />
+		</xs:schema>
+	</types>
+		
+	<!-- Messages -->
+	<message name="ConsultaVNIPRCNRequestMessage">
+		<part name="input" element="ns:consultaVNIPRCNRequest" />
+	</message>
+	<message name="ConsultaVNIPRCNResponseMessage">
+		<part name="input" element="ns:consultaVNIPRCNResponse" />
+	</message>
+	
+	<!-- PortTypes -->
+	<portType name="ConsultaVNIPRCNPort">
+		<operation name="ConsultaVNIPRCN">
+			<input message="tns:ConsultaVNIPRCNRequestMessage" />
+			<output message="tns:ConsultaVNIPRCNResponseMessage" />
+		</operation>
+	</portType>
+	
+	<binding name="ConsultaVNIPRCNBinding" type="tns:ConsultaVNIPRCNPort">
+		<soap:binding style="document"
+			transport="http://schemas.xmlsoap.org/soap/http" />
+		<operation name="ConsultaVNIPRCN">
+			<soap:operation soapAction="http://www.morpho.com/RNECInterface/CONSULTA_VIPRCN" />
+			<input>
+				<soap:body use="literal" />
+			</input>
+			<output>
+				<soap:body use="literal" />
+			</output>
+		</operation>
+	</binding>
+	
+ 	<service name="consulta_vniprcn_Service">
+		<port name="vniprcn_port" binding="tns:ConsultaVNIPRCNBinding">
+			<soap:address location="http://localhost:7753/RNECInterface/CONSULTA_VNIPRCN"/>
+		</port>
+	</service>
+	
+	
+</definitions>

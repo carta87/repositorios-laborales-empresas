@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <p:outputPanel id="panelActaComplementariaCampos">
+        <p:panel header="Registro Civil de Nacimiento de">
+            <p:panelGrid columns="3" columnClasses="column2,column2,column2">
+                <h:outputText value="NUIP" style="font-weight:bold"/>
+                <h:outputText value="Inscrito" style="font-weight:bold"/>
+                <h:outputText value="Oficina de Registro" style="font-weight:bold"/>
+
+                <p:outputPanel>
+                    <h:outputText value="#{actaComplementariaBean.rcn.numeroDocIdentidadInscrito}"/>  
+                </p:outputPanel>
+                <p:outputPanel>
+                    <h:outputText value="#{actaComplementariaBean.rcn.primerNombreInscrito} "/>    
+                    <h:outputText value="#{actaComplementariaBean.rcn.segundoNombreInscrito} "/>    
+                    <h:outputText value="#{actaComplementariaBean.rcn.primerApellidoInscrito} "/>    
+                    <h:outputText value="#{actaComplementariaBean.rcn.segundoApellidoInscrito} "/>          
+                </p:outputPanel>
+                <p:outputPanel>
+                    <h:outputText value="#{actaComplementariaBean.rcn.codOficina.codOficina} "/>
+                    <h:outputText value="#{actaComplementariaBean.rcn.codOficina.descripcion} "/>
+                </p:outputPanel>
+
+                <h:outputText value="Serial" style="font-weight:bold"/>
+                <h:outputText value="Fecha Inscripción" style="font-weight:bold"/>
+                <h:outputText value="" style="font-weight:bold"/>
+
+                <h:outputText value="#{actaComplementariaBean.rcn.serial}"/> 
+                <h:outputText value="#{actaComplementariaBean.obtenerFechaFormateada(actaComplementariaBean.rcn.fechaInscripcion)}"/>
+                <h:outputText value=""/>
+
+            </p:panelGrid>
+        </p:panel>
+
+        <p:panel header="Declarante Acta">
+            <p:panelGrid columns="3" columnClasses="column2,column2,column2">
+                <h:outputText value="Declarante" style="font-weight:bold"/>
+                <h:outputText value="Identificación" style="font-weight:bold"/>
+                <h:outputText value="Nombres y Apellidos" style="font-weight:bold"/>
+
+                <p:outputPanel>
+                    <p:selectOneMenu id="somDeclaranteActa" value="#{actaComplementariaBean.actacomplementaria.tipoDeclarante}"
+                                     required="true" requiredMessage="Campo Requerido" disabled="true">
+                        <p:ajax event="change" process="@this" update="@form"
+                                listener="#{actaComplementariaBean.listenerSomDeclaranteActa()}"/>
+                        <f:selectItem itemLabel="Seleccione" itemValue="#{null}"/>
+                        <f:selectItem itemLabel="Madre" 
+                                      itemValue="#{actaComplementariaBean.DECLARANTE_ACTA_MADRE}"/>
+                        <f:selectItem itemLabel="Declarante" 
+                                      itemValue="#{actaComplementariaBean.DECLARANTE_ACTA_DECLARANTE}"/>
+                    </p:selectOneMenu>
+                    <p:message for="somDeclaranteActa"/>
+                </p:outputPanel>
+
+                <p:outputPanel>
+                    <p:outputPanel rendered="#{actaComplementariaBean.tipoDeclaranteDeclaranteElegido()}">
+                        <h:outputText value="#{actaComplementariaBean.rcn.claseDocIdentidadDeclarante.claseDoc} "/>
+                        <h:outputText value="#{actaComplementariaBean.rcn.numDocIdentidadDeclarante} "/>       
+                    </p:outputPanel>
+                    <p:outputPanel rendered="#{actaComplementariaBean.tipoDeclaranteMadreElegido()}">
+                        <h:outputText value="#{actaComplementariaBean.rcn.claseDocIdentidadMadre.claseDoc} "/>
+                        <h:outputText value="#{actaComplementariaBean.rcn.numDocIdentidadMadre} "/>
+                    </p:outputPanel>
+                </p:outputPanel>
+
+                <p:outputPanel>
+                    <p:outputPanel rendered="#{actaComplementariaBean.tipoDeclaranteDeclaranteElegido()}">
+                        <h:outputText value="#{actaComplementariaBean.rcn.primerNombreDeclarante} "/>
+                        <h:outputText value="#{actaComplementariaBean.rcn.segundoNombreDeclarante} "/>
+                        <h:outputText value="#{actaComplementariaBean.rcn.primerApellidoDeclarante} "/>
+                        <h:outputText value="#{actaComplementariaBean.rcn.segundoApellidoDeclarante} "/>
+                    </p:outputPanel>
+                    <p:outputPanel rendered="#{actaComplementariaBean.tipoDeclaranteMadreElegido()}">
+                        <h:outputText value="#{actaComplementariaBean.rcn.primerNombreMadre} "/>
+                        <h:outputText value="#{actaComplementariaBean.rcn.segundoNombreMadre} "/>
+                        <h:outputText value="#{actaComplementariaBean.rcn.primerApellidoMadre} "/>
+                        <h:outputText value="#{actaComplementariaBean.rcn.segundoApellidoMadre} "/>           
+                    </p:outputPanel>
+                </p:outputPanel>                
+
+                <h:outputText value="Ciudad" style="font-weight:bold"/>
+                <h:outputText value="Dirección" style="font-weight:bold"/>
+                <h:outputText value="Teléfono" style="font-weight:bold"/>
+
+                <h:outputText value="#{actaComplementariaBean.actacomplementaria.ciudadDeclarante}"/>
+                <h:outputText value="#{actaComplementariaBean.actacomplementaria.direccionDeclarante}"/>
+                <h:outputText value="#{actaComplementariaBean.actacomplementaria.telefonoDeclarante}"/>
+            </p:panelGrid>           
+        </p:panel>
+
+        <p:panel header="Denuncia como padre extramatrimonial del menor a quien se refiere esta acta, al señor">
+
+            <p:panelGrid columns="4" columnClasses="column2,column2,column2,column2">
+                <h:outputText value="Primer Nombre" style="font-weight:bold"/>
+                <h:outputText value="Segundo Nombre" style="font-weight:bold"/>
+                <h:outputText value="Primer Apellido" style="font-weight:bold"/>
+                <h:outputText value="Segundo Apellido" style="font-weight:bold"/>
+
+                <h:outputText value="#{actaComplementariaBean.actacomplementaria.primerNombrePresunto}"/>
+                <h:outputText value="#{actaComplementariaBean.actacomplementaria.segundoNombrePresunto}"/>
+                <h:outputText value="#{actaComplementariaBean.actacomplementaria.primerApellidoPresunto}"/>
+                <h:outputText value="#{actaComplementariaBean.actacomplementaria.segundoApellidoPresunto}"/>
+
+
+                <h:outputText value="Ciudad" style="font-weight:bold"/>
+                <h:outputText value="Dirección" style="font-weight:bold"/>
+                <h:outputText value="Profesión u Oficio" style="font-weight:bold"/>
+                <h:outputText value="" style="font-weight:bold"/>
+
+                <h:outputText value="#{actaComplementariaBean.actacomplementaria.vecinoDe}"/>
+                <h:outputText value="#{actaComplementariaBean.actacomplementaria.residenteEn}"/>
+                <h:outputText value="#{actaComplementariaBean.actacomplementaria.profesionPresunto}"/>
+                <h:outputText value=""/>
+            </p:panelGrid>
+
+            <p:panelGrid columns="1">
+                <h:outputText value="Hechos que fundamentan la denuncia" style="font-weight:bold"/>
+                <h:outputText value="#{actaComplementariaBean.actacomplementaria.hechos}"/>
+            </p:panelGrid>
+
+        </p:panel>
+    </p:outputPanel>
+</html>
+
+

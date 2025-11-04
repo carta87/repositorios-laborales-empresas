@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="756" pageHeight="612" orientation="Landscape" columnWidth="756" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="f4deddc0-ad7c-4000-a262-c08aebe06693">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBRPT_PERIODO" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["D:\\DESARROLLO_WEB\\ID_SYSTEMS\\sibrcd\\codigo\\devel\\web\\rpt\\"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="periodo" class="java.util.List">
+		<fieldDescription><![CDATA[periodo]]></fieldDescription>
+	</field>
+	<field name="sumaAutorizacion" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sumaAutorizacion]]></fieldDescription>
+	</field>
+	<field name="sumaDanoMaterial" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sumaDanoMaterial]]></fieldDescription>
+	</field>
+	<field name="sumaFallaImpresion" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sumaFallaImpresion]]></fieldDescription>
+	</field>
+	<field name="sumaIncursionViolenta" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sumaIncursionViolenta]]></fieldDescription>
+	</field>
+	<field name="sumaOtorgamiento" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sumaOtorgamiento]]></fieldDescription>
+	</field>
+	<field name="sumaPerdida" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sumaPerdida]]></fieldDescription>
+	</field>
+	<field name="sumaRegistrosGrabados" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sumaRegistrosGrabados]]></fieldDescription>
+	</field>
+	<field name="sumaRobo" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sumaRobo]]></fieldDescription>
+	</field>
+	<field name="sumaSerialesImpresos" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sumaSerialesImpresos]]></fieldDescription>
+	</field>
+	<field name="sumaTotalAnulados" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sumaTotalAnulados]]></fieldDescription>
+	</field>
+	<field name="sumaTotalUtilizados" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sumaTotalUtilizados]]></fieldDescription>
+	</field>
+	<field name="tipoRCX" class="java.lang.String">
+		<fieldDescription><![CDATA[tipoRCX]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="95" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="20" width="756" height="49" uuid="6a040bc5-fab0-4603-95e0-28365e0ccea3"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{periodo})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBRPT_PERIODO}]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement x="100" y="0" width="603" height="20" uuid="589204bf-8d82-49b8-92d1-2d0bd7b23a1c"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipoRCX}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="0" width="100" height="20" uuid="b06936f8-bd6e-449b-87a7-c94b41570299"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TIPO REGISTRO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="387" y="69" width="66" height="20" backcolor="#F2F2F2" uuid="d0935041-9bf5-4cf1-884b-28374549ca15"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sumaAutorizacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="649" y="69" width="54" height="20" backcolor="#F2F2F2" uuid="cd838852-3853-42fa-b7ab-e07120480727"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sumaIncursionViolenta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="250" y="69" width="64" height="20" backcolor="#F2F2F2" uuid="4bd6bf67-63ce-43f3-b9e3-a855fcb0b499"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sumaSerialesImpresos}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="606" y="69" width="43" height="20" backcolor="#F2F2F2" uuid="5f910904-264d-4670-9fbe-0cc6cefeb440"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sumaRobo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="703" y="69" width="52" height="20" backcolor="#F2F2F2" uuid="5b1197c6-a915-40ab-8301-3e89688ef255"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sumaFallaImpresion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="185" y="69" width="65" height="20" backcolor="#F2F2F2" uuid="8012df59-2b3d-4827-8a27-c2029603645b"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sumaTotalUtilizados}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="559" y="69" width="47" height="20" backcolor="#F2F2F2" uuid="aa1a820b-b4db-4dbb-b928-caf1e43c6eee"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sumaPerdida}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="453" y="69" width="56" height="20" backcolor="#F2F2F2" uuid="f12beb2b-3e5c-4048-8b4e-ad93532f1f50"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sumaTotalAnulados}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="314" y="69" width="73" height="20" backcolor="#F2F2F2" uuid="e397f765-afcd-4f4a-95b6-43b9dbb2a2fe"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sumaOtorgamiento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="509" y="69" width="50" height="20" backcolor="#F2F2F2" uuid="67cf7f54-d251-4ff9-9d06-2ccfe83f2a8d"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sumaDanoMaterial}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="122" y="69" width="63" height="20" backcolor="#F2F2F2" uuid="89a9efb1-d336-48da-b7ea-86ebee23a0a1"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sumaRegistrosGrabados}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="69" width="122" height="20" backcolor="#F2F2F2" uuid="54b3cd36-bff7-4690-9c7d-6794692b912a"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["TOTAL   "+$F{tipoRCX}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

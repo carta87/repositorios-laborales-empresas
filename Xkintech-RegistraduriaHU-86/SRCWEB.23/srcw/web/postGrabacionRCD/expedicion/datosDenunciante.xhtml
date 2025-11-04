@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel value="Datos Basicos Denunciante"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid id="pgDatosBasicosDenunciante" columns="4" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+
+        <h:outputText value="Primer Apellido*"/>
+        <p:inputText id="itApellido1Denunciante"
+                     value="#{postGrabacionRCDBean.rcd.apellido1Denunciante}"
+                     disabled="#{!postGrabacionRCDBean.requiredDatosBasicosDenunciante}"
+                     required="true"
+                     requiredMessage="Campo Requerido"/>
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_APELLIDO1_DENUNCIANTE)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_APELLIDO1_DENUNCIANTE)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_APELLIDO1_DENUNCIANTE)}"/>       
+        <p:message id="itApellido1DenuncianteMsg" for="itApellido1Denunciante"/>
+
+        <h:outputText value="Segundo Apellido"/>
+        <p:inputText id="itApellido2Denunciante"
+                     value="#{postGrabacionRCDBean.rcd.apellido2Denunciante}"
+                     disabled="#{!postGrabacionRCDBean.requiredDatosBasicosDenunciante}"/>
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_APELLIDO2_DENUNCIANTE)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_APELLIDO2_DENUNCIANTE)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_APELLIDO2_DENUNCIANTE)}"/>
+        <p:message id="itApellido2DenuncianteMsg" for="itApellido2Denunciante"/>
+
+        <h:outputText value="Primer Nombre*"/>
+        <p:inputText id="itNombre1Denunciante"
+                     value="#{postGrabacionRCDBean.rcd.nombre1Denunciante}"
+                     disabled="#{!postGrabacionRCDBean.requiredDatosBasicosDenunciante}"
+                     required="true"
+                     requiredMessage="Campo Requerido"/>
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRE1_DENUNCIANTE)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_NOMBRE1_DENUNCIANTE)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRE1_DENUNCIANTE)}"/>
+        <p:message id="itNombre1DenuncianteMsg" for="itNombre1Denunciante"/>
+
+        <h:outputText value="Segundo Nombre"/>
+        <p:inputText id="itNombre2Denunciante"
+                     value="#{postGrabacionRCDBean.rcd.nombre2Denunciante}"
+                     disabled="#{!postGrabacionRCDBean.requiredDatosBasicosDenunciante}"/>
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRE2_DENUNCIANTE)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_NOMBRE2_DENUNCIANTE)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRE2_DENUNCIANTE)}"/>
+        <p:message id="itNombre2DenuncianteMsg" for="itNombre2Denunciante"/>       
+    </p:panelGrid>
+
+    <p:outputPanel style="height: 100px"/>
+</html>
+

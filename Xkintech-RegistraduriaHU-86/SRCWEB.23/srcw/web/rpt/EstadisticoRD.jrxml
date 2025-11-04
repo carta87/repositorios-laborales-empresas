@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="EstadisticoRD" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="db0800e2-472f-4984-a489-bf3a8e544fdb">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="210"/>
+	<parameter name="entidad" class="java.lang.String"/>
+	<parameter name="tipo" class="java.lang.String"/>
+	<parameter name="mesInicio" class="java.lang.Integer"/>
+	<parameter name="mesFinal" class="java.lang.Integer"/>
+	<parameter name="anualInicio" class="java.lang.Integer"/>
+	<parameter name="anualFinal" class="java.lang.Integer"/>
+	<parameter name="SUBREPORTE" class="java.lang.String"/>
+	<parameter name="codigoEntidad" class="java.lang.String"/>
+	<parameter name="mes0" class="java.lang.Integer"/>
+	<parameter name="mes1" class="java.lang.Integer"/>
+	<parameter name="mes2" class="java.lang.Integer"/>
+	<parameter name="nmes0" class="java.lang.String"/>
+	<parameter name="nmes1" class="java.lang.String"/>
+	<parameter name="nmes2" class="java.lang.String"/>
+	<parameter name="anual0" class="java.lang.Integer"/>
+	<parameter name="anual1" class="java.lang.Integer"/>
+	<parameter name="anual2" class="java.lang.Integer"/>
+	<parameter name="fechaFinal" class="java.util.Date"/>
+	<parameter name="fechaInicial" class="java.util.Date"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["/home/cristian/Dropbox/devel/web/rpt/"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT * FROM estadisticoRD;]]>
+	</queryString>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<rectangle radius="4">
+				<reportElement uuid="7486b227-d25e-45f3-9925-dd1b8d13acbf" x="0" y="0" width="802" height="79"/>
+			</rectangle>
+			<image>
+				<reportElement uuid="01f26b8f-a7ff-4720-8902-feeb245f62a1" x="39" y="20" width="66" height="47"/>
+				<imageExpression><![CDATA["../images/logorneclittle.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement uuid="f9a88c5e-3f31-4215-bf73-ea9bfd936215" x="183" y="36" width="471" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADISTICO DE REPORTES DE DEFUNCIÓN ]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="311" splitType="Stretch">
+			<rectangle radius="4">
+				<reportElement uuid="68e777ed-58f6-4464-a8a6-e4246060eab1" x="0" y="6" width="802" height="123"/>
+			</rectangle>
+			<staticText>
+				<reportElement uuid="0dbe756e-b3b0-47cb-a605-c86ab76bafb7" x="39" y="26" width="100" height="20"/>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Entidad:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="bc48bfd8-4ae9-436a-87c7-bcfe151c19de" x="39" y="56" width="100" height="20"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tipo:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="b579deec-423e-4c21-9fd5-79fc46077acc" x="39" y="88" width="144" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Período de producción:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="9a9df1c9-2de4-4278-a4a4-98c81da69157" x="183" y="26" width="351" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$P{entidad}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="7c68d5b4-7cad-4af8-a950-840f6a7c4c46" x="259" y="88" width="21" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[A]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="504c96da-78d8-4261-9c8c-f4b8f6cd1355" x="183" y="56" width="351" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$P{tipo}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement uuid="093b63fa-ce2b-4ec6-bca5-d811bd99a335" x="183" y="88" width="76" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{fechaInicial}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement uuid="e65b982a-c2d5-47f6-bec5-0dc9ab7482b2" x="291" y="88" width="100" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{fechaFinal}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement uuid="6e9df047-d6f3-4f4c-890b-14c600a26511" x="0" y="169" width="802" height="142"/>
+				<subreportParameter name="fechaFinal">
+					<subreportParameterExpression><![CDATA[$P{fechaFinal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mes2">
+					<subreportParameterExpression><![CDATA[$P{mes2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mes1">
+					<subreportParameterExpression><![CDATA[$P{mes1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mes0">
+					<subreportParameterExpression><![CDATA[$P{mes0}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORTE">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORTE}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="codigoOficina">
+					<subreportParameterExpression><![CDATA[$P{codigoEntidad}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anual2">
+					<subreportParameterExpression><![CDATA[$P{anual2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anual1">
+					<subreportParameterExpression><![CDATA[$P{anual1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anual0">
+					<subreportParameterExpression><![CDATA[$P{anual0}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mesFinal">
+					<subreportParameterExpression><![CDATA[$P{mesFinal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anualInicio">
+					<subreportParameterExpression><![CDATA[$P{anualInicio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nmes2">
+					<subreportParameterExpression><![CDATA[$P{nmes2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nmes1">
+					<subreportParameterExpression><![CDATA[$P{nmes1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mesInicio">
+					<subreportParameterExpression><![CDATA[$P{mesInicio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fechaInicial">
+					<subreportParameterExpression><![CDATA[$P{fechaInicial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nmes0">
+					<subreportParameterExpression><![CDATA[$P{nmes0}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="tipo">
+					<subreportParameterExpression><![CDATA[$P{tipo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="entidad">
+					<subreportParameterExpression><![CDATA[$P{entidad}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anualFinal">
+					<subreportParameterExpression><![CDATA[$P{anualFinal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="codigoEntidad">
+					<subreportParameterExpression><![CDATA[$P{codigoEntidad}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORTE}]]></subreportExpression>
+			</subreport>
+		</band>
+	</pageHeader>
+</jasperReport>

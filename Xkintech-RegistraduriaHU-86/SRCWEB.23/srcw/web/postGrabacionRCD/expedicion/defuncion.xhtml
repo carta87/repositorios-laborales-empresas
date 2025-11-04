@@ -1,0 +1,290 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!-- 
+ Modificado: Agregar mensaje tooltip al campo horaDefuncion 
+ Autor:      Leidy Rico
+ Fecha:      28/10/2016
+--> 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:outputPanel autoUpdate="true">
+        <!-- Separador del título--> 
+        <p:separator  styleClass="separador"/><br/>
+        <p:outputLabel value="Datos Defuncion"/><br/>
+        <p:separator  styleClass="separador"/><br/>
+    </p:outputPanel>
+
+    <p:panelGrid id="pgDatosBasicosDefuncion" columns="4" 
+                 styleClass="panelGridSinBordes"
+                 columnClasses="columnaCentrada">
+
+        <h:outputText value="Pais*"/>
+        <p:selectOneMenu  id="somPais" filter="true" filterMatchMode="startsWith"                  
+                          value="#{postGrabacionRCDBean.rcd.paisDefuncion}" 
+                          required="true"
+                          requiredMessage="Campo Requerido"                      
+                          converter="paisJSFConverter"
+                          valueChangeListener="#{postGrabacionRCDBean.paisCelebracionValueChange}">
+            <p:ajax process="@this" event="change" update="somDepartamentos, somMunicipios"/>
+            <f:selectItem value="#{null}" itemLabel="-Seleccione-"/>
+            <f:selectItems value="#{postGrabacionRCDBean.paisList}"
+                           var="paisDatosMatrimonio"
+                           itemValue="#{paisDatosMatrimonio}"
+                           itemLabel="#{paisDatosMatrimonio.descripcion}"/>
+        </p:selectOneMenu>
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_PAIS_DEFUNCION)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_PAIS_DEFUNCION)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_PAIS_DEFUNCION)}"/>
+        <p:message for="somPais" showDetail="false" showSummary="true"/>
+
+        <h:outputText value="Departamento"/>
+        <p:selectOneMenu id="somDepartamentos" filter="true" filterMatchMode="startsWith"
+                         value="#{postGrabacionRCDBean.rcd.deptoDefuncion}" 
+                         required="true"
+                         requiredMessage="Campo Requerido"
+                         converter="deptoJSFConverter"
+                         valueChangeListener="#{postGrabacionRCDBean.departamentoCelebracionValueChange}">
+            <p:ajax process="@this" event="change" update="somMunicipios"/>
+            <f:selectItem itemValue="#{null}" itemLabel="-Seleccione-"/>
+            <f:selectItems value="#{postGrabacionRCDBean.departamentosList}"
+                           var="departamentoDatosMatrimonio"
+                           itemValue="#{departamentoDatosMatrimonio}"
+                           itemLabel="#{departamentoDatosMatrimonio.descripcion}"/>        
+        </p:selectOneMenu>
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_DEPTO_DEFUNCION)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_DEPTO_DEFUNCION)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_DEPTO_DEFUNCION)}"/>
+        <p:message for="somDepartamentos" showDetail="false" showSummary="true"/>
+
+        <h:outputText value="Municipio"/>
+        <p:selectOneMenu id="somMunicipios" filter="true" filterMatchMode="startsWith"
+                         value="#{postGrabacionRCDBean.rcd.mpioDefuncion}" 
+                         required="true"
+                         requiredMessage="Campo Requerido"
+                         converter="municipioJSFConverter">
+            <p:ajax process="@this" event="change"/>
+            <f:selectItem itemValue="#{null}" itemLabel="-Seleccione-"/>
+            <f:selectItems value="#{postGrabacionRCDBean.municipiosList}"
+                           var="municipioDatosMatrimonio"
+                           itemValue="#{municipioDatosMatrimonio}"
+                           itemLabel="#{municipioDatosMatrimonio.descripcion}"/>        
+        </p:selectOneMenu>
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_MPIO_DEFUNCION)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_MPIO_DEFUNCION)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_MPIO_DEFUNCION)}"/>
+        <p:message for="somMunicipios" showDetail="false" showSummary="true"/>
+
+
+        <h:outputText value="Fecha de la defuncion*"/>
+        <p:calendar id="calFechaDefuncion"
+                    value="#{postGrabacionRCDBean.fechaDefuncion}"
+                    converter="fechaInvalidaConverter"
+                    navigator="true"
+                    required="true"
+                    requiredMessage="Campo Requerido"
+                    pattern="dd/MM/yyyy"
+                    readonlyInput="false"
+                    yearRange="1900:2030"
+                    maxlength="10"
+                    onkeyup="this.value = agregarSlash(this.value);">
+        </p:calendar>        
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_FECHA_DEFUNCION)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_FECHA_DEFUNCION)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_FECHA_DEFUNCION)}"/>
+        <p:message id="calFechaDefuncionMsg" for="calFechaDefuncion"/>
+
+        <h:outputText value="Hora de la defuncion"/>
+        <p:calendar id="calHoraDefuncion"
+                    value="#{postGrabacionRCDBean.rcd.horaDefuncion}"                    
+                    navigator="true"
+                    timeOnly="true"
+                    converterMessage="El formato de hora no es correcto"
+                    maxlength="5" 
+                    pattern="HH:mm"/>
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_HORA_DEFUNCION)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_HORA_DEFUNCION)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_HORA_DEFUNCION)}"/>
+        <p:message id="calHoraDefuncionMsg" for="calHoraDefuncion"/>
+
+
+        <h:outputText value="Número de certificado de defunción"/>
+        <p:inputText id="itNumCertificadoDefuncion"
+                     maxlength="20"
+                     value="#{postGrabacionRCDBean.rcd.numCertificadoDefuncion}"/>        
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NUM_CERTIFICADO_DEFUNCION)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_NUM_CERTIFICADO_DEFUNCION)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NUM_CERTIFICADO_DEFUNCION)}"/>
+        <p:message id="itNumCertificadoDefuncionMsg" for="itNumCertificadoDefuncion"/>
+        <!-- Adicion por HU-69, Nitolo Inicia -->
+        <h:outputText value="#{i18n['defuncion.label.cargoFunciMedi']}*" 
+                      rendered="#{postGrabacionRCDBean.informacionNombreCargoFuncionarioMedicoRendered}"/>
+        <p:inputText rendered="#{postGrabacionRCDBean.informacionNombreCargoFuncionarioMedicoRendered}"
+                     id="itCargoMedico"
+                     maxlength="30"
+                     value="#{postGrabacionRCDBean.rcd.cargoFuncionario}"
+                     required="true"
+                     requiredMessage="Campo Requerido"
+                     size="50"/>        
+        <p:commandButton rendered="#{postGrabacionRCDBean.informacionNombreCargoFuncionarioMedicoRendered}"
+                         process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_CARGO_FUNCIONARIO)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_CARGO_FUNCIONARIO)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_CARGO_FUNCIONARIO)}"/>
+        <p:message rendered="#{postGrabacionRCDBean.informacionNombreCargoFuncionarioMedicoRendered}"
+                   id="itCargoFuncionarioDefuncionMsg" for="itCargoMedico"/>
+        <h:outputText value="#{i18n['defuncion.label.nombreMedico']}*" 
+                      rendered="#{postGrabacionRCDBean.informacionNombreCargoFuncionarioMedicoRendered}"/>
+        <p:inputText rendered="#{postGrabacionRCDBean.informacionNombreCargoFuncionarioMedicoRendered}"
+                     id="itNombreMedico"
+                     maxlength="120"
+                     value="#{postGrabacionRCDBean.rcd.nombresFuncionario}"
+                     required="true"
+                     requiredMessage="Campo Requerido"
+                     size="50"/>        
+        <p:commandButton rendered="#{postGrabacionRCDBean.informacionNombreCargoFuncionarioMedicoRendered}"
+                         process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRES_FUNCIONARIO)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_NOMBRES_FUNCIONARIO)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRES_FUNCIONARIO)}"/>
+        <p:message rendered="#{postGrabacionRCDBean.informacionNombreCargoFuncionarioMedicoRendered}"
+                   id="itNombreMedicoDefuncionMsg" for="itNombreMedico"/>
+        <!-- Adicion por HU-69, Nitolo Finaliza -->
+        <h:outputText value="Nombres Funcionario Que Autoriza"/>
+        <p:inputText id="itFuncionarioAutoriza"
+                     maxlength="60"
+                     value="#{postGrabacionRCDBean.rcd.nombresFuncionarioAutoriza}"
+                     size="50"/>        
+        <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRES_FUNCIONARIO_AUTORIZA)}"
+                         actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_NOMBRES_FUNCIONARIO_AUTORIZA)}"
+                         update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRES_FUNCIONARIO_AUTORIZA)}"/>
+        <p:message id="itFuncionarioAutorizaMsg" for="itFuncionarioAutoriza"/>       
+
+        <p:fragment id="otJuzgadoProfiereSentencia">
+            <h:outputText value="Entidad *"
+                          rendered="#{postGrabacionRCDBean.informacionOrdenJudicialRendered}"/>
+        </p:fragment>
+        <p:fragment id="itJuzgadoProfiereSentencia">
+            <p:inputText id="itJuzgProfiereSentencia" value="#{postGrabacionRCDBean.rcd.juzgado}"
+                         maxlength="60"
+                         required="true"
+                         requiredMessage="Campo Requerido"
+                         rendered="#{postGrabacionRCDBean.informacionOrdenJudicialRendered}"/>
+        </p:fragment>
+        <p:fragment id="btJuzgadoProfiereSentencia">
+            <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_JUZGADO)}"
+                             rendered="#{postGrabacionRCDBean.informacionOrdenJudicialRendered}"
+                             actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_JUZGADO)}"
+                             update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_JUZGADO)}"/>
+        </p:fragment>
+        <p:message id="itJuzgProfiereSentenciaMsg" for="itJuzgProfiereSentencia"/>
+
+
+        <p:fragment id="otFechaSentencia">
+            <h:outputText value="Fecha Sentencia o Documento *"
+                          rendered="#{postGrabacionRCDBean.informacionOrdenJudicialRendered}"/>
+        </p:fragment>
+        <p:fragment id="calFechaSentencia">
+            <p:calendar id="calFechaSent"
+                        value="#{postGrabacionRCDBean.fechaSentencia}"
+                        converter="fechaInvalidaConverter"
+                        rendered="#{postGrabacionRCDBean.informacionOrdenJudicialRendered}"                        
+                        navigator="true"
+                        pattern="dd/MM/yyyy"
+                        readonlyInput="false"
+                        yearRange="1900:2030"
+                        required="true" 
+                        requiredMessage="Campo Requerido" 
+                        maxlength="10"
+                        onkeyup="this.value = agregarSlash(this.value);"/>
+        </p:fragment>
+        <p:fragment id="btFechaSentencia">
+            <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_FECHA_SENTENCIA)}"
+                             rendered="#{postGrabacionRCDBean.informacionOrdenJudicialRendered}"
+                             actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_FECHA_SENTENCIA)}"
+                             update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_FECHA_SENTENCIA)}"/>
+        </p:fragment>
+        <p:message id="calFechaSentMsg" for="calFechaSent"/>
+
+        <p:fragment id="otNombresInspector">
+            <h:outputText value="Nombre completo del inspector"
+                          rendered="#{postGrabacionRCDBean.informacionAutorizacionJudicialRendered}"/>
+        </p:fragment>
+        <p:fragment id="itNombresInspector">
+            <p:inputText id="itNombresInsp"
+                         maxlength="60"
+                         value="#{postGrabacionRCDBean.rcd.nombresInspector}"
+                         rendered="#{postGrabacionRCDBean.informacionAutorizacionJudicialRendered}"/>
+        </p:fragment>
+        <p:fragment id="btNombresInspector">
+            <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRES_INSPECTOR)}"
+                             rendered="#{postGrabacionRCDBean.informacionAutorizacionJudicialRendered}"
+                             actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_NOMBRES_INSPECTOR)}"
+                             update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRES_INSPECTOR)}"/>
+        </p:fragment>
+        <p:message id="itNombresInspMsg" for="itNombresInsp"/>
+
+        <p:fragment id="otCargoInspector">
+            <h:outputText value="Cargo del inspector"
+                          rendered="#{postGrabacionRCDBean.informacionAutorizacionJudicialRendered}"/>
+        </p:fragment>
+        <p:fragment id="itCargoInspector">
+            <p:inputText id="itCargoInsp"
+                         maxlength="30"
+                         value="#{postGrabacionRCDBean.rcd.cargoInspector}"
+                         rendered="#{postGrabacionRCDBean.informacionAutorizacionJudicialRendered}"/>
+        </p:fragment>
+        <p:fragment id="btCargoInspector">
+            <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_CARGO_INSPECTOR)}"
+                             rendered="#{postGrabacionRCDBean.informacionAutorizacionJudicialRendered}"
+                             actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_CARGO_INSPECTOR)}"
+                             update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_CARGO_INSPECTOR)}"/>
+        </p:fragment>
+        <p:message id="itCargoInspMsg" for="itCargoInsp"/>
+
+        <p:fragment id="otNombresFuncionario">
+            <h:outputText value="Nombre completo del funcionario"
+                          rendered="#{postGrabacionRCDBean.informacionOrdenJudicialRendered
+                                      or postGrabacionRCDBean.informacionAutorizacionJudicialRendered}"/>
+        </p:fragment>
+        <p:fragment id="itNombresFuncionario">
+            <p:inputText id="itNombresFunc"
+                         maxlength="60"
+                         value="#{postGrabacionRCDBean.rcd.nombresFuncionario}"
+                         rendered="#{postGrabacionRCDBean.informacionOrdenJudicialRendered
+                                     or postGrabacionRCDBean.informacionAutorizacionJudicialRendered}"/>
+        </p:fragment>
+        <p:fragment id="btNombresFuncionario">
+            <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRES_FUNCIONARIO)}"
+                             rendered="#{postGrabacionRCDBean.informacionOrdenJudicialRendered or postGrabacionRCDBean.informacionAutorizacionJudicialRendered}"
+                             actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_NOMBRES_FUNCIONARIO)}"
+                             update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_NOMBRES_FUNCIONARIO)}"/>
+        </p:fragment>
+        <p:message id="itNombresFuncMsg" for="itNombresFunc"/>
+
+        <p:fragment id="otCargoFuncionario">
+            <h:outputText value="Cargo del funcionario"
+                          rendered="#{postGrabacionRCDBean.informacionOrdenJudicialRendered
+                                      or postGrabacionRCDBean.informacionAutorizacionJudicialRendered}"/>
+        </p:fragment>
+        <p:fragment id="itCargoFuncionario">
+            <p:inputText id="itCargoFunc"
+                         maxlength="30"
+                         value="#{postGrabacionRCDBean.rcd.cargoFuncionario}"
+                         rendered="#{postGrabacionRCDBean.informacionOrdenJudicialRendered
+                                     or postGrabacionRCDBean.informacionAutorizacionJudicialRendered}"/>
+        </p:fragment>
+        <p:fragment id="btCargoFuncionario">
+            <p:commandButton process="@this" icon="#{observacionesBean.obtenerIconoObservacionesRCD(observacionesBean.CAMPO_RCD_CARGO_FUNCIONARIO)}"
+                             rendered="#{postGrabacionRCDBean.informacionOrdenJudicialRendered or postGrabacionRCDBean.informacionAutorizacionJudicialRendered}"
+                             actionListener="#{observacionesBean.abrirDialogoRCDObservaciones(observacionesBean.CAMPO_RCD_CARGO_FUNCIONARIO)}"
+                             update="@form:dlgObserv" style="#{observacionesBean.obtenerColorIconoObservacionesRCD(observacionesBean.CAMPO_RCD_CARGO_FUNCIONARIO)}"/>
+        </p:fragment>
+        <p:message id="itCargoFuncMsg" for="itCargoFunc"/>
+    </p:panelGrid>
+
+    <p:outputPanel style="height: 100px"/>
+    <p:tooltip  id="toolTip" for="calHoraDefuncion" value="Si no cuenta con el dato de la hora, este campo debe quedar vacío por lo tanto no es necesario digitar." showEvent="mouseover" hideEffect="fade" hideEvent="mouseout"/>
+
+</html>
+

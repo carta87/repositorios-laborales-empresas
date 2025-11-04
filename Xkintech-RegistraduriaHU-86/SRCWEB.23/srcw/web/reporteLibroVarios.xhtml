@@ -1,0 +1,348 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+
+    <!--
+    Formulario para la interfaz de usuario del reporte de libro de varios
+    
+    Leonardo Herrera Rojas - 27-04-2016
+    -->
+    <body>
+        <ui:composition template="./mainTemplate.xhtml">
+
+            <ui:define name="content">
+                <h:outputScript library="primefaces" name="jquery/jquery.js" target="header"/>
+
+                <p:outputPanel autoUpdate="true">
+                    <h1>
+                        <h:outputText  value="#{i18n['replib.label.titulo']}"/>
+                    </h1>
+                </p:outputPanel>
+
+                <h:form id="form">
+                    <input type="hidden" name="modulo" id="modulo" value="${param.modulo}"/>
+                    <input type="hidden" name="item" id="item" value="${param.item}"/>
+                    <p:messages id="messages"  autoUpdate="true"  />  
+
+                    <!-- Seleccionar tipo de consulta --> 
+                    <p:outputPanel id="panelTipCon" rendered="#{ctrlReporteLibroVarios.proceso=='VL-1'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['replib.label.tipocon']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:outputPanel  >  
+                            <p:selectOneRadio id="tipoconsulta" value="#{ctrlReporteLibroVarios.tipoConsulta}" layout="custom">  
+                                <f:selectItem itemLabel="#{i18n['replib.label.porperiodo']}" itemValue="0" />  
+                                <f:selectItem itemLabel="#{i18n['replib.label.porinsc']}" itemValue="1" />  
+                            </p:selectOneRadio>  
+
+                            <br/>
+                            <h:panelGrid columns="2">  
+
+                                <p:radioButton id="optipoconsulta1" for="tipoconsulta" itemIndex="0"  />  
+                                <h:outputLabel for="optipoconsulta1" value="#{i18n['replib.label.porperiodo']}" />  
+
+                                <p:radioButton id="optipoconsulta2" for="tipoconsulta" itemIndex="1"/>  
+                                <h:outputLabel for="optipoconsulta2" value="#{i18n['replib.label.porinsc']}" />  
+
+                            </h:panelGrid>  
+                        </p:outputPanel>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['replib.label.continuar']}"  
+                                             action="#{ctrlReporteLibroVarios.validarTipoConsulta()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button  value="#{i18n['replib.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+
+                    <!-- Seleccionar el periodo de consulta --> 
+                    <p:outputPanel id="panelPeriodo" rendered="#{ctrlReporteLibroVarios.proceso=='VL-2'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['replib.label.selper']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:panelGrid  columns="4"  style="margin: 20px;" >
+
+                            <p:outputLabel styleClass="ani-normal" value="#{i18n['reporte.mes']}"  />
+
+                            <p:selectOneMenu
+                                id="mes-inicial"
+                                value="#{ctrlReporteLibroVarios.mesInicio}"
+                                style="min-width: 100px;"
+                                >
+                                <p:ajax event="valueChange" update="mes-inicial"></p:ajax>
+                                <f:selectItems value="#{ctrlReporteLibroVarios.mesesInicio}" />  
+
+                            </p:selectOneMenu>
+
+                            <p:outputLabel styleClass="ani-normal"  value="#{i18n['reporte.ano']}" />
+
+                            <p:selectOneMenu
+                                id="ano-inicial"
+                                value="#{ctrlReporteLibroVarios.anoInicio}"
+                                valueChangeListener="#{ctrlReporteLibroVarios.cambiarAnoInicial}"
+                                style="min-width: 100px;"
+                                >
+                                <p:ajax event="valueChange" update="mes-inicial"/>
+                                <f:selectItems value="#{ctrlReporteLibroVarios.anosInicio}" />  
+                            </p:selectOneMenu>
+
+                        </p:panelGrid>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['replib.label.continuar']}"  
+                                             action="#{ctrlReporteLibroVarios.validarPeriodoConsulta()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button  value="#{i18n['replib.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+                    <!-- Seleccionar oficina de consulta --> 
+                    <p:outputPanel id="panelOficCon" rendered="#{ctrlReporteLibroVarios.proceso=='VL-3'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['replib.label.selofi']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:dataTable id="tabla-filtro" 
+                                     var="oficina" 
+                                     value="#{ctrlReporteLibroVarios.listaOficinas}"  
+                                     selection="#{ctrlReporteLibroVarios.oficinasSel}"
+                                     rowKey="#{oficina.codOficina}"  
+                                     paginator="true" 
+                                     rows="20" 
+                                     sortBy="descripcion"
+                                     sortOrder="ascending"
+                                     >
+
+                            <p:column selectionMode="single" style="width:5%; text-align:  center"  headerText="#{i18n['replib.label.seleccione']}"  />
+
+                            <p:column headerText="#{i18n['replib.label.codofi']}" style="width:10%" filterBy="codOficina" filterMatchMode="contains">  
+                                #{oficina.codOficina}
+                            </p:column>  
+
+                            <p:column headerText="#{i18n['replib.label.nomoficina']}" style="width:75%" filterBy="descripcion" filterMatchMode="contains" >  
+                                #{oficina.descripcion}
+                            </p:column>  
+
+                        </p:dataTable>
+
+
+                        <p:separator></p:separator>
+                        <p:outputPanel>
+
+                            <p:commandButton value="#{i18n['replib.label.continuar']}"  
+                                             action="#{ctrlReporteLibroVarios.validarSeleccionOficina()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+                            <p:button  value="#{i18n['replib.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
+
+                    <!-- Seleccionar  consulta por registro o serial --> 
+                    <p:outputPanel id="panelCriterios" rendered="#{ctrlReporteLibroVarios.proceso=='VL-4'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['replib.label.croterios']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:outputPanel  >  
+                            <p:selectOneRadio id="tiporegistro" value="#{ctrlReporteLibroVarios.tipoRegistro}" layout="custom">  
+                                <f:selectItem itemLabel="#{i18n['libvar.label.rcd']}" itemValue="RCD" />  
+                                <f:selectItem itemLabel="#{i18n['libvar.label.rcm']}" itemValue="RCM" />  
+                                <f:selectItem itemLabel="#{i18n['libvar.label.rcn']}" itemValue="RCN" />  
+                            </p:selectOneRadio>  
+
+                            <br/>
+                            <h:panelGrid columns="2">  
+
+                                <p:radioButton id="optiporegistro1" for="tiporegistro" itemIndex="0"  />  
+                                <h:outputLabel for="optiporegistro1" value="#{i18n['libvar.label.rcd']}" />  
+
+                                <p:radioButton id="optiporegistro2" for="tiporegistro" itemIndex="1"/>  
+                                <h:outputLabel for="optiporegistro2" value="#{i18n['libvar.label.rcm']}" />  
+
+                                <p:radioButton id="optiporegistro3" for="tiporegistro" itemIndex="2"/>  
+                                <h:outputLabel for="optiporegistro3" value="#{i18n['libvar.label.rcn']}" />  
+
+                            </h:panelGrid>  
+                        </p:outputPanel>
+
+                        <p:separator></p:separator>
+
+                        <p:selectOneRadio id="buscarSerial" value="#{ctrlReporteLibroVarios.buscaPorSerial}" layout="custom" >
+                            <p:ajax event="valueChange"
+                                    update="areaBuscar"/>
+                            <f:selectItem itemValue="true"  />
+                            <f:selectItem itemValue="false" />
+
+                        </p:selectOneRadio>
+
+                        <h:panelGrid columns="4"   cellpadding="5">
+                            <p:radioButton id="optMod1" for="buscarSerial" itemIndex="0"  />
+                            <h:outputLabel for="optMod1" value="#{i18n['libvar.label.porserial']}" />
+                            <p:radioButton id="optMod2" for="buscarSerial" itemIndex="1" />
+                            <h:outputLabel for="optMod2" value="#{i18n['libvar.label.porinfo']}" />
+                        </h:panelGrid>
+
+
+                        <p:separator></p:separator>
+                        <p:outputPanel  id="areaBuscar"  >
+                            <h:panelGrid    columns="2" cellpadding="5" rendered="#{ctrlReporteLibroVarios.buscaPorSerial}">
+                                <p:outputLabel for="serial" value="#{i18n['libvar.label.serial']} *" />
+                                <p:inputText value="#{ctrlReporteLibroVarios.serial}" 
+                                             id="serial"
+                                             size="10"
+                                             converterMessage="#{i18n['valorNumerico']}"
+                                             styleClass="numbersOnly ani-normalgrisdiez"
+                                             onkeypress="return isNumberKey(event)"
+                                             maxlength="10">
+                                    <f:convertNumber pattern="##########"/>
+                                </p:inputText> 
+
+                                <p:outputLabel for="fechaInsc" value="#{i18n['libvar.label.fecins']} *" />
+                                <p:calendar value="#{ctrlReporteLibroVarios.fechaInscripcion}" 
+                                            id="fechaInsc" 
+                                            pattern="dd/MM/yyyy"
+                                            locale="es"
+                                            size="10"
+                                            onkeyup="this.value = formateafecha(this.value);"
+                                            maxdate="#{ctrlReporteLibroVarios.today}" 
+                                            >  
+                                    <f:converter converterId="dateJSFConverter"/>
+                                    <f:validator validatorId="maxTodayJSFValidator" /> 
+                                </p:calendar>
+                            </h:panelGrid>
+
+                            <h:panelGrid  columns="2" cellpadding="5" rendered="#{!ctrlReporteLibroVarios.buscaPorSerial}">
+                                <p:outputLabel for="tfPrimerApellido" value="#{i18n['libvar.label.priape']} *" />
+                                <p:inputText id="tfPrimerApellido" value="#{ctrlReporteLibroVarios.apellido1}" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+
+                                <p:outputLabel for="tfSegundoApellido" value="#{i18n['libvar.label.segape']}" />
+                                <p:inputText id="tfSegundoApellido" value="#{ctrlReporteLibroVarios.apellido2}" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+
+                                <p:outputLabel for="tfPrimerNombre" value="#{i18n['libvar.label.prinom']} *" />
+                                <p:inputText id="tfPrimerNombre" value="#{ctrlReporteLibroVarios.nombre1}" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+
+                                <p:outputLabel for="tfSegundoNombre" value="#{i18n['libvar.label.segnom']}" />
+                                <p:inputText id="tfSegundoNombre" value="#{ctrlReporteLibroVarios.nombre2}" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" />
+
+                                <p:outputLabel for="tfFecNacimiento" value="#{i18n['libvar.label.fecact']} *" />
+                                <p:calendar value="#{ctrlReporteLibroVarios.fechaActo}" 
+                                            id="tfFecNacimiento" 
+                                            pattern="dd/MM/yyyy"
+                                            locale="es"
+                                            yearRange="c-120:c+10"
+                                            size="8"
+                                            navigator="true"
+                                            onkeyup="this.value = formateafecha(this.value);"
+                                            maxdate="#{ctrlReporteLibroVarios.today}"
+                                            >
+                                    <f:converter converterId="dateJSFConverter"/>
+                                    <f:validator validatorId="maxTodayJSFValidator" /> 
+                                </p:calendar>
+
+                                <p:outputLabel for="tfSexo" value="#{i18n['libvar.label.sexo']} *" />
+                                <p:selectOneMenu 
+                                    id="tfSexo" 
+                                    value="#{ctrlReporteLibroVarios.sexo}" 
+                                    style="width: 150px"
+                                    >
+                                    <f:converter converterId="sexoJSFConverter"/>    
+                                    <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                                    <f:selectItems value="#{ctrlReporteLibroVarios.listaSexo}" var="sexo" itemLabel="#{sexo.descripcion}" itemValue="#{sexo}"  />
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+                        </p:outputPanel>
+                        <p:separator></p:separator>
+                        <p:outputPanel>
+
+                            <p:commandButton value="#{i18n['replib.label.continuar']}"  
+                                             action="#{ctrlReporteLibroVarios.reportePorRegistro()}" 
+                                             accesskey="o"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             />  
+
+
+                            <p:button  value="#{i18n['replib.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>       
+
+                    <!-- Presntar reporte --> 
+                    <p:outputPanel id="panelReporte" rendered="#{ctrlReporteLibroVarios.proceso=='VL-5'}">
+                        <p:outputPanel autoUpdate="true">
+                            <!-- Separador del título--> 
+                            <p:separator  styleClass="separador"/><br/>
+                            <p:outputLabel  value="#{i18n['replib.label.reporte']}"/><br/>
+                            <p:separator  styleClass="separador"/><br/>
+                        </p:outputPanel>
+
+                        <p:outputPanel style="text-align: center" autoUpdate="true">
+                            <p:media value="/pdf/dynamic/report.pdf" width="1000" height="400"/>       
+                        </p:outputPanel>
+
+                        <p:separator></p:separator>
+                        <p:outputPanel >
+
+                            <p:commandButton value="#{i18n['replib.label.exppdf']}"  
+                                             action="#{ctrlReporteLibroVarios.exportar(0)}" 
+                                             accesskey="p"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:commandButton value="#{i18n['replib.label.expexcel']}"  
+                                             action="#{ctrlReporteLibroVarios.exportar(1)}" 
+                                             accesskey="e"
+                                             ajax="false" 
+                                             style="margin-right:20px"
+                                             /> 
+
+                            <p:button  value="#{i18n['firdig.label.cancelar']}" accesskey="c"   href="index.jsp"/>
+
+                        </p:outputPanel>  
+                    </p:outputPanel>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </body>
+
+</html>

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?><!--
+        *** GENERATED FROM jax-ws.xml - DO NOT EDIT !                             ***
+        *** TO MODIFY wsimport options USE Web Service node -> Edit WS Attributes ***
+        *** TO CHANGE TARGETS GENERATED TO jaxws-build.xml COPY THOSE             ***
+        *** TARGETS TO ../build.xml AND MODIFY THAT FILE INSTEAD                  ***
+
+        --><project xmlns:xalan="http://xml.apache.org/xslt" xmlns:j2seproject3="http://www.netbeans.org/ns/j2se-project/3" xmlns:jaxws="http://www.netbeans.org/ns/jax-ws/1">
+    <!--
+                ===================
+                JAX-WS WSIMPORT SECTION
+                ===================
+            -->
+    <target name="wsimport-init" depends="init">
+        <mkdir dir="${build.generated.sources.dir}/jax-ws"/>
+        <taskdef name="wsimport" classname="com.sun.tools.ws.ant.WsImport">
+            <classpath path="${libs.jaxws21.classpath}"/>
+        </taskdef>
+    </target>
+    <target name="wsimport-client-CONSULTA_ESTADO" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/CONSULTA_ESTADO"/>
+        <property name="wsdl-CONSULTA_ESTADO" location="xml-resources/web-service-references/CONSULTA_ESTADO/wsdl/CONSULTA_ESTADO.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/CONSULTA_ESTADO" destdir="${build.generated.dir}/jax-wsCache/CONSULTA_ESTADO" wsdl="${wsdl-CONSULTA_ESTADO}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="file:/C:/dev/MockServicesRCN/Wsdls/CONSULTA_ESTADO.wsdl" xnocompile="true" xendorsed="true" package="ws.operaciones.consultas.estado">
+            <depends file="${wsdl-CONSULTA_ESTADO}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/CONSULTA_ESTADO"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/CONSULTA_ESTADO">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-CONSULTA_ESTADO" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/CONSULTA_ESTADO"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/ws/operaciones/consultas/estado"/>
+    </target>
+    <target name="wsimport-client-CONSULTA_VNIPRCN" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/CONSULTA_VNIPRCN"/>
+        <property name="wsdl-CONSULTA_VNIPRCN" location="xml-resources/web-service-references/CONSULTA_VNIPRCN/wsdl/CONSULTA_VNIPRCN.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/CONSULTA_VNIPRCN" destdir="${build.generated.dir}/jax-wsCache/CONSULTA_VNIPRCN" wsdl="${wsdl-CONSULTA_VNIPRCN}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="file:/C:/dev/MockServicesRCN/Wsdls/CONSULTA_VNIPRCN.wsdl" xnocompile="true" xendorsed="true" package="ws.consultas.vniprcn">
+            <depends file="${wsdl-CONSULTA_VNIPRCN}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/CONSULTA_VNIPRCN"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/CONSULTA_VNIPRCN">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-CONSULTA_VNIPRCN" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/CONSULTA_VNIPRCN"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/ws/consultas/vniprcn"/>
+    </target>
+    <target name="wsimport-client-CONSULTA_VTI" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/CONSULTA_VTI"/>
+        <property name="wsdl-CONSULTA_VTI" location="xml-resources/web-service-references/CONSULTA_VTI/wsdl/CONSULTA_VTI.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/CONSULTA_VTI" destdir="${build.generated.dir}/jax-wsCache/CONSULTA_VTI" wsdl="${wsdl-CONSULTA_VTI}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="file:/C:/dev/MockServicesRCN/Wsdls/CONSULTA_VTI.wsdl" xnocompile="true" xendorsed="true" package="ws.consultas.vti">
+            <depends file="${wsdl-CONSULTA_VTI}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/CONSULTA_VTI"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/CONSULTA_VTI">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-CONSULTA_VTI" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/CONSULTA_VTI"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/ws/consultas/vti"/>
+    </target>
+    <target name="wsimport-client-CAMBIO_CLAVE" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/CAMBIO_CLAVE"/>
+        <property name="wsdl-CAMBIO_CLAVE" location="xml-resources/web-service-references/CAMBIO_CLAVE/wsdl/CAMBIO_CLAVE.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/CAMBIO_CLAVE" destdir="${build.generated.dir}/jax-wsCache/CAMBIO_CLAVE" wsdl="${wsdl-CAMBIO_CLAVE}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="file:/C:/dev/MockServicesRCN/Wsdls/CAMBIO_CLAVE.wsdl" xnocompile="true" xendorsed="true" package="ws.consultas.cambioClave">
+            <depends file="${wsdl-CAMBIO_CLAVE}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/CAMBIO_CLAVE"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/CAMBIO_CLAVE">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-CAMBIO_CLAVE" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/CAMBIO_CLAVE"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/ws/consultas/cambioClave"/>
+    </target>
+    <target name="wsimport-client-CONSULTA_VRCD" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCD"/>
+        <property name="wsdl-CONSULTA_VRCD" location="xml-resources/web-service-references/CONSULTA_VRCD/wsdl/CONSULTA_VRCD.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCD" destdir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCD" wsdl="${wsdl-CONSULTA_VRCD}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="file:/C:/dev/MockServicesRCN/Wsdls/CONSULTA_VRCD.wsdl" xnocompile="true" xendorsed="true" package="ws.consultas.vrcd">
+            <depends file="${wsdl-CONSULTA_VRCD}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCD"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCD">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-CONSULTA_VRCD" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCD"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/ws/consultas/vrcd"/>
+    </target>
+    <target name="wsimport-client-CONSULTA_VINCULACION" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/CONSULTA_VINCULACION"/>
+        <property name="wsdl-CONSULTA_VINCULACION" location="xml-resources/web-service-references/CONSULTA_VINCULACION/wsdl/CONSULTA_VINCULACION.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/CONSULTA_VINCULACION" destdir="${build.generated.dir}/jax-wsCache/CONSULTA_VINCULACION" wsdl="${wsdl-CONSULTA_VINCULACION}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="file:/C:/dev/MockServicesRCN/Wsdls/CONSULTA_VINCULACION.wsdl" xnocompile="true" xendorsed="true" package="ws.consultas.vinculacion">
+            <depends file="${wsdl-CONSULTA_VINCULACION}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/CONSULTA_VINCULACION"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/CONSULTA_VINCULACION">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-CONSULTA_VINCULACION" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/CONSULTA_VINCULACION"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/ws/consultas/vinculacion"/>
+    </target>
+    <target name="wsimport-client-CONSULTA_VRCM" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCM"/>
+        <property name="wsdl-CONSULTA_VRCM" location="xml-resources/web-service-references/CONSULTA_VRCM/wsdl/CONSULTA_VRCM.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCM" destdir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCM" wsdl="${wsdl-CONSULTA_VRCM}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="file:/C:/dev/MockServicesRCN/Wsdls/CONSULTA_VRCM.wsdl" xnocompile="true" xendorsed="true" package="ws.consultas.vrcm">
+            <depends file="${wsdl-CONSULTA_VRCM}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCM"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCM">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-CONSULTA_VRCM" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCM"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/ws/consultas/vrcm"/>
+    </target>
+    <target name="wsimport-client-CONSULTA_VRCN" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCN"/>
+        <property name="wsdl-CONSULTA_VRCN" location="xml-resources/web-service-references/CONSULTA_VRCN/wsdl/CONSULTA_VRCN.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCN" destdir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCN" wsdl="${wsdl-CONSULTA_VRCN}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="file:/C:/dev/MockServicesRCN/Wsdls/CONSULTA_VRCN.wsdl" xnocompile="true" xendorsed="true" package="ws.consultas.vrcn">
+            <depends file="${wsdl-CONSULTA_VRCN}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCN"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCN">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-CONSULTA_VRCN" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/CONSULTA_VRCN"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/ws/consultas/vrcn"/>
+    </target>
+    <target name="wsimport-client-VINCULACION" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/VINCULACION"/>
+        <property name="wsdl-VINCULACION" location="xml-resources/web-service-references/VINCULACION/wsdl/VINCULACION.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/VINCULACION" destdir="${build.generated.dir}/jax-wsCache/VINCULACION" wsdl="${wsdl-VINCULACION}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="file:/C:/dev/MockServicesRCN/Wsdls/VINCULACION.wsdl" xnocompile="true" xendorsed="true" package="ws.operaciones.vinculacion">
+            <depends file="${wsdl-VINCULACION}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/VINCULACION"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/VINCULACION">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-VINCULACION" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/VINCULACION"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/ws/operaciones/vinculacion"/>
+    </target>
+    <target name="wsimport-client-COMPLEMENTACION_RCM" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCM"/>
+        <property name="wsdl-COMPLEMENTACION_RCM" location="xml-resources/web-service-references/COMPLEMENTACION_RCM/wsdl/COMPLEMENTACION_RCM.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCM" destdir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCM" wsdl="${wsdl-COMPLEMENTACION_RCM}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="file:/C:/dev/MockServicesRCN/Wsdls/COMPLEMENTACION_RCM.wsdl" xnocompile="true" xendorsed="true" package="ws.operaciones.complementacion.rcm">
+            <depends file="${wsdl-COMPLEMENTACION_RCM}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCM"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCM">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-COMPLEMENTACION_RCM" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCM"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/ws/operaciones/complementacion/rcm"/>
+    </target>
+    <target name="wsimport-client-COMPLEMENTACION_RCD" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCD"/>
+        <property name="wsdl-COMPLEMENTACION_RCD" location="xml-resources/web-service-references/COMPLEMENTACION_RCD/wsdl/COMPLEMENTACION_RCD.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCD" destdir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCD" wsdl="${wsdl-COMPLEMENTACION_RCD}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="file:/C:/dev/MockServicesRCN/Wsdls/COMPLEMENTACION_RCD.wsdl" xnocompile="true" xendorsed="true" package="ws.operaciones.complementacion.rcd">
+            <depends file="${wsdl-COMPLEMENTACION_RCD}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCD"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCD">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-COMPLEMENTACION_RCD" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCD"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/ws/operaciones/complementacion/rcd"/>
+    </target>
+    <target name="wsimport-client-COMPLEMENTACION_RCN" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCN"/>
+        <property name="wsdl-COMPLEMENTACION_RCN" location="xml-resources/web-service-references/COMPLEMENTACION_RCN/wsdl/COMPLEMENTACION_RCN.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCN" destdir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCN" wsdl="${wsdl-COMPLEMENTACION_RCN}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="file:/C:/dev/MockServicesRCN/Wsdls/COMPLEMENTACION_RCN.wsdl" xnocompile="true" xendorsed="true" package="ws.operaciones.complementacion.rcn">
+            <depends file="${wsdl-COMPLEMENTACION_RCN}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCN"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCN">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-COMPLEMENTACION_RCN" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/COMPLEMENTACION_RCN"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/ws/operaciones/complementacion/rcn"/>
+    </target>
+    <target name="wsimport-client-CONSULTA_NOTAS_RCX" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/CONSULTA_NOTAS_RCX"/>
+        <property name="wsdl-CONSULTA_NOTAS_RCX" location="xml-resources/web-service-references/CONSULTA_NOTAS_RCX/wsdl/CONSULTA_NOTAS_RCX.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/CONSULTA_NOTAS_RCX" destdir="${build.generated.dir}/jax-wsCache/CONSULTA_NOTAS_RCX" wsdl="${wsdl-CONSULTA_NOTAS_RCX}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="file:/C:/dev/MockServicesRCN/Wsdls/CONSULTA_NOTAS_RCX.wsdl" xnocompile="true" xendorsed="true" package="ws.consultas.notas">
+            <depends file="${wsdl-CONSULTA_NOTAS_RCX}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/CONSULTA_NOTAS_RCX"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/CONSULTA_NOTAS_RCX">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-CONSULTA_NOTAS_RCX" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/CONSULTA_NOTAS_RCX"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/ws/consultas/notas"/>
+    </target>
+    <target name="wsimport-client-generate" depends="wsimport-client-CONSULTA_ESTADO, wsimport-client-CONSULTA_VNIPRCN, wsimport-client-CONSULTA_VTI, wsimport-client-CAMBIO_CLAVE, wsimport-client-CONSULTA_VRCD, wsimport-client-CONSULTA_VINCULACION, wsimport-client-CONSULTA_VRCM, wsimport-client-CONSULTA_VRCN, wsimport-client-VINCULACION, wsimport-client-COMPLEMENTACION_RCM, wsimport-client-COMPLEMENTACION_RCD, wsimport-client-COMPLEMENTACION_RCN, wsimport-client-CONSULTA_NOTAS_RCX"/>
+</project>

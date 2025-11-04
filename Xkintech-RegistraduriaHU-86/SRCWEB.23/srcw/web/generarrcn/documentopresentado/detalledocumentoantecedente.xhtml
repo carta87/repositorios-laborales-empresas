@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:panelGrid id="detalleAntecedente" style="width: 100%">        
+        <f:facet name="header">
+            <p:row>
+                <p:column colspan="2">#{i18nNacimiento['exprcn.subtit.detalle.docAntecedente']}</p:column>
+            </p:row>
+        </f:facet>
+        <p:row>
+            <p:column>
+                <p:outputLabel id="labelDocumentoAntecedente" value="#{i18nNacimiento['exprcn.label.nacimiento.docantecedente']}:" for="docAnt_tipoDocumento"/>
+            </p:column>
+            <p:column>
+                <p:selectOneMenu id="docAnt_tipoDocumento" 
+                                 required="true"
+                                 requiredMessage="#{i18nNacimiento['rrcn.alert.docAntecedente']}"
+                                 value="#{ManageBeanRCN.registroRCN.tipoDocAntecedente}"
+                                 valueChangeListener="#{ManageBeanRCN.mostrarNotas}"
+                                 disabled="#{ManageBeanRCN.bloquearDocumentopresentado}"
+                                 filter="true" 
+                                 filterMatchMode="contains"
+                                 onchange="borrarRequirido('formularioRCN:labelDocumentoAntecedente');limpiarDescripcionDoc();">
+                    <p:ajax event="change" process="@this docPres_descripcionDoc" 
+                            update="@this docPres_numeroCertificadoVivo docPres_descripcionDoc formularioRCN:certificadoNacidoVivoDescr 
+                            formularioRCN:certificadoNacidoVivoInput formularioRCN:detallePrimerTestigo formularioRCN:detalleSegundoTestigo" 
+                            oncomplete="borrarGrupoRequerido({grupoLabel: 'testigo1'});borrarGrupoRequerido({grupoLabel: 'testigo2'});"/>
+                    <f:converter converterId="tipoDocAntecedenteJSFConverter"/>
+                    <f:selectItem itemLabel="#{i18n['cmb.contenidobase']}" itemValue="" itemDisabled="#{ManageBeanRCN.bloquearDocumentopresentado}"/> 
+                    <f:selectItems value="#{ManageBeanRCN.listadoTipoDocAntecentes}" var="part" itemLabel="#{part.descripcion}" itemValue="#{part}"/>
+                </p:selectOneMenu>
+            </p:column>
+        </p:row>
+
+        <p:row>
+            <p:column>
+                <p:outputLabel for="docPres_descripcionDoc" value="#{i18nNacimiento['exprcn.label.nacimiento.descdocantecedente']}:"/>
+            </p:column>
+
+            <p:column>
+                <p:inputTextarea 
+                    value="#{ManageBeanRCN.descDocAntecedente}"
+                    rows="10"
+                    cols="50" 
+                    style="height: 85px" 
+                    autoResize="true" 
+                    id="docPres_descripcionDoc" 
+                    maxlength="490"
+                    tabindex="0"
+                    onfocus="componentController.sanitizarString(this, componentController.PIPE_EQ_REGEX);"
+                    onkeypress="if(event.keyCode === 13) {console.log();event.preventDefault();};"
+                    />
+            </p:column>
+        </p:row>
+        
+        <p:row>
+            <p:column>
+                <h:panelGroup id="certificadoNacidoVivoDescr" style="width: 100%; padding: 0px" layout="block">
+                    <p:outputLabel for="docPres_numeroCertificadoVivo"
+                                   value="#{i18nNacimiento['exprcn.label.nacimiento.numcertificado.nacidovivo']}"
+                                   rendered='#{ManageBeanRCN.mostrarNumeroNacidoVivo}'/>
+                </h:panelGroup>
+            </p:column>
+            <p:column>
+                <h:panelGroup id="certificadoNacidoVivoInput" style="width: 100%; padding: 0px" layout="block">
+                    <p:inputText id="docPres_numeroCertificadoVivo" 
+                                 rendered='#{ManageBeanRCN.mostrarNumeroNacidoVivo}'
+                                 requiredMessage="#{i18nNacimiento['exprcn.val.error.numcertificado.nacidovivo']}"
+                                 required="true" value="#{ManageBeanRCN.registroRCN.numCertificadoNacidoVivo}" 
+                                 maxlength="20"
+                                 autocomplete="off"
+                                 onfocus="this.oninput=function(){ this.value = this.value.toUpperCase();}"
+                                 onblur="this.value = this.value.trim();"
+                                 onkeypress="borrarRequirido(this); if(event.keyCode === 13) {event.preventDefault();};"
+                                 >
+                        <script type="text/javascript">
+                            setTimeout(_=>{
+                                let numeroCertificadoVivo = $('#formularioRCN\\:docPres_numeroCertificadoVivo').get(0);
+                                numeroCertificadoVivo.ondrop = function(){borrarRequirido(this);}; 
+                                numeroCertificadoVivo.onpaste = numeroCertificadoVivo.ondrop;
+                            },0);
+                        </script>
+                    </p:inputText>
+                </h:panelGroup>
+            </p:column>
+        </p:row>
+    </p:panelGrid>
+</html>
+

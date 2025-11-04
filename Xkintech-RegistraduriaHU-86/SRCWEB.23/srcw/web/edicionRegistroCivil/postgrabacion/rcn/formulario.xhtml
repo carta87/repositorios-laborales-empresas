@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">    
+    <ui:composition template="../../../mainTemplate.xhtml">
+        <ui:define name="content">
+            <h:form id="formPrincipal">                
+                <p:growl autoUpdate="true" showSummary="true"
+                         showDetail="true" globalOnly="true"/>
+                <input type="hidden" name="modulo" id="modulo"
+                       value="${param.modulo}"/>
+                <input type="hidden" name="item" id="item" 
+                       value="${param.item}"/>
+                <h1>Edicion Registro Civil</h1>
+                <p:separator styleClass="separador"/><br/>
+                <p:panelGrid columns="2" styleClass="panelGridSinBordes"
+                             columnClasses="columnaCentrada">
+                    <h:outputText value="Tipo de Registro"/>
+                    <p:inputText value="RCN" disabled="true"/>
+                </p:panelGrid>
+
+
+                <p:outputPanel rendered="#{!edicionSerialesSessionBean.renderedRegistrosEntontrados}">                    
+                    <ui:include src="serialFechaInscripcion.xhtml"/>
+                    <p:commandButton value="Volver" process="@this"
+                                     action="/edicionRegistroCivil.xhtml"/>
+                    <p:commandButton value="Continuar" process="@form"
+                                     actionListener="#{edicionSerialesSessionBean.btBuscarRCNContinuar()}"
+                                     update="@form"/>                   
+                </p:outputPanel>
+
+
+                <p:outputPanel rendered="#{edicionSerialesSessionBean.renderedRegistrosEntontrados}">                    
+                    <ui:include src="registrosEncontrados.xhtml"/>    
+                    <p:commandButton value="Volver" process="@this"
+                                     actionListener="#{edicionSerialesSessionBean.btRegistrosEncontradosVolver()}"
+                                     update="@form"/>
+                </p:outputPanel>
+
+
+                <p:dialog header="Acciones Disponibles" widgetVar="dlg1" 
+                          minHeight="80" modal="true">
+
+                    <p:outputPanel rendered="#{edicionSerialesSessionBean.esPostGrabacionnReemplazo()}">
+                        <h:outputText value="¿Que desea realizar con el registro?"
+                                      style="font-weight: bold;"/>
+                        <br></br>
+                        <br></br>
+                        <p:commandButton value="Cambiar El Serial Reemplazado" process="@this"
+                                         disabled="#{!edicionSerialesSessionBean.encontroRegistroReemplazadoPorRCN()}"
+                                         actionListener="#{edicionSerialesSessionBean.btReemplazarOtroRegistro()}"
+                                         update="@form"/>
+                        <br></br>
+                        <br></br>
+                        <p:commandButton value="Solo Editar" process="@this"                                         
+                                         actionListener="#{edicionSerialesSessionBean.btEditarSoloRegistroQueRemplazo()}"
+                                         update="@form"/>                       
+                    </p:outputPanel>
+
+                    <p:outputPanel rendered="#{edicionSerialesSessionBean.esPostGrabacionnInscripcion()}">
+                        <h:outputText value="¿Que desea realizar con el registro?"                                      
+                                      style="font-weight: bold;"/>
+                        <br></br>
+                        <br></br>
+                        <p:commandButton value="Editar" process="@this"
+                                         actionListener="#{edicionSerialesSessionBean.btEditarSoloRegistroQueRemplazo()}"
+                                         update="@form"/>                        
+                    </p:outputPanel>
+
+                    <br></br>
+                    <p:commandButton id="btConfirmarGrabacion" value="Confirmar Grabación" process="@this"
+                                     actionListener="#{edicionSerialesSessionBean.btConfirmarGrabacion()}"
+                                     update="@form"/>
+                    <p:tooltip for="btConfirmarGrabacion">
+                        <strong>
+                            <font color="red">ADVERTENCIA:</font>
+                            Al confirmar la grabación el registro
+                            <br></br>
+                            ya no podra ser editado o corregido.
+                        </strong>
+                    </p:tooltip>
+
+                </p:dialog>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>

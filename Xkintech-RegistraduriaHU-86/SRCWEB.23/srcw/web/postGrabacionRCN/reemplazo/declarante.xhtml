@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- 
+ Modificado: Eliminar la opción por defecto "SelectItem" de "SelectOneMenu" para la selección de Partícula.
+ Autor:      Luis Ocampo
+ Fecha:      04-11-2022
+--> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+
+    <h:panelGrid columns="4"  cellpadding="3">
+        <p:outputLabel for="tipoDeclarante" value="#{i18n['prercn.label.tipodec']} *" />
+        <p:selectOneMenu 
+            id="tipoDeclarante" 
+            value="#{ctrlPostReemplazoRCN.registro.tipoDeclarante}" 
+            >
+            <p:ajax event="valueChange"
+                    update="declarante"/>
+            <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+            <f:selectItem itemValue="J" itemLabel="JURÍDICO"/>
+            <f:selectItem itemValue="N" itemLabel="NATURAL"/>
+        </p:selectOneMenu>
+        <p:commandButton  process="@this" 
+                          icon="ui-icon-comment" 
+                          actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('tipoDeclarante')}"
+                          update="@form:dlgObserv"/>
+        <p:message for="tipoDeclarante" />
+
+    </h:panelGrid>
+
+    <p:separator></p:separator>
+
+    <p:outputPanel id="declarante"  >
+        <p:outputLabel  rendered="#{ctrlPostReemplazoRCN.registro.tipoDeclarante.toString() == 'J'}" value="#{i18n['prercn.label.notadecjur']}" /><br/>
+
+        <h:panelGrid  columns="4"  cellpadding="3"  rendered="#{ctrlPostReemplazoRCN.registro.tipoDeclarante.toString() == 'J'}">
+            <p:outputLabel for="tipoDeclaranteJuridico" value="#{i18n['prercn.label.tipodecjur']} *" />
+            <p:selectOneMenu 
+                id="tipoDeclaranteJuridico" 
+                value="#{ctrlPostReemplazoRCN.registro.tipoDeclaranteJuridico}" >
+                <f:converter converterId="tipoDeclaranteJuridicoJSFConverter"/>    
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{ctrlPostReemplazoRCN.listaTipoDeclaranteJuridico}" var="dato" itemLabel="#{dato.descripcion}" itemValue="#{dato}"  />
+            </p:selectOneMenu>
+            <p:commandButton  process="@this" 
+                              icon="ui-icon-comment" 
+                              actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('tipoDeclaranteJuridico')}"
+                              update="@form:dlgObserv"/>
+            <p:message for="tipoDeclaranteJuridico" />
+
+            <p:outputLabel for="descripcionDeclarante" value="#{i18n['prercn.label.descdecjur']}" />
+            <p:inputText value="#{ctrlPostReemplazoRCN.descripcionDeclarante}"  style="width: 300px"
+                         maxlength="100"
+                         id="descripcionDeclarante" >
+            </p:inputText>  
+            <p:message for="descripcionDeclarante" />
+
+        </h:panelGrid>
+
+        <p:outputLabel  value="#{i18n['prercn.label.msgtipdocpadres']}" rendered="#{ctrlPostReemplazoRCN.registro.tipoDeclarante.toString() == 'N'}" />
+        <h:panelGrid  columns="8"  cellpadding="3" rendered="#{ctrlPostReemplazoRCN.registro.tipoDeclarante.toString() == 'N'}" >
+            <p:outputLabel for="claseDocIdentidadDeclarante" value="#{i18n['prercn.label.clasedoc']} *" />
+            <p:selectOneMenu 
+                id="claseDocIdentidadDeclarante" 
+                value="#{ctrlPostReemplazoRCN.registro.claseDocIdentidadDeclarante}" 
+                >
+                <p:ajax event="valueChange" 
+                        update="primerApellidoDeclarante particulaDeclarante segundoApellidoDeclarante primerNombreDeclarante segundoNombreDeclarante" 
+                        listener="#{ctrlPostReemplazoRCN.actualizarDatosDeclarante()}" />
+                <f:converter converterId="claseDocJSFConverter"/>    
+                <f:selectItem itemValue="#{null}" itemLabel="#{i18n['cmb.contenidobase']}"/>
+                <f:selectItems value="#{ctrlPostReemplazoRCN.listaClaseDocDenunciante}" var="clasedoc" itemLabel="#{clasedoc.descripcion}" itemValue="#{clasedoc}"  />
+            </p:selectOneMenu>
+            <p:commandButton  process="@this" 
+                              icon="ui-icon-comment" 
+                              actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('claseDocIdentidadDeclarante')}"
+                              update="@form:dlgObserv"/>
+            <p:message for="claseDocIdentidadDeclarante" />
+
+
+            <p:outputLabel for="numDocIdentidadDeclarante" value="#{i18n['prercn.label.numdoc']} *" />
+            <p:inputText value="#{ctrlPostReemplazoRCN.registro.numDocIdentidadDeclarante}" 
+                         id="numDocIdentidadDeclarante">
+                <p:ajax event="blur" 
+                        update="primerApellidoDeclarante particulaDeclarante segundoApellidoDeclarante primerNombreDeclarante segundoNombreDeclarante" 
+                        listener="#{ctrlPostReemplazoRCN.actualizarDatosDeclarante()}" />
+            </p:inputText>  
+            <p:commandButton  
+                process="@this" 
+                icon="ui-icon-comment" 
+                actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('numDocIdentidadDeclarante')}"
+                update="@form:dlgObserv"/>
+            <p:message for="numDocIdentidadDeclarante" />
+
+
+            <p:outputLabel for="primerApellidoDeclarante" value="#{i18n['prercn.label.priape']} *" />
+            <p:inputText value="#{ctrlPostReemplazoRCN.registro.primerApellidoDeclarante}" 
+                         id="primerApellidoDeclarante" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+            </p:inputText>  
+            <p:commandButton  process="@this" 
+                              icon="ui-icon-comment" 
+                              actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('primerApellidoDeclarante')}"
+                              update="@form:dlgObserv"/>
+            <p:message for="primerApellidoDeclarante" />
+
+            <p:outputLabel value="" />
+            <p:outputLabel value="" />
+            <p:outputLabel value="" />
+            <p:outputLabel value="" />
+
+            <p:outputLabel for="particulaDeclarante" value="#{i18n['prercn.label.particula']} " />
+            <p:selectOneMenu 
+                id="particulaDeclarante" 
+                value="#{ctrlPostReemplazoRCN.registro.particulaDeclarante}" 
+
+                >
+                <f:selectItems value="#{ctrlPostReemplazoRCN.listaParticula}" var="dato" itemLabel="#{dato.PARDescr}" itemValue="#{dato.PARId}"  />
+            </p:selectOneMenu>
+            <p:commandButton  process="@this" 
+                              icon="ui-icon-comment" 
+                              actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('particulaDeclarante')}"
+                              update="@form:dlgObserv"/>
+            <p:message for="particulaDeclarante" />
+
+            <p:outputLabel for="segundoApellidoDeclarante" value="#{i18n['prercn.label.segape']} " />
+            <p:inputText value="#{ctrlPostReemplazoRCN.registro.segundoApellidoDeclarante}" 
+                         id="segundoApellidoDeclarante" styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+            </p:inputText>  
+            <p:commandButton  process="@this" 
+                              icon="ui-icon-comment" 
+                              actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('segundoApellidoDeclarante')}"
+                              update="@form:dlgObserv"/>
+            <p:message for="segundoApellidoDeclarante" />
+
+            <p:outputLabel for="primerNombreDeclarante" value="#{i18n['prercn.label.prinom']} *" />
+            <p:inputText value="#{ctrlPostReemplazoRCN.registro.primerNombreDeclarante}" 
+                         id="primerNombreDeclarante"  styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+            </p:inputText>  
+            <p:commandButton  process="@this" 
+                              icon="ui-icon-comment" 
+                              actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('primerNombreDeclarante')}"
+                              update="@form:dlgObserv"/>
+            <p:message for="primerNombreDeclarante" />
+
+            <p:outputLabel for="segundoNombreDeclarante" value="#{i18n['prercn.label.segnom']} " />
+            <p:inputText value="#{ctrlPostReemplazoRCN.registro.segundoNombreDeclarante}" 
+                         id="segundoNombreDeclarante"  styleClass="ani-normalgrisdiez" onkeypress="return !isNumberKey(event);" >
+            </p:inputText>  
+            <p:commandButton  process="@this" 
+                              icon="ui-icon-comment" 
+                              actionListener="#{ctrlPostReemplazoRCN.abrirDialogoObservaciones('segundoNombreDeclarante')}"
+                              update="@form:dlgObserv"/>
+            <p:message for="segundoNombreDeclarante" />
+
+
+        </h:panelGrid>
+    </p:outputPanel>
+
+
+</html>

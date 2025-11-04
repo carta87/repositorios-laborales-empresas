@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <ui:composition template="./mainTemplate.xhtml">
+        <ui:define name="content">
+            <h:form id="consultarEventsProg"
+                    style="width: 100%">
+                <p:outputPanel rendered="#{administrarEventosProgramadosBean.principalPage}" >
+                    <h1>
+                        <h:outputText  value="#{i18n['adminEventosProgamados.label.consultarEP']}"/>
+                    </h1>
+                    <h:panelGrid columns="1">
+                        <p:commandButton id="usaBtnConsultar" 
+                            actionListener="#{administrarEventosProgramadosBean.consultarEventosProgramadosFiltro()}"
+                            value="#{i18n['adminEventosProgamados.boton.consultar']}" 
+                            accesskey="c"
+                            update=":consultarEventsProg :consultarEventsProg:eventsProgramadosEncontrados"
+                            widgetVar="consultar"
+                            onclick="consultar.disable();"
+                            oncomplete="consultar.enable();"/>
+                    </h:panelGrid>
+                    <p:separator styleClass="separador"/>
+                    <p:growl id="mensajeParametroConsult" 
+                        sticky="true" 
+                        showSummary="true"
+                        autoUpdate="true"/>
+                    <h:panelGrid columns="2" >
+                        <h:outputLabel value="#{i18n['adminEventosProgamados.label.nombreEP']}:"
+                                       style="width: 160px; display: table"/>
+                        <p:inputText id="nombreParam"
+                            value="#{administrarEventosProgramadosBean.nombreEvento}"
+                            onkeyup="value = value.replace(/[^A-Z0-9Ñ_.\s]/i, '')"         
+                            style="width: 442px"/>
+                        <h:outputLabel value="#{i18n['adminEventosProgamados.label.expresion']}:"/>
+                        <p:inputText id="idValorParametro"
+                            value="#{administrarEventosProgramadosBean.expresion}"
+                            style="width: 442px"/>
+                    </h:panelGrid>
+                    <p:separator rendered="#{administrarEventosProgramadosBean.eventosProgramados.size()>=1 ? administrarEventosProgramadosBean.principalPage : false}"
+                        styleClass="separador"/>
+                    <h1>
+                        <h:outputText  rendered="#{administrarEventosProgramadosBean.eventosProgramados.size()>=1 ? administrarEventosProgramadosBean.principalPage : false}"
+                            value="#{i18n['adminEventosProgamados.label.parametrosConsultadas']}"/>
+                    </h1>
+                    <h:panelGrid columns="2" >
+                        <p:dataTable id="eventsProgramadosEncontrados" style="width: 100%"
+                            rendered="#{administrarEventosProgramadosBean.eventosProgramados.size()>=1 ? administrarEventosProgramadosBean.principalPage : false}"
+                            value="#{administrarEventosProgramadosBean.eventosProgramados}"
+                            var="ePConsultados" 
+                            rows="15" 
+                            widgetVar="EventProgConsultado"
+                            paginator="true"
+                            paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                            rowsPerPageTemplate="5,10,15,20"
+                            rowKey="#{ePConsultados.codigo}"
+                            emptyMessage="#{i18n['adminEventosProgamados.msg.notFoudData']}" 
+                            filteredValue="#{administrarEventosProgramadosBean.eventsProgsFiltroConsulta}">
+                           
+                            <p:column headerText="#{i18n['adminEventosProgamados.label.codigoEP']}"
+                                      filterBy="#{ePConsultados.codigo}"
+                                sortBy="#{ePConsultados.codigo}"
+                                filterMatchMode="contains"
+                                style="text-align: left">
+                                <div align="left">
+                                    <p:commandLink id="linkEditarParametros"
+                                        actionListener="#{administrarEventosProgramadosBean.navegar('editar')}"
+                                        update=":consultarEventsProg :editarEventProg :consultarEventsProg:eventsProgramadosEncontrados"
+                                        style="text-decoration: underline; color: #4688f1;">
+                                        <h:outputText value="#{ePConsultados.codigo}"/>
+                                        <f:setPropertyActionListener value="#{ePConsultados}" target="#{administrarEventosProgramadosBean.eventProgramadoSelect}" />
+                                    </p:commandLink>
+                                </div>  
+                            </p:column>
+                            <p:column headerText="#{i18n['adminEventosProgamados.label.nombreEP']}"
+                                filterBy="#{ePConsultados.nombreEvento}"
+                                sortBy="#{ePConsultados.nombreEvento}"
+                                filterMatchMode="contains"
+                                style="text-align: left">
+                                <h:outputText value="#{ePConsultados.nombreEvento}" />
+                            </p:column>
+                            <p:column headerText="#{i18n['adminEventosProgamados.label.grupoEP']}"
+                                filterBy="#{ePConsultados.grupoEvento}"
+                                sortBy="#{ePConsultados.grupoEvento}"
+                                filterMatchMode="contains"
+                                style="text-align: left">
+                                <h:outputText value="#{ePConsultados.grupoEvento}" />
+                            </p:column>
+                            <p:column headerText="#{i18n['adminEventosProgamados.label.ultimaEjecucionEP']}"
+                                filterBy="#{ePConsultados.ultimaEjecucion}"
+                                sortBy="#{ePConsultados.ultimaEjecucion}"
+                                filterMatchMode="contains"
+                                style="text-align: left">
+                                <h:outputText value="#{ePConsultados.ultimaEjecucion}" />
+                            </p:column>
+                            <p:column headerText="#{i18n['adminEventosProgamados.label.expresion']}"
+                                filterBy="#{ePConsultados.expresion}"
+                                sortBy="#{ePConsultados.expresion}"
+                                filterMatchMode="contains"
+                                style="text-align: left">
+                                <h:outputText value="#{ePConsultados.expresion}" />
+                            </p:column>
+                        </p:dataTable>
+                    </h:panelGrid>
+                </p:outputPanel>
+            </h:form>
+            <ui:include src="admin/eventosProgramados/editarEventoProgramado.xhtml" />
+        </ui:define>
+    </ui:composition>
+</html>
